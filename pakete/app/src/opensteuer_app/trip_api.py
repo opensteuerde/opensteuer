@@ -6,7 +6,7 @@ further request. `/preview` shows what a trip would bring and stores nothing. Sp
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Mapping
 from secrets import token_hex
 from typing import Annotated, Any, Literal
 
@@ -20,6 +20,7 @@ from opensteuer_app.trip_rules import (
     MAX_PLACES,
     ZERO,
     Day,
+    Hand,
     Outcome,
     Trip,
     TripIn,
@@ -42,6 +43,7 @@ class _Body(BaseModel):
 
 
 class _WayIn(_Body):
+    origin: Hand = "user"
     way: Literal["trips", "totals"]
     # The person agreed that the trips replace what was typed in.
     replace: bool = False
@@ -52,11 +54,13 @@ class _CarIn(_Body):
 
 
 class _TripsIn(_Body):
+    origin: Hand = "user"
     trips: Annotated[list[TripIn], Field(min_length=1, max_length=MAX_TRIPS)]
     replace: bool = False
 
 
 class _TripChange(_Body):
+    origin: Hand = "user"
     trip: TripIn
     replace: bool = False
 
@@ -70,9 +74,11 @@ class _PreviewIn(_Body):
 class _Trips:
     """The trips for one source, with the answers they fill."""
 
-    def __init__(self, session: Session, assessment_id: int, source: str, *, change: bool) -> None:
+    def __init__(
+        self, session: Session, assessment_id: int, source: str, *, change: bool, origin: Hand = "user"
+    ) -> None:
         get = service.get_open_assessment if change else service.get_assessment
-        self.session, self.source = session, source
+        self.session, self.source, self.origin = session, source, origin
         self.row = get(session, assessment_id)
         entity = next((e for e in service.entities_of(session, assessment_id) if e.ref == source), None)
         if entity is None or entity.source_kind not in _KINDS:
@@ -120,6 +126,11 @@ class _Trips:
             if name != "business_travel" and (written or value not in (False, "0", "0.00"))
         }
 
+    def store(self, name: str, value: bool | str | None) -> None:
+        # `typed` has asked whether anything of the person may go.
+        key = f"src.{self.source}.{name}"
+        service.change_fact(self.session, self.row, key, value, self.origin, replace=True)
+
     def write(self) -> None:
         """Brings the answers in line with the trips."""
         outcomes = self.outcomes()
@@ -130,10 +141,10 @@ class _Trips:
         for name in before:
             # The tile has said yes to the question whether there were trips at all.
             if name not in facts and name != "business_travel":
-                service.change_fact(self.session, self.row, f"src.{self.source}.{name}", None, "user")
+                self.store(name, None)
         for name, value in facts.items():
             if before.get(name) != value:
-                service.change_fact(self.session, self.row, f"src.{self.source}.{name}", value, "user")
+                self.store(name, value)
         now = self.answers()
         self.book.written = {name: now[name] for name in facts if name in now}
 
@@ -155,7 +166,7 @@ class _Trips:
         self.book.way = "totals"
         if not self.book.trips and self.book.before:
             for name, value in self.book.before.items():
-                service.change_fact(self.session, self.row, f"src.{self.source}.{name}", value, "user")
+                self.store(name, value)
             self.book.before = {}
 
     def may_change(self, *, replace: bool) -> None:
@@ -168,7 +179,7 @@ class _Trips:
         given = new.km or new.meals or new.car_needed or Euro(new.refund) != ZERO
         if not self.employed and given:
             raise service.Problem(422, "employer_only")
-        trip = Trip(id=trip_id or token_hex(6), **new.model_dump())
+        trip = Trip(id=trip_id or token_hex(6), origin=self.origin, **new.model_dump())
         if problem := problem_of(trip, self.book.trips, self.row.year):
             raise service.Problem(422, problem)
         return trip
@@ -179,10 +190,13 @@ class _Trips:
         if len(self.book.trips) > MAX_TRIPS:
             raise service.Problem(422, "too_many")
 
-    def position(self, trip_id: str) -> int:
+    def position(self, trip_id: str, *, replace: bool) -> int:
+        """Where the trip stands that is to change; an assistant asks before it is one of the person."""
         at = next((i for i, trip in enumerate(self.book.trips) if trip.id == trip_id), None)
         if at is None:
             raise service.Problem(404, "No such trip")
+        if self.origin == service.ASSISTANT and self.book.trips[at].origin == "user" and not replace:
+            raise service.Problem(409, service.KEPT)
         return at
 
     # -- what the client sees -----------------------------------------------------------------------------
@@ -210,14 +224,16 @@ class _Trips:
         return {"view": self.view(), "facts": service.facts_view(self.session, self.row)}
 
 
-def follow_company_car(session: Session, assessment_id: int, changed: Iterable[str]) -> None:
+def follow_company_car(session: Session, assessment_id: int, changed: Mapping[str, str]) -> None:
     """The kilometres of the own car count only without a company car, so the trips follow a changed answer.
-    Figures that somebody typed in since then stay; the list says that they differ."""
-    sources = {key.split(".")[1] for key in changed if key.endswith(".company_car")}
+    Figures that somebody typed in since then stay; the list says that they differ. `changed`: whose hand
+    changed which key; what the trips write then comes from the same hand."""
+    sources = {key.split(".")[1]: origin for key, origin in changed.items() if key.endswith(".company_car")}
     for source, way in trip_book.ways_of(session, assessment_id).items():
         if source not in sources or way != "trips":
             continue
-        trips = _Trips(session, assessment_id, source, change=True)
+        hand: Hand = "assistant" if sources[source] == service.ASSISTANT else "user"
+        trips = _Trips(session, assessment_id, source, change=True, origin=hand)
         if not trips.typed():
             trips.write()
             trip_book.save_book(session, assessment_id, source, trips.book)
@@ -257,7 +273,7 @@ def create_router(get_session: Callable[[], Any]) -> APIRouter:
     @router.put("/way")
     def choose(assessment_id: int, source: str, body: _WayIn, session: Session = Db) -> dict[str, Any]:
         """Trip by trip, or the totals of the year. Nothing is lost: the trips stay, and so do the numbers."""
-        trips = _Trips(session, assessment_id, source, change=True)
+        trips = _Trips(session, assessment_id, source, change=True, origin=body.origin)
         trips.choose(body)
         return trips.stored()
 
@@ -282,7 +298,7 @@ def create_router(get_session: Callable[[], Any]) -> APIRouter:
 
     @router.post("", status_code=201)
     def add(assessment_id: int, source: str, body: _TripsIn, session: Session = Db) -> dict[str, Any]:
-        trips = _Trips(session, assessment_id, source, change=True)
+        trips = _Trips(session, assessment_id, source, change=True, origin=body.origin)
         trips.may_change(replace=body.replace)
         trips.add(body.trips)
         trips.write()
@@ -292,19 +308,24 @@ def create_router(get_session: Callable[[], Any]) -> APIRouter:
     def change(
         assessment_id: int, source: str, trip_id: str, body: _TripChange, session: Session = Db
     ) -> dict[str, Any]:
-        trips = _Trips(session, assessment_id, source, change=True)
+        trips = _Trips(session, assessment_id, source, change=True, origin=body.origin)
         trips.may_change(replace=body.replace)
-        trips.book.trips[trips.position(trip_id)] = trips.checked(body.trip, trip_id)
+        trips.book.trips[trips.position(trip_id, replace=body.replace)] = trips.checked(body.trip, trip_id)
         trips.write()
         return trips.stored()
 
     @router.delete("/{trip_id}")
     def remove(
-        assessment_id: int, source: str, trip_id: str, replace: bool = False, session: Session = Db
+        assessment_id: int,
+        source: str,
+        trip_id: str,
+        replace: bool = False,
+        origin: Hand = "user",
+        session: Session = Db,
     ) -> dict[str, Any]:
-        trips = _Trips(session, assessment_id, source, change=True)
+        trips = _Trips(session, assessment_id, source, change=True, origin=origin)
         trips.may_change(replace=replace)
-        del trips.book.trips[trips.position(trip_id)]
+        del trips.book.trips[trips.position(trip_id, replace=replace)]
         trips.write()
         return trips.stored()
 

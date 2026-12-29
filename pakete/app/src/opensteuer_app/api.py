@@ -50,6 +50,7 @@ from opensteuer_app import (
     trip_book,
     updates,
 )
+from opensteuer_app.assist.blocks import balance_of
 from opensteuer_app.assist.history import AnswerMarks
 from opensteuer_app.assist.settings import settings_file
 from opensteuer_app.catalogue import available_years, parameter_view
@@ -70,6 +71,8 @@ from opensteuer_app.overview import build_overview, empty_overview, filing_state
 from opensteuer_app.refusals import refusal_view, refusal_views
 from opensteuer_app.replaced_answers import replace_stored
 from opensteuer_app.rule_data import per_data_set
+from opensteuer_app.trip_rules import Hand
+from opensteuer_app.what_if import what_if as calculate_changed
 
 __all__ = ["create_app"]
 
@@ -135,6 +138,8 @@ class FactChange(_Body):
     key: str
     value: bool | int | str | None
     origin: str = "user"
+    # An assistant says so before it takes the place of what the person answered.
+    replace: bool = False
 
 
 class ItemIn(_Body):
@@ -142,6 +147,7 @@ class ItemIn(_Body):
 
     key: str
     n: int
+    origin: Hand = "user"
 
 
 class ChangesIn(_Body):
@@ -154,6 +160,12 @@ class ChangesIn(_Body):
     remove: list[str] = []
     remove_items: list[ItemIn] = []
     interview: dict[str, Any] | None = None
+
+
+class ScenariosIn(_Body):
+    """Other answers to calculate with, one set for each scenario; None takes an answer away."""
+
+    scenarios: Annotated[list[dict[str, bool | int | str | None]], Field(min_length=1, max_length=20)]
 
 
 class AskedAdvice(_Body):
@@ -359,7 +371,8 @@ def _create_api(
 
     @app.exception_handler(service.Problem)
     async def _problem(_: Request, error: service.Problem) -> JSONResponse:
-        return JSONResponse({"detail": error.detail}, status_code=error.status)
+        fields = {"fields": error.fields} if error.fields else {}
+        return JSONResponse({"detail": error.detail, **fields}, status_code=error.status)
 
     @app.exception_handler(updates.UpdateProblem)
     async def _update_problem(_: Request, error: updates.UpdateProblem) -> JSONResponse:
@@ -455,19 +468,22 @@ def _create_api(
         row = service.get_open_assessment(session, assessment_id)
         for entity in body.add:
             _add_entity(session, row, entity)
-        for change in body.facts:
-            service.change_fact(session, row, change.key, change.value, change.origin)
+
+        def store(key: str, change: FactChange) -> None:
+            service.change_fact(session, row, key, change.value, change.origin, replace=change.replace)
+
+        service.for_each_key(((change.key, change) for change in body.facts), store)
         for ref, address in body.addresses.items():
             service.set_address(session, row, ref, address)
         for ref in body.remove:
             service.delete_entity(session, row, ref)
         for item in body.remove_items:
-            takeover.remove_item(session, row, item.key, item.n)
+            takeover.remove_item(session, row, item.key, item.n, item.origin)
         if body.interview is not None:
             row.interview = json.dumps(body.interview)
         session.flush()
         trip_book.forget_deleted(session, row.id)
-        trip_api.follow_company_car(session, row.id, [change.key for change in body.facts])
+        trip_api.follow_company_car(session, row.id, {change.key: change.origin for change in body.facts})
         return {"assessment": _assessment_view(session, row), "facts": service.facts_view(session, row)}
 
     # -- entities ---------------------------------------------------------------------------------
@@ -486,13 +502,13 @@ def _create_api(
         row = service.put_fact(
             session, service.get_open_assessment(session, assessment_id), key, body.value, body.origin
         )
-        trip_api.follow_company_car(session, assessment_id, [key])
+        trip_api.follow_company_car(session, assessment_id, {key: body.origin})
         return {"key": key, "origin": row.origin, "id": row.id}
 
     @app.delete("/assessments/{assessment_id}/facts/{key}", status_code=204)
     def delete_fact(assessment_id: int, key: str, origin: str = "user", session: Session = Db) -> None:
         service.delete_fact(session, service.get_open_assessment(session, assessment_id), key, origin)
-        trip_api.follow_company_car(session, assessment_id, [key])
+        trip_api.follow_company_car(session, assessment_id, {key: origin})
 
     @app.get("/assessments/{assessment_id}/facts")
     def list_facts(assessment_id: int, session: Session = Db) -> list[dict[str, Any]]:
@@ -555,6 +571,21 @@ def _create_api(
             return advice.saving(session, row, [(item.id, item.owner) for item in body.advice])
         except (RegelJahrFehlt, RegelFehler):
             raise service.Problem(422, f"No tax rules for year {row.year}") from None
+
+    @app.post("/assessments/{assessment_id}/what-if")
+    def what_if(assessment_id: int, body: ScenariosIn, session: Session = Db) -> list[dict[str, Any]]:
+        """The result with other answers, one scenario after the other; nothing is stored."""
+        row = service.get_assessment(session, assessment_id)
+        catalogue = service.catalogue_of(row.year)
+        results = [calculate_changed(session, row, dict(changes)) for changes in body.scenarios]
+        return [
+            {
+                "balance": None if (balance := balance_of(result)) is None else str(balance.betrag),
+                "missing": [text.partition(" (")[0] for text in result.missing],
+                "unsupported": refusal_views(catalogue, result.refusals),
+            }
+            for result in results
+        ]
 
     @app.get("/assessments/{assessment_id}/earned")
     def earned_so_far(assessment_id: int, session: Session = Db) -> dict[str, Any]:

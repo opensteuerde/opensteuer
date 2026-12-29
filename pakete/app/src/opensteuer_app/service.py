@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable, Iterable
 from decimal import Decimal
 from typing import Any, Literal
 
@@ -50,10 +51,25 @@ MAX_ADDRESS = 200
 
 
 class Problem(Exception):
-    def __init__(self, status: int, detail: str) -> None:
+    def __init__(self, status: int, detail: str, fields: dict[str, str] | None = None) -> None:
         super().__init__(detail)
         self.status = status
         self.detail = detail
+        # What is wrong with each answer, by its key, where several came at once.
+        self.fields = fields
+
+
+def for_each_key[T](items: Iterable[tuple[str, T]], do: Callable[[str, T], object]) -> None:
+    """Does all of them and then says everything that is wrong, not only the first thing."""
+    problems: dict[str, Problem] = {}
+    for key, item in items:
+        try:
+            do(key, item)
+        except Problem as problem:
+            problems.setdefault(key, problem)
+    if problems:
+        first = next(iter(problems.values()))
+        raise Problem(first.status, first.detail, {key: p.detail for key, p in problems.items()})
 
 
 def get_household(session: Session, household_id: int) -> HouseholdRow:
@@ -270,11 +286,31 @@ def check_key(session: Session, assessment: AssessmentRow, key: str) -> tuple[An
 
 # Answers of the person: typed or tapped, and said aloud in the voice interview.
 OWN_WORD = ("user", "voice")
+ASSISTANT = "assistant"
+KEPT = "The person gave another answer; it is only changed with replace"
+
+
+def _own_word(session: Session, assessment: AssessmentRow, key: str) -> FactRow | None:
+    return next(
+        (
+            row
+            for row in current_rows(session, assessment.id)
+            if row.key == key and row.origin in OWN_WORD and not row.tombstone
+        ),
+        None,
+    )
 
 
 def put_fact(
-    session: Session, assessment: AssessmentRow, key: str, value: bool | int | str, origin: str
+    session: Session,
+    assessment: AssessmentRow,
+    key: str,
+    value: bool | int | str,
+    origin: str,
+    *,
+    replace: bool = False,
 ) -> FactRow:
+    """`replace`: an assistant may take the place of what the person answered. Without it that is refused."""
     if origin not in ORIGIN_PRIORITY:
         raise Problem(422, "Unknown origin")
     entry, _ = check_key(session, assessment, key)
@@ -282,10 +318,17 @@ def put_fact(
         normalised = entry.check_value(value)
     except ValueError as error:
         raise Problem(422, str(error)) from None
-    if origin in OWN_WORD:
-        # The last word of the person counts, typed or said; two of them would contradict each other.
+    if origin == ASSISTANT and (own := _own_word(session, assessment, key)) is not None:
+        if own.value == json.dumps(normalised):
+            return own  # it stays the word of the person
+        if not replace:
+            raise Problem(409, KEPT)
+    if origin in (*OWN_WORD, ASSISTANT):
+        # The last word counts, typed, said or entered by the assistant; two would contradict each other.
+        # Without `replace` a word of the person that came in this very moment stays, and it ranks higher.
+        weaker = (*OWN_WORD, ASSISTANT) if origin != ASSISTANT or replace else ()
         for row in current_rows(session, assessment.id):
-            if row.key == key and row.origin in OWN_WORD and row.origin != origin and not row.tombstone:
+            if row.key == key and row.origin in weaker and row.origin != origin and not row.tombstone:
                 write_fact(session, assessment.id, key, "null", row.origin, tombstone=True)
     return write_fact(session, assessment.id, key, json.dumps(normalised), origin, tombstone=False)
 
@@ -302,13 +345,21 @@ def delete_fact(session: Session, assessment: AssessmentRow, key: str, origin: s
 
 
 def change_fact(
-    session: Session, assessment: AssessmentRow, key: str, value: bool | int | str | None, origin: str
+    session: Session,
+    assessment: AssessmentRow,
+    key: str,
+    value: bool | int | str | None,
+    origin: str,
+    *,
+    replace: bool = False,
 ) -> None:
     """Stores a value; None removes the fact of every origin, so that no hidden value stays in effect."""
     if value is not None:
-        put_fact(session, assessment, key, value, origin)
+        put_fact(session, assessment, key, value, origin, replace=replace)
         return
     check_key(session, assessment, key)
+    if origin == ASSISTANT and not replace and _own_word(session, assessment, key) is not None:
+        raise Problem(409, KEPT)
     for row in current_rows(session, assessment.id):
         if row.key == key and not row.tombstone:
             write_fact(session, assessment.id, key, "null", row.origin, tombstone=True)
@@ -637,7 +688,7 @@ def import_case(session: Session, household: HouseholdRow, data: dict[str, Any])
             value = value.isoformat()
         new = translate(case.year, fact.key, value)
         if new is not None and (new[0] == fact.key or new[0] not in given):
-            put_fact(session, row, *new, fact.origin)
+            put_fact(session, row, *new, fact.origin, replace=True)
     for claim in case.claims:
         put_claim(
             session,

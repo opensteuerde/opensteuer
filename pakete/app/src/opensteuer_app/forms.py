@@ -89,6 +89,8 @@ class Line(_Model):
     when: Condition = Field(default_factory=dict)
     when_not: Condition = Field(default_factory=dict)
     note: str | None = None
+    # The question to answer if the amount cannot be told without it.
+    ask: str | None = None
 
     @property
     def place(self) -> tuple[str, str, str]:
@@ -148,6 +150,8 @@ def _expanded(raw: dict[str, Any]) -> dict[str, Any]:
         item = {"show" if key == "as" else key: value for key, value in item.items()}
         if "keys" in item:
             item["keys"] = [_full_key(key) for key in item["keys"]]
+        if "ask" in item:
+            item["ask"] = _full_key(item["ask"])
         if "also_with" in item:
             item["also_with"] = [_full_key(key) for key in item["also_with"]]
         if "unless" in item:
@@ -175,7 +179,7 @@ def check_register(register: FormRegister, catalogue: Catalogue) -> None:
             raise ValueError(f"{form.id}: unknown source {form.source}")
         used = [*form.when, *form.when_not, *form.also_with, *([form.count] if form.count else [])]
         for line in form.lines:
-            used += [*line.keys, *line.when, *line.when_not]
+            used += [*line.keys, *line.when, *line.when_not, *([line.ask] if line.ask else [])]
             if line.node is not None and line.node not in nodes:
                 raise ValueError(f"{form.id}, line {line.line}: unknown node {line.node}")
             if not line.keys and line.node is None:
@@ -497,7 +501,8 @@ def _node_values(
                 continue
             value = value[field_name]
         if value is None:
-            problems.append({"kind": "unknown", "text": None})
+            asked = case.catalogue.texts[line.ask].question if line.ask else None
+            problems.append({"kind": "missing" if asked else "unknown", "text": asked})
         else:
             values.append(value)
     return values, problems
@@ -611,6 +616,9 @@ def _row(case: _Case, annex: _Annex, cell: _Cell) -> dict[str, Any] | None:
         "edata": line.edata,
         "note": None if problem is not None and problem["text"] == line.note else line.note,
         "problem": problem,
+        # Which answers and which amount of the calculation it shows.
+        "keys": list(line.keys),
+        "node": line.node,
     }
 
 

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import new_assessment, put_all
+from conftest import employee, new_assessment, put_all
 from fastapi.testclient import TestClient
 from opensteuer_app.api import create_app
 from opensteuer_app.database import make_session_factory
@@ -484,3 +485,49 @@ def test_an_answer_said_aloud_counts_like_a_typed_one(client: TestClient) -> Non
     assert (typed["current"], typed["conflict"]) == ({"value": "61000.00", "origin": "user"}, False)
     store("62000", origin="voice")
     assert store(None)["current"] is None
+
+
+def test_answers_of_the_assistant(client: TestClient) -> None:
+    """They rank below the word of the person and above documents, and an export keeps whose they are."""
+    case = employee(client)
+    at = f"/assessments/{case}/facts/src.s1.commuting_km"
+    for origin, value in (("document", "10"), ("assistant", "20"), ("prefill", "15")):
+        assert client.put(at, json={"value": value, "origin": origin}).status_code == 200
+
+    def current(assessment: int) -> dict[str, str]:
+        facts = client.get(f"/assessments/{assessment}/facts").json()
+        found: dict[str, str] = next(f["current"] for f in facts if f["key"] == "src.s1.commuting_km")
+        return found
+
+    assert current(case) == {"value": "20", "origin": "assistant"}
+    copy = client.post("/import", json=client.get(f"/assessments/{case}/export").json()).json()["id"]
+    assert current(copy) == {"value": "20", "origin": "assistant"}
+    assert client.put(at, json={"value": "30"}).status_code == 200
+    assert current(case) == {"value": "30", "origin": "user"}
+    refused = client.put(at, json={"value": "40", "origin": "assistant"})
+    assert refused.status_code == 409 and current(case)["value"] == "30"
+
+
+def test_every_wrong_answer_is_named(client: TestClient) -> None:
+    case = employee(client)
+    facts = [
+        {"key": "src.s1.commuting_km", "value": "12"},
+        {"key": "src.s1.commuting_days", "value": "many"},
+        {"key": "src.nope.gross_wage", "value": "1"},
+    ]
+    reply = client.post(f"/assessments/{case}/changes", json={"facts": facts})
+    assert reply.status_code == 422
+    assert reply.json()["fields"].keys() == {"src.s1.commuting_days", "src.nope.gross_wage"}
+    assert "src.s1.commuting_km" not in [f["key"] for f in client.get(f"/assessments/{case}/facts").json()]
+
+
+def test_scenarios_store_nothing(client: TestClient) -> None:
+    case = employee(client)
+    at = f"/assessments/{case}"
+    before = client.get(f"{at}/facts").json()
+    scenarios = [{}, {"src.s1.gross_wage": "60000"}, {"src.s1.tax_class": None}]
+    present, more, unknown = client.post(f"{at}/what-if", json={"scenarios": scenarios}).json()
+    assert present == {"balance": "548.00", "missing": [], "unsupported": []}
+    assert Decimal(more["balance"]) > Decimal(present["balance"])
+    assert unknown["balance"] is None and unknown["missing"] == ["src.s1.tax_class"]
+    assert client.get(f"{at}/facts").json() == before

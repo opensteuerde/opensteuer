@@ -258,18 +258,18 @@ forms:
       - {line: "32", kz: "110", label: "Weg zur Arbeit 1: Tage", keys: [src.commuting_days, "src.route_{n}_days"], node: form_commuting, pick: days_1, note: "Trage in Zeile 30 die Adresse der Tätigkeitsstätte ein."}
       - {line: "33", kz: "111", label: "Weg zur Arbeit 1: einfache Entfernung in km", keys: [src.commuting_km, "src.route_{n}_km"], node: form_commuting, pick: km_1}
       - {line: "34", kz: "112", label: "Weg zur Arbeit 1: davon mit dem Auto (km)", keys: [src.commuting_own_car, "src.route_{n}_own_car"], node: form_commuting, pick: km_car_1}
-      - {line: "36", field: km, label: "Weg zur Arbeit 1: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: [src.commuting_km, "src.route_{n}_km"], node: form_commuting, pick: km_other_1}
+      - {line: "36", field: km, label: "Weg zur Arbeit 1: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: [src.commuting_km, "src.route_{n}_km"], node: form_commuting, pick: km_other_1, ask: src.commuting_own_car}
       - {line: "37", kz: "114", label: Tickets für Bus und Bahn, keys: [src.public_transport_costs], node: form_commuting, pick: tickets, round: up, note: "Bei mehreren Wegen trägst du die Kosten bei dem Weg ein, für den du das Ticket hattest (Zeile 37, 45 oder 53)."}
       - {line: "39", kz: "135", label: "Weg zur Arbeit 2: tatsächliche Kosten wegen Behinderung", keys: [src.commuting_disability_costs], node: form_commuting, pick: disability_2, as: check, note: "Trage 1 ein."}
       - {line: "40", kz: "130", label: "Weg zur Arbeit 2: Tage", keys: ["src.route_{n}_days", src.commuting_days], node: form_commuting, pick: days_2}
       - {line: "41", kz: "131", label: "Weg zur Arbeit 2: einfache Entfernung in km", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_2}
       - {line: "42", kz: "132", label: "Weg zur Arbeit 2: davon mit dem Auto (km)", keys: ["src.route_{n}_own_car", src.commuting_own_car], node: form_commuting, pick: km_car_2}
-      - {line: "44", field: km, label: "Weg zur Arbeit 2: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_2}
+      - {line: "44", field: km, label: "Weg zur Arbeit 2: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_2, ask: src.commuting_own_car}
       - {line: "47", kz: "155", label: "Weg zur Arbeit 3: tatsächliche Kosten wegen Behinderung", keys: [src.commuting_disability_costs], node: form_commuting, pick: disability_3, as: check, note: "Trage 1 ein."}
       - {line: "48", kz: "150", label: "Weg zur Arbeit 3: Tage", keys: ["src.route_{n}_days", src.commuting_days], node: form_commuting, pick: days_3}
       - {line: "49", kz: "151", label: "Weg zur Arbeit 3: einfache Entfernung in km", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_3}
       - {line: "50", kz: "152", label: "Weg zur Arbeit 3: davon mit dem Auto (km)", keys: ["src.route_{n}_own_car", src.commuting_own_car], node: form_commuting, pick: km_car_3}
-      - {line: "52", field: km, label: "Weg zur Arbeit 3: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_3}
+      - {line: "52", field: km, label: "Weg zur Arbeit 3: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_3, ask: src.commuting_own_car}
       - {label: Weitere Wege zur Arbeit, keys: [src.commuting_routes], node: form_commuting, pick: further_ways, note: "Die Anlage N hat Platz für drei Wege. Trage weitere Wege in einer eigenen Aufstellung ein."}
       - {line: "54", kz: "290", label: Steuerfreier Fahrtkostenersatz des Arbeitgebers, keys: [src.commuting_tax_free_reimbursement], round: down, edata: true}
       - {line: "54", kz: "295", label: Pauschal versteuerter Fahrtkostenzuschuss des Arbeitgebers, keys: [src.commuting_flat_taxed_reimbursement], round: down, edata: true}

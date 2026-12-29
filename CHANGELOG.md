@@ -15,5 +15,6 @@ First public version, for testing.
 - All lines of the forms for Mein ELSTER, a PDF for paper, comparison with the tax notice
 - Several people and years, taking over from the year before
 - Optional assistant and conversation by voice with an own key, an own server or the model of the device
+- `opensteuer-app mcp`: your own AI assistant (Claude, Copilot, Cursor and others) fills in the return with you
 - Editions: Docker, browser only, iPhone, iPad and Mac
 - Signed updates of the tax rules

@@ -22,6 +22,8 @@ from opensteuer_app import crypto_book
 from opensteuer_app.catalogue import Catalogue, Entry, Match, Topic
 from opensteuer_app.database import AssessmentRow, EntityRow, HouseholdRow, write_fact
 from opensteuer_app.service import (
+    ASSISTANT,
+    OWN_WORD,
     Problem,
     add_entity,
     build_assessment,
@@ -149,19 +151,28 @@ def without_item(values: Values, catalogue: Catalogue, count_key: str, number: i
     return left
 
 
-def remove_item(session: Session, assessment: AssessmentRow, count_key: str, number: int) -> None:
-    """Removes one entry of a list from the case, whatever its place, with what is remembered of it."""
+def remove_item(
+    session: Session, assessment: AssessmentRow, count_key: str, number: int, origin: str = "user"
+) -> None:
+    """Removes one entry of a list from the case, whatever its place, with what is remembered of it.
+
+    What moves up stays the word of whoever gave it, the person or the assistant."""
     catalogue = catalogue_of(assessment.year)
     found = catalogue.match(count_key)
     if found is None or not any(e.repeat == found.entry.key.rsplit(".", 1)[1] for e in catalogue.entries):
         raise Problem(422, "This is not a list of entries")
-    before = {r.key: json.loads(r.value, parse_float=Decimal) for r in resolved_rows(session, assessment.id)}
+    rows = resolved_rows(session, assessment.id)
+    before = {r.key: json.loads(r.value, parse_float=Decimal) for r in rows}
+    given = {r.key: r.origin for r in rows}
     if not 1 <= number <= int(str(before.get(count_key) or 0)):
         raise Problem(404, "No such entry")
     after = without_item(before, catalogue, count_key, number)
     for key in sorted(before.keys() | after.keys()):
         if before.get(key) != after.get(key):
-            change_fact(session, assessment, key, after.get(key), "user")
+            moved = given.get(_next_entry(catalogue, key), given.get(key, origin))
+            own = moved in OWN_WORD or (origin != ASSISTANT and moved != ASSISTANT)
+            hand = "user" if own else ASSISTANT
+            change_fact(session, assessment, key, after.get(key), hand, replace=True)
     if assessment.previous:
         previous = json.loads(assessment.previous, parse_float=Decimal)
         # The lasting answers say which entries of other lists go with it.
@@ -169,6 +180,14 @@ def remove_item(session: Session, assessment: AssessmentRow, count_key: str, num
         left = without_item({**previous["values"], **known}, catalogue, count_key, number)
         previous["values"] = {key: value for key, value in left.items() if not _lasts(catalogue, key)}
         assessment.previous = json.dumps(previous)
+
+
+def _next_entry(catalogue: Catalogue, key: str) -> str:
+    """`src.s1.tool_3_price` for `src.s1.tool_2_price`; an answer outside of a list stays itself."""
+    found = catalogue.match(key)
+    if found is None or not found.entry.repeat:
+        return key
+    return _key(found.entry, {**found.groups, "n": str(int(found.groups["n"]) + 1)})
 
 
 def _lasts(catalogue: Catalogue, key: str) -> bool:

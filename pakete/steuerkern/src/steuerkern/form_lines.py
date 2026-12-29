@@ -387,6 +387,13 @@ def _wages_without_wage_tax(c: Calc) -> Euro:
     )
 
 
+def _car_answered(c: Calc, sid: str) -> list[bool]:
+    """For every way of `_routes` whether somebody said if it was driven by car."""
+    if not c.has_fact(f"src.{sid}.commuting_routes"):
+        return [c.has_fact(f"src.{sid}.commuting_own_car")]
+    return [c.has_fact(f"src.{sid}.route_{n}_own_car") for n in range(1, len(_routes(c, sid)) + 1)]
+
+
 @node("form_commuting", entity="taxpayer", citation="Anlage N", target=FORM_LINES)
 def form_commuting(c: Calc) -> Fields:
     """The first three ways to work of all jobs; the form has room for three on one annex."""
@@ -394,19 +401,20 @@ def form_commuting(c: Calc) -> Fields:
     # Proven car costs of a person with a disability go to line 64 instead of the ways (guide to line 28).
     proven = {sid for sid in actual if c.has_fact(f"src.{sid}.commuting_car_rate")}
     ways = [
-        (sid, *way)
+        (sid, *way, answered)
         for sid in _sources(c)
         if sid not in proven
-        for way in _routes(c, sid)
+        for way, answered in zip(_routes(c, sid), _car_answered(c, sid), strict=True)
         if way[0] and way[1]
     ]
     result: Fields = {}
-    for n, (sid, km, days, own_car) in enumerate(ways[:_ROUTES_ON_FORM], start=1):
+    for n, (sid, km, days, own_car, answered) in enumerate(ways[:_ROUTES_ON_FORM], start=1):
         result[f"disability_{n}"] = sid in actual
         result[f"days_{n}"] = days
         result[f"km_{n}"] = km
-        result[f"km_car_{n}"] = km if own_car else 0
-        result[f"km_other_{n}"] = 0 if own_car else km
+        # The allowance does without the answer, but the form names the means: nothing is claimed unasked.
+        result[f"km_car_{n}"] = (km if own_car else 0) if answered else None
+        result[f"km_other_{n}"] = (0 if own_car else km) if answered else None
     tickets = total(
         c.amount(f"src.{sid}.public_transport_costs", ZERO) for sid in _sources(c) if sid not in proven
     )

@@ -497,6 +497,7 @@ export const t = {
     origins: {
       user: 'von dir eingetragen',
       voice: 'von dir gesagt',
+      assistant: 'von deinem KI-Assistenten eingetragen',
       default: 'automatisch, weil du nichts eingetragen hast',
       prefill: 'vorbelegt',
       kontor: 'aus kontor übernommen',

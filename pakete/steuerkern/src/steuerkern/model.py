@@ -40,20 +40,31 @@ __all__ = [
 ]
 
 Origin = Literal[
-    "user", "voice", "prefill", "kontor", "document", "previous_year", "assessment_notice", "estimate"
+    "user",
+    "voice",
+    "assistant",
+    "prefill",
+    "kontor",
+    "document",
+    "previous_year",
+    "assessment_notice",
+    "estimate",
 ]
 
 # Lower number wins (docs/adr/0001). Assessment notices and separate findings are entered as facts of
 # origin "assessment_notice" and rank like documents. "voice" is an answer the person said and confirmed.
+# "assistant" was entered by the person's own AI assistant (docs/app/e9-assistants.md): better than an
+# old document, but the word of the person wins.
 ORIGIN_PRIORITY: dict[str, int] = {
     "user": 0,
     "voice": 0,
-    "prefill": 1,
-    "kontor": 2,
-    "document": 3,
-    "assessment_notice": 3,
-    "previous_year": 4,
-    "estimate": 5,
+    "assistant": 1,
+    "prefill": 2,
+    "kontor": 3,
+    "document": 4,
+    "assessment_notice": 4,
+    "previous_year": 5,
+    "estimate": 6,
 }
 
 FactValue = Decimal | bool | str | date

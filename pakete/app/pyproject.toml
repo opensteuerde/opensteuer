@@ -23,6 +23,8 @@ dependencies = [
     "cryptography>=44",
     # Setting the PDF with the lines of the forms (guide_pdf.py): no browser, embedded fonts, tagged PDF.
     "typst>=0.15",
+    # Server for the AI assistant of the person (mcp_server.py), see docs/app/e9-assistants.md. Not in the browser.
+    "mcp>=2.4",
     "steuerkern",
 ]
 

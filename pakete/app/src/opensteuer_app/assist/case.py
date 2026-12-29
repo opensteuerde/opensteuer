@@ -24,12 +24,12 @@ from opensteuer_app import service
 from opensteuer_app.assist.knowledge import german_number
 from opensteuer_app.assist.privacy import Mask, is_sensitive, sensitive_nodes, sensitive_patterns
 from opensteuer_app.assist.settings import Access
-from opensteuer_app.catalogue import Entry
+from opensteuer_app.catalogue import Catalogue, Entry
 from opensteuer_app.database import AssessmentRow, EntityRow
 from opensteuer_app.overview import build_overview, empty_overview
 from opensteuer_app.refusals import refusal_views
 
-__all__ = ["Case", "Statute", "euro", "german_date"]
+__all__ = ["Case", "Discreet", "Statute", "euro", "german_date"]
 
 # Turns an engine citation into the statute references shown to people.
 Statute = Callable[[Any, str, str], str]
@@ -85,13 +85,59 @@ class Answer:
     value: str
 
 
-class Case:
+class Discreet:
+    """What a case may show while nobody has agreed to more: nothing about religion, health, trade union or
+    party, and no sum that would give it away."""
+
+    year: int
+    sensitive: bool
+    catalogue: Catalogue
+    # As `build_overview` gives it.
+    overview: dict[str, Any]
+
+    def hidden(self, key: str) -> bool:
+        """Whether an answer needs the second consent."""
+        found = self.catalogue.match(key)
+        return not self.sensitive and (found is None or found.entry.key in sensitive_patterns(self.year))
+
+    def node_hidden(self, node: str | None) -> bool:
+        return not self.sensitive and node is not None and node in sensitive_nodes(self.year)
+
+    def origin_hidden(self, name: str | None) -> bool:
+        """An amount that is hidden itself or, as its sum, would give a hidden part away.
+
+        The totals of the calculation stay: without them nothing could be explained any more.
+        """
+        origin = self.overview["origins"].get(name) if name else None
+        if origin is None or self.sensitive:
+            return False
+        if self.node_hidden(origin["node"]):
+            return True
+        steps = self.overview["steps"]
+        if any(step["origin"] == name and step["op"] == "equals" for step in steps):
+            return False
+        return any(self.part_hidden(part) for part in origin["parts"])
+
+    def part_hidden(self, part: dict[str, Any]) -> bool:
+        ref, key = part.get("ref"), part.get("key")
+        return self.node_hidden(ref.partition("@")[0] if ref else None) or bool(key and self.hidden(key))
+
+    def refusal_hidden(self, view: dict[str, Any]) -> bool:
+        if self.sensitive:
+            return False
+        return is_sensitive(view["code"], view["title"], view["text"]) or bool(
+            view["key"] and self.hidden(view["key"])
+        )
+
+
+class Case(Discreet):
     """Read within one session; `access` decides what may be named."""
 
     def __init__(self, session: Session, row: AssessmentRow, access: Access, statute: Statute) -> None:
         self.session = session
         self.row = row
         self.access = access
+        self.year, self.sensitive = row.year, access.sensitive
         self._statute = statute
         self.catalogue = service.catalogue_of(row.year)
         self.entities = service.entities_of(session, row.id)
@@ -173,13 +219,6 @@ class Case:
 
     # -- answers ---------------------------------------------------------------------------------------
 
-    def hidden(self, key: str) -> bool:
-        """Whether an answer needs the second consent."""
-        found = self.catalogue.match(key)
-        return not self.access.sensitive and (
-            found is None or found.entry.key in sensitive_patterns(self.row.year)
-        )
-
     def value_text(self, key: str, value: bool | str | Decimal) -> str:
         found = self.catalogue.match(key)
         assert found is not None
@@ -251,33 +290,4 @@ class Case:
         return (
             [key for key in dict.fromkeys(keys) if self.catalogue.match(key) is not None],
             refusal_views(self.catalogue, outcome.refusals),
-        )
-
-    def node_hidden(self, node: str | None) -> bool:
-        return not self.access.sensitive and node is not None and node in sensitive_nodes(self.row.year)
-
-    def origin_hidden(self, name: str | None) -> bool:
-        """An amount that is hidden itself or, as its sum, would give a hidden part away.
-
-        The totals of the calculation stay: without them nothing could be explained any more.
-        """
-        origin = self.overview["origins"].get(name) if name else None
-        if origin is None or self.access.sensitive:
-            return False
-        if self.node_hidden(origin["node"]):
-            return True
-        steps = self.overview["steps"]
-        if any(step["origin"] == name and step["op"] == "equals" for step in steps):
-            return False
-        return any(self.part_hidden(part) for part in origin["parts"])
-
-    def part_hidden(self, part: dict[str, Any]) -> bool:
-        ref, key = part.get("ref"), part.get("key")
-        return self.node_hidden(ref.partition("@")[0] if ref else None) or bool(key and self.hidden(key))
-
-    def refusal_hidden(self, view: dict[str, Any]) -> bool:
-        if self.access.sensitive:
-            return False
-        return is_sensitive(view["code"], view["title"], view["text"]) or bool(
-            view["key"] and self.hidden(view["key"])
         )

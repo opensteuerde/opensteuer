@@ -39,6 +39,7 @@ built; each describes how its part works today, with the open points at the end.
 - [E6b: Batzi answers with the language model of the device](app/e6b-on-device-model.md)
 - [Answer blocks](app/e7-answer-blocks.md)
 - [One page for the whole year, and what the answers brought](app/e8-rewards.md)
+- [Your own AI assistant fills in the return (MCP)](app/e9-assistants.md)
 - [Plain language](app/plain-language.md)
 - [Refusal reasons](app/refusal-reasons.md)
 

@@ -9,7 +9,11 @@ There is no account, no analytics, no crash report and no advertising. The page 
 | You tap "Ausrechnen" for the way to work | Home and work address, then their coordinates | OpenStreetMap services (Nominatim, Valhalla) or the ones the operator set | `OPENSTEUER_GEOCODER_URL=` and `OPENSTEUER_ROUTER_URL=` empty |
 | You look for new tax rules | The request for a file, nothing about you | The update server the operator set; none by default | Leave `OPENSTEUER_RULES_URL` empty |
 | You ask the assistant with a cloud model you set up | Your question and general texts. Your case only after a yes, with names, addresses and numbers replaced. Religion, health, trade union and parties only after a second yes | The provider you chose | `/assistent` in the app |
+| You let your own AI assistant work on the case (`opensteuer-app mcp`) | Everything it reads: names, answers, amounts. Religion, health, disability, trade union and parties only with `--sensitive` | The maker of that assistant, unless its model runs with you | Remove the entry in the assistant. Never on by itself |
 | You talk to it with a speech service you set up | Sound or the text to read | The provider you chose, after a yes | `/assistent` in the app |
+
+Your own assistant gets names and figures as they are, not replaced like in the built-in one. What is held back can still be
+guessed: a total contains every amount, also the hidden ones ([more](app/e9-assistants.md)).
 
 Asking your browser to recognise speech can send sound to the maker of the browser. The program says so before.
 

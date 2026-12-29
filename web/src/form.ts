@@ -52,7 +52,7 @@ export function formValue(question: Question, value: boolean | string): { shown:
 
 /** True when the fact says something the user did not leave at its default. */
 export function isWorthShowing(question: Question, fact: StoredFact): boolean {
-  if (fact.origin === 'user' || fact.origin === 'voice') return true;
+  if (['user', 'voice', 'assistant'].includes(fact.origin)) return true;
   if (question.default === null) return true;
   const stored = canonicalDecimal(String(fact.value));
   const standard = canonicalDecimal(String(question.default));

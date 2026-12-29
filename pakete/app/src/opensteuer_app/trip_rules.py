@@ -23,7 +23,18 @@ from steuerkern.parameters import load_parameters
 
 from opensteuer_app.catalogue import places
 
-__all__ = ["AT_HOME", "Book", "Day", "Outcome", "Trip", "TripIn", "facts_of", "outcome_of", "problem_of"]
+__all__ = [
+    "AT_HOME",
+    "Book",
+    "Day",
+    "Hand",
+    "Outcome",
+    "Trip",
+    "TripIn",
+    "facts_of",
+    "outcome_of",
+    "problem_of",
+]
 
 ZERO = Euro(0)
 # Stands in `countries` for a part of the trip inside Germany.
@@ -40,6 +51,10 @@ Meal = Literal["breakfast", "lunch", "dinner"]
 Amount = Annotated[str, StringConstraints(pattern=r"^\d{1,7}(\.\d{1,2})?$")]
 Line = StringConstraints(strip_whitespace=True, max_length=120)
 DayIndex = Annotated[int, Field(ge=0, le=MAX_DAYS)]
+
+
+# Whose hand fills the answers: the person, or the person's own assistant (docs/app/e9-assistants.md).
+Hand = Literal["user", "assistant"]
 
 
 class _Model(BaseModel):
@@ -133,6 +148,8 @@ class TripIn(_Model):
 
 class Trip(TripIn):
     id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{12}$")]
+    # Whose word it is: the person's, or that of the person's own assistant.
+    origin: Hand = "user"
 
 
 class Book(_Model):

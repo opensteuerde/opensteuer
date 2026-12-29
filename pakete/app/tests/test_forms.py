@@ -745,6 +745,19 @@ def test_double_household_with_other_vehicles() -> None:
     assert rows == {("9", "503"): "1", ("11", "505"): "1", ("12", "506"): "1"}
 
 
+def test_the_means_of_the_way_to_work_are_not_claimed_unasked() -> None:
+    wage = {"tax_class": "1", "gross_wage": "40000", "commuting_km": "22", "commuting_days": "180"}
+    shown = {}
+    for car in (None, True, False):
+        given = wage if car is None else {**wage, "commuting_own_car": car}
+        [form] = [f for f in one_source("employment", given)["forms"] if f["id"] == "employment:p1"]
+        found = [line for line in form["lines"] if line["line"] == "33"]
+        shown[car] = [(line["value"], line["problem"] and line["problem"]["text"]) for line in found]
+    assert shown[None] == [(None, "Bist du mit dem eigenen Auto gefahren?")]
+    assert shown[False] == [("22", None)]
+    assert shown[True] == []
+
+
 def test_employment_lines_of_e3o() -> None:
     # Ferry 200 and parking 100 stand in line 64 beside the way with actual costs (2 x 30 km x 200 x 0.30 =
     # 3,600; the allowance would be 20 x 200 x 0.30 + 10 x 200 x 0.38 = 1,960).

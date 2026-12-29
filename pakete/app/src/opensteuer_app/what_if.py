@@ -31,10 +31,11 @@ def what_if(session: Session, assessment: AssessmentRow, changes: dict[str, obje
 def changed(session: Session, row: AssessmentRow, case: Assessment, changes: dict[str, object]) -> Assessment:
     """The engine input `case` of `row` with other answers."""
     facts = [fact for fact in case.facts if fact.key not in changes]
-    for key, value in changes.items():
+
+    def change(key: str, value: object) -> None:
         entry, _ = service.check_key(session, row, key)
         if value is None:
-            continue
+            return
         if not isinstance(value, bool | int | str | Decimal):
             raise service.Problem(422, "An answer is a text, a whole number, an exact decimal or yes or no")
         try:
@@ -42,4 +43,6 @@ def changed(session: Session, row: AssessmentRow, case: Assessment, changes: dic
         except ValueError as error:
             raise service.Problem(422, str(error)) from None
         facts.append(Fact(key=key, value=normalised, origin="user"))
+
+    service.for_each_key(changes.items(), change)
     return case.model_copy(update={"facts": tuple(facts)})

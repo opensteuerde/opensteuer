@@ -57,6 +57,9 @@ uv run opensteuer-app serve --web web/dist --database sqlite:///opensteuer.db
 | [Browser](docs/app/e5e-browser-edition.md) | Static files. The whole program runs and stores in the browser |
 | [iPhone, iPad, Mac](docs/app/e6-native-app.md) | Native app, build it with Xcode |
 
+With Docker or from source, your own AI assistant (Claude, Copilot, Cursor and others) can fill in the return together with
+you: [setup](docs/app/e9-assistants.md).
+
 ## Your data
 
 Your entries are in one file on your computer, or in the browser or app you use. We do not get them, and we do not measure how

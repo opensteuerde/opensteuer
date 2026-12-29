@@ -64,8 +64,9 @@ LICENCES = (
     ),
 )
 
-# Not in the browser: a server (uvicorn) and signed rule packages (cryptography).
-LEFT_OUT = {"uvicorn", "cryptography"}
+# Not in the browser: a server (uvicorn), signed rule packages (cryptography) and the way in for other
+# assistants (mcp), which only the command line imports.
+LEFT_OUT = {"uvicorn", "cryptography", "mcp"}
 # Loaded when they are needed, each into its own archive.
 LATER = {
     "documents": ("pypdfium2", "icalendar", "recurring-ical-events"),
