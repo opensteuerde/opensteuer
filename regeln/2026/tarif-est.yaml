@@ -1,0 +1,24 @@
+# Einkommensteuertarif und Solidaritätszuschlag 2026. Alle Zahlen als Zeichenketten (Decimal).
+# geprueft: true nur, wenn der Wert gegen die Primärquelle (Bundesgesetzblatt, gesetze-im-internet.de) gelesen wurde (QUELLE.md).
+jahr: 2026
+einkommensteuer:
+  fundstelle: "§ 32a Abs. 1 EStG in der Fassung des Art. 2 Nr. 2 des Steuerfortentwicklungsgesetzes vom 23.12.2024 (BGBl. 2024 I Nr. 449), Tarif für den Veranlagungszeitraum 2026; gesetze-im-internet.de/estg/__32a.html"
+  geprueft: true
+  # Zone mit bis (einschließlich, volle Euro) und Formel: quadratisch (a·y + b)·y + c mit
+  # y = (zvE − basis) / 10.000, linear satz·zvE − abzug; ohne Formel: 0 €
+  zonen:
+    - {bis: "12348"}
+    - {bis: "17799", formel: quadratisch, basis: "12348", a: "914.51", b: "1400", c: "0"}
+    - {bis: "69878", formel: quadratisch, basis: "17799", a: "173.10", b: "2397", c: "1034.87"}
+    - {bis: "277825", formel: linear, satz: "0.42", abzug: "11135.63"}
+    - {formel: linear, satz: "0.45", abzug: "19470.38"}
+  rundung: "zvE und Steuer auf volle Euro abrunden (§ 32a Abs. 1 Satz 1 und 6 EStG)"
+  splitting_fundstelle: "§ 32a Abs. 5 und 6 EStG (Splitting: doppelte Steuer auf die Hälfte des gemeinsamen zvE)"
+solidaritaetszuschlag:
+  satz_prozent: "5.5"
+  freigrenze: "20350"
+  freigrenze_zusammen: "40700"
+  milderung_prozent: "11.9"
+  rundung: "Bruchteile eines Cents bleiben außer Ansatz (§ 4 Satz 3 SolzG 1995)"
+  fundstelle: "§ 3 Abs. 3 Satz 1 SolzG 1995 in der Fassung des Art. 4 des Steuerfortentwicklungsgesetzes (BGBl. 2024 I Nr. 449), erstmals Veranlagungszeitraum 2026; gesetze-im-internet.de/solzg_1995/__3.html"
+  geprueft: true

@@ -1,0 +1,37 @@
+# What differs from base.yaml in 2024 (sections and the operations add, change, remove: docs/app/e3i-years.md).
+always_asked:
+  add: ["src.{source}.reduced_wages"]
+entries:
+  remove:
+    # Aktivrente: § 3 Nr. 21 EStG applies from 2026.
+    - "src.{source}.active_pension_tax_free"
+    - "src.{source}.active_pension_missed"
+    - "src.{source}.active_pension_full_health"
+    - "tp.{taxpayer}.active_pension_months"
+    # The exception from the monthly cap abroad; the cap itself applies from 2026 (§ 9 Abs. 1 Satz 3 Nr. 5 EStG).
+    - "src.{source}.dhh_service_housing"
+    # Every system of this year is under the limits before 2025 (§ 52 Abs. 4 Satz 28 EStG).
+    - "src.{source}.rental_pv_before_2025"
+  change:
+    # Children who are 18 to 24 (and for seeking work 18 to 20) in a part of 2024.
+    "child.{child}.training_all_year":
+      required: {when: birth_date, before: "2006-12-02", since: "1999-01-02"}
+    "child.{child}.training_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2006-12-02", since: "1999-01-02"}, optional: true}
+    "child.{child}.first_training_done":
+      required: {when: birth_date, before: "2006-12-02", since: "1999-01-02"}
+    "child.{child}.job_seeking_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2006-12-02", since: "2003-01-02"}, optional: true}
+    "src.{source}.rental_pv_single_family":
+      required: {when: rental_pv, equals: true}
+    # The 75 percent for electric cars apply to purchases from July 2025 on (§ 7 Abs. 2a EStG).
+    "src.{source}.eur_asset_{n}_method":
+      options: [immediate, digital, pool, straight, declining, switched]
+  add:
+    # Nr. 10 to 13 of the wage tax certificate: taxed at the reduced rate and not contained in Nr. 3.
+    - {key: "src.{source}.reduced_wages", type: amount, section: work, entity: source, required: false, default: "0", ask: always, screen: cert_a}
+    - {key: "src.{source}.reduced_wage_tax", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, topic: employment, screen: cert_a}
+    - {key: "src.{source}.reduced_solidarity_withheld", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, topic: employment, screen: cert_a}
+    - {key: "src.{source}.reduced_church_tax_withheld", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, only_with: church, topic: employment, screen: cert_a}
+screens:
+  remove: [active_pension]

@@ -1,0 +1,1353 @@
+# Tippkatalog arbeitnehmer-sonstiges (Stand 2026-12-16). Schema: SCHEMA.md
+tipps:
+- id: an-steuerklassenwahl-ehepaar
+  titel: Steuerklassen für Ehepaare richtig wählen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  - arbeitnehmer
+  laientext: Verheiratete mit zwei Löhnen wählen zwischen den Steuerklassen 4/4, 4/4 mit Faktor und 3/5. Die
+    Wahl ändert, wie viel Lohnsteuer jeden Monat abgezogen wird, nicht die Steuer für das ganze Jahr.
+  wann: >-
+    Beide Partner sind Arbeitnehmer, verheiratet oder verpartnert. Mit 3/5 trägt der Besserverdiener Klasse
+    3.
+  wirkung: Die Jahressteuer bleibt gleich. 3/5 bringt bei ungleichen Löhnen mehr Netto im Monat, oft folgt eine
+    Nachzahlung. Der Wechsel wirkt ab dem Folgemonat des Antrags; der Antrag ist für das laufende Jahr bis zum
+    30. November möglich (§ 39 Abs. 6 EStG). Die Klasse wirkt sich auch auf Lohnersatzleistungen aus (siehe an-steuerklasse-lohnersatz).
+  belege:
+  - Antrag auf Steuerklassenwechsel (Formular) beim Finanzamt
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:familienstand
+    - frage:einkommen_beide
+    skizze: >-
+      verheiratet and beide_arbeitnehmer; pruefen ob stkl in {3,5} und Nachzahlung wahrscheinlich
+  fallen:
+  - 3/5 und das Faktorverfahren führen zur Pflichtveranlagung (§ 46 Abs. 2 Nr. 3a EStG)
+  rechtsgrundlage: § 38b, § 39 Abs. 6, § 39f EStG
+  quellen:
+  - titel: § 38b EStG
+    url: https://www.gesetze-im-internet.de/estg/__38b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 39 EStG
+    url: https://www.gesetze-im-internet.de/estg/__39.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 39f EStG
+    url: https://www.gesetze-im-internet.de/estg/__39f.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-faktorverfahren
+  titel: Steuerklasse 4 mit Faktor (Faktorverfahren)
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  - arbeitnehmer
+  laientext: >-
+    Mit dem Faktor zahlt jeder Partner Lohnsteuer nach seinem Anteil am gemeinsamen Einkommen. So gibt
+    es kaum Nachzahlung und auch den Splittingvorteil schon über das Jahr verteilt.
+  wann: Verheiratet, beide Arbeitnehmer; Antrag beim Finanzamt.
+  wirkung: >-
+    Netto bei beiden ähnlich zum Jahresergebnis, Nachzahlung selten. Faktor unter 1 (z. B. 0,8x).
+  belege:
+  - Antrag auf Steuerklasse IV mit Faktor
+  erkennung:
+    daten:
+    - frage:familienstand
+    - lohnsteuerbescheinigung
+    skizze: verheiratet and stkl in {3,5,4} and einkommensunterschied
+  fallen:
+  - Pflichtveranlagung
+  - Faktor muss jährlich geprüft werden, bei Einkommensänderung anpassen
+  - Weniger Netto als bei Steuerklasse 3 im Monat
+  rechtsgrundlage: § 39f EStG
+  quellen:
+  - titel: § 39f EStG
+    url: https://www.gesetze-im-internet.de/estg/__39f.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Steuerklasse 4 mit Faktor
+    url: https://finanztip.de/faktorverfahren-steuerklasse/
+    herausgeber: Finanztip
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-steuerklasse-lohnersatz
+  titel: Steuerklasse und Lohnersatz (Elterngeld, Krankengeld, ALG I, Mutterschaftsgeld)
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  - eltern
+  laientext: Elterngeld und Arbeitslosengeld I richten sich nach deinem Netto. Deshalb kann die Steuerklasse
+    mitbestimmen, wie viel du bekommst. Ein Wechsel wirkt nur, wenn er früh genug kommt.
+  wann: 'Elterngeld: Es gilt die Steuerklasse aus der letzten Lohnabrechnung im Bemessungszeitraum, nach einem
+    Wechsel die andere Klasse, wenn sie in der überwiegenden Zahl der Monate galt (§ 2c Abs. 3 BEEG). Arbeitslosengeld:
+    Es gilt die Klasse zu Beginn des Jahres, in dem der Anspruch entsteht; für spätere Wechsel von Ehepaaren
+    gelten eigene Regeln (§ 153 Abs. 2, 3 SGB III).'
+  wirkung: Eine günstigere Klasse erhöht das maßgebliche Netto und damit die Leistung. Die Leistung selbst ist
+    steuerfrei, erhöht aber den Steuersatz (siehe an-progressionsvorbehalt).
+  belege:
+  - Antrag Steuerklasse
+  erkennung:
+    daten:
+    - frage:schwangerschaft
+    - frage:familienstand
+    skizze: schwangerschaft_geplant and verheiratet
+  fallen:
+  - Der Partner hat ab dem Wechsel weniger Netto
+  - Ein Wechsel kurz vor der Geburt kommt für das Elterngeld zu spät
+  rechtsgrundlage: § 2c Abs. 3, § 2e Abs. 3 BEEG; § 153 SGB III
+  quellen:
+  - titel: § 2c BEEG
+    url: https://www.gesetze-im-internet.de/beeg/__2c.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 2e BEEG (Abzüge für Steuern)
+    url: https://www.gesetze-im-internet.de/beeg/__2e.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 153 SGB III (Leistungsentgelt)
+    url: https://www.gesetze-im-internet.de/sgb_3/__153.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-lohnsteuerfreibetrag
+  titel: Lohnsteuerfreibetrag (Lohnsteuer-Ermäßigung) beantragen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Fallen bei dir schon im Voraus hohe absetzbare Kosten an (Pendeln, Kinderbetreuung, Spenden, Unterhalt),
+    kannst du einen Freibetrag eintragen lassen und bekommst jeden Monat mehr Netto statt erst mit der
+    Erklärung.
+  wann: >-
+    Werbungskosten über dem Pauschbetrag, Sonderausgaben, agB oder Kinderfreibetrag-Übertragung; die Summe
+    über 600 € Antragsgrenze (nur Werbungskosten über 1.230 € zählen).
+  wirkung: >-
+    Freibetrag gilt bis zu zwei Jahren; Antrag frühestens im Oktober des Vorjahres, bis spätestens 30.
+    November des Jahres. Für 2027 im Herbst 2026 ab Oktober stellen.
+  belege:
+  - Antrag Lohnsteuer-Ermäßigung (Vordruck)
+  erkennung:
+    daten:
+    - frage:hohe_werbungskosten
+    - frage:unterhalt
+    skizze: erwartete_abzuege_ueber_pauschbetrag > 600
+  fallen:
+  - Zu hoher Freibetrag kann zu Nachzahlung führen (Pflichtveranlagung)
+  - Antragsfrist 30.11.
+  rechtsgrundlage: § 39a EStG
+  quellen:
+  - titel: § 39a EStG
+    url: https://www.gesetze-im-internet.de/estg/__39a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-abfindung-fuenftelregelung
+  titel: 'Abfindung: Fünftelregelung nur in der Steuererklärung'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  - Hauptvordruck
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Eine Abfindung wird besonders günstig besteuert, wenn sie in einem Jahr komplett ausgezahlt wird.
+    Seit 2025 rechnet das nicht mehr der Arbeitgeber, sondern erst das Finanzamt in deiner Steuererklärung
+    nach. Dann bekommst du Steuer zurück.
+  wann: >-
+    Abfindung wegen Kündigung oder Aufhebungsvertrag, Zusammenballung der Einkünfte in einem Jahr.
+  wirkung: >-
+    Steuerersparnis meist 5 bis 25 % der Abfindung. Ab VZ 2025: Arbeitgeber zieht Lohnsteuer ohne Fünftelregelung
+    ab (Liquiditätsnachteil), Anlage N, Zeile 19 (ermäßigt besteuerte Entschädigungen).
+  werte:
+  - jahr: 2025
+    name: fuenftel_im_lohnsteuerabzug
+    wert: '0'
+    einheit: Flag
+  belege:
+  - Aufhebungsvertrag/Abfindungsvereinbarung
+  - Lohnsteuerbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: abfindung > 0
+  fallen:
+  - Veranlagung ist Pflicht, sonst keine Erstattung
+  - Teilzahlungen in zwei Jahren machen die Regelung unwirksam (außer geringe Nebenleistungen)
+  - Vorsicht bei Wechsel zwischen Jahr der Zahlung und Folgejahr
+  rechtsgrundlage: § 34 Abs. 1, § 39b Abs. 3 EStG
+  quellen:
+  - titel: § 34 EStG
+    url: https://www.gesetze-im-internet.de/estg/__34.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 39b EStG
+    url: https://www.gesetze-im-internet.de/estg/__39b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-abfindung-zufluss
+  titel: Abfindung zeitlich passend auszahlen lassen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Bei geplantem Jobwechsel mit niedrigerem Einkommen im Folgejahr kann es günstiger sein, die Abfindung
+    im niedrigeren Jahr auszahlen zu lassen. Die Fünftelregelung gilt nur für Einmalzahlung.
+  wann: Abfindung verhandelbar, Zufluss nicht zwingend im selben Jahr.
+  wirkung: 'Progressive Steuer: Zahlung in Jahr mit weniger Einkommen spart mehrere tausend Euro.'
+  belege:
+  - Vereinbarung mit Fälligkeit
+  erkennung:
+    daten:
+    - frage:abfindung
+    skizze: abfindung and zahlung_flexibel
+  fallen:
+  - Zuflusszeitpunkt ist maßgeblich
+  - Aufsplitten schadet der Fünftelregelung (Ausnahme kleine Nebenleistungen bis 10 %)
+  rechtsgrundlage: § 11, § 34 EStG
+  quellen:
+  - titel: § 34 EStG
+    url: https://www.gesetze-im-internet.de/estg/__34.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-arbeitslohn-mehrere-jahre
+  titel: 'Nachzahlung oder Prämie für mehrere Jahre: Fünftelregelung'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Bekommst du Gehalt für mehrere Jahre auf einmal (Nachzahlung, Jubiläumsprämie, Tantieme), wird die
+    Steuer nach der Fünftelregelung geglättet, damit es nicht zu hart wird.
+  wann: >-
+    Vergütung für eine mehrjährige Tätigkeit (mehr als 12 Monate) in einer Summe; Entschädigung.
+  wirkung: Steuer wie bei Verteilung auf fünf Jahre, Ersparnis je nach Höhe.
+  belege:
+  - Nachweis über Zeitraum der Tätigkeit
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: nachzahlung > 0 and zeitraum > 12 monate
+  fallen:
+  - Lohnsteuerbescheinigung beachten
+  - >-
+    Unklar: Ob bei mehrjähriger Tätigkeit auch im Lohnsteuerabzug möglich bleibt, nach Gesetz 2025 prüfen
+  rechtsgrundlage: § 34 Abs. 2 Nr. 4 EStG
+  quellen:
+  - titel: § 34 EStG
+    url: https://www.gesetze-im-internet.de/estg/__34.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-progressionsvorbehalt
+  titel: 'Progressionsvorbehalt: Lohnersatzleistungen verpflichten zur Steuererklärung'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  - eltern
+  laientext: >-
+    Elterngeld, Arbeitslosengeld, Kurzarbeitergeld und Krankengeld sind steuerfrei, treiben aber den Steuersatz
+    auf dein übriges Einkommen nach oben. Deshalb musst du dann eine Steuererklärung abgeben und rechnest
+    mit einer Nachzahlung.
+  wann: >-
+    Bezug von Lohnersatzleistungen über 410 € im Jahr (Elterngeld, ALG I, Kurzarbeitergeld, Krankengeld,
+    Mutterschaftsgeld, Insolvenzgeld).
+  wirkung: >-
+    Pflichtveranlagung. Der Steuersatz steigt, keine Steuer auf Leistung selbst. Nachzahlung kann zwei-
+    bis vierstellig sein; Rücklage bilden.
+  werte:
+  - jahr: 2025
+    name: grenze_lohnersatz
+    wert: '410'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_lohnersatz
+    wert: '410'
+    einheit: EUR
+  belege:
+  - Leistungsbescheide
+  - Bescheinigung Krankenkasse
+  - Bescheinigungen über Lohnersatzleistungen (Anlage N, Zeilen für Lohnersatz)
+  erkennung:
+    daten:
+    - kontor:lohnersatz
+    - frage:elterngeld
+    skizze: lohnersatz_summe > 410
+  fallen:
+  - >-
+    Abgabefrist 31.7. des Folgejahres bei Pflichtveranlagung (2026 für 2025: 31.7.2026, 2027 für 2026:
+    31.7.2027)
+  - Steuerklasse 3/5 verstärkt Nachzahlung
+  rechtsgrundlage: § 32b, § 46 Abs. 2 Nr. 1 EStG
+  quellen:
+  - titel: § 32b EStG
+    url: https://www.gesetze-im-internet.de/estg/__32b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-progressionsvorbehalt-werbungskosten
+  titel: Werbungskosten mindern auch den Progressionsvorbehalt
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hast du Kosten wegen eines Jobs während Elternzeit oder Arbeitslosigkeit, mindert das nicht nur dein
+    Gehalt-Einkommen, sondern auch den Steuersatzeffekt der Lohnersatzleistung.
+  wann: >-
+    Kosten, die mit dem Lohnersatz-Zeitraum zusammenhängen (Bewerbung, Fortbildung, Arbeitsmittel).
+  wirkung: Einkommen für Steuersatz sinkt, Wirkung nur mit Aufwendungen.
+  belege:
+  - Belege Bewerbung/Fortbildung
+  erkennung:
+    daten:
+    - kontor:belege
+    skizze: lohnersatz and werbungskosten
+  fallen:
+  - 'Unklar: Zuordnung Werbungskosten zu Einkünften im Einzelfall'
+  rechtsgrundlage: § 32b Abs. 2 EStG
+  quellen:
+  - titel: § 32b EStG
+    url: https://www.gesetze-im-internet.de/estg/__32b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-elterngeld-timing
+  titel: Elterngeld und Gehalt zeitlich gestalten
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - eltern
+  laientext: >-
+    Elterngeld und Gehalt im selben Jahr führen zu einem höheren Steuersatz. Verlagerst du Einkommen (z.
+    B. Bonus) in ein Jahr ohne Elterngeld, spart das Steuern.
+  wann: Elternzeit mit Teilzeit oder Boni, Wechsel zwischen Jahr mit und ohne Leistungsbezug.
+  wirkung: Gestaltung ändert Gesamtsteuerlast um mehrere hundert Euro.
+  belege:
+  - Elterngeldbescheid
+  erkennung:
+    daten:
+    - kontor:lohnersatz
+    skizze: elterngeld_jahr
+  fallen:
+  - Elterngeldmonate verschieben kann Anspruch verändern, vorher beraten lassen
+  rechtsgrundlage: § 32b EStG
+  quellen:
+  - titel: § 32b EStG
+    url: https://www.gesetze-im-internet.de/estg/__32b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-sachbezug-50-euro
+  titel: Sachbezug bis 50 € monatlich steuerfrei
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Gibt dir dein Arbeitgeber Sachleistungen (Tankgutschein, Geschenkkarte für Läden, Zeitungsabo) bis
+    50 € im Monat, ist das steuer- und sozialabgabenfrei.
+  wann: >-
+    Sachbezug zusätzlich oder statt Gehalt (Entgeltumwandlung möglich), kein Bargeld; Gutschein muss Zweckbindung
+    (Waren/Dienstleistungen) einhalten.
+  wirkung: Bis 50 € mal 12 = 600 € im Jahr netto.
+  werte:
+  - jahr: 2025
+    name: freigrenze_monat
+    wert: '50'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: freigrenze_monat
+    wert: '50'
+    einheit: EUR/Monat
+  belege:
+  - Gutscheinnachweis
+  - Arbeitgeberzusage
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: arbeitgeber_bietet_sachbezug
+  fallen:
+  - 'Freigrenze: bei 50,01 € ist alles steuerpflichtig'
+  - Nur Gutscheine, die Gutscheinvorgaben (kein Bargeld) erfüllen
+  rechtsgrundlage: § 8 Abs. 2 Satz 11 EStG
+  quellen:
+  - titel: § 8 EStG
+    url: https://www.gesetze-im-internet.de/estg/__8.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-gesundheitsfoerderung
+  titel: Gesundheitsförderung vom Arbeitgeber bis 600 € steuerfrei
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Zahlt dein Arbeitgeber Kurse zu Bewegung, Ernährung oder Stress, ist das bis 600 € im Jahr frei von
+    Steuern.
+  wann: >-
+    Zertifizierte Maßnahmen oder Zuschuss zu Kursen, die den Anforderungen der §§ 20, 20b SGB V entsprechen.
+  wirkung: Bis 600 € je Jahr steuerfrei.
+  werte:
+  - jahr: 2026
+    name: freibetrag
+    wert: '600'
+    einheit: EUR/Jahr
+  belege:
+  - Rechnung des Kursanbieters
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: arbeitgeber_gesundheitsfoerderung
+  fallen:
+  - Fitnessstudio-Mitgliedschaft ist nicht begünstigt
+  rechtsgrundlage: § 3 Nr. 34 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: an-betriebsveranstaltung
+  titel: 'Betriebsfeier: 110 € je Mitarbeiter steuerfrei'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Das Essen auf dem Weihnachtsfest oder Sommerfest deiner Firma ist steuerfrei, solange es unter 110
+    € pro Kopf bleibt.
+  wann: Allen Betriebsangehörigen zugängliche Veranstaltung, höchstens zwei pro Jahr.
+  wirkung: Bis 110 € brutto je Teilnehmer inkl. Begleitperson steuerfrei.
+  werte:
+  - jahr: 2026
+    name: freibetrag
+    wert: '110'
+    einheit: EUR/Veranstaltung
+  belege:
+  - Einladung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: betriebsfeier
+  fallen:
+  - 'Freibetrag, nicht Freigrenze: überschießender Betrag steuerpflichtig'
+  rechtsgrundlage: § 19 Abs. 1 Nr. 1a EStG
+  quellen:
+  - titel: § 19 EStG
+    url: https://www.gesetze-im-internet.de/estg/__19.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2015
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-aufmerksamkeiten
+  titel: Aufmerksamkeiten bis 60 €
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Ein kleines Geschenk deines Arbeitgebers zu Geburtstag oder Hochzeit bis 60 € bleibt steuerfrei.
+  wann: Sachgeschenke aus persönlichem Anlass, keine Barzahlung.
+  wirkung: Bis 60 € je Anlass steuerfrei.
+  werte:
+  - jahr: 2026
+    name: grenze
+    wert: '60'
+    einheit: EUR
+  belege:
+  - Geschenkbeleg
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: aufmerksamkeit
+  fallen:
+  - Bei Überschreiten ist alles steuerpflichtig
+  rechtsgrundlage: R 19.6 LStR; § 19 EStG
+  quellen:
+  - titel: § 19 EStG
+    url: https://www.gesetze-im-internet.de/estg/__19.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-erholungsbeihilfe
+  titel: Erholungsbeihilfe pauschal besteuern
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Eine Erholungsbeihilfe (Urlaubsgeld mit Zweckbindung) darf der Arbeitgeber mit 25 % pauschal versteuern,
+    bis 156 €/104 €/52 € je Jahr.
+  wann: Beihilfe zu Erholungszwecken für Arbeitnehmer, Ehegatten, Kinder.
+  wirkung: >-
+    Bis 156 € für den Arbeitnehmer, 104 € Ehegatte, 52 € je Kind mit 25 % pauschal, sonst Sozialversicherungsfrei.
+  werte:
+  - jahr: 2026
+    name: arbeitnehmer
+    wert: '156'
+    einheit: EUR
+  - jahr: 2026
+    name: ehegatte
+    wert: '104'
+    einheit: EUR
+  - jahr: 2026
+    name: kind
+    wert: '52'
+    einheit: EUR
+  belege:
+  - Arbeitgeberbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: erholungsbeihilfe
+  fallen:
+  - Pauschalsteuer trägt der Arbeitgeber
+  rechtsgrundlage: § 40 Abs. 2 Satz 1 Nr. 3 EStG
+  quellen:
+  - titel: § 40 EStG
+    url: https://www.gesetze-im-internet.de/estg/__40.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: an-jobrad
+  titel: Dienstrad und Fahrradleasing
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Ein Firmenrad, das du auch privat fährst, ist steuerfrei, wenn du es zusätzlich zum Gehalt bekommst.
+    Verzichtest du dafür auf Gehalt, versteuerst du einen kleinen Betrag im Monat.
+  wann: >-
+    Betriebliches Fahrrad/E-Bike (kein Kfz) für private Nutzung; Gehaltsumwandlung oder zusätzlich.
+  wirkung: 'Zusätzlich zum ohnehin geschuldeten Lohn: steuerfrei (§ 3 Nr. 37 EStG). Bei Gehaltsumwandlung: monatlich
+    1 % eines Viertels der unverbindlichen Preisempfehlung als Sachbezug (gleichlautende Erlasse der Länder zu
+    § 8 Abs. 2 Satz 10 EStG).'
+  belege:
+  - Leasingvertrag, Überlassungsvereinbarung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: dienstrad
+  fallen:
+  - Steuerfrei nur, wenn das Rad verkehrsrechtlich kein Kraftfahrzeug ist
+  - Die Gehaltsumwandlung mindert auch die Beiträge zur Rente
+  rechtsgrundlage: § 3 Nr. 37, § 8 Abs. 2 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 8 EStG
+    url: https://www.gesetze-im-internet.de/estg/__8.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-dienstwagen-elektro
+  titel: 'Dienstwagen: Elektro und Hybrid günstiger versteuern'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Fährst du einen elektrischen Dienstwagen privat, zahlst du nur 0,25 % des Listenpreises im Monat statt
+    1 %. Das spart oft über 1.000 € im Jahr.
+  wann: Firmenwagen mit privater Nutzung, Elektro- oder extern aufladbares Hybridfahrzeug.
+  wirkung: >-
+    0,25 % Bruttolistenpreis (bis 100.000 € bei Anschaffung ab 1.7.2025, 70.000 € davor) bei reinen Elektrofahrzeugen;
+    0,5 % bei Plug-in-Hybriden mit Mindestreichweite. Unklar: Exakte Grenzen und Stichtage vor Anwendung
+    prüfen.
+  belege:
+  - Fahrzeugschein, Listenpreis
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: dienstwagen_elektro
+  fallen:
+  - Fahrtenbuch kann günstiger sein
+  - Zuzahlung des Mitarbeiters mindert
+  rechtsgrundlage: § 6 Abs. 1 Nr. 4 Satz 2 EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-fahrtkostenzuschuss-pauschal
+  titel: Fahrtkostenzuschuss vom Arbeitgeber mit 15 % pauschal
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Zahlt dein Arbeitgeber einen Zuschuss für den Arbeitsweg, darf er ihn mit nur 15 % Pauschalsteuer
+    versteuern, ohne Sozialabgaben.
+  wann: Arbeitgeber zahlt Zuschuss zusätzlich zum Gehalt für Fahrten Wohnung-Arbeit.
+  wirkung: >-
+    Zuschuss bis Höhe der Entfernungspauschale, 15 % Pauschalsteuer; mindert aber deine abziehbare Pauschale.
+  belege:
+  - Arbeitgeberbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: fahrtkostenzuschuss
+  fallen:
+  - Bei der Steuererklärung Entfernungspauschale kürzen
+  rechtsgrundlage: § 40 Abs. 2 Satz 2 Nr. 1 EStG
+  quellen:
+  - titel: § 40 EStG
+    url: https://www.gesetze-im-internet.de/estg/__40.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: an-rabattfreibetrag
+  titel: 'Mitarbeiterrabatte: 1.080 € im Jahr'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Bekommst du Waren oder Dienstleistungen deines Arbeitgebers billiger, bleiben bis 1.080 € Vorteil
+    im Jahr steuerfrei.
+  wann: Eigene Produkte des Arbeitgebers zu Preisen unter Marktpreis.
+  wirkung: Bis 1.080 € je Jahr steuerfrei, darüber Versteuerung mit 4 % Abschlag.
+  werte:
+  - jahr: 2026
+    name: freibetrag
+    wert: '1080'
+    einheit: EUR/Jahr
+  belege:
+  - Preis- und Rabattaufstellung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: mitarbeiterrabatt
+  fallen:
+  - Gilt nur für Produkte des Arbeitgebers
+  rechtsgrundlage: § 8 Abs. 3 EStG
+  quellen:
+  - titel: § 8 EStG
+    url: https://www.gesetze-im-internet.de/estg/__8.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-kinderbetreuung-zuschuss
+  titel: Arbeitgeberzuschuss zu Kita und Kindergarten steuerfrei
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - eltern
+  - arbeitnehmer
+  laientext: >-
+    Zahlt dein Arbeitgeber einen Teil der Kita-Kosten extra, ist das steuerfrei. Wichtig: Dann fehlt dieser
+    Betrag bei den absetzbaren Betreuungskosten.
+  wann: Zuschuss zusätzlich zum Gehalt für nicht schulpflichtige Kinder (Kita, Tagesmutter).
+  wirkung: Steuerfrei ohne Höchstbetrag, soweit der Zuschuss die tatsächlichen Kosten nicht übersteigt.
+  belege:
+  - Arbeitgeberbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: arbeitgeber_kita_zuschuss
+  fallen:
+  - Nur zusätzlich zum ohnehin geschuldeten Lohn, nicht statt Gehalt
+  - Nur für nicht schulpflichtige Kinder
+  - Der Zuschuss mindert die absetzbaren Betreuungskosten (siehe sa-kinderbetreuung)
+  rechtsgrundlage: § 3 Nr. 33 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-bav-entgeltumwandlung
+  titel: Betriebliche Altersvorsorge per Entgeltumwandlung
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Zahlst du aus deinem Gehalt in eine Betriebsrente ein, sind die Beiträge bis zu einer Grenze frei
+    von Steuern und Sozialabgaben. Dafür versteuerst du später die Rente.
+  wann: Direktversicherung, Pensionskasse oder Pensionsfonds über den Arbeitgeber.
+  wirkung: 'Steuerfrei bis 8 % der Beitragsbemessungsgrenze der allgemeinen Rentenversicherung: 2026 8.112 €,
+    2025 7.728 €. Sozialversicherungsfrei bis 4 % (4.056 €, 2025: 3.864 €). Der Arbeitgeber gibt bei Entgeltumwandlung
+    15 % dazu, soweit er Sozialabgaben spart.'
+  werte:
+  - jahr: 2025
+    name: steuerfrei_max
+    wert: '7728'
+    einheit: EUR/Jahr
+  - jahr: 2026
+    name: steuerfrei_max
+    wert: '8112'
+    einheit: EUR/Jahr
+  belege:
+  - Vertrag, Entgeltumwandlungsvereinbarung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: bav
+  fallen:
+  - Die spätere Rente ist voll steuerpflichtig (§ 22 Nr. 5 EStG) und beitragspflichtig in der Krankenversicherung
+  - Weniger Rentenbeiträge bedeuten etwas weniger gesetzliche Rente
+  rechtsgrundlage: § 3 Nr. 63 EStG; § 1a BetrAVG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 1a BetrAVG
+    url: https://www.gesetze-im-internet.de/betravg/__1a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2018
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-zuschlaege-nachtarbeit
+  titel: Nacht-, Sonn- und Feiertagszuschläge steuerfrei
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Zuschläge für Arbeit nachts, sonntags oder an Feiertagen bleiben steuerfrei bis zu festen Prozentsätzen
+    des Grundlohns.
+  wann: Zuschläge zusätzlich zum Grundlohn für tatsächliche Arbeit zu begünstigten Zeiten.
+  wirkung: >-
+    Nacht 25 % (0 bis 4 Uhr 40 %), Sonntag 50 %, Feiertag 125 %, Weihnachten und 1. Mai 150 %, Grundlohn
+    max 50 € je Stunde.
+  belege:
+  - Dienstplan, Lohnabrechnung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: schichtarbeit
+  fallen:
+  - Nur tatsächliche Arbeit zählt
+  - Grundlohn gedeckelt auf 50 €/h
+  rechtsgrundlage: § 3b EStG
+  quellen:
+  - titel: § 3b EStG
+    url: https://www.gesetze-im-internet.de/estg/__3b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-inflationspraemie-vorbei
+  titel: Inflationsausgleichsprämie ist ausgelaufen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Die steuerfreie Inflationsprämie bis 3.000 € gab es nur bis Ende 2024. Für 2025 und 2026 gibt es sie
+    nicht mehr.
+  wann: Zahlungen ab 2025 sind regulär steuerpflichtig.
+  wirkung: Nur bei Zahlung bis 31.12.2024 steuerfrei.
+  belege:
+  - Lohnabrechnung mit Zahlungsmonat der Prämie (nur Zahlung bis 31.12.2024 steuerfrei)
+  - Lohnsteuerbescheinigung (Arbeitslohn ohne steuerfreie Prämie)
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: 'false'
+  fallen:
+  - 'Nur zur Klärung: keine Gestaltung mehr möglich'
+  rechtsgrundlage: § 3 Nr. 11c EStG a. F.
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: 2024
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-minijob
+  titel: 'Minijob: Verdienstgrenze und Steuer'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Anlage nicht nötig
+  zielgruppe:
+  - arbeitnehmer
+  - studierende
+  - rentner
+  laientext: >-
+    Ein Minijob bis zur Verdienstgrenze ist für dich meist steuerfrei und der Arbeitgeber zahlt pauschal.
+    Ab 2026 liegt die Grenze bei 603 € im Monat.
+  wann: >-
+    Verdienst bis 603 € im Monat (2026), bis 556 € (2025), Jahresgrenze 7.236 €; Steuerklasse I-V nicht
+    nötig, pauschale Abgaben durch den Arbeitgeber.
+  wirkung: >-
+    Pauschalsteuer 2 % trägt Arbeitgeber, du zahlst keine Steuer. Rentenversicherung 3,6 % Eigenanteil
+    mit Befreiungsmöglichkeit. 2027: Mindestlohn 14,60 €, Grenze 633 € (Unklar: bestätigen).
+  werte:
+  - jahr: 2025
+    name: grenze_monat
+    wert: '556'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_monat
+    wert: '603'
+    einheit: EUR
+  - jahr: 2027
+    name: grenze_monat
+    wert: '633'
+    einheit: EUR
+  belege:
+  - Arbeitsvertrag
+  erkennung:
+    daten:
+    - frage:minijob
+    skizze: minijob
+  fallen:
+  - Mehrere Minijobs werden zusammengerechnet
+  - Nebenverdienst neben Hauptjob nur ein Minijob steuer- und beitragsfrei
+  rechtsgrundlage: § 8 SGB IV; § 40a EStG
+  quellen:
+  - titel: § 8 SGB IV (geringfügige Beschäftigung)
+    url: https://www.gesetze-im-internet.de/sgb_4/__8.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2013
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-midijob
+  titel: 'Midijob: reduzierte Beiträge, volle Rente'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Verdienst zwischen 603,01 € und 2.000 € im Monat: Du zahlst weniger Sozialabgaben, bekommst aber volle
+    Rentenansprüche.
+  wann: Übergangsbereich 603,01 bis 2.000 € im Monat (2026).
+  wirkung: Geringere Arbeitnehmerbeiträge, keine Steuervorteile, aber Entlastung bei Abzügen.
+  werte:
+  - jahr: 2026
+    name: untergrenze
+    wert: '603.01'
+    einheit: EUR
+  - jahr: 2026
+    name: obergrenze
+    wert: '2000'
+    einheit: EUR
+  belege:
+  - Gehaltsabrechnung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: bruttolohn_monat between 603 and 2000
+  fallen:
+  - Der Aktivrente-Freibetrag gilt ab Regelalter auch im Midijob
+  rechtsgrundlage: § 20 SGB IV
+  quellen:
+  - titel: § 8 SGB IV (geringfügige Beschäftigung)
+    url: https://www.gesetze-im-internet.de/sgb_4/__8.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-werkstudent-steuererstattung
+  titel: 'Werkstudent und Ferienjob: Lohnsteuer zurückholen'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  - N
+  zielgruppe:
+  - studierende
+  laientext: >-
+    Als Student verdienst du oft unter dem Grundfreibetrag. Auf Lohnsteuerklasse I abgeführte Steuer bekommst
+    du über die Steuererklärung zurück.
+  wann: >-
+    Werkstudent (bis 20 Wochenstunden, nur Rentenversicherung) oder Ferienjob; Jahreseinkommen unter etwa
+    12.348 € (2026) und höheres Brutto möglich.
+  wirkung: 'Lohnsteuer wird oft komplett erstattet. 2026: Grundfreibetrag 12.348 €, 2025: 12.096 €.'
+  werte:
+  - jahr: 2025
+    name: grundfreibetrag
+    wert: '12096'
+    einheit: EUR
+  - jahr: 2026
+    name: grundfreibetrag
+    wert: '12348'
+    einheit: EUR
+  belege:
+  - Lohnsteuerbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: student and lohnsteuer > 0
+  fallen:
+  - 'Erststudium: Sonderausgaben bis 6.000 € (sa-erstausbildung)'
+  - 'Mehrere Jobs gleichzeitig: Steuerklasse VI'
+  rechtsgrundlage: § 32a, § 46 EStG
+  quellen:
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: an-grenzgaenger
+  titel: 'Grenzgänger: Wohnsitz in Deutschland, Arbeit im Ausland'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  - AUS
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Wohnst du in Deutschland und arbeitest im Ausland (Schweiz, Luxemburg, Frankreich, Österreich), ist
+    die Besteuerung nach Abkommen geregelt. Meist musst du in Deutschland eine Erklärung machen und kannst
+    Anrechnung nutzen.
+  wann: Wohnsitz in Deutschland, Arbeitsort im Ausland, Doppelbesteuerungsabkommen.
+  wirkung: Steuerfreiheit nach DBA mit Progressionsvorbehalt oder Steueranrechnung; je nach Land.
+  belege:
+  - Lohnausweis, Steuerbescheinigung Ausland
+  erkennung:
+    daten:
+    - frage:ausland
+    skizze: arbeitsort_ausland
+  fallen:
+  - 'Unklar: Details je Land (Schweiz/Österreich/Frankreich) prüfen'
+  rechtsgrundlage: DBA; § 32b, § 34c EStG
+  quellen:
+  - titel: § 32b EStG
+    url: https://www.gesetze-im-internet.de/estg/__32b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-arbeitnehmersparzulage
+  titel: Vermögenswirksame Leistungen und Arbeitnehmer-Sparzulage
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Vermögensbildung
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Legst du vermögenswirksame Leistungen an, kann der Staat etwas dazugeben. Das hängt von deinem zu
+    versteuernden Einkommen ab.
+  wann: Anlage in Beteiligungen wie Aktienfonds oder in Bausparen und Wohnungsbau; zu versteuerndes Einkommen
+    höchstens 40.000 €, bei Zusammenveranlagung 80.000 €.
+  wirkung: 20 % von höchstens 400 € im Jahr bei Beteiligungen, 9 % von höchstens 470 € im Jahr beim Bausparen.
+    Beides ist nebeneinander möglich. Ausgezahlt wird in der Regel nach Ablauf der Sperrfrist.
+  werte:
+  - jahr: 2025
+    name: einkommensgrenze_single
+    wert: '40000'
+    einheit: EUR
+  - jahr: 2025
+    name: einkommensgrenze_paar
+    wert: '80000'
+    einheit: EUR
+  - jahr: 2025
+    name: beteiligung_max
+    wert: '400'
+    einheit: EUR
+  - jahr: 2025
+    name: beteiligung_satz
+    wert: '0.20'
+    einheit: Anteil
+  - jahr: 2025
+    name: bauspar_max
+    wert: '470'
+    einheit: EUR
+  - jahr: 2025
+    name: bauspar_satz
+    wert: '0.09'
+    einheit: Anteil
+  - jahr: 2026
+    name: einkommensgrenze_single
+    wert: '40000'
+    einheit: EUR
+  - jahr: 2026
+    name: einkommensgrenze_paar
+    wert: '80000'
+    einheit: EUR
+  - jahr: 2026
+    name: beteiligung_max
+    wert: '400'
+    einheit: EUR
+  - jahr: 2026
+    name: beteiligung_satz
+    wert: '0.20'
+    einheit: Anteil
+  - jahr: 2026
+    name: bauspar_max
+    wert: '470'
+    einheit: EUR
+  - jahr: 2026
+    name: bauspar_satz
+    wert: '0.09'
+    einheit: Anteil
+  belege:
+  - VL-Vertrag
+  - Bescheinigung des Anbieters
+  erkennung:
+    daten:
+    - frage:vl_vertrag
+    skizze: vl_vertrag and zve < 40000
+  fallen:
+  - Die Zulage wird nur auf Antrag festgesetzt, mit der Steuererklärung
+  - Wer vor Ablauf der Sperrfrist verfügt, kann die Zulage verlieren
+  rechtsgrundlage: § 13, § 14 5. VermBG
+  quellen:
+  - titel: § 13 5. VermBG
+    url: https://www.gesetze-im-internet.de/vermbg_2/__13.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 14 5. VermBG
+    url: https://www.gesetze-im-internet.de/vermbg_2/__14.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2024
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: an-wohnungsbaupraemie
+  titel: Wohnungsbauprämie für Bausparer
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Sparst du in einen Bausparvertrag, gibt der Staat bis zu 70 € (Paare 140 €) pro Jahr dazu, wenn dein
+    Einkommen nicht zu hoch ist.
+  wann: Einkommen bis 35.000 € (Verheiratete 70.000 €); Bausparvertrag nicht nur für Wohnungsbau.
+  wirkung: 10 % auf Sparleistung bis 700 € (Paare 1.400 €) = höchstens 70 € / 140 €; Bindung 7 Jahre.
+  werte:
+  - jahr: 2026
+    name: einkommensgrenze
+    wert: '35000'
+    einheit: EUR
+  - jahr: 2026
+    name: praemie_satz
+    wert: '0.10'
+    einheit: Anteil
+  - jahr: 2026
+    name: sparhoechstbetrag
+    wert: '700'
+    einheit: EUR
+  belege:
+  - Jahresbescheinigung der Bausparkasse
+  erkennung:
+    daten:
+    - frage:bausparvertrag
+    skizze: bausparvertrag and zve < 35000
+  fallen:
+  - Antrag bis Ende des Folgejahres bei Bausparkasse
+  - Wohnungsbauverwendung nach Bindungsfrist
+  rechtsgrundlage: § 3 WoPG
+  quellen:
+  - titel: § 2a WoPG (Wohnungsbauprämie)
+    url: https://www.gesetze-im-internet.de/wopg/__2a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Wohnungsbauprämie
+    url: https://finanztip.de/bausparvertrag/wohnungsbaupraemie/
+    herausgeber: Finanztip
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-aktivrente-arbeitnehmer
+  titel: 'Aktivrente: 2.000 € im Monat steuerfrei dazuverdienen'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  - rentner
+  laientext: >-
+    Wenn du die Regelaltersgrenze erreicht hast und weiterarbeitest, sind ab 2026 bis zu 2.000 € Lohn
+    im Monat steuerfrei. Das gilt auch, wenn du schon Rente beziehst.
+  wann: >-
+    Arbeitnehmer, ab Folgemonat nach Erreichen der Regelaltersgrenze, sozialversicherungspflichtig (kein
+    Minijob), Lohn aus nichtselbständiger Arbeit.
+  wirkung: >-
+    Bis 24.000 € im Jahr steuerfrei (VZ 2026), Sozialabgaben bleiben. Wird vom Arbeitgeber im Lohnsteuerabzug
+    berücksichtigt. Siehe Bereich Rente (re-).
+  werte:
+  - jahr: 2026
+    name: freibetrag_monat
+    wert: '2000'
+    einheit: EUR
+  - jahr: 2026
+    name: freibetrag_jahr
+    wert: '24000'
+    einheit: EUR
+  belege:
+  - Rentenbescheid/Nachweis Regelaltersgrenze, Lohnabrechnung
+  erkennung:
+    daten:
+    - frage:alter
+    - lohnsteuerbescheinigung
+    skizze: alter >= regelaltersgrenze and arbeitnehmer and not minijob
+  fallen:
+  - 'Nicht für Selbständige und GmbH-Geschäftsführer (Unklar: Einzelfälle)'
+  - Lohn über 2.000 € im Monat wird voll steuerpflichtig
+  - Pro Monat anteilig bei Beginn nach Monatsbeginn
+  rechtsgrundlage: § 3 Nr. 21 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: FAQ Aktivrente
+    url: >-
+      https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.1641947.php
+    herausgeber: Senatsverwaltung für Finanzen Berlin
+    abgerufen: '2026-12-16'
+  - titel: 'Aktivrente: 2.000 Euro steuerfrei im Monat'
+    url: https://www.buhl.de/steuer/ratgeber/aktivrente/
+    herausgeber: Buhl
+    abgerufen: '2026-12-16'
+  - titel: Merkblatt Aktivrentengesetz (Stand 2026)
+    url: >-
+      https://www.finanzverwaltung.nrw.de/system/files/media/document/file/merkblatt-aktivrentengesetz-stand-2026_06_0.pdf
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2026
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: an-zweitjob-klasse-vi
+  titel: 'Zweitjob: Steuerklasse VI und Freibetrag verteilen'
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Im Zweitjob zieht der Arbeitgeber Lohnsteuer nach Klasse VI (ohne Freibeträge) ab, also viel. Die
+    zu viel gezahlte Steuer holst du über die Steuererklärung zurück. Mit einem Freibetrag auf dem Hauptjob
+    geht es besser.
+  wann: Mehrere Arbeitsverhältnisse nebeneinander.
+  wirkung: Lohnsteuer im Zweitjob oft 20-30 % ohne Entlastung; Erklärung gleicht aus.
+  belege:
+  - Beide Lohnsteuerbescheinigungen
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: stkl_vi
+  fallen:
+  - Pflichtveranlagung bei zwei Arbeitgebern gleichzeitig
+  rechtsgrundlage: § 39b EStG
+  quellen:
+  - titel: § 39b EStG
+    url: https://www.gesetze-im-internet.de/estg/__39b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-antragsveranlagung-verweis
+  titel: Steuererklärung bis zu 4 Jahre rückwirkend
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Auch ohne Pflicht lohnt sich eine Erklärung, wenn du zu viel Lohnsteuer gezahlt hast. Du kannst sie
+    bis zu vier Jahre rückwirkend machen.
+  wann: Arbeitnehmer ohne Abgabepflicht.
+  wirkung: >-
+    Frist für 2025: bis 31.12.2029; Rückerstattung im Durchschnitt über 1.000 €. Details im Bereich Verfahren
+    (vf-).
+  belege:
+  - Lohnsteuerbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: keine_pflichtveranlagung and werbungskosten > pauschbetrag
+  fallen:
+  - Siehe vf- für Fristen
+  rechtsgrundlage: § 46 Abs. 2 Nr. 8 EStG, § 169 AO
+  quellen:
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: an-bonus-timing
+  titel: Bonus und Einmalzahlung in das steuergünstigere Jahr legen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Fällt ein Jahr wegen Teilzeit, Elternzeit oder Auszeit niedriger aus, kann es günstiger sein, einen
+    Bonus dort auszahlen zu lassen.
+  wann: Bonus/Sonderzahlung flexibel verhandelbar; Einkommensunterschied zwischen Jahren.
+  wirkung: Progressionswirkung nutzen; kann mehrere hundert Euro sparen.
+  belege:
+  - Zusage mit Fälligkeit
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: bonus and einkommen_naechstes_jahr_niedriger
+  fallen:
+  - Zuflussprinzip beachten
+  - Sozialversicherungsgrenzen
+  rechtsgrundlage: § 11 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: an-lohnsteuerbescheinigung-pruefen
+  titel: Lohnsteuerbescheinigung auf Fehler prüfen
+  bereich: arbeitnehmer-sonstiges
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Falsche Steuerklasse, fehlende Kinderfreibeträge oder Kirchensteuer können in der Bescheinigung stehen.
+    Ein Prüfblick lohnt.
+  wann: Vorbereitung der Erklärung.
+  wirkung: Fehler im Lohnsteuerabzug werden über die Erklärung korrigiert.
+  belege:
+  - Elektronische Lohnsteuerbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: abweichung_steuerklasse
+  fallen:
+  - Falsche Angaben dem Arbeitgeber melden
+  rechtsgrundlage: § 41b EStG
+  quellen:
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

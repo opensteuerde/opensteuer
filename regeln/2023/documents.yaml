@@ -1,0 +1,145 @@
+# Documents of an income tax return: what goes with it and what is kept ready. Texts: pakete/app filing_guide/de.yaml.
+year: 2023
+topic: documents
+documents:
+  - id: disability_proof
+    action: send
+    when:
+      - {form: burdens, kz: ["105", "155", "104", "154", "103", "153"]}
+      - {form: child, kz: ["25", "55"]}
+    citation: "§ 65 Abs. 3 Satz 2 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__65.html"
+    checked: true
+    note: "With the return when the disability is claimed for the first time or has changed. Read 22.12.2026."
+  - id: survivor_proof
+    action: send
+    when:
+      - {form: burdens, kz: ["380", "381"]}
+      - {form: child, kz: ["26"]}
+    citation: "§ 33b Abs. 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: false
+    note: "Official instructions 2025: proof at the first application only. The instructions for 2023 were not read."
+  - id: energy_certificate
+    action: send
+    when:
+      - {form: energy}
+    citation: "§ 35c Abs. 1 Satz 7 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: false
+    note: "Official instructions 2025: a copy of the certificate of the firm goes with the return. The instructions for 2023 were not read."
+  - id: bank_certificate
+    action: send
+    when:
+      - {form: capital, kz: ["215", "415", "216", "416", "286", "486", "287", "487", "288", "488"]}
+    citation: "§ 36 Abs. 2 Nr. 2 Satz 2, § 45a Abs. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__36.html"
+    checked: false
+    note: "Official instructions 2025: the tax certificate goes with the return when lines 12, 13 or 43 to 45 are filled, otherwise only on request. The instructions for 2023 were not read."
+  - id: eu_certificate
+    action: send
+    when:
+      - {form: residence, kz: ["124", "129"]}
+    citation: "§ 1 Abs. 3 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__1.html"
+    checked: true
+    note: "Certificate of the foreign tax office on the amount of the income not taxed in Germany. Read 22.12.2026."
+  - id: foreign_proof
+    action: send
+    when:
+      - {form: foreign}
+      - {form: foreign_rent}
+      - {form: wages_abroad}
+      - {form: border_commuters}
+      - {form: foreign_exempt}
+      - {form: foreign_tax_other}
+      - {form: foreign_pension_tax}
+      - {form: foreign_pension_exempt}
+    citation: "§ 90 Abs. 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__90.html"
+    checked: false
+    note: "Raised duty to cooperate for matters abroad; official instructions 2025: copies go with the return. The instructions for 2023 were not read."
+  - id: building_costs
+    action: send
+    when:
+      - {form: rental, kz: ["30"]}
+    citation: "§ 150 Abs. 4 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__150.html"
+    checked: false
+    note: "Official instructions 2025: a separate statement when the depreciation of a building is claimed for the first time. The instructions for 2023 were not read."
+  - id: services_list
+    action: send
+    when:
+      - {form: sales, kz: ["164", "165"]}
+    citation: "§ 150 Abs. 4 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__150.html"
+    checked: false
+    note: "Official instructions 2025: the receipts and costs of services stand in a separate statement. The instructions for 2023 were not read."
+  - id: job_receipts
+    action: keep
+    when:
+      - {form: employment, kz: ["310", "320", "325", "330", "380", "410"]}
+    citation: "§ 97 Abs. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__97.html"
+    checked: true
+    note: "Documents only on request. Read 22.12.2026."
+  - id: donation_receipts
+    action: keep
+    when:
+      - {form: special_expenses, kz: ["123", "133", "127", "129", "208", "209", "224", "225"]}
+    citation: "§ 50 Abs. 8 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__50.html"
+    checked: true
+    note: "Only on request; kept until one year after the notice was announced. Read 22.12.2026."
+  - id: household_invoices
+    action: keep
+    when:
+      - {form: household_services, kz: ["212", "214"]}
+    citation: "§ 35a Abs. 5 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+    note: "Invoice and payment to the account of the firm; only on request. Read 22.12.2026."
+  - id: childcare_invoices
+    action: keep
+    when:
+      - {form: child, kz: ["51"]}
+    citation: "§ 10 Abs. 1 Nr. 5 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Invoice and payment to the account of the provider; only on request. Read 22.12.2026."
+  - id: burden_receipts
+    action: keep
+    when:
+      - {form: burdens, kz: ["302", "304", "306", "310", "312"]}
+    citation: "§ 64 Abs. 1 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__64.html"
+    checked: true
+    note: "Prescription or medical certificate; only on request. Read 22.12.2026."
+  - id: support_transfers
+    action: keep
+    when:
+      - {form: support}
+    citation: "§ 33a Abs. 1 Satz 12 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33a.html"
+    checked: true
+    note: "Payment to the account of the supported person; only on request. Read 22.12.2026."
+  - id: rental_receipts
+    action: keep
+    when:
+      - {form: rental}
+      - {form: holiday_flat}
+    citation: "§ 97 Abs. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__97.html"
+    checked: true
+    note: "Documents only on request. Read 22.12.2026."
+  - id: business_records
+    action: keep
+    when:
+      - {form: business}
+      - {form: self_employed}
+      - {form: farm}
+      - {form: cash}
+    citation: "§ 147 Abs. 3 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__147.html"
+    checked: true
+    note: "Books ten years, vouchers eight years, other papers six years. Read 22.12.2026."

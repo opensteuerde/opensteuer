@@ -1,0 +1,157 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: agriculture
+parameters:
+  allowance:
+    value: "900"
+    unit: EUR
+    citation: "§ 13 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13 EStG in the version for 2024."
+  allowance_income_limit:
+    value: "30700"
+    unit: EUR
+    citation: "§ 13 Abs. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13 EStG in the version for 2024."
+  financial_year_months:
+    value:
+      july: "6"
+      may: "4"
+      october: "9"
+      september: "8"
+      calendar: "12"
+    unit: table
+    citation: "§ 4a Abs. 1 Satz 2 Nr. 1 EStG, § 8c EStDV"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 8c EStDV in the version for 2024."
+  average_rate_area_limit:
+    value: "20"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13a EStG in the version for 2024."
+  average_rate_animal_limit:
+    value: "50"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13a EStG in the version for 2024."
+  average_rate_forest_limit:
+    value: "50"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13a EStG in the version for 2024."
+  average_rate_per_hectare:
+    value: "350"
+    unit: EUR
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.buzer.de/Anlage_1a_EStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendment list of Anlage 1a EStG names no change since the version that applies from 2015."
+  average_rate_free_animal_units:
+    value: "25"
+    unit: count
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.buzer.de/Anlage_1a_EStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendment list of Anlage 1a EStG names no change since the version that applies from 2015."
+  average_rate_per_animal_unit:
+    value: "300"
+    unit: EUR
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.buzer.de/Anlage_1a_EStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendment list of Anlage 1a EStG names no change since the version that applies from 2015."
+  special_use_limits:
+    value:
+      vineyard: {access: "0.66", profit: "0.16"}
+      fruit: {access: "1.37", profit: "0.34"}
+      vegetables_outdoor: {access: "0.67", profit: "0.17"}
+      vegetables_glass: {access: "0.06", profit: "0.015"}
+      flowers_outdoor: {access: "0.23", profit: "0.05"}
+      flowers_glass: {access: "0.04", profit: "0.01"}
+      nursery: {access: "0.15", profit: "0.04"}
+      asparagus: {access: "0.42", profit: "0.1"}
+      hops: {access: "0.78", profit: "0.19"}
+      inland_fishery: {access: "2000", profit: "500"}
+      ponds: {access: "1.6", profit: "0.4"}
+      fish_farming: {access: "0.2", profit: "0.05"}
+      bees: {access: "70", profit: "30"}
+      migratory_sheep: {access: "120", profit: "30"}
+      christmas_trees: {access: "0.4", profit: "0.1"}
+    unit: table
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 5, Abs. 6 EStG, Anlage 1a Nr. 2"
+    source: "https://www.buzer.de/Anlage_1a_EStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendment list of Anlage 1a EStG names no change since the version that applies from 2015."
+  special_use_profit:
+    value: "1000"
+    unit: EUR
+    citation: "§ 13a Abs. 6 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/a-Land-und-Forstwirtschaft-13-14a/Paragraf-13a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 13a EStG in the version for 2024."
+  commercial_receipts_expense_percent:
+    value: "60"
+    unit: percent
+    citation: "§ 13a Abs. 7 Satz 1 Nr. 3 EStG, Anlage 1a Nr. 3"
+    source: "https://www.buzer.de/Anlage_1a_EStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendment list of Anlage 1a EStG names no change since the version that applies from 2015."
+  wood_felled_expense_percent:
+    value: "55"
+    unit: percent
+    citation: "§ 51 Abs. 2 EStDV"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 51 EStDV in the version for 2024."
+  wood_standing_expense_percent:
+    value: "20"
+    unit: percent
+    citation: "§ 51 Abs. 3 EStDV"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 51 EStDV in the version for 2024."
+  wood_simplified_area_limit:
+    value: "50"
+    unit: count
+    citation: "R 34b.6 Abs. 3 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Hectares or cubic metres a year and hectare without a yield report. Read 22.12.2026 in the EStH 2024."
+  wood_simplified_yield_per_hectare:
+    value: "5"
+    unit: count
+    citation: "R 34b.6 Abs. 3 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Hectares or cubic metres a year and hectare without a yield report. Read 22.12.2026 in the EStH 2024."
+  wood_rate_within_yield_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 34b Abs. 3 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34b EStG in the version for 2024."
+  wood_rate_above_yield_percent:
+    value: "25"
+    unit: percent
+    citation: "§ 34b Abs. 3 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34b EStG in the version for 2024."
+  smoothing_assessment:
+    value: "0"
+    unit: count
+    citation: "§ 32c Abs. 1 Satz 1 und Abs. 5, § 52 Abs. 33a EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32c/inhalt.html"
+    checked: true
+    note: "The reduction is only granted in the last year of a three-year period (2022, 2025, 2028). Read 22.12.2026 in the EStH 2024."

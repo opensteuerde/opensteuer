@@ -1,0 +1,1105 @@
+tipps:
+- id: fa-guenstigerpruefung-kindergeld-freibetrag
+  titel: 'Kindergeld oder Kinderfreibetrag: das Finanzamt rechnet die günstigere Variante'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Für jedes Kind bekommst Du entweder Kindergeld oder einen Steuerfreibetrag. Das Finanzamt
+    rechnet automatisch nach, was für Dich mehr bringt. Trage deshalb jedes Kind vollständig in der Steuererklärung
+    ein.
+  wann: Mindestens ein Kind, für das Kindergeld gezahlt wird oder ein Anspruch besteht. Der Freibetrag
+    lohnt sich meist erst bei hohem zu versteuerndem Einkommen.
+  wirkung: 'Kindergeld wird übers Jahr gezahlt und bleibt Dir. Nur wenn der Steuervorteil aus Kinderfreibetrag
+    und Betreuungsfreibetrag größer ist als das Kindergeld, mindert der Freibetrag die Steuer, und das
+    Kindergeld wird hinzugerechnet (Günstigerprüfung). Je Kind und Elternpaar 2025: 6.672 € + 2.928 €
+    = 9.600 €; 2026: 6.828 € + 2.928 € = 9.756 €.'
+  werte:
+  - jahr: 2025
+    name: kindergeld_je_monat
+    wert: '255'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: kindergeld_je_monat
+    wert: '259'
+    einheit: EUR/Monat
+  - jahr: 2025
+    name: kinderfreibetrag_beide_eltern
+    wert: '6672'
+    einheit: EUR
+  - jahr: 2026
+    name: kinderfreibetrag_beide_eltern
+    wert: '6828'
+    einheit: EUR
+  - jahr: 2025
+    name: bea_freibetrag_beide_eltern
+    wert: '2928'
+    einheit: EUR
+  - jahr: 2026
+    name: bea_freibetrag_beide_eltern
+    wert: '2928'
+    einheit: EUR
+  belege:
+  - Steuer-ID und Geburtsdatum des Kindes
+  - Kindergeldbescheid / Zahlungsnachweis
+  erkennung:
+    daten:
+    - frage:kinder_anzahl
+    - anlage_kind
+    - kontor:kindergeld
+    skizze: anzahl_kinder > 0 and (kindergeld_bezogen or kindergeld_anspruch)
+  fallen:
+  - 2026-Werte (3.414 + 1.464 je Elternteil) im Normtext geprüft; 2025-Werte (6.672 €) nach Orientierungswert
+    des Briefs
+  - Die Günstigerprüfung macht das Finanzamt von Amts wegen; der Assistent kann sie nur als Kontrollrechnung
+    nachbilden
+  - 'Bei Vorjahren/Einspruch: vorläufige Festsetzung beachten'
+  - 'Ein Kinderbonus ist für 2025 und 2026 nach bisherigem Stand nicht beschlossen. Unklar: vor Verwendung
+    prüfen'
+  - Der Soli wird auf Basis der Kinderfreibeträge berechnet, auch wenn Kindergeld günstiger war
+  rechtsgrundlage: § 31, § 32 Abs. 6, § 62 ff. EStG
+  quellen:
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und Kinderfreibetrag 2026
+    url: https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kindergeld-kinderfreibetrag
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  - titel: § 31 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__31.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2000
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-kindergeld-antrag-rueckwirkend
+  titel: Kindergeld rechtzeitig beantragen, rückwirkend nur 6 Monate
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Kindergeld gibt es nur auf Antrag bei der Familienkasse. Rückwirkend zahlt sie höchstens
+    sechs Monate nach, also beantrage es sofort nach der Geburt oder Aufnahme eines Kindes.
+  wann: Kind geboren, adoptiert, aufgenommen oder Anspruch neu entstanden (z. B. Ausbildungsbeginn des
+    volljährigen Kindes), Antrag noch nicht gestellt.
+  wirkung: Bis 6 Monate rückwirkend ab Antragsmonat. 255 €/Monat 2025, 259 €/Monat 2026 je Kind (48 €
+    mehr im Jahr).
+  werte:
+  - jahr: 2025
+    name: kindergeld_je_monat
+    wert: '255'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: kindergeld_je_monat
+    wert: '259'
+    einheit: EUR/Monat
+  belege:
+  - Geburtsurkunde
+  - Steuer-ID Kind und Antragsteller
+  - Ausbildungsnachweise bei Volljährigen
+  erkennung:
+    daten:
+    - frage:kind_ohne_kindergeld
+    - kontor:kindergeld
+    skizze: kind.vorhanden and not kindergeld_bezogen
+  fallen:
+  - Rückwirkung begrenzt auf 6 Monate vor Antragsmonat (§ 66 Abs. 3 EStG)
+  - Ausbildungsnachweis für Volljährige jährlich nachreichen, sonst Einstellung
+  rechtsgrundlage: § 62, § 66 Abs. 1, § 70 Abs. 1 Satz 2 EStG
+  quellen:
+  - titel: § 70 EStG (Festsetzung und Zahlung des Kindergeldes)
+    url: https://www.gesetze-im-internet.de/estg/__70.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  - titel: § 66 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__66.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1996
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-kinderbetreuung-verweis
+  titel: Kinderbetreuungskosten absetzen (Verweis)
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Kosten für Kita, Tagesmutter oder Hort kannst Du zu 80 % (höchstens 4.800 € je Kind) als Sonderausgaben absetzen.
+    Details stehen beim Sonderausgaben-Tipp.
+  wann: Kinder bis 13 (oder älter bei Behinderung vor 25), Rechnung und Überweisung.
+  wirkung: 80 % der Kosten, max. 4.800 € je Kind abziehbar (also bis 3.840 € Abzug je Kind; bis VZ 2024 galten zwei Drittel, max. 4.000 €); Details im Bereich sa- (Kinderbetreuung).
+    Schulgeld ebenfalls dort (sa-).
+  werte: []
+  belege:
+  - Rechnung
+  - Überweisungsbeleg
+  erkennung:
+    daten:
+    - frage:kinderbetreuung_kosten
+    - anlage_kind
+    skizze: kind.alter < 14 and kosten_betreuung > 0
+  fallen:
+  - Barzahlung wird nicht anerkannt
+  - Nur wer Aufwand trägt und zum Haushalt gehört kann abziehen; bei Zusammenveranlagung Aufteilung egal
+  rechtsgrundlage: § 10 Abs. 1 Nr. 5 EStG; Verweis auf Tipps sa-
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-entlastungsbetrag-alleinerziehende
+  titel: Entlastungsbetrag für Alleinerziehende (4.260 € + 240 € je weiteres Kind)
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Wenn Du allein mit Deinem Kind wohnst und keine weitere erwachsene Person im Haushalt lebt,
+    kannst Du einen festen Betrag von der Steuer absetzen. Trage das in der Erklärung ein und frage beim
+    Arbeitgeber nach Steuerklasse II.
+  wann: 'Nicht verheiratet oder dauernd getrennt/geschieden/verwitwet, Kind im Haushalt gemeldet (Haushaltszugehörigkeit),
+    Anspruch auf Kindergeld oder Kinderfreibetrag, kein weiterer volljähriger Erwachsener im Haushalt
+    (Ausnahmen: eigene Kinder mit Anspruch u. a.).'
+  wirkung: 4.260 € Abzug von der Summe der Einkünfte, plus 240 € je weiteres Kind; steuerlich je nach
+    Grenzsteuersatz etwa 1.000–2.000 €. Steuerklasse II bringt den Vorteil schon während des Jahres.
+  werte:
+  - jahr: 2025
+    name: entlastungsbetrag
+    wert: '4260'
+    einheit: EUR
+  - jahr: 2026
+    name: entlastungsbetrag
+    wert: '4260'
+    einheit: EUR
+  - jahr: 2025
+    name: zuschlag_je_weiteres_kind
+    wert: '240'
+    einheit: EUR
+  - jahr: 2026
+    name: zuschlag_je_weiteres_kind
+    wert: '240'
+    einheit: EUR
+  belege:
+  - Meldebescheinigung Kind
+  - Nachweis Kindergeld
+  erkennung:
+    daten:
+    - frage:alleinerziehend
+    - frage:haushalt_erwachsene
+    - anlage_kind
+    skizze: not zusammenveranlagt and kind_im_haushalt and keine_haushaltsgemeinschaft_mit_erwachsenem
+  fallen:
+  - Mit einer anderen volljährigen Person im Haushalt (auch Lebensgefährte) entfällt der Betrag; Vermutung
+    bei gemeinsamer Meldeadresse (§ 24b Abs. 2 Satz 2 EStG)
+  - Nicht bei Zusammenveranlagung
+  - Bei unterjährigem Beginn/Ende Zwölftelung (1/12 je Monat)
+  - Wird nur ab Monat anerkannt, in dem die Voraussetzungen erfüllt waren
+  rechtsgrundlage: § 24b EStG
+  quellen:
+  - titel: Entlastungsbetrag für Alleinerziehende und Kinderfreibeträge bei nicht verheirateten Eltern
+    url: https://familienportal.de/familienportal/familienleistungen/steuerentlastungen/was-ist-der-entlastungsbetrag-fuer-alleinerziehende-und-wie-werden-kinderfreibetraege-bei-nicht-verheirateten-eltern-aufgeteilt--125202
+    herausgeber: Familienportal des Bundes
+    abgerufen: '2026-12-16'
+  - titel: 'Steuerklasse 2: So sparen Alleinerziehende Steuern'
+    url: https://www.finanztip.de/alleinerziehende-entlastungsbetrag/
+    herausgeber: Finanztip
+    abgerufen: '2026-12-16'
+  - titel: § 24b EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__24b.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-entlastungsbetrag-unverheiratete-eltern
+  titel: 'Unverheiratete Eltern: Entlastungsbetrag und Haushaltsgemeinschaft'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Leben Du und der andere Elternteil nicht zusammen, kann nur einer von Euch den Alleinerziehenden-Betrag
+    bekommen, meist der mit dem Kindergeld. Wohnt Ihr zusammen, bekommt keiner den Betrag. Prüfe, wer
+    Anspruch hat und wo das Kind gemeldet ist.
+  wann: Eltern nicht verheiratet; Kind lebt beim einen Elternteil oder im Wechsel. Entscheidend ist die
+    Haushaltszugehörigkeit (Meldeadresse, Hauptwohnung), nicht die Beziehung.
+  wirkung: '4.260 € + 240 € je weiteres Kind stehen nur einem Elternteil zu; bei Streit demjenigen, der
+    das Kindergeld erhält. Verteilung: Kindergeldberechtigter, bei Wechselmodell durch gemeinsame Bestimmung
+    (siehe fa-wechselmodell).'
+  werte:
+  - jahr: 2025
+    name: entlastungsbetrag
+    wert: '4260'
+    einheit: EUR
+  - jahr: 2026
+    name: entlastungsbetrag
+    wert: '4260'
+    einheit: EUR
+  belege:
+  - Meldebescheinigungen beider Eltern
+  erkennung:
+    daten:
+    - frage:eltern_zusammenlebend
+    - frage:kindergeld_empfaenger
+    skizze: unverheiratet and kind_gemeinsam and not zusammenlebend
+  fallen:
+  - Beim Zusammenwohnen wird Haushaltsgemeinschaft vermutet
+  - 'Für Kinderfreibetrag gilt: jeder Elternteil hälftig; Übertragung nur unter Voraussetzungen (fa-kinderfreibetrag-uebertragung)'
+  rechtsgrundlage: § 24b Abs. 1–2 EStG
+  quellen:
+  - titel: Entlastungsbetrag für Alleinerziehende und Kinderfreibeträge bei nicht verheirateten Eltern
+    url: https://familienportal.de/familienportal/familienleistungen/steuerentlastungen/was-ist-der-entlastungsbetrag-fuer-alleinerziehende-und-wie-werden-kinderfreibetraege-bei-nicht-verheirateten-eltern-aufgeteilt--125202
+    herausgeber: Familienportal des Bundes
+    abgerufen: '2026-12-16'
+  - titel: § 24b EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__24b.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-wechselmodell
+  titel: 'Wechselmodell: Entlastungsbetrag und Kinderfreibetrag verteilen'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Betreut Ihr das Kind getrennt zu gleichen Teilen, bekommt nur ein Elternteil den Alleinerziehenden-Betrag
+    und das Kindergeld. Sprecht ab, wer es nimmt, und regelt den Ausgleich untereinander.
+  wann: Getrennt lebende Eltern mit paritätischem Wechselmodell (Kind wechselt etwa 50:50).
+  wirkung: 'Entlastungsbetrag wird nicht geteilt: er geht an den, der das Kindergeld erhält, oder nach
+    gemeinsamer Bestimmung. Der Kinderfreibetrag steht jedem Elternteil zur Hälfte zu. Bei Wechselmodell
+    kann Kindergeld nur ein Elternteil beziehen.'
+  werte: []
+  belege:
+  - Nachweis über Betreuungsaufteilung
+  - Kindergeldbescheid
+  erkennung:
+    daten:
+    - frage:wechselmodell
+    skizze: wechselmodell == true
+  fallen:
+  - 'BFH 10.7.2024 III R 1/22: ohne Kindergeldbezug kein hälftiger Entlastungsbetrag'
+  - Wer nicht berechtigt ist, kann den Ausgleich nur privat regeln
+  - Betreuungsfreibetrag (BEA) hälftig; Übertragung nur mit Zustimmung
+  rechtsgrundlage: § 24b Abs. 1 Satz 2 ff., § 32 Abs. 6 EStG
+  quellen:
+  - titel: 'Kind im Wechselmodell: Wer bekommt den Entlastungsbetrag'
+    url: https://www.vlh.de/presse/pressemitteilungen/kind-im-wechselmodell-wer-bekommt-den-entlastungsbetrag-fuer-alleinerziehende.html
+    herausgeber: VLH
+    abgerufen: '2026-12-16'
+  - titel: BFH, Urteil vom 10.07.2024, III R 1/22
+    url: https://rewis.io/urteile/urteil/gau-10-07-2024-iii-r-122/
+    herausgeber: BFH (rewis.io)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: fa-kind-ueber-18-ausbildung
+  titel: 'Kind über 18: Kindergeld und Freibetrag bis 25 bei Ausbildung'
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Auch für volljährige Kinder in Ausbildung oder Studium bekommst Du bis 25 weiter Kindergeld
+    oder Freibeträge. Eigenes Einkommen des Kindes spielt dafür seit 2012 keine Rolle.
+  wann: Kind 18–24, in Berufsausbildung, Studium, mit Übergangszeit bis 4 Monate, ohne Ausbildungsplatz
+    oder im Freiwilligendienst. Nach Erstausbildung/Erststudium nur, wenn das Kind höchstens 20 Std./Woche
+    arbeitet (Minijob, Ausbildungsverhältnis unschädlich).
+  wirkung: Kindergeld/Freibeträge wie bei minderjährigen Kindern; je Kind 255 €/259 € Kindergeld monatlich.
+    Zusätzlich Ausbildungsfreibetrag möglich (ab-).
+  werte:
+  - jahr: 2025
+    name: altersgrenze_ausbildung
+    wert: '25'
+    einheit: Jahre
+  - jahr: 2026
+    name: altersgrenze_ausbildung
+    wert: '25'
+    einheit: Jahre
+  - jahr: 2025
+    name: uebergangszeit_max
+    wert: '4'
+    einheit: Monate
+  belege:
+  - Studienbescheinigung / Ausbildungsvertrag
+  - Nachweis Übergangszeit
+  erkennung:
+    daten:
+    - frage:kind_alter
+    - frage:kind_ausbildung
+    - anlage_kind
+    skizze: kind.alter >= 18 and kind.alter < 25 and (in_ausbildung or uebergangszeit or freiwilligendienst)
+  fallen:
+  - 'Zweitausbildung: Erwerbstätigkeit über 20 Std./Woche schadet'
+  - Übergangszeit max. 4 Monate zwischen zwei Abschnitten
+  - Arbeitsuchend gemeldet nur bis 21
+  - Bei Wehr-/Zivildienst oder freiwilligem Wehrdienst verlängert sich der Anspruch über die Altersgrenze
+    hinaus (§ 32 Abs. 5 EStG)
+  - Einkünftegrenze gilt seit 2012 nicht mehr
+  rechtsgrundlage: § 32 Abs. 4, 5 EStG
+  quellen:
+  - titel: Kindergeld und Kinderfreibetrag 2026
+    url: https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kindergeld-kinderfreibetrag
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-kind-behindert-ohne-altersgrenze
+  titel: 'Behindertes Kind: Kindergeld ohne Altersgrenze'
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Wenn Dein Kind wegen einer Behinderung nicht für sich selbst sorgen kann, bekommst Du Kindergeld
+    und Freibeträge auch nach dem 25. Geburtstag, unbegrenzt.
+  wann: Behinderung (körperlich, geistig, seelisch) trat vor dem 25. Geburtstag ein, Kind kann sich nicht
+    selbst unterhalten. Eigene Einkünfte werden dabei berücksichtigt (Grenze ist der Grundfreibetrag zuzüglich
+    behinderungsbedingtem Mehrbedarf).
+  wirkung: Kindergeld 255 €/259 € monatlich und Kinderfreibeträge ohne Altersgrenze; zusätzlich Behinderten-Pauschbetrag
+    des Kindes (ab-).
+  werte:
+  - jahr: 2025
+    name: behinderung_eintritt_bis_alter
+    wert: '25'
+    einheit: Jahre
+  belege:
+  - Schwerbehindertenausweis oder Bescheid
+  - Nachweis Selbstunterhaltsunfähigkeit
+  erkennung:
+    daten:
+    - frage:kind_behinderung
+    skizze: kind.behinderung and kind.eintritt_alter < 25
+  fallen:
+  - Eintritt der Behinderung muss vor dem 25. Geburtstag liegen
+  - 'Fähigkeit zum Selbstunterhalt: Einkünfte plus Bezüge dürfen Grundfreibetrag plus Mehrbedarf nicht
+    übersteigen. Unklar: genaue Rechengröße Familienkasse-DA prüfen'
+  rechtsgrundlage: § 32 Abs. 4 Satz 1 Nr. 3 EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und Kinderfreibetrag 2026
+    url: https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kindergeld-kinderfreibetrag
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-kinderfreibetrag-uebertragung
+  titel: Kinderfreibetrag übertragen (anderer Elternteil, Großeltern, Stiefeltern)
+  bereich: familie
+  vordruck:
+  - Kind
+  - Hauptvordruck
+  zielgruppe:
+  - eltern
+  laientext: Zahlt der andere Elternteil keinen Unterhalt oder ist nicht erreichbar, kannst Du seinen
+    Freibetrag für das Kind auf Dich übertragen lassen. Auch Großeltern können das, wenn das Kind bei
+    ihnen lebt.
+  wann: Anderer Elternteil erfüllt Unterhaltspflicht nicht mindestens zu 75 %, ist nicht unbeschränkt
+    steuerpflichtig oder verstorben; oder Großeltern/Stiefeltern haben das Kind in ihrem Haushalt aufgenommen
+    und der Elternteil stimmt zu.
+  wirkung: Verdopplung des Kinderfreibetrags auf 6.672 € (2025) / 6.828 € (2026) und BEA 2.928 € je Kind,
+    soweit es günstiger ist als Kindergeld.
+  werte:
+  - jahr: 2025
+    name: kinderfreibetrag_beide_eltern
+    wert: '6672'
+    einheit: EUR
+  - jahr: 2026
+    name: kinderfreibetrag_beide_eltern
+    wert: '6828'
+    einheit: EUR
+  - jahr: 2026
+    name: unterhaltsquote_grenze
+    wert: '75'
+    einheit: Prozent
+  belege:
+  - Unterhaltsnachweise
+  - Zustimmung/Antrag (Anlage Kind)
+  erkennung:
+    daten:
+    - anlage_kind
+    - frage:unterhalt_gezahlt
+    skizze: kind.getrennt_eltern and andere_elternteil.unterhalt_quote < 75
+  fallen:
+  - 'Bei Übertragung auf Großeltern: Zustimmung des Elternteils und Haushaltsaufnahme nötig'
+  - Ist der Unterhalt freiwillig niedrig, sind 75 % maßgeblich (Unterhaltsverpflichtung, nicht Bedarf)
+  - 'Übertragung des BEA ab Kindesalter 18 anders geregelt. Unklar: Details § 32 Abs. 6 Satz 6 ff. prüfen'
+  rechtsgrundlage: § 32 Abs. 6 Sätze 6–11 EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1996
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-betreuungsfreibetrag-bea
+  titel: Betreuungsfreibetrag (BEA) bei getrennten Eltern
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Neben dem Kinderfreibetrag gibt es einen weiteren Freibetrag für Betreuung, Erziehung und
+    Ausbildung. Bei getrennten Eltern steht er jedem zur Hälfte zu. Er kann auf Dich übertragen werden,
+    wenn das Kind überwiegend bei Dir wohnt.
+  wann: Kinder unter 18; bei Volljährigen eingeschränkt. Eltern nicht zusammen veranlagt.
+  wirkung: 2.928 € je Kind und Jahr bei beiden Eltern (1.464 € je Elternteil), 2025 und 2026. Wirkt nur
+    über die Günstigerprüfung, wenn Freibeträge besser sind als Kindergeld.
+  werte:
+  - jahr: 2025
+    name: bea_je_elternteil
+    wert: '1464'
+    einheit: EUR
+  - jahr: 2026
+    name: bea_je_elternteil
+    wert: '1464'
+    einheit: EUR
+  belege:
+  - Meldebescheinigung
+  - Nachweis Betreuung
+  erkennung:
+    daten:
+    - anlage_kind
+    skizze: kind.minderjaehrig and eltern_getrennt
+  fallen:
+  - Übertragung des BEA auf einen Elternteil nur, wenn das Kind bei diesem gemeldet ist und der andere
+    nicht widerspricht (Widerspruch bei Betreuung des anderen > Umfang)
+  - Bei Wechselmodell nicht übertragbar
+  rechtsgrundlage: § 32 Abs. 6 Satz 1, Satz 8 ff. EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2002
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-pauschbetrag-kind-uebertragung
+  titel: Behinderten-Pauschbetrag des Kindes auf die Eltern übertragen
+  bereich: familie
+  vordruck:
+  - Kind
+  - AgB
+  zielgruppe:
+  - eltern
+  laientext: Hat Dein Kind eine Behinderung und nutzt den Pauschbetrag nicht selbst, kannst Du ihn bekommen.
+    Sind beide Eltern berechtigt, teilt Ihr ihn je zur Hälfte oder anders, wenn Ihr es gemeinsam beantragt.
+  wann: Kind mit Grad der Behinderung ab 20 (oder Merkzeichen), steht im Kindergeld-/Freibetragsanspruch
+    der Eltern; Kind beansprucht den Pauschbetrag nicht selbst.
+  wirkung: 'Pauschbetrag 2025/2026 je Grad der Behinderung (GdB 20: 384 € … GdB 100: 2.840 €; H/Bl/TBl:
+    7.400 €); Aufteilung auf Eltern hälftig, auf Antrag anderes Verhältnis. Details im Bereich ab-.'
+  werte:
+  - jahr: 2025
+    name: pauschbetrag_gdb20
+    wert: '384'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschbetrag_gdb20
+    wert: '384'
+    einheit: EUR
+  - jahr: 2025
+    name: pauschbetrag_gdb100
+    wert: '2840'
+    einheit: EUR
+  - jahr: 2025
+    name: pauschbetrag_hilflos
+    wert: '7400'
+    einheit: EUR
+  belege:
+  - Schwerbehindertenausweis oder Feststellungsbescheid
+  erkennung:
+    daten:
+    - frage:kind_behinderung
+    - anlage_kind
+    skizze: kind.gdb >= 20
+  fallen:
+  - Aufteilung nicht automatisch, bei Anlage Kind angeben
+  - Werte nach Brief; Normtext § 33b EStG prüfen
+  rechtsgrundlage: § 33b Abs. 5 EStG
+  quellen:
+  - titel: § 33b EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__33b.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: fa-ausbildungsfreibetrag-kind
+  titel: Ausbildungsfreibetrag für auswärtig untergebrachtes Kind (Verweis ab-)
+  bereich: familie
+  vordruck:
+  - Kind
+  - AgB
+  zielgruppe:
+  - eltern
+  laientext: Wohnt Dein volljähriges Kind für die Ausbildung auswärts, kannst Du einen Freibetrag von
+    1.200 € im Jahr bekommen. Mehr dazu im Bereich Belastungen.
+  wann: Volljähriges Kind in Berufsausbildung, auswärtig untergebracht, Kindergeld/Freibetrag steht zu.
+  wirkung: 1.200 € im Jahr (§ 33a Abs. 2 EStG), anteilig bei teilweiser Zeit. Siehe ab-.
+  werte:
+  - jahr: 2025
+    name: ausbildungsfreibetrag
+    wert: '1200'
+    einheit: EUR
+  - jahr: 2026
+    name: ausbildungsfreibetrag
+    wert: '1200'
+    einheit: EUR
+  belege:
+  - Studienbescheinigung
+  - Nachweis auswärtiger Unterbringung
+  erkennung:
+    daten:
+    - anlage_kind
+    skizze: kind.volljaehrig and kind.ausbildung and kind.auswaertig
+  fallen:
+  - Eigene Einkünfte des Kindes können den Freibetrag mindern (Bezüge über Grenze)
+  - 'Übertragung bei getrennten Eltern: hälftig'
+  rechtsgrundlage: § 33a Abs. 2 EStG
+  quellen:
+  - titel: § 33a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__33a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2002
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: fa-schulgeld-verweis
+  titel: Schulgeld für Privatschulen absetzen (Verweis)
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - eltern
+  laientext: Schulgeld für anerkannte Privatschulen kannst Du zu 30 % absetzen. Das steht beim Sonderausgaben-Tipp.
+  wann: Kind besucht staatlich anerkannte Privat- oder Auslandsschule im EU/EWR, Rechnung vorhanden.
+  wirkung: 30 % des Schulgelds, max. 5.000 € je Kind; siehe sa-.
+  werte:
+  - jahr: 2025
+    name: schulgeld_hoechstbetrag
+    wert: '5000'
+    einheit: EUR
+  - jahr: 2026
+    name: schulgeld_hoechstbetrag
+    wert: '5000'
+    einheit: EUR
+  belege:
+  - Schulgeldrechnung
+  - Schulbescheinigung
+  erkennung:
+    daten:
+    - frage:schulgeld
+    skizze: kind.privatschule and schulgeld > 0
+  fallen:
+  - Kein Abzug von Kost/Logis
+  - Nur anerkannte Schulen
+  rechtsgrundlage: § 10 Abs. 1 Nr. 9 EStG; Verweis auf Tipps sa-
+  quellen:
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: fa-zusammen-vs-einzel
+  titel: Zusammenveranlagung oder Einzelveranlagung prüfen
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - N
+  zielgruppe:
+  - paare
+  laientext: Als Ehepaar kannst Du zusammen oder einzeln veranlagt werden. Zusammen ist meist besser.
+    Lass den Assistenten beides rechnen, wenn einer von Euch Verluste oder Lohnersatzleistungen hat.
+  wann: Ehepaare oder eingetragene Lebenspartner, die am 31.12. nicht dauernd getrennt leben. Einzel kann
+    günstiger sein, wenn ein Partner hohe Verluste hat, Lohnersatz (Progressionsvorbehalt) bezieht oder
+    nur einer besonders hohe Abfindung/Fünftelregelung hat.
+  wirkung: Splitting bringt bei ungleichen Einkommen oft mehrere tausend Euro. Einzel lohnt nur im Ausnahmefall;
+    Vergleich als Gesamtsteuer beider Partner rechnen.
+  werte: []
+  belege:
+  - Steuerbescheide beider Partner
+  - Lohnsteuerbescheinigungen
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:ehegatte
+    skizze: verheiratet and not dauernd_getrennt
+  fallen:
+  - Wahl bindet für das ganze Jahr
+  - 'Einzelveranlagung: Sonderausgaben/außergewöhnliche Belastungen hälftig oder nach Antrag'
+  - Verlustvortrag des Partners in Zusammenveranlagung geht beim anderen ein
+  - 'Steuerklassen: siehe an-'
+  - Der gemeinsame Sparer-Pauschbetrag gilt nur bei Zusammenveranlagung
+  rechtsgrundlage: § 26, § 26a, § 32a Abs. 5 EStG
+  quellen:
+  - titel: Zusammenveranlagung und Einzelveranlagung (Normtext § 26, 26a)
+    url: https://www.gesetze-im-internet.de/estg/__26.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: § 26a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__26a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1958
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: fa-trennungsjahr-splitting
+  titel: 'Trennungsjahr: noch einmal Splittingtarif nutzen'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  laientext: Wenn Ihr Euch im Laufe eines Jahres getrennt habt, kannst Du für dieses Jahr trotzdem noch
+    die gemeinsame Veranlagung mit Splitting wählen. Das gilt, solange Ihr am 31.12. noch nicht dauernd
+    getrennt wart. Dauert die Trennung bis zum Jahreswechsel, ist erst ab dem Folgejahr getrennte Veranlagung
+    nötig.
+  wann: Ehe besteht noch, Trennung im laufenden Jahr, dauernde Trennung (kein Zusammenleben) liegt am
+    31.12. nicht vor.
+  wirkung: 'Splittingtarif für das gesamte Trennungsjahr, oft günstiger als Einzelveranlagung. Ab dem
+    Folgejahr getrennt: Steuerklassen I/II, bei Kind Entlastungsbetrag.'
+  werte: []
+  belege:
+  - Trennungsdatum/Mitteilung
+  - Meldebescheinigung
+  erkennung:
+    daten:
+    - frage:trennung_datum
+    skizze: ehe_besteht and trennung_im_jahr and nicht_dauernd_getrennt_am_31_12
+  fallen:
+  - Maßgeblich ist der Veranlagungszeitraum; Zusammenveranlagung im Jahr der Scheidung nur bis 31.12.
+    der Trennung
+  - 'Wer im Trennungsjahr Einzelveranlagung wählt, kann Entlastungsbetrag nur beanspruchen, wenn Voraussetzungen
+    erfüllt. Unklar: Monatsregel § 24b Abs. 4 prüfen'
+  rechtsgrundlage: § 26 Abs. 1 EStG
+  quellen:
+  - titel: Zusammenveranlagung und Einzelveranlagung (Normtext § 26, 26a)
+    url: https://www.gesetze-im-internet.de/estg/__26.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1958
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-gnadensplitting-verwitwet
+  titel: 'Verwitwet: Splittingtarif noch ein Jahr (Sterbejahr + 1)'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  laientext: Stirbt Dein Ehepartner, wirst Du im Todesjahr noch gemeinsam veranlagt und im folgenden Jahr
+    darfst Du den günstigen Splittingtarif weiter nutzen (Gnadensplitting).
+  wann: Ehepaar mit Wohnsitz beide Inland/EU, Todesfall im Jahr X; Hinterbliebener nicht wieder verheiratet
+    im Jahr X+1.
+  wirkung: Splittingtarif im Jahr X (Zusammenveranlagung) und Jahr X+1 (Witwensplitting); spart oft mehrere
+    Tausend Euro. Steuerklasse III im Folgejahr.
+  werte: []
+  belege:
+  - Sterbeurkunde
+  erkennung:
+    daten:
+    - frage:ehegatte_verstorben
+    skizze: ehegatte_verstorben_im_vorjahr and nicht_wiederverheiratet
+  fallen:
+  - Gilt nur für das Jahr nach dem Tod
+  - Kein Splitting bei Wiederheirat im selben Jahr
+  - Der Entlastungsbetrag für Alleinerziehende entfällt, weil Splitting
+  rechtsgrundlage: § 32a Abs. 6 Nr. 1 EStG
+  quellen:
+  - titel: § 32a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1958
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-heiratsjahr-stichtag
+  titel: 'Heiratsjahr: Stichtag 31.12. entscheidet über das ganze Jahr'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  laientext: Wenn Ihr bis zum 31. Dezember heiratet, zählt das ganze Jahr als verheiratet und Ihr dürft
+    gemeinsam veranlagt werden. Eine Heirat vor Jahresende kann sich also steuerlich lohnen.
+  wann: Heirat oder Eintragung der Partnerschaft im Veranlagungsjahr, Einkommen deutlich unterschiedlich.
+  wirkung: Splittingtarif für das gesamte Jahr statt Einzelveranlagung/Steuerklasse I; Vorteil wächst
+    mit Einkommensabstand.
+  werte: []
+  belege:
+  - Heiratsurkunde
+  erkennung:
+    daten:
+    - frage:heiratsdatum
+    skizze: heiratsdatum.jahr == veranlagungsjahr and einkommensabstand_hoch
+  fallen:
+  - Der Vorteil ist rein steuerlich, andere Nachteile (Unterhalt, Rente) bedenken
+  - Steuerklassenwechsel erst ab Heirat möglich
+  rechtsgrundlage: § 26 Abs. 1, § 2 Abs. 7 EStG
+  quellen:
+  - titel: Zusammenveranlagung und Einzelveranlagung (Normtext § 26, 26a)
+    url: https://www.gesetze-im-internet.de/estg/__26.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1958
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: fa-lebenspartner-gleichgestellt
+  titel: Eingetragene Lebenspartner wie Ehepaare behandelt
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  laientext: 'Wenn Du in einer eingetragenen Lebenspartnerschaft lebst, gelten für Dich dieselben Regeln
+    wie für Ehepaare: Zusammenveranlagung, Splitting, Steuerklassen.'
+  wann: Eingetragene Lebenspartnerschaft bestehend am 31.12.
+  wirkung: Gleiche Steuerwirkung wie Ehe (Splitting, gemeinsamer Sparer-Pauschbetrag).
+  werte: []
+  belege:
+  - Lebenspartnerschaftsurkunde
+  erkennung:
+    daten:
+    - frage:lebenspartnerschaft
+    skizze: lebenspartner == true
+  fallen:
+  - Gilt auch für Kinder-Aufteilung; Begriff 'Ehegatte' im Gesetz umfasst Lebenspartner (§ 2 Abs. 8 EStG)
+  rechtsgrundlage: § 2 Abs. 8 EStG
+  quellen:
+  - titel: § 2 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__2.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2013
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-kinder-krankenversicherung-verweis
+  titel: Krankenversicherung der Kinder bei den Eltern absetzen (Verweis)
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Vorsorgeaufwand
+  zielgruppe:
+  - eltern
+  laientext: Beiträge, die Du für die Kranken- und Pflegeversicherung Deines Kindes zahlst, kannst Du
+    bei Dir absetzen. Mehr dazu im Bereich Vorsorge.
+  wann: Kind ist privat oder als Selbstzahler versichert, Eltern tragen die Beiträge, Kind steht unterhaltsrechtlich
+    zu.
+  wirkung: Beiträge zur Basisabsicherung des Kindes als Sonderausgaben der Eltern; siehe vs-.
+  werte: []
+  belege:
+  - Beitragsbescheinigung Krankenkasse
+  erkennung:
+    daten:
+    - frage:kind_kv
+    skizze: kind.kv_beitrag_eltern > 0
+  fallen:
+  - Bei Familienversicherung gibt es keine Beiträge
+  - Beitragsrückerstattungen mindern
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3 EStG; Verweis auf Tipps vs-
+  quellen:
+  - titel: Kindergeld und steuerliche Freibeträge
+    url: https://www.finanzamt.nrw.de/en/node/31
+    herausgeber: Finanzverwaltung NRW
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: fa-elterngeld-progression
+  titel: 'Elterngeld und Progressionsvorbehalt: Bezug zeitlich steuern'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - N
+  zielgruppe:
+  - eltern
+  - paare
+  laientext: Elterngeld ist steuerfrei, erhöht aber den Steuersatz auf Dein übriges Einkommen. Wer Elterngeld
+    bezieht, muss eine Steuererklärung abgeben. Plane, in welchem Jahr Du Elterngeld bekommst, damit der
+    Effekt klein bleibt.
+  wann: Bezug von Elterngeld, Elterngeld Plus oder Mutterschaftsgeld; nur ein Teil des Jahres Arbeitslohn.
+  wirkung: Elterngeld wird bei der Steuersatzberechnung hinzugerechnet. Bei Verteilung des Bezugs auf
+    zwei Jahre kann der Steuersatz niedriger sein; Pflicht zur Steuererklärung ab > 410 € Lohnersatz (Progressionsvorbehalt-Grenze).
+  werte:
+  - jahr: 2025
+    name: progressionsvorbehalt_pflichtveranlagung_grenze
+    wert: '410'
+    einheit: EUR
+  belege:
+  - Bescheid Elterngeldstelle
+  - Lohnsteuerbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:elterngeld
+    skizze: elterngeld_bezug > 0
+  fallen:
+  - 'Wegen Elterngeld-Berechnung: Steuerklasse III/IV-Wechsel vor Geburt wirkt über das Netto, siehe an-'
+  - 'Elterngeld-Antrag und Einkommensgrenzen: bei ab 1.4.2025 Geborenen 175.000 € (Unklar: genauer Wert
+    2026 prüfen)'
+  - Der Steuersatz-Effekt ist nur über Zusammenveranlagung wirksam
+  rechtsgrundlage: § 32b Abs. 1 Satz 1 Nr. 1 Buchst. j, § 46 Abs. 2 Nr. 1 EStG; Verweis an-
+  quellen:
+  - titel: Elterngeld in der Steuererklärung
+    url: https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/elterngeld
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  - titel: § 32b EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32b.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2007
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: fa-kinderfreibetrag-ausland
+  titel: 'Kind im Ausland: Freibeträge nur nach Länderstufe'
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Wohnt Dein Kind im Ausland, bekommst Du Freibeträge und Kindergeld nur nach den Lebenshaltungskosten
+    des Landes. In EU/EWR ist es der volle Betrag.
+  wann: Kind mit Wohnsitz im EU/EWR oder Drittstaat; Eltern in Deutschland steuerpflichtig.
+  wirkung: 'Kinderfreibetrag und BEA werden nach der Ländergruppeneinteilung gekürzt (Drittstaat). EU/EWR:
+    voller Betrag; Kindergeldanspruch nach EU-Recht prüfen.'
+  werte: []
+  belege:
+  - Meldebescheinigung/Aufenthaltsnachweis
+  erkennung:
+    daten:
+    - frage:kind_wohnsitz_ausland
+    skizze: kind.wohnsitz_ausland
+  fallen:
+  - 'Kürzungen: Länderliste BMF (Ländergruppeneinteilung)'
+  - 'Doppelter Kindergeldbezug im Ausland ausschließen. Unklar: aktuelle Gruppen 2026 prüfen'
+  rechtsgrundlage: § 32 Abs. 6 Satz 4 EStG; § 63 Abs. 1 Satz 3 EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2000
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-ehegatte-ausland-splitting
+  titel: 'Ehepartner im Ausland: Splitting trotzdem möglich'
+  bereich: familie
+  vordruck:
+  - Hauptvordruck
+  - Anlage Ausland
+  zielgruppe:
+  - paare
+  laientext: Lebt Dein Ehepartner im Ausland (EU/EWR), kannst Du trotzdem gemeinsame Veranlagung beantragen,
+    wenn seine eigenen Einkünfte klein sind.
+  wann: Ein Ehepartner mit Wohnsitz im Ausland (EU/EWR); mindestens 90 % der Einkünfte des Paares sind
+    deutsch oder die ausländischen Einkünfte liegen unter dem Grundfreibetrag.
+  wirkung: Splittingtarif statt Einzelveranlagung; bei Ehegatte in EU/EWR als unbeschränkt steuerpflichtig
+    behandelt (§ 1a bzw. § 1 Abs. 3 EStG).
+  werte:
+  - jahr: 2025
+    name: grundfreibetrag
+    wert: '12096'
+    einheit: EUR
+  - jahr: 2026
+    name: grundfreibetrag
+    wert: '12348'
+    einheit: EUR
+  belege:
+  - Bescheinigung ausländisches Finanzamt (EU/EWR-Bescheinigung)
+  erkennung:
+    daten:
+    - frage:ehegatte_ausland
+    skizze: ehegatte.wohnsitz_ausland and (deutsche_einkuenfte_quote >= 0.9 or auslandseinkuenfte <= grundfreibetrag)
+  fallen:
+  - Antrag erforderlich, Bescheinigung der ausländischen Behörde
+  - Anlage Ausland/Bescheinigung EU/EWR ausfüllen
+  rechtsgrundlage: § 1 Abs. 3, § 1a EStG
+  quellen:
+  - titel: § 1 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__1.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: § 1a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__1a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1996
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-kinderzuschlag
+  titel: Kinderzuschlag nicht verpassen
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Wenn Dein Einkommen knapp für Deine Familie reicht, kannst Du zusätzlich zum Kindergeld einen
+    Kinderzuschlag bekommen. Er ist steuerfrei.
+  wann: Kind unter 25 im Haushalt, unverheiratet, Kindergeld wird bezogen; Bruttoeinkommen der Eltern mindestens
+    900 €, bei Alleinerziehenden mindestens 600 € im Monat; mit dem Zuschlag wird Bürgergeld vermieden.
+  wirkung: Monatlicher Zuschlag je Kind, der mit Einkommen und Vermögen sinkt. Er ist keine steuerpflichtige
+    Einnahme.
+  werte: []
+  belege:
+  - Antrag Familienkasse
+  - Einkommensnachweise
+  erkennung:
+    daten:
+    - frage:einkommen_haushalt
+    skizze: geringes_einkommen and kind_im_haushalt
+  fallen:
+  - Antrag bei der Familienkasse, nicht beim Finanzamt
+  - Der Zuschlag wird nicht für Monate vor dem Antrag gezahlt
+  rechtsgrundlage: § 6a BKGG
+  quellen:
+  - titel: § 6a BKGG
+    url: https://www.gesetze-im-internet.de/bkgg_1996/__6a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-zaehlkind-pflegekind
+  titel: Zählkind und Pflegekind beim Kindergeld
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Wenn Du mehrere Kinder hast, zählt jedes Kind bei der Höhe des Kindergelds mit. Pflegekinder
+    zählen auch, wenn sie dauerhaft bei Dir leben und keine Erwerbsbeziehung zu den leiblichen Eltern
+    besteht.
+  wann: Mehrere Kinder, auch von früheren Beziehungen; Pflegekind, das nicht zu Erwerbszwecken aufgenommen
+    wurde.
+  wirkung: Kindergeld je Kind einheitlich 255 €/259 € (kein Geschwistersatz mehr); Pflegekind hat vollen
+    Anspruch.
+  werte:
+  - jahr: 2026
+    name: kindergeld_je_monat
+    wert: '259'
+    einheit: EUR/Monat
+  belege:
+  - Pflegevertrag/Amtsbescheinigung
+  erkennung:
+    daten:
+    - frage:pflegekind
+    skizze: pflegekind or kinderanzahl > 1
+  fallen:
+  - 'Zählkindervorteil entfällt seit 2023 wegen einheitlichem Satz (Unklar: Rechtslage bei anderen Familien-Leistungen
+    prüfen)'
+  - 'Pflegekind: nicht länger als nur vorübergehend, nicht zu Erwerbszwecken'
+  rechtsgrundlage: § 32 Abs. 1 Nr. 2, § 63 EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Kindergeld und Kinderfreibetrag 2026
+    url: https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kindergeld-kinderfreibetrag
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2000
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: fa-kind-eigene-einkuenfte-grenze
+  titel: 'Kinder mit eigenem Einkommen: Grenzen entfallen seit 2012'
+  bereich: familie
+  vordruck:
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Verdient Dein volljähriges Kind in Ausbildung etwas dazu, verlierst Du seit 2012 das Kindergeld
+    nicht mehr wegen der Höhe des Einkommens. Nur Erwerbstätigkeit nach der Erstausbildung wird geprüft.
+  wann: Volljähriges Kind in Erstausbildung/Erststudium mit eigenen Einnahmen (Ferienjob, Minijob, Ausbildungsvergütung).
+  wirkung: Kein Grenzbetrag mehr; Kindergeld und Freibeträge bleiben. Nach Erstausbildung höchstens 20
+    Std./Woche.
+  werte:
+  - jahr: 2025
+    name: wochenarbeitszeit_nach_erstausbildung
+    wert: '20'
+    einheit: Stunden
+  belege:
+  - Ausbildungsvergütung
+  - Arbeitsverträge
+  erkennung:
+    daten:
+    - frage:kind_einkommen
+    skizze: kind.volljaehrig and kind.in_erstausbildung
+  fallen:
+  - Nach Erstausbildung/Zweitausbildung Arbeitszeit begrenzen
+  - Kinder können über Pauschbeträge/Grundfreibetrag steuerfrei verdienen (siehe ka-kinder-kapitalertraege)
+  rechtsgrundlage: § 32 Abs. 4 Satz 2–3 EStG
+  quellen:
+  - titel: § 32 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft

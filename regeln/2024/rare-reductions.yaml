@@ -1,0 +1,53 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: rare-reductions
+parameters:
+  monument_first_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7i EStG in the version for 2024."
+  monument_first_years:
+    value: "8"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7i EStG in the version for 2024."
+  monument_second_rate:
+    value: "7"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7i EStG in the version for 2024."
+  monument_second_years:
+    value: "4"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7i EStG in the version for 2024."
+  own_use_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10f/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 10f EStG in the version for 2024."
+  own_use_years:
+    value: "10"
+    unit: years
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10f/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 10f EStG in the version for 2024."
+  inheritance_previous_years:
+    value: "4"
+    unit: years
+    citation: "§ 35b Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/5-Steuererm.-bei-Belastung-mit-Erbschaftsteuer-35b/Paragraf-35b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 35b EStG in the version for 2024."

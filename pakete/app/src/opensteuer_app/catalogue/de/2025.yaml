@@ -1,0 +1,37 @@
+# German texts that differ from base.yaml in 2025.
+questions:
+  remove:
+    - "src.{source}.active_pension_tax_free"
+    - "src.{source}.active_pension_missed"
+    - "src.{source}.active_pension_full_health"
+    - "tp.{taxpayer}.active_pension_months"
+    - "src.{source}.dhh_service_housing"
+  change:
+    # § 9a Satz 3 EStG (beside the lump sum) applies from 2026.
+    src.{source}.union_fees:
+      help: Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung. Sie bringt {year} nur etwas, wenn alle Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen.
+    src.{source}.dhh_rent_necessary:
+      help: Es zählt, was so eine Wohnung am Arbeitsort üblicherweise kostet. Trag bei den Kosten nur diesen Betrag ein und tipp dann auf Ja.
+    # Wage tax certificate 2025: Nr. 28 exists and can hold the minimum lump sum instead of paid contributions.
+    tp.{taxpayer}.private_basic_health:
+      where_to_find: "Jahresbescheinigung deiner privaten Krankenversicherung. In Zeile 28 der Lohnsteuerbescheinigung kann ein anderer Betrag stehen."
+    hh.tariff_smoothing:
+      help: "Die „Tarifermäßigung“ gleicht Gewinne der Jahre 2023 bis 2025 aus. Mit der Steuererklärung für {year} kannst du sie beantragen, erst für 2028 geht es wieder. Das Bundesfinanzministerium bietet dafür eine Berechnungshilfe an."
+nodes:
+  change:
+    union_fees:
+      explanation: "{year} bringen diese Beiträge nur etwas, wenn alle deine Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen."
+    active_pension_wages:
+      explanation: "Steuerfreien Lohn im Rentenalter gibt es erst ab 2026. Für {year} steht hier immer 0. Der Name dafür ist Aktivrente."
+    tariff_smoothing:
+      explanation: "Er gleicht gute und schlechte Jahre von 2023 bis 2025 aus. Wir rechnen ihn noch nicht. Das Fachwort ist Tarifermäßigung."
+screens:
+  remove: [active_pension]
+topics:
+  change:
+    farm_smoothing:
+      reason: 'Für {year} kannst du diesen Ausgleich (Tarifermäßigung) beantragen, er vergleicht die Jahre 2023 bis 2025. Das Programm rechnet ihn noch nicht.'
+tips:
+  change:
+    commute:
+      text: 'Du bekommst {param:employment.commuting_allowance_tiers.1} je Kilometer und Arbeitstag, ab dem 21. Kilometer {param:employment.commuting_allowance_tiers.21}. Es zählt nur der Hinweg.'

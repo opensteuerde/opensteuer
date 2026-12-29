@@ -1,0 +1,440 @@
+# Year 2025: business profit, assets, investment deduction, disposal, volunteer allowances (E3g, E3k).
+year: 2025
+topic: business
+parameters:
+  gift_limit:
+    value: "50"
+    unit: EUR
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026. 50 EUR since 2024 (Wachstumschancengesetz)."
+  meals_deductible_percent:
+    value: "70"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  interest_exempt_from_withdrawal_rule:
+    value: "2050"
+    unit: EUR
+    citation: "§ 4 Abs. 4a Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  interest_barrier_limit:
+    value: "3000000"
+    unit: EUR
+    citation: "§ 4h Abs. 2 Satz 1 Buchst. a EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4h.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  pool_lower_limit_net:
+    value: "250"
+    unit: EUR
+    citation: "§ 6 Abs. 2a Satz 1 und 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  pool_upper_limit_net:
+    value: "1000"
+    unit: EUR
+    citation: "§ 6 Abs. 2a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  pool_years:
+    value: "5"
+    unit: years
+    citation: "§ 6 Abs. 2a Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  asset_max_private_percent:
+    value: "90"
+    unit: percent
+    citation: "R 4.2 Abs. 1 Satz 5 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Administrative rule: assets used privately for more than 90 percent are private property. EStH 2024 read 22.12.2026."
+  investment_max_private_percent:
+    value: "10"
+    unit: percent
+    citation: "§ 7g Abs. 1 Satz 1, Abs. 6 Nr. 2 EStG, BMF 15.06.2022"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-18/inhalt.html"
+    checked: true
+    note: "Almost exclusive business use means at most 10 percent private use. BMF letter read in EStH 2024, annex 18, on 22.12.2026."
+  declining_windows:
+    value:
+      "202001": {last: "202212", factor: "2.5", max_percent: "25"}
+      "202404": {last: "202412", factor: "2", max_percent: "20"}
+      "202507": {last: "202712", factor: "3", max_percent: "30"}
+    unit: table
+    citation: "§ 7 Abs. 2 Satz 1 und 2, § 52 Abs. 15 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Key = first purchase month (year, month). Current § 7 Abs. 2 read; the versions before 28.03.2024 and before 19.07.2025 read on buzer.de give the two older windows."
+  electric_window:
+    value:
+      first: "202507"
+      last: "202712"
+    unit: table
+    citation: "§ 7 Abs. 2a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  electric_percentages:
+    value:
+      - "75"
+      - "10"
+      - "5"
+      - "5"
+      - "3"
+      - "2"
+    unit: table
+    citation: "§ 7 Abs. 2a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Year of purchase first. Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  special_depreciation_percent:
+    value:
+      "200001": "20"
+      "202401": "40"
+    unit: table
+    citation: "§ 7g Abs. 5, § 52 Abs. 16 Satz 6 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7g.html"
+    checked: true
+    note: "Key = first purchase month. 40 percent for purchases after 31.12.2023, 20 percent before (version before the Wachstumschancengesetz)."
+  special_depreciation_years:
+    value: "5"
+    unit: years
+    citation: "§ 7g Abs. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7g.html"
+    checked: true
+    note: "Year of purchase and four following. Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  investment_deduction_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 7g Abs. 1 Satz 1, Abs. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7g.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  investment_deduction_profit_limit:
+    value: "200000"
+    unit: EUR
+    citation: "§ 7g Abs. 1 Satz 2 Nr. 1, Abs. 6 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7g.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  investment_deduction_total_limit:
+    value: "200000"
+    unit: EUR
+    citation: "§ 7g Abs. 1 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7g.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  disposal_allowance:
+    value: "45000"
+    unit: EUR
+    citation: "§ 16 Abs. 4 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__16.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  disposal_allowance_threshold:
+    value: "136000"
+    unit: EUR
+    citation: "§ 16 Abs. 4 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__16.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  disposal_age:
+    value: "55"
+    unit: years
+    citation: "§ 16 Abs. 4 Satz 1, § 34 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__16.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  reduced_rate_percent_of_average:
+    value: "56"
+    unit: percent
+    citation: "§ 34 Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  reduced_rate_minimum_percent:
+    value: "14"
+    unit: percent
+    citation: "§ 34 Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  reduced_rate_cap:
+    value: "5000000"
+    unit: EUR
+    citation: "§ 34 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34.html"
+    checked: true
+    note: "Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  volunteer_instructor_allowance:
+    value: "3000"
+    unit: EUR
+    citation: "§ 3 Nr. 26 Satz 1, Nr. 26b EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3.html"
+    checked: true
+    note: "2025 version read on buzer.de (version before the amendments effective 01.01.2026)."
+  volunteer_honorary_allowance:
+    value: "840"
+    unit: EUR
+    citation: "§ 3 Nr. 26a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3.html"
+    checked: true
+    note: "2025 version read on buzer.de (version before the amendments effective 01.01.2026)."
+  # E3k
+  car_private_percent:
+    value: "1"
+    unit: percent
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Per calendar month, of the list price. Text read 22.12.2026; the same for 2025 and 2026."
+  car_commute_percent:
+    value: "0.03"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Per calendar month and kilometre of distance. Text read 22.12.2026; the same for 2025 and 2026."
+  car_family_percent:
+    value: "0.002"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Per trip and kilometre of distance. Text read 22.12.2026; the same for 2025 and 2026."
+  car_min_business_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "The flat rule needs more than this share of business use. Text read 22.12.2026; the same for 2025 and 2026."
+  car_list_price_step:
+    value: "100"
+    unit: EUR
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG; BMF 18.11.2009, Rn. 10"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-16/III/inhalt.html"
+    checked: true
+    note: "The list price is cut to full 100 EUR, after the reduction for electric cars (BMF 05.11.2021). Text read 22.12.2026; the same for 2025 and 2026."
+  car_reduced_from:
+    value: "201901"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 bis 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Bought from this month (YYYYMM): a fraction of the list price instead of the battery reduction. Text read 22.12.2026; the same for 2025 and 2026."
+  car_quarter_price_limits:
+    value:
+      "201901": "60000"
+      "202401": "70000"
+      "202507": "100000"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3, § 52 Abs. 12 Satz 5 und 6 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__52.html"
+    checked: true
+    note: "By month of purchase (YYYYMM): highest gross list price of an electric car that counts with one quarter. Versions of 27.03.2024 and 14.07.2025 compared on buzer.de. Text read 22.12.2026; the same for 2025 and 2026."
+  car_quarter_divisor:
+    value: "4"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Text read 22.12.2026; the same for 2025 and 2026."
+  car_half_divisor:
+    value: "2"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Text read 22.12.2026; the same for 2025 and 2026."
+  car_plugin_max_co2:
+    value: "50"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Grams of CO2 per kilometre. Text read 22.12.2026; the same for 2025 and 2026."
+  car_plugin_min_range:
+    value:
+      "201901": "40"
+      "202201": "60"
+      "202501": "80"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "By month of purchase (YYYYMM): electric range in km that replaces the CO2 limit. Text read 22.12.2026; the same for 2025 and 2026."
+  car_battery_reduction_until:
+    value: "202212"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Last month of purchase (YYYYMM) with the battery reduction. Text read 22.12.2026; the same for 2025 and 2026."
+  car_battery_per_kwh:
+    value:
+      "2013": "500"
+      "2014": "450"
+      "2015": "400"
+      "2016": "350"
+      "2017": "300"
+      "2018": "250"
+      "2019": "200"
+      "2020": "150"
+      "2021": "100"
+      "2022": "50"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG; BMF 05.11.2021, table"
+    source: "https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-24/IV/IV-6/inhalt.html"
+    checked: true
+    note: "By year of first registration; 2013 also stands for earlier years. Text read 22.12.2026; the same for 2025 and 2026."
+  car_battery_cap:
+    value:
+      "2013": "10000"
+      "2014": "9500"
+      "2015": "9000"
+      "2016": "8500"
+      "2017": "8000"
+      "2018": "7500"
+      "2019": "7000"
+      "2020": "6500"
+      "2021": "6000"
+      "2022": "5500"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG; BMF 05.11.2021, table"
+    source: "https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-24/IV/IV-6/inhalt.html"
+    checked: true
+    note: "By year of first registration; 2013 also stands for earlier years. Text read 22.12.2026; the same for 2025 and 2026."
+  car_vat_flat_cut:
+    value: "20"
+    unit: percent
+    citation: "UStAE 15.23 Abs. 5 (flat rule)"
+    source: "https://usth.bundesfinanzministerium.de/usth/2024/A-Umsatzsteuergesetz/IV-Steuer-und-Vorsteuer/Paragraf-15/inhalt.html"
+    checked: true
+    note: "Flat cut for costs without input VAT. Handbook 2024, the newest edition found. Text read 22.12.2026; the same for 2025 and 2026."
+  car_vat_spread_years:
+    value: "5"
+    unit: years
+    citation: "§ 15a Abs. 1 Satz 1, § 10 Abs. 4 Satz 1 Nr. 2 Satz 2 UStG"
+    source: "https://www.gesetze-im-internet.de/ustg_1980/__15a.html"
+    checked: true
+    note: "Purchase cost is spread over the correction period. Text read 22.12.2026; the same for 2025 and 2026."
+  car_vat_spread_minimum:
+    value: "500"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 UStG"
+    source: "https://www.gesetze-im-internet.de/ustg_1980/__10.html"
+    checked: true
+    note: "Text read 22.12.2026; the same for 2025 and 2026."
+  vat_standard_rate:
+    value: "19"
+    unit: percent
+    citation: "§ 12 Abs. 1 UStG"
+    source: "https://www.gesetze-im-internet.de/ustg_1980/__12.html"
+    checked: true
+    note: "Text read 22.12.2026; the same for 2025 and 2026."
+  withdrawal_interest_percent:
+    value: "6"
+    unit: percent
+    citation: "§ 4 Abs. 4a Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__4.html"
+    checked: true
+    note: "Unchanged by the amendment of § 4 effective 01.01.2026 (buzer.de). Text read 22.12.2026; the same for 2025 and 2026."
+  building_percent:
+    value:
+      business_new: "3"
+      other_2023: "3"
+      other: "2"
+      other_before_1925: "2.5"
+    unit: table
+    citation: "§ 7 Abs. 4 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Keys are the answers of the building question. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_writer_percent:
+    value: "30"
+    unit: percent
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Of the receipts of the main work as writer or journalist. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_writer_cap:
+    value: "3600"
+    unit: EUR
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_side_job_percent:
+    value: "25"
+    unit: percent
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Of the receipts of the side job. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_side_job_cap:
+    value: "900"
+    unit: EUR
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year, once for all side jobs. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_childcare_monthly:
+    value: "400"
+    unit: EUR
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "Per child and month at 40 hours a week. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_childcare_hours:
+    value: "40"
+    unit: count
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "Weekly hours of the full rate. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_childcare_free_place:
+    value: "50"
+    unit: EUR
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "Per free place and month. Text read 22.12.2026; the same for 2025 and 2026."
+  flat_childcare_days_per_month:
+    value: "20"
+    unit: days
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "Working days of a month for single days. Text read 22.12.2026; the same for 2025 and 2026."
+  share_sale_min_holding:
+    value: "1"
+    unit: percent
+    citation: "§ 17 Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__17.html"
+    checked: true
+    note: "Highest holding within the last five years. Current text read 22.12.2026; last amendment in force since 01.01.2025, the same text for 2025 and 2026."
+  share_sale_allowance:
+    value: "9060"
+    unit: EUR
+    citation: "§ 17 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__17.html"
+    checked: true
+    note: "Full amount for 100 percent of the company, else the sold part. Current text read 22.12.2026; no change of this value for 2025 or 2026."
+  share_sale_allowance_threshold:
+    value: "36100"
+    unit: EUR
+    citation: "§ 17 Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__17.html"
+    checked: true
+    note: "Full amount for 100 percent of the company, else the sold part. Current text read 22.12.2026; no change of this value for 2025 or 2026."

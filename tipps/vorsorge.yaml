@@ -1,0 +1,834 @@
+# Tippkatalog vorsorge (Stand 2026-12-16). Schema: SCHEMA.md
+tipps:
+- id: vs-basiskranken-pflege
+  titel: Basis-Kranken- und Pflegeversicherung voll absetzen
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Was du für die Grundabsicherung bei Krankheit und Pflege zahlst, ist in voller Höhe absetzbar, ohne
+    Deckel. Das meiste kommt automatisch aus der Lohnsteuerbescheinigung.
+  wann: >-
+    Pflichtbeiträge GKV/Pflege (Arbeitnehmeranteil, Zusatzbeitrag), bei PKV nur der Teil für die Basisleistung;
+    eigene und die der Familie.
+  wirkung: >-
+    Fast immer der größte Posten bei Vorsorgeaufwendungen: bei 3.500 € Beitrag etwa 700 bis 1.200 € weniger
+    Steuer.
+  belege:
+  - Lohnsteuerbescheinigung
+  - 'Beitragsbescheinigung der Kasse (PKV: Basisanteil)'
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - kontor:krankenversicherung
+    skizze: gkv_beitraege > 0 or pkv_basis > 0
+  fallen:
+  - Beiträge für Krankengeld-Anspruch bei GKV um 4 % gekürzt
+  - Beitragsrückerstattungen und Zuschüsse mindern den Abzug
+  - Wahlleistungen (Chefarzt, Einbettzimmer) zählen nur zu Sonstigem
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3 Buchst. a und b, Nr. 3a EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Sonderausgaben und Vorsorgeaufwendungen
+    url: https://www.steuerschroeder.de/Sonderausgaben_Vorsorgeaufwendungen.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vs-sonstige-versicherungen
+  titel: 'Haftpflicht, Unfall, Risiko-Leben, Berufsunfähigkeit: meist ausgeschöpft'
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Weitere Versicherungen (Haftpflicht, Unfall, Berufsunfähigkeit, Risikoleben) darfst du absetzen, aber
+    nur bis zu einem Deckel von 1.900 € (Selbständige 2.800 €). Als Arbeitnehmer ist der Deckel durch
+    die Krankenversicherung meist schon voll, deshalb bringen diese oft nichts mehr.
+  wann: >-
+    Beiträge zu Kranken- und Pflegezusatzversicherungen, Arbeitslosen-, Berufsunfähigkeits-, Erwerbsunfähigkeits-,
+    Unfall-, Haftpflicht-, Risikoleben-Versicherungen.
+  wirkung: >-
+    Alle zusammen zählen nur, soweit Basisabsicherung unter dem Höchstbetrag liegt: 1.900 € (Arbeitnehmer
+    mit Zuschuss) bzw. 2.800 € (ohne). Meist keine zusätzliche Entlastung.
+  werte:
+  - jahr: 2025
+    name: hoechstbetrag_arbeitnehmer
+    wert: '1900'
+    einheit: EUR
+  - jahr: 2025
+    name: hoechstbetrag_selbst
+    wert: '2800'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_arbeitnehmer
+    wert: '1900'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_selbst
+    wert: '2800'
+    einheit: EUR
+  belege:
+  - Beitragsbescheinigungen
+  erkennung:
+    daten:
+    - kontor:versicherungen
+    skizze: sonstige_versicherungen > 0 and basis_kv_beitraege < hoechstbetrag
+  fallen:
+  - >-
+    Prüfen, ob KV-Basisbeiträge den Höchstbetrag nicht ausschöpfen (z. B. Student, Minijob), dann wirken
+    sonstige Versicherungen
+  - Kfz-Haftpflicht gehört ebenfalls hier
+  - Zusatz-Pflege/Chefarzt nicht im Basisabzug
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3a, Abs. 4 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Sonderausgaben und Vorsorgeaufwendungen
+    url: https://www.steuerschroeder.de/Sonderausgaben_Vorsorgeaufwendungen.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vs-beitragsvorauszahlung
+  titel: Beiträge für mehrere Jahre vorauszahlen (PKV-Trick)
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - selbststaendige
+  - alle
+  laientext: >-
+    Wer privat oder freiwillig versichert ist und in einem Jahr sehr viel verdient, kann Krankenversicherungsbeiträge
+    für bis zu zweieinhalb Jahre im Voraus zahlen und alles in diesem Jahr absetzen. Das lohnt bei einem
+    einmalig hohen Einkommen.
+  wann: >-
+    Vorauszahlung der Basis-Kranken- und Pflegebeiträge für künftige Jahre, mindestens das 2,5-Fache;
+    die Vorauszahlung muss Basisabsicherung bleiben und im Jahr des Abflusses wirksam sein.
+  wirkung: >-
+    Beitragsvorauszahlungen bis zum 2,5-Fachen der laufenden Jahresbeiträge sind im Zahlungsjahr abziehbar,
+    Folgejahre fallen dann geringer aus. Hebt den Spitzensteuersatz in einem Jahr aus.
+  belege:
+  - Vorauszahlungsbescheinigung des Versicherers
+  erkennung:
+    daten:
+    - frage:pkv
+    - frage:einkommen_ausreisser
+    skizze: pkv and einkommen_jahr >> durchschnitt
+  fallen:
+  - Nur Basisbeiträge, nicht Zusatztarife
+  - Vorauszahlung bindet Kapital und verschiebt Steuern
+  - Nicht bei Pflichtversicherung
+  - 'Unklar: Höhe der Rückerstattung bei Tarifwechsel'
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3 Satz 4 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Sonderausgaben und Vorsorgeaufwendungen
+    url: https://www.steuerschroeder.de/Sonderausgaben_Vorsorgeaufwendungen.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vs-selbstbehalt-beitragsrueckerstattung
+  titel: Selbstbehalt und Beitragsrückerstattung richtig behandeln
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Hast du eine Beitragsrückerstattung für nicht eingereichte Rechnungen bekommen, mindert das deinen
+    Abzug. Der Selbstbehalt selbst zählt nicht als Vorsorge, kann aber bei hohen Krankheitskosten unter
+    außergewöhnlichen Belastungen zählen.
+  wann: Private Krankenversicherung mit Selbstbehalt oder Rückerstattung bei Leistungsfreiheit.
+  wirkung: >-
+    Erstattung wird vom Basisbeitrag abgezogen (nur Basisanteil). Selbst getragene Krankheitskosten: siehe
+    Bereich Belastungen (ab-).
+  belege:
+  - Beitragsrückerstattungs-Bescheinigung
+  erkennung:
+    daten:
+    - kontor:krankenversicherung
+    skizze: bre > 0 or selbstbehalt > 0
+  fallen:
+  - 'Unklar: Wechselwirkung Einreichen vs. Rückerstattung hängt vom Tarif ab; vorher rechnen'
+  - Selbstbehalt wird nicht als Vorsorge gewertet
+  rechtsgrundlage: § 10 Abs. 4b EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-bonus-krankenkasse
+  titel: Bonuszahlungen der Krankenkasse bis 150 € ohne Abzug
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Bekommst du von der Krankenkasse einen Bonus für Vorsorge oder Sport, mindert das den Steuerabzug
+    nur, wenn er über 150 € pro Person im Jahr liegt.
+  wann: Bonus für Gesundheitsmaßnahmen, die die Krankenkasse fördert.
+  wirkung: >-
+    Bis 150 € je versicherter Person gelten nicht als Beitragserstattung; bei Familien mit mehreren Personen
+    mehrfach.
+  werte:
+  - jahr: 2025
+    name: bonus_grenze
+    wert: '150'
+    einheit: EUR
+  - jahr: 2026
+    name: bonus_grenze
+    wert: '150'
+    einheit: EUR
+  belege:
+  - Bonusbescheinigung der Kasse
+  erkennung:
+    daten:
+    - kontor:krankenversicherung
+    skizze: bonus > 150
+  fallen:
+  - Der Betrag über 150 € mindert die abziehbaren Beiträge, außer die Kasse erstattet nachweislich Kosten, die
+    nicht zum Basisschutz gehören
+  rechtsgrundlage: § 10 Abs. 2b Satz 2 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2020
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vs-rentenversicherung-beitraege
+  titel: 'Rentenversicherung: Beiträge zu 100 % absetzbar'
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Alles, was du und dein Arbeitgeber in die gesetzliche Rente einzahlst, kannst du absetzen, seit 2023
+    zu 100 %, bis zu einem Höchstbetrag von über 30.000 €.
+  wann: >-
+    Pflichtbeiträge zur gesetzlichen Rentenversicherung, Versorgungswerk, freiwillige Beiträge, Basisrente.
+  wirkung: >-
+    Höchstbetrag 2025: 29.344 € (Paare 58.688 €); 2026: 30.826 € (Paare 61.652 €). Davon wird der Arbeitgeberanteil
+    abgezogen, der Rest ist Sonderausgabe.
+  werte:
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '29344'
+    einheit: EUR
+  - jahr: 2025
+    name: hoechstbetrag_paar
+    wert: '58688'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '30826'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_paar
+    wert: '61652'
+    einheit: EUR
+  - jahr: 2025
+    name: anteil
+    wert: '1.00'
+    einheit: Anteil
+  - jahr: 2026
+    name: anteil
+    wert: '1.00'
+    einheit: Anteil
+  belege:
+  - Lohnsteuerbescheinigung (RV-Beitrag)
+  - Beitragsbescheinigung
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - kontor:rente
+    skizze: rv_beitraege > 0
+  fallen:
+  - Arbeitgeberanteil wird vom Abzug abgezogen, nicht doppelt zählen
+  - Höchstbetrag wird von Pflichtbeiträgen meist nicht ausgeschöpft
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2, Abs. 3 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: 'Rürup-Rente 2025/2026: Höchstbeträge'
+    url: https://www.steuerschroeder.de/Steuerrechner/Ruerup-Rente.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  - titel: Vorsorgen und Steuern sparen
+    url: >-
+      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
+    herausgeber: Deutsche Rentenversicherung
+    abgerufen: '2026-12-16'
+  - titel: 'Spenden und Beiträge zur Altersvorsorge: Höchstbeträge und Abzugsfähigkeit (ESt 2026)'
+    url: >-
+      https://www.haufe.de/id/beitrag/spenden-und-beitraege-zur-altersvorsorge-estb-2026-heft-2-hoechstbetraege-und-abzugsfaehigkeit-HI17122780.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vs-basisrente-ruerup
+  titel: 'Basisrente (Rürup): bis zum Höchstbetrag absetzen'
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - selbststaendige
+  - alle
+  laientext: >-
+    Wer viel verdient, kann in eine Basisrente (Rürup) einzahlen und die Beiträge fast komplett absetzen.
+    Die Rente wird später aber besteuert und ist nicht vererbbar.
+  wann: >-
+    Zertifizierter Basisrentenvertrag; Beiträge bis Höchstbetrag 2026: 30.826 € (Paare 61.652 €), abzüglich
+    Pflichtbeiträgen der Rentenversicherung.
+  wirkung: >-
+    Steuerersparnis in Höhe des Grenzsteuersatzes, bei 42 % Grenzsteuersatz etwa 420 € je 1.000 € Beitrag.
+    Rentenbeginn erst ab 62.
+  werte:
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '29344'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '30826'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_paar
+    wert: '61652'
+    einheit: EUR
+  belege:
+  - Beitragsbescheinigung des Anbieters (Anlage Vorsorgeaufwand)
+  erkennung:
+    daten:
+    - kontor:rente
+    - frage:einkommen
+    skizze: grenzsteuersatz >= 0.35 and spielraum_hoechstbetrag > 0
+  fallen:
+  - Keine Kapitalauszahlung, nicht vererbbar (außer Ehepartner/Kinder-Hinterbliebenenschutz)
+  - Rente später voll steuerpflichtig (nachgelagerte Besteuerung)
+  - Nicht beleihbar
+  - Kosten und Rendite prüfen
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. b, § 10 Abs. 3 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: 'Rürup-Rente 2025/2026: Höchstbeträge'
+    url: https://www.steuerschroeder.de/Steuerrechner/Ruerup-Rente.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  - titel: Vorsorgen und Steuern sparen
+    url: >-
+      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
+    herausgeber: Deutsche Rentenversicherung
+    abgerufen: '2026-12-16'
+  - titel: 'Spenden und Beiträge zur Altersvorsorge: Höchstbeträge und Abzugsfähigkeit (ESt 2026)'
+    url: >-
+      https://www.haufe.de/id/beitrag/spenden-und-beitraege-zur-altersvorsorge-estb-2026-heft-2-hoechstbetraege-und-abzugsfaehigkeit-HI17122780.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vs-basisrente-einmalzahlung-dezember
+  titel: 'Basisrente: Einmalzahlung im Dezember gegen hohe Steuer'
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - selbststaendige
+  - alle
+  laientext: Zahlst du bis zum Jahresende einmalig in eine Basisrente ein, zählt der Beitrag noch für dieses
+    Jahr.
+  wann: Es gibt einen zertifizierten Vertrag, der Einmalzahlungen erlaubt; die Zahlung geht bis zum 31.12. vom
+    Konto ab.
+  wirkung: Der Beitrag senkt das Einkommen im Jahr der Zahlung, bis zum gemeinsamen Höchstbetrag mit den übrigen
+    Rentenbeiträgen.
+  belege:
+  - Überweisungsbeleg, Beitragsbescheinigung
+  erkennung:
+    daten:
+    - kontor:rente
+    skizze: dezember and hohes_einkommen
+  fallen:
+  - Eine Einmalzahlung ist nicht regelmäßig wiederkehrend; die Zehn-Tage-Regel gilt für sie nicht (§ 11 Abs.
+    2 EStG)
+  - Das Geld ist bis zur Rente gebunden und nicht vererblich wie ein Sparkonto
+  - Nur bis zum Höchstbetrag des § 10 Abs. 3 EStG
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. b, Abs. 3, § 11 Abs. 2 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 11 EStG
+    url: https://www.gesetze-im-internet.de/estg/__11.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vs-riester-zulage-anlage-av
+  titel: 'Riester: Zulage und Sonderausgabenabzug (Anlage AV)'
+  bereich: vorsorge
+  vordruck:
+  - AV
+  zielgruppe:
+  - arbeitnehmer
+  - eltern
+  laientext: >-
+    Mit einem Riester-Vertrag bekommst du Zulagen vom Staat oder, wenn es mehr bringt, einen Steuerabzug
+    bis 2.100 € im Jahr. Das Finanzamt rechnet beides durch und nimmt das Bessere.
+  wann: >-
+    Riester-Vertrag, aktiv zulageberechtigt (z. B. Arbeitnehmer, Beamte, Eltern in Kindererziehungszeiten),
+    Mindesteigenbeitrag gezahlt.
+  wirkung: >-
+    Grundzulage 175 €, Kinderzulage 185 € (vor 2008 geboren) oder 300 € (ab 2008), Berufseinsteigerbonus
+    200 € einmalig bis 25. Sonderausgabenabzug bis 2.100 € inklusive Zulage.
+  werte:
+  - jahr: 2026
+    name: grundzulage
+    wert: '175'
+    einheit: EUR
+  - jahr: 2026
+    name: kinderzulage_ab_2008
+    wert: '300'
+    einheit: EUR
+  - jahr: 2026
+    name: kinderzulage_vor_2008
+    wert: '185'
+    einheit: EUR
+  - jahr: 2026
+    name: sonderausgaben_max
+    wert: '2100'
+    einheit: EUR
+  belege:
+  - Bescheinigung nach § 92 EStG
+  - Zulagenantrag/Dauerzulageantrag
+  erkennung:
+    daten:
+    - kontor:riester
+    - frage:kinder
+    skizze: riester_vertrag and zulageberechtigt
+  fallen:
+  - 'Mindesteigenbeitrag: 4 % des Vorjahres-Bruttos minus Zulagen, mindestens 60 €'
+  - Zu geringe Zahlung kürzt die Zulage anteilig
+  - >-
+    Ab 2027: Reform (Altersvorsorgedepot), Bestandsverträge bleiben, Details Unklar bis zur Umsetzung
+  rechtsgrundlage: § 10a, § 79 ff. EStG
+  quellen:
+  - titel: § 10a EStG
+    url: https://www.gesetze-im-internet.de/estg/__10a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 79 EStG
+    url: https://www.gesetze-im-internet.de/estg/__79.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 82 EStG
+    url: https://www.gesetze-im-internet.de/estg/__82.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 85 EStG
+    url: https://www.gesetze-im-internet.de/estg/__85.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2002
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vs-riester-mittelbar
+  titel: Riester für Ehepartner ohne eigene Berechtigung (mittelbare Zulage)
+  bereich: vorsorge
+  vordruck:
+  - AV
+  zielgruppe:
+  - paare
+  laientext: >-
+    Ist ein Partner Riester-berechtigt, kann auch der andere mit nur 60 € im Jahr die volle Zulage bekommen.
+  wann: >-
+    Ehepartner mit eigenem Riester-Vertrag, nicht selbst unmittelbar berechtigt (z. B. Selbständiger,
+    Hausfrau/-mann), der andere Partner zulageberechtigt.
+  wirkung: Volle Grundzulage 175 € (plus Kinderzulagen) für 60 € Eigenbeitrag im Jahr.
+  belege:
+  - Vertrag auf eigenen Namen
+  erkennung:
+    daten:
+    - frage:familienstand
+    - kontor:riester
+    skizze: verheiratet and partner_zulageberechtigt and kein_eigener_anspruch
+  fallen:
+  - 'Voraussetzung: Zusammenleben, nicht dauerhaft getrennt'
+  rechtsgrundlage: § 79 Satz 2 EStG
+  quellen:
+  - titel: § 79 EStG
+    url: https://www.gesetze-im-internet.de/estg/__79.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2002
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-riester-antrag-frist
+  titel: 'Riester-Zulage nicht verfallen lassen: Antragsfrist'
+  bereich: vorsorge
+  vordruck:
+  - AV
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Die Zulage gibt es nur auf Antrag beim Anbieter. Du musst sie bis Ende des zweiten Folgejahres beantragen,
+    sonst verfällt sie. Am besten einen Dauerzulageantrag stellen.
+  wann: Zulageberechtigte mit Vertrag, die noch keinen Antrag gestellt haben.
+  wirkung: >-
+    Frist für Beitragsjahr 2024: 31.12.2026. Für 2025: 31.12.2027. Bis zu 175 € + 300 €/185 € je Kind
+    pro Jahr.
+  werte:
+  - jahr: 2024
+    name: frist_zulageantrag
+    wert: '2026-12-31'
+    einheit: Datum
+  - jahr: 2025
+    name: frist_zulageantrag
+    wert: '2027-12-31'
+    einheit: Datum
+  belege:
+  - Antragsformular
+  erkennung:
+    daten:
+    - kontor:riester
+    skizze: riester and zulagenantrag_fehlt
+  fallen:
+  - Antrag stellt man beim Anbieter, nicht beim Finanzamt
+  - Dauerzulageantrag erspart jährliche Anträge
+  rechtsgrundlage: § 89 EStG
+  quellen:
+  - titel: § 89 EStG
+    url: https://www.gesetze-im-internet.de/estg/__89.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2002
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-altersvorsorgedepot-2027
+  titel: 'Ab 2027: Altersvorsorgedepot statt Riester (Vermerk)'
+  bereich: vorsorge
+  vordruck:
+  - AV
+  zielgruppe:
+  - alle
+  laientext: >-
+    Ab 2027 kommt eine neue geförderte Altersvorsorge (Altersvorsorgedepot), die Riester für neue Verträge
+    ersetzt. Bestehende Riester-Verträge bleiben erhalten. Prüfe vor Neuabschluss oder Wechsel, was sich
+    lohnt.
+  wann: >-
+    Neuer Vertrag oder Wechsel ab 1.1.2027; Altersvorsorgereformgesetz (Bundestag 27.3.2026, Bundesrat
+    8.5.2026).
+  wirkung: >-
+    Höhere und beitragsproportionale Zulage, Kostendeckel 1 %. Unklar: genaue Zulagenhöhe und Sonderausgabenabzug
+    im Gesetz nicht geprüft.
+  belege:
+  - Riester-Vertragsunterlagen und jährliche Bescheinigung des Anbieters
+  - Produktinformationsblatt und Kostenübersicht des neuen Anbieters
+  - Bescheid über Zulagen der Zentralen Zulagenstelle
+  erkennung:
+    daten:
+    - kontor:riester
+    skizze: jahr >= 2027
+  fallen:
+  - 'Unklar: Details vor Abschluss prüfen, Zahlen aus Presse'
+  rechtsgrundlage: Altersvorsorgereformgesetz 2026
+  quellen:
+  - titel: 'Reform der privaten Altersvorsorge: Bundesrat beschließt Riester-Nachfolge'
+    url: >-
+      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260508-bundesrat-reform-private-altersvorsorge.html
+    herausgeber: Deutsche Rentenversicherung
+    abgerufen: '2026-12-16'
+  - titel: 'Altersvorsorgedepot 2027: Das ändert sich gegenüber Riester'
+    url: >-
+      https://www.cash-online.de/a/altersvorsorgedepot-2027-das-aendert-sich-gegenueber-riester-728455/
+    herausgeber: cash-online
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2027
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-freiwillige-rentenbeitraege-ausgleich
+  titel: Freiwillige Rentenbeiträge zum Ausgleich von Rentenabschlägen
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - rentner
+  - arbeitnehmer
+  laientext: >-
+    Wer früher in Rente gehen will, kann mit zusätzlichen Beiträgen Abschläge ausgleichen. Die Beiträge
+    sind voll absetzbar, was oft 30 bis 40 % zurückgibt.
+  wann: >-
+    Rentenbeginn vor Regelaltersgrenze mit Abschlägen oder Nachzahlung fehlender Zeiten; Beiträge nach
+    § 187a SGB VI.
+  wirkung: >-
+    Steuerersparnis in Höhe des Grenzsteuersatzes bei Einzahlung in Spitzensteuerjahren, innerhalb Höchstbetrag.
+  belege:
+  - Beitragsbescheinigung Rentenversicherung
+  erkennung:
+    daten:
+    - kontor:rente
+    skizze: alter between 50 and 66 and freiwillige_beitraege
+  fallen:
+  - Nur sinnvoll, wenn Rente früh beginnt; Rentenauskunft einholen
+  - Rente später steuerpflichtig
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. a EStG; § 187a SGB VI
+  quellen:
+  - titel: § 187a SGB VI (Ausgleich von Rentenabschlägen)
+    url: https://www.gesetze-im-internet.de/sgb_6/__187a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Vorsorgen und Steuern sparen
+    url: >-
+      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
+    herausgeber: Deutsche Rentenversicherung
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-kinder-krankenversicherung
+  titel: Kranken- und Pflegebeiträge der Kinder bei den Eltern absetzen
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - eltern
+  laientext: >-
+    Zahlst du die Beiträge zur Kranken- und Pflegeversicherung deiner Kinder, kannst du sie bei dir absetzen.
+  wann: >-
+    Kind steht dir zu (Kindergeld) und du trägst die Beiträge oder Unterhalt; Basisabsicherung des Kindes.
+  wirkung: Beiträge zählen zu deinen Basis-Beiträgen, kein Höchstbetrag.
+  belege:
+  - Beitragsbescheinigung des Kindes
+  erkennung:
+    daten:
+    - frage:kinder
+    - kontor:krankenversicherung
+    skizze: kind_kv_beitraege_von_eltern
+  fallen:
+  - Trägt das Kind die Beiträge selbst, setzt es sie bei sich ab
+  - Verweis auf Bereich Familie (fa-) für Kinder
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3 Satz 2 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vs-versorgungswerk
+  titel: Beiträge zu Versorgungswerken (Ärzte, Anwälte, Architekten)
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - selbststaendige
+  laientext: >-
+    Wer Mitglied in einem berufsständischen Versorgungswerk ist, setzt die Beiträge wie Beiträge zur gesetzlichen
+    Rentenversicherung ab.
+  wann: Pflichtmitglied in Versorgungswerk (z. B. Ärzte, Apotheker, Anwälte, Steuerberater).
+  wirkung: Absetzbar zu 100 % im Höchstbetrag 30.826 € (2026).
+  belege:
+  - Beitragsbescheinigung Versorgungswerk
+  erkennung:
+    daten:
+    - kontor:rente
+    skizze: versorgungswerk
+  fallen:
+  - Gilt nur bei Einrichtung, die der Rentenversicherung gleichgestellt ist
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. a EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Vorsorgen und Steuern sparen
+    url: >-
+      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
+    herausgeber: Deutsche Rentenversicherung
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vs-pflege-bahr
+  titel: Staatlich geförderte Pflegezusatzversicherung (Pflege-Bahr)
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Die staatlich geförderte Pflegezusatzversicherung bekommt 5 € im Monat Zulage, wenn du mindestens
+    10 € im Monat einzahlst.
+  wann: >-
+    Zertifizierte private Pflegezusatzversicherung, Mindestbeitrag 10 € im Monat, Zulage 60 € im Jahr.
+  wirkung: 60 € Zulage im Jahr; Beitrag zählt außerdem zu Sonstigen Vorsorgeaufwendungen.
+  belege:
+  - Bescheinigung des Versicherers
+  erkennung:
+    daten:
+    - kontor:pflegeversicherung
+    skizze: pflegezusatz_gefoerdert
+  fallen:
+  - 'Unklar: Konditionen 2026 prüfen'
+  rechtsgrundlage: § 126 SGB XI; § 10 Abs. 1 Nr. 3a EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2013
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vs-zuschuss-arbeitgeber-abziehen
+  titel: Arbeitgeberzuschüsse zur Krankenversicherung nicht absetzen
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Zuschüsse deines Arbeitgebers zur Krankenversicherung sind steuerfrei, aber du darfst sie nicht noch
+    einmal als eigene Ausgaben absetzen.
+  wann: Arbeitgeberzuschuss zu GKV/PKV (z. B. bei Privatversicherten).
+  wirkung: Nur der eigene Anteil ist absetzbar.
+  belege:
+  - Lohnsteuerbescheinigung (Zuschuss)
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: ag_zuschuss_kv > 0
+  fallen:
+  - 'Zeilen 24 bis 28 der Lohnsteuerbescheinigung (Unklar: Zeilennummern)'
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vs-wahlleistungen-hoechstbetrag
+  titel: 'Wahlleistungen und Zusatzversicherung: Höchstbetrag prüfen'
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Beiträge für Chefarztbehandlung oder Einbettzimmer zählen nicht zur Grundabsicherung, sondern zum
+    Höchstbetrag von 1.900/2.800 €. Hier lohnt sich eine Prüfung, wenn deine Basisbeiträge niedrig sind.
+  wann: Private Zusatzversicherung zur GKV oder PKV-Beitragsanteile über Basisniveau.
+  wirkung: Zählen nur, wenn der Höchstbetrag nicht schon erreicht ist.
+  werte:
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '1900'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_ohne_zuschuss
+    wert: '2800'
+    einheit: EUR
+  belege:
+  - Beitragsbescheinigung
+  erkennung:
+    daten:
+    - kontor:krankenversicherung
+    skizze: zusatzversicherung and basis_beitraege < hoechstbetrag
+  fallen:
+  - Verwechselt oft mit absetzbarer Basis
+  rechtsgrundlage: § 10 Abs. 4 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vs-beitragsmeldung-pruefen
+  titel: Meldungen der Versicherer prüfen
+  bereich: vorsorge
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe:
+  - alle
+  laientext: >-
+    Krankenkassen und Versicherer melden deine Beiträge elektronisch ans Finanzamt. Prüfe im Belegabruf,
+    ob alles stimmt, sonst fehlen Abzüge.
+  wann: Beiträge zur Kranken-, Pflege-, Rentenversicherung.
+  wirkung: Vollständige Daten verhindern verlorene Abzüge.
+  belege:
+  - Beitragsbescheinigung der Kranken- und Pflegekasse
+  - Jahresbescheinigung des Versicherers
+  - Übersicht der übermittelten Daten im Belegabruf (ELSTER)
+  erkennung:
+    daten:
+    - belegabruf
+    skizze: belegabruf_beitraege_fehlen
+  fallen:
+  - Bei Fehlern Versicherer bitten, Meldung zu korrigieren
+  - 'Verweis: Belegabruf in Bereich Verfahren (vf-)'
+  rechtsgrundlage: § 10 Abs. 2a EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2010
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

@@ -1,0 +1,19 @@
+name: Unklare Frage oder fehlender Fall / Unclear question or missing case
+description: Du verstehst eine Frage nicht, oder dein Fall kommt nicht vor
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bitte keine echten Steuerdaten.** Erfundene, runde Beträge reichen. / **No real tax data.** Invented, round amounts are enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: Welche Frage oder welcher Fall? / Which question or case?
+      description: Bei einer Frage bitte den Wortlaut kopieren und schreiben, was du darunter verstanden hast.
+    validations: {required: true}
+  - type: textarea
+    id: source
+    attributes:
+      label: Quelle / Source
+      description: Falls du sie kennst. Paragraf, Formular und Zeile, Anleitung.

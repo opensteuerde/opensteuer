@@ -1,0 +1,37 @@
+version = 1
+
+# Standard: alles unter AGPL-3.0-or-later (ADR-0004) mit zusätzlicher Erlaubnis nach ERIC-AUSNAHME.md
+# (§ 7 AGPLv3; ERiC ist nicht Teil des Projekts). Spätere Einträge gehen vor.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 QAD Soft"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Regeldaten: Zahlen aus Gesetzen, gemeinfrei gestellt.
+[[annotations]]
+path = "regeln/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 QAD Soft"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Tippkatalog.
+[[annotations]]
+path = "tipps/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 QAD Soft"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# BMF-Fixtures aus kt-npm-modules/income-tax (siehe THIRD_PARTY.md).
+[[annotations]]
+path = "pakete/steuerkern/tests/daten/bmf-est/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2025 Contributors (https://github.com/kt-npm-modules/income-tax/graphs/contributors)"
+SPDX-License-Identifier = "MIT"
+
+# Schibsted Grotesk für das PDF (siehe THIRD_PARTY.md).
+[[annotations]]
+path = "pakete/app/src/opensteuer_app/filing_guide/*.ttf"
+precedence = "override"
+SPDX-FileCopyrightText = "2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)"
+SPDX-License-Identifier = "OFL-1.1"

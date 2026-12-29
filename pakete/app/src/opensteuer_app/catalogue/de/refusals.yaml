@@ -1,0 +1,1427 @@
+# Why a case is refused, in plain German: one entry per refusal code of the engine (docs/app/refusal-reasons.md).
+# kind: `entries` - the answers contradict each other or are invalid, the person can correct them;
+#       `not_covered` - opensteuer cannot compute this case yet.
+# No amounts, rates or age limits here: they change by year and belong into regeln/.
+
+# Shown for a code without a text, so that nobody ever sees the English detail.
+fallback:
+  kind: not_covered
+  title: "Diesen Fall können wir noch nicht berechnen"
+  text: "Für mindestens eine deiner Angaben fehlt opensteuer die passende Regel."
+  action: "Prüfe deine Angaben. Stimmen sie, nutze Mein ELSTER, das Portal der Finanzämter, oder frag eine Steuerberatung."
+
+refusals:
+  # General: a single value
+  negative_amount:
+    kind: entries
+    title: "Ein Betrag ist negativ"
+    text: "Hier zählt nur ein Betrag ab 0 €. Plus und Minus rechnen wir selbst aus."
+    action: "Trag den Betrag ohne Minuszeichen ein."
+  number_out_of_range:
+    kind: entries
+    title: "Eine Zahl kann so nicht stimmen"
+    text: "Die Zahl ist zu groß, zu klein oder keine ganze Zahl."
+    action: "Prüfe die Zahl und trag sie neu ein."
+  unknown_choice:
+    kind: entries
+    title: "Eine Antwort passt nicht mehr"
+    text: "Diese Antwort gibt es bei der Frage nicht. Das kann nach dem Laden einer älteren Datei passieren."
+    action: "Wähl die Antwort noch einmal aus."
+  useful_life_invalid:
+    kind: entries
+    title: "Die Zahl der Jahre passt nicht"
+    text: "Hier geht es darum, wie viele Jahre so etwas normalerweise hält."
+    action: "Trag eine Zahl von Jahren ein, zum Beispiel aus der „AfA-Tabelle“ des Finanzministeriums."
+  country_not_in_list:
+    kind: entries
+    title: "Dieses Land kennen wir unter dem Namen nicht"
+    text: "Das Finanzamt hat eine feste Liste mit Ländern. Der eingetragene Name steht dort nicht."
+    action: "Wähl das Land aus der Liste."
+  country_missing:
+    kind: entries
+    title: "Das Land fehlt"
+    text: "Du hast angegeben, dass es um das Ausland geht. Ohne das Land wissen wir nicht, welcher Höchstbetrag gilt."
+    action: "Trag das Land ein."
+  year_without_rule:
+    kind: not_covered
+    title: "Für dieses Jahr fehlt uns eine Regel"
+    text: "Dein Fall braucht eine Regel, die opensteuer für dieses Jahr noch nicht kennt."
+    action: "Gib die Erklärung für dieses Jahr in Mein ELSTER ab oder frag eine Steuerberatung."
+  rule_data_invalid:
+    kind: not_covered
+    title: "Bei uns steckt ein Fehler"
+    text: "Ein Wert aus dem Gesetz ist bei opensteuer falsch gespeichert. An deinen Angaben liegt es nicht."
+    action: "Du kannst hier nichts ändern. Melde uns den Fehler und nutze so lange Mein ELSTER."
+
+  # Person, marriage and residence
+  joint_without_marriage:
+    kind: entries
+    title: "Eine Steuererklärung als Ehepaar geht hier nicht"
+    text: "Dafür müsst ihr im Steuerjahr verheiratet gewesen sein, an mindestens einem Tag nicht getrennt gelebt haben und beide hier voll steuerpflichtig gewesen sein. Das ist man meist mit einer Wohnung in Deutschland. Du hast Nein geantwortet."
+    action: "Prüfe die Antwort. Stimmt sie, leg einen neuen Fall nur für dich allein an."
+  marriage_dissolved:
+    kind: entries
+    title: "Dein früherer Ehepartner hat neu geheiratet"
+    text: "Hat er oder sie im Jahr der Scheidung wieder geheiratet, zählt für das Finanzamt meist nur die neue Ehe. Ihr beide könnt dann keine Steuererklärung als Ehepaar mehr abgeben."
+    action: "Prüfe die Antwort. Stimmt sie, leg einen neuen Fall nur für dich allein an. Oft gilt für dich trotzdem der günstige Tarif für Paare."
+  married_filing_single:
+    kind: entries
+    title: "Verheiratet, aber allein angelegt"
+    text: "Wer verheiratet war und nicht dauernd getrennt gelebt hat, gibt die Steuererklärung als Ehepaar ab. Das geht zusammen oder jeder für sich."
+    action: "Prüfe die Antwort. Stimmt sie, leg einen neuen Fall für Ehepaare an."
+  remarried_filing_single:
+    kind: not_covered
+    title: "Neu verheiratet, aber allein angelegt"
+    text: "Du hast wieder geheiratet, gibst die Steuererklärung aber allein ab. Dafür fehlt opensteuer die Regel."
+    action: "Nutze Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  spouse_died_filing_single:
+    kind: entries
+    title: "Im Todesjahr zählst du noch als verheiratet"
+    text: "Im Jahr, in dem dein Ehepartner gestorben ist, gibst du die Steuererklärung noch als Ehepaar ab, zusammen oder getrennt."
+    action: "Leg einen neuen Fall für Ehepaare an."
+  residence_contradicts:
+    kind: entries
+    title: "Zwei Antworten zum Wohnen passen nicht zusammen"
+    text: "Du hast angegeben, dass du das ganze Jahr im Ausland gewohnt hast. Du hast aber auch angegeben, dass du in diesem Jahr umgezogen bist."
+    action: "Lass nur die Antwort stehen, die stimmt."
+  residence_certificate_missing:
+    kind: entries
+    title: "Die Bescheinigung aus dem Ausland fehlt"
+    text: "Wer im Ausland wohnt und hier wie jemand mit Wohnung in Deutschland behandelt werden will, braucht eine Bescheinigung vom Finanzamt dort. Darin steht dein Einkommen."
+    action: "Besorg dir die Bescheinigung. Beantworte die Frage dann mit Ja."
+  treaty_limited_income:
+    kind: not_covered
+    title: "Deutschland darf nur wenig Steuer nehmen"
+    text: "Bei einem Teil deines Geldes aus Deutschland begrenzt ein Steuerabkommen die deutsche Steuer. Das rechnet opensteuer noch nicht."
+    action: "Frag eine Steuerberatung, die sich mit dem Ausland auskennt."
+  couple_different_countries:
+    kind: not_covered
+    title: "Ihr wohnt in verschiedenen Ländern"
+    text: "Für eure Länder gelten verschieden hohe Beträge. Wie sie zusammen zählen, rechnet opensteuer noch nicht."
+    action: "Prüfe beide Länder. Stimmen sie, frag eine Steuerberatung."
+  limited_tax_liability:
+    kind: not_covered
+    title: "Zu wenig Einkommen aus Deutschland"
+    text: "Du wohnst im Ausland, und zu wenig von deinem Einkommen kommt aus Deutschland. Deshalb gelten für dich nicht die Regeln wie mit Wohnung hier. Dafür gibt es eine eigene Steuererklärung, die opensteuer nicht rechnet."
+    action: "Prüfe deine Beträge. Stimmen sie, nutze in Mein ELSTER die Erklärung für „beschränkt Steuerpflichtige“."
+  joint_needs_eu_citizen:
+    kind: entries
+    title: "Zusammen geht nur mit einem Pass aus der EU"
+    text: "Einer von euch wohnt im Ausland. Dann braucht der andere, der hier wohnt, einen Pass aus der EU, Island, Liechtenstein oder Norwegen. Wohnt ihr beide im Ausland, braucht ihn einer von euch."
+    action: "Prüfe die Antwort. Stimmt sie, leg einen neuen Fall ohne gemeinsame Steuererklärung an."
+  joint_needs_eu_residence:
+    kind: entries
+    title: "Zusammen geht es mit diesem Land nicht"
+    text: "Wohnt einer von euch im Ausland, muss das in der EU, in Island, Liechtenstein, Norwegen oder in der Schweiz sein."
+    action: "Prüfe das Land. Stimmt es, leg einen neuen Fall ohne gemeinsame Steuererklärung an."
+  church_tax_while_abroad:
+    kind: not_covered
+    title: "Kirchensteuer in einem Jahr mit Wohnung im Ausland"
+    text: "Zahlst du Kirchensteuer nur für einen Teil des Jahres, hat jedes Bundesland eigene Regeln. Für deinen Fall haben wir keine sichere Regel gefunden."
+    action: "Frag dein Finanzamt oder deine Kirche nach der Kirchensteuer für dieses Jahr."
+  eu_case_without_residence:
+    kind: entries
+    title: "Es fehlt, wer von euch wo gewohnt hat"
+    text: "Dass es um das Ausland geht, reicht für die Berechnung nicht aus."
+    action: "Beantworte diese Frage mit Nein. Trag dafür bei jeder Person ein, in welchem Land sie gewohnt hat."
+
+  # Children and family
+  child_moved_abroad:
+    kind: not_covered
+    title: "Dein Kind ist in ein anderes Land gezogen"
+    text: "In jedem Land gelten andere Beträge. Nach Monaten aufteilen kann opensteuer sie noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, nutze Mein ELSTER oder frag eine Steuerberatung."
+  child_abroad_disability:
+    kind: not_covered
+    title: "Kind mit Behinderung im Ausland"
+    text: "Für ein Kind mit Behinderung gibt es einen festen Betrag, den Eltern übernehmen können. Ob das bei einem Kind im Ausland geht, prüft opensteuer noch nicht."
+    action: "Prüfe, ob das Kind wirklich im Ausland wohnt. Stimmt das, frag eine Steuerberatung."
+  child_allowance_transfer_joint:
+    kind: not_covered
+    title: "Freibetrag für das Kind bei Ehepaaren"
+    text: "Ihr gebt die Steuererklärung zusammen ab. Du hast aber auch angegeben, dass du den Freibetrag eines anderen Elternteils bekommst oder abgibst. Beides zusammen rechnet opensteuer noch nicht."
+    action: "Seid ihr beide die Eltern, gib an, dass kein Freibetrag übertragen wird. Sonst nutze Mein ELSTER."
+  foreign_child_benefit:
+    kind: not_covered
+    title: "Kindergeld aus einem anderen Land"
+    text: "Geld für Kinder aus einem anderen Land wird mit den Freibeträgen verrechnet. Das rechnet opensteuer noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, nutze Mein ELSTER oder frag eine Steuerberatung."
+  single_parent_after_death:
+    kind: not_covered
+    title: "Allein mit Kind nach dem Tod des Partners"
+    text: "Für die Monate nach dem Tod deines Ehepartners gilt beim Freibetrag für Alleinerziehende eine eigene Regel. Die rechnet opensteuer noch nicht."
+    action: "Prüfe das Datum. Stimmt es, frag einen Lohnsteuerhilfeverein."
+  single_parent_shared_household:
+    kind: not_covered
+    title: "Alleinerziehend, aber nicht allein mit dem Kind"
+    text: "Wohnt noch jemand Erwachsenes bei euch, gibt es den Freibetrag für Alleinerziehende nur in Ausnahmen. Die prüft opensteuer nicht."
+    action: "Wohnt niemand mehr bei euch, ändere die Antwort. Willst du den Freibetrag nicht, trag bei den Monaten 0 ein."
+
+  # Health, care and support
+  disability_degree_invalid:
+    kind: entries
+    title: "Dieser Grad der Behinderung ist nicht möglich"
+    text: "Der Grad ist immer eine Zehnerzahl. Ganz kleine Grade zählen bei der Steuer nicht."
+    action: "Übernimm den Grad aus dem Bescheid oder aus dem Ausweis."
+  support_halved_between_spouses:
+    kind: not_covered
+    title: "Unterhalt, wenn ihr eure Kosten halbiert"
+    text: "Ihr wollt gemeinsame Kosten je zur Hälfte angeben. Wie sich dann der Höchstbetrag für Unterhalt teilt, steht nicht im Gesetz."
+    action: "Rechne ohne das Halbieren oder frag eine Steuerberatung."
+  support_sum_differs:
+    kind: entries
+    title: "Die Beträge für Unterhalt passen nicht zusammen"
+    text: "Die Beträge für die einzelnen Personen ergeben zusammen nicht den Gesamtbetrag."
+    action: "Korrigiere den Gesamtbetrag oder die Zahlungen je Person."
+  insurance_part_too_high:
+    kind: entries
+    title: "Ein Teilbetrag ist höher als der ganze Betrag"
+    text: "Bei der Versicherung hast du für einen Teil mehr angegeben als für die Beiträge oder Rückzahlungen insgesamt."
+    action: "Korrigiere den Teilbetrag oder den ganzen Betrag."
+  prepayment_too_high:
+    kind: entries
+    title: "Mehr vorausgezahlt als insgesamt gezahlt"
+    text: "Du hast Beiträge für spätere Jahre im Voraus gezahlt. Dieser Betrag muss in deinen gezahlten Beiträgen zur Kranken- und Pflegeversicherung enthalten sein."
+    action: "Prüfe die gezahlten Beiträge und den Betrag für spätere Jahre."
+  foreign_global_contribution:
+    kind: not_covered
+    title: "Ein einziger Beitrag für alle Versicherungen im Ausland"
+    text: "Dein Beitrag gilt für Rente, Krankheit und mehr zusammen. Welcher Teil wofür zählt, legt das Finanzministerium für jedes Land und jedes Jahr fest. Diese Tabellen kennt opensteuer nicht."
+    action: "Nutze Mein ELSTER oder frag eine Steuerberatung."
+  contributions_partly_tax_free:
+    kind: not_covered
+    title: "Beiträge gehören nur zum Teil zu steuerfreiem Geld"
+    text: "Die Beiträge müssen auf dein steuerfreies und dein anderes Geld verteilt werden. Dafür fehlen opensteuer Angaben aus dem anderen Land."
+    action: "Prüfe die Antwort. Stimmt sie, frag eine Steuerberatung."
+
+  # Church tax
+  church_area_special:
+    kind: not_covered
+    title: "Dein Ort gehört zu einer anderen Kirche"
+    text: "In einigen Orten ist die Kirchensteuer anders als im übrigen Bundesland. Diese Orte rechnet opensteuer noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, nutze Mein ELSTER."
+  church_months_too_many:
+    kind: entries
+    title: "Mehr als zwölf Monate Kirchensteuer"
+    text: "Die Monate im jetzigen und im früheren Bundesland ergeben zusammen mehr als ein Jahr."
+    action: "Ändere die Monate. Zusammen dürfen es höchstens zwölf sein."
+  church_months_differ:
+    kind: not_covered
+    title: "Ihr wart unterschiedlich lange in der Kirche"
+    text: "Wie sich die Kirchensteuer dann zwischen euch aufteilt, rechnet opensteuer noch nicht."
+    action: "Prüfe die Monate beider Personen. Stimmen sie, nutzt Mein ELSTER."
+  church_split_without_income:
+    kind: not_covered
+    title: "Wir können die Kirchensteuer nicht aufteilen"
+    text: "Die Kirchensteuer wird nach eurem Einkommen aufgeteilt. Keiner von euch hatte in diesem Jahr ein Einkommen über 0 €, deshalb geht das nicht."
+    action: "Prüft eure Beträge. Stimmen sie, nutzt Mein ELSTER."
+  church_rule_missing:
+    kind: not_covered
+    title: "Für diese Kirche und dieses Bundesland fehlt die Regel"
+    text: "Für eure Kirchen und euer Bundesland hat opensteuer noch keine geprüfte Regel."
+    action: "Prüfe Kirche und Bundesland. Stimmen beide, nutze Mein ELSTER."
+  church_fee_special:
+    kind: not_covered
+    title: "Sonderfall beim Kirchgeld für Ehepaare"
+    text: "Ist nur einer von euch in der Kirche, gibt es manchmal das „besondere Kirchgeld“. Wart ihr nicht das ganze Jahr verheiratet oder zahlt der andere an eine andere Religionsgemeinschaft, gelten eigene Regeln."
+    action: "Prüfe die Antwort. Stimmt sie, nutzt Mein ELSTER oder fragt eine Steuerberatung."
+  church_states_differ:
+    kind: not_covered
+    title: "Eure Bundesländer nehmen verschieden viel Kirchensteuer"
+    text: "Ihr habt in Bundesländern gewohnt, in denen die Kirchensteuer verschieden hoch ist. Das rechnet opensteuer noch nicht."
+    action: "Prüfe beide Bundesländer. Stimmen sie, nutzt Mein ELSTER."
+  church_part_year_capital:
+    kind: not_covered
+    title: "Kirche oder Bundesland gewechselt und Zinsen"
+    text: "Du warst nicht das ganze Jahr in der Kirche oder bist umgezogen. Bei Zinsen, Dividenden und Verkaufsgewinnen kommt es dann darauf an, wann du das Geld bekommen hast. Das kann opensteuer noch nicht aufteilen."
+    action: "Prüfe die Monate. Stimmen sie, nutze Mein ELSTER."
+  church_capital_split:
+    kind: not_covered
+    title: "Zinsen und Gewinne bei Paaren mit verschiedener Kirche"
+    text: "Verluste, Steuer aus dem Ausland und ausgezahlte Versicherungen können wir dabei nicht jedem von euch einzeln zuordnen."
+    action: "Nutzt Mein ELSTER oder fragt eine Steuerberatung."
+  church_partial_income:
+    kind: not_covered
+    title: "Kirchensteuer bei teilweise steuerfreien Gewinnen"
+    text: "Handwerker, Spenden und andere Abzüge brauchen hier deine ganze Einkommensteuer auf. Wie dann die Kirchensteuer gerechnet wird, kann opensteuer noch nicht."
+    action: "Frag für diesen Fall eine Steuerberatung."
+  church_tax_without_membership:
+    kind: entries
+    title: "Kirchensteuer gezahlt, aber nicht in der Kirche"
+    text: "Dir wurde Kirchensteuer abgezogen. Du hast aber angegeben, dass du nicht in der Kirche bist."
+    action: "Prüfe beides. Bist du im Lauf des Jahres ausgetreten, antworte mit Ja und trag die Monate ein."
+  church_tax_refund_too_high:
+    kind: not_covered
+    title: "Mehr Kirchensteuer zurückbekommen als gezahlt"
+    text: "Du hast mehr zurückbekommen, als du in diesem Jahr gezahlt hast. Das rechnet opensteuer noch nicht."
+    action: "Prüfe beide Beträge. Stimmen sie, nutze Mein ELSTER."
+
+  # Employment
+  commuting_routes_mixed:
+    kind: entries
+    title: "Der Arbeitsweg ist doppelt eingetragen"
+    text: "Es gibt Angaben zu einem einzelnen Weg und zugleich zu mehreren Wegen."
+    action: "Trag jeden Arbeitsweg nur an einer Stelle ein."
+  home_office_room_contradicts:
+    kind: entries
+    title: "Die Angaben zum Arbeitszimmer passen nicht zusammen"
+    text: "Du hast Tage in Monaten mit Arbeitszimmer eingetragen, aber keinen Monat, in dem du das Zimmer genutzt hast."
+    action: "Trag die Monate mit Arbeitszimmer ein oder setz diese Tage auf 0."
+  home_office_days_too_many:
+    kind: entries
+    title: "Mehr Tage zu Hause gearbeitet, als das Jahr hat"
+    text: "Wir zählen die Tage aller Jobs zusammen. Jeder Tag zählt nur einmal, auch wenn du zwei Jobs hattest."
+    action: "Verteil die Tage so, dass keiner doppelt zählt."
+  room_months_too_many:
+    kind: entries
+    title: "Mehr als zwölf Monate mit Arbeitszimmer"
+    text: "Wir zählen die Monate aller Jobs zusammen. Das ergibt mehr als ein Jahr."
+    action: "Verteil die Monate so, dass keiner doppelt zählt."
+  equipment_date_invalid:
+    kind: entries
+    title: "Das Kaufdatum kann nicht stimmen"
+    text: "Der Monat ist eine Zahl von 1 bis 12. Das Jahr darf nicht zu weit zurückliegen."
+    action: "Übernimm Monat und Jahr von der Rechnung."
+  travel_over_three_months:
+    kind: not_covered
+    title: "Länger als drei Monate am selben Ort gearbeitet"
+    text: "Für das Essen gibt es am selben Ort nur in den ersten drei Monaten Geld. Längere Einsätze kann opensteuer noch nicht aufteilen."
+    action: "Trag nur die Tage der ersten drei Monate ein und beantworte die Frage dann mit Ja."
+  travel_meal_days_too_many:
+    kind: entries
+    title: "Zu viele Tage mit bezahltem Essen"
+    text: "Es geht um Tage, an denen du an- oder abgereist bist oder über 8 Stunden weg warst. Du hast mehr solche Tage mit bezahltem Essen eingetragen, als es insgesamt waren."
+    action: "Ändere die Reisetage oder die Tage mit bezahltem Essen."
+  travel_places_missing:
+    kind: entries
+    title: "Die Reiseziele im Ausland fehlen"
+    text: "Du warst für die Arbeit im Ausland. Wie viel es für das Essen gibt, hängt vom Land ab. Es ist aber kein Ziel eingetragen."
+    action: "Füg jedes Reiseziel hinzu oder antworte bei Reisen ins Ausland mit Nein."
+  travel_place_not_in_list:
+    kind: entries
+    title: "Dieses Reiseziel kennen wir unter dem Namen nicht"
+    text: "Der eingetragene Ort steht nicht in der Liste des Finanzministeriums."
+    action: "Wähl den Ort aus der Liste. Fehlt das Land dort, nimm die letzte Antwort."
+  double_household_employer_meals:
+    kind: not_covered
+    title: "Zweite Wohnung und Essen vom Arbeitgeber"
+    text: "Bezahlt dein Arbeitgeber das Essen, bekommst du bei der Steuer weniger dafür. Bei einer zweiten Wohnung am Arbeitsort rechnet opensteuer das noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, nutze für diese Kosten Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  double_household_meal_days_too_many:
+    kind: entries
+    title: "Zu viele Tage mit Geld für das Essen"
+    text: "Bei einer zweiten Wohnung am Arbeitsort zählen nur Tage aus den ersten drei Monaten."
+    action: "Trag nur die Tage aus diesem Zeitraum ein."
+  double_household_rent_not_confirmed:
+    kind: entries
+    title: "Die Miete im Ausland ist nicht bestätigt"
+    text: "Im Ausland zählt nur so viel Miete, wie eine normal große Wohnung dort kostet."
+    action: "Trag nur diesen Teil der Miete ein und antworte bei der Frage dazu mit Ja."
+  severance_amounts_contradict:
+    kind: entries
+    title: "Abfindung und Lohn passen nicht zusammen"
+    text: "Die Abfindung und der Lohn für mehrere Jahre müssen in deinem Lohn vor den Abzügen stecken. Die Kosten dafür dürfen nicht höher sein als die Zahlung."
+    action: "Vergleich die Beträge mit deiner Lohnsteuerbescheinigung."
+  reduced_wages_unexplained:
+    kind: entries
+    title: "Zeile 10 passt nicht zur Abfindung"
+    text: "In Zeile 10 der Lohnsteuerbescheinigung steht mehr, als du bei Abfindung und Lohn für mehrere Jahre eingetragen hast."
+    action: "Trag den Betrag aus Zeile 10 bei der Abfindung oder beim Lohn für mehrere Jahre ein. Welches es ist, sagt dir die Abrechnung des Arbeitgebers."
+  moving_several:
+    kind: not_covered
+    title: "Mehrere Umzüge zusammen mit der Familie"
+    text: "Jede Person, die mit dir umgezogen ist, zählt nur einmal. Bei welchem Umzug sie zählt, fragt opensteuer noch nicht ab."
+    action: "Trag die anderen Personen nur ein, wenn es genau einen Umzug für die Arbeit gab. Sonst frag eine Steuerberatung."
+  moving_abroad:
+    kind: not_covered
+    title: "Umzug aus dem Ausland oder ins Ausland"
+    text: "Für solche Umzüge gelten andere feste Beträge. Die kennt opensteuer noch nicht."
+    action: "Nutze für die Umzugskosten Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  moving_date_without_amounts:
+    kind: entries
+    title: "Das Datum des Umzugs passt nicht"
+    text: "Für diesen Tag haben wir keine festen Beträge für Umzüge. Vermutlich stimmt das Datum nicht."
+    action: "Prüfe, ob der Umzugstag im Steuerjahr liegt."
+  active_pension_taxed:
+    kind: not_covered
+    title: "Dein Arbeitgeber hat zu viel Lohn versteuert"
+    text: "Im Rentenalter bleibt ein Teil vom Lohn steuerfrei. Dein Arbeitgeber hat das nicht beachtet. Wie sich dann die Beiträge aufteilen, rechnet opensteuer noch nicht."
+    action: "Bitte den Arbeitgeber um eine neue Lohnsteuerbescheinigung oder frag einen Lohnsteuerhilfeverein."
+  active_pension_too_much:
+    kind: entries
+    title: "Zu viel steuerfreier Lohn im Rentenalter"
+    text: "Du hast mehr Monate eingetragen, als mit deinem Geburtsdatum möglich sind, oder mehr Geld, als im Monat steuerfrei sein darf."
+    action: "Prüfe das Geburtsdatum, die Monate und den steuerfreien Betrag auf der Lohnsteuerbescheinigung."
+  active_pension_private_health:
+    kind: not_covered
+    title: "Steuerfreier Lohn im Rentenalter und Krankenversicherung"
+    text: "Du bist privat oder freiwillig versichert. Auf der Bescheinigung stehen alle Beiträge. Welcher Teil zum steuerfreien Lohn gehört, rechnet opensteuer noch nicht."
+    action: "Nutze Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  active_pension_work_expenses:
+    kind: not_covered
+    title: "Ausgaben für den Job bei teilweise steuerfreiem Lohn"
+    text: "Ausgaben für steuerfreien Lohn zählen nicht. Welche Ausgaben zu welchem Lohn gehören, fragt opensteuer noch nicht ab."
+    action: "Nutze Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  mobility_premium_combined:
+    kind: not_covered
+    title: "Zuschuss für lange Arbeitswege geht hier nicht"
+    text: "Zusammen mit deinen anderen Angaben, etwa Geld vom Arbeitgeber oder steuerfreiem Lohn, können wir den Zuschuss nicht sicher berechnen."
+    action: "Verzichte auf den Zuschuss, dann rechnet opensteuer den Rest. Oder beantrag ihn über Mein ELSTER. Er heißt dort „Mobilitätsprämie“."
+  savings_bonus_several_contracts:
+    kind: not_covered
+    title: "Mehrere gleiche Verträge zum Sparen über den Arbeitgeber"
+    text: "Der Zuschuss vom Staat wird für jeden Vertrag einzeln gerundet. opensteuer fragt aber nur die Summe ab."
+    action: "Prüfe die Antwort. Stimmt sie, beantrag den Zuschuss über Mein ELSTER. Er heißt dort „Arbeitnehmer-Sparzulage“."
+  savings_bonus_income_limit:
+    kind: not_covered
+    title: "Zuschuss zum Sparen: Dein Einkommen liegt an der Grenze"
+    text: "Es ist nicht eindeutig geregelt, ob deine Zinsen oder dein steuerfreies Geld bei der Grenze mitzählen."
+    action: "Beantrag den Zuschuss über Mein ELSTER, dann entscheidet das Finanzamt. Er heißt dort „Arbeitnehmer-Sparzulage“."
+
+  # Pensions and provision
+  pension_start_in_future:
+    kind: entries
+    title: "Die Rente beginnt nach dem Steuerjahr"
+    text: "Das eingetragene Jahr, in dem die Rente beginnt, liegt nach dem Steuerjahr."
+    action: "Übernimm den Beginn aus deinem Rentenbescheid."
+  pension_reference_missing:
+    kind: entries
+    title: "Ein früherer Betrag der Rente fehlt"
+    text: "Deine Rente hat sich geändert. Für den steuerfreien Teil brauchen wir, wie viel du früher im Jahr bekommen hast. Der Betrag muss über 0 € liegen."
+    action: "Trag den Betrag für das ganze Jahr ein. Er steht in der „Rentenbezugsmitteilung“."
+  pension_payout_too_high:
+    kind: entries
+    title: "Die einzelnen Beträge sind höher als die Auszahlung"
+    text: "Die Beträge, die versteuert werden, ergeben zusammen mehr, als du bekommen hast."
+    action: "Vergleich alle Beträge mit der „Leistungsmitteilung“ des Anbieters."
+  service_pension_too_high:
+    kind: entries
+    title: "Pension und Lohn passen nicht zusammen"
+    text: "Die Pension („Versorgungsbezüge“) steckt schon in Zeile 3 der Lohnsteuerbescheinigung. Sie kann nicht höher sein als der Betrag dort."
+    action: "Vergleich beide Beträge mit deiner Lohnsteuerbescheinigung."
+  service_pension_gaps_differ:
+    kind: not_covered
+    title: "Mehrere Pensionen für verschieden viele Monate"
+    text: "Du hast mehrere Pensionen, die in verschieden vielen Monaten gezahlt wurden. Den gemeinsamen Freibetrag rechnet opensteuer dafür noch nicht."
+    action: "Prüfe die Monate. Stimmen sie, nutze Mein ELSTER."
+  service_pension_base_missing:
+    kind: entries
+    title: "Für den Freibetrag der Pension fehlt ein Betrag"
+    text: "Auf der Lohnsteuerbescheinigung heißt er „Bemessungsgrundlage für den Versorgungsfreibetrag“. Er muss über 0 € liegen."
+    action: "Übernimm ihn aus deiner Lohnsteuerbescheinigung."
+  age_relief_capital:
+    kind: not_covered
+    title: "Freibetrag für Ältere und Zinsen"
+    text: "Für deine Zinsen und Gewinne ist dein eigener Steuersatz günstiger. Wie dann der Freibetrag für Ältere zählt, rechnet opensteuer noch nicht."
+    action: "Nutze Mein ELSTER oder frag einen Lohnsteuerhilfeverein."
+  riester_indirect_without_spouse:
+    kind: entries
+    title: "Riester über den Ehepartner geht hier nicht"
+    text: "Den Zuschuss über den Ehepartner bekommst du nur, wenn ihr die Steuererklärung zusammen abgebt und der andere selbst einen eigenen Anspruch auf Riester hat."
+    action: "Prüfe bei euch beiden die Antwort zu Riester."
+  riester_indirect_cut:
+    kind: not_covered
+    title: "Riester: Es wurde zu wenig eingezahlt"
+    text: "Wer den eigenen Anspruch hat, hat weniger als den Mindestbeitrag gezahlt. Wie stark dann der Zuschuss des anderen sinkt, rechnet opensteuer noch nicht."
+    action: "Prüfe die Beiträge. Stimmen sie, fragt eine Steuerberatung."
+
+  # Donations, tax reductions and home
+  foundation_halved_between_spouses:
+    kind: not_covered
+    title: "Spenden an Stiftungen, wenn ihr eure Kosten halbiert"
+    text: "Ihr wollt gemeinsame Kosten je zur Hälfte angeben. Für Spenden in das Vermögen einer Stiftung rechnet opensteuer das noch nicht."
+    action: "Rechne ohne das Halbieren oder frag eine Steuerberatung."
+  foundation_deduct_too_high:
+    kind: entries
+    title: "So viel darfst du von der Stiftungsspende nicht abziehen"
+    text: "Du kannst höchstens abziehen, was von deinen Spenden noch übrig ist. Außerdem gibt es einen Höchstbetrag für zehn Jahre."
+    action: "Trag einen kleineren Betrag ein. Der Rest bleibt für spätere Jahre."
+  couple_donation_split:
+    kind: not_covered
+    title: "Ihr habt mehr gespendet, als dieses Jahr zählt"
+    text: "Der Rest zählt im nächsten Jahr. Wem von euch er gehört, können wir aus den Angaben nicht erkennen."
+    action: "Prüft den Betrag der Spenden. Stimmt er, fragt eine Steuerberatung."
+  party_donations_above_tax:
+    kind: not_covered
+    title: "Die Spenden an Parteien bringen mehr, als du Steuer zahlst"
+    text: "Ein Teil dieser Spenden geht direkt von der Steuer ab. Deine Steuer ist dafür zu niedrig. Welcher Teil dann als normale Spende zählt, rechnet opensteuer noch nicht."
+    action: "Prüfe den Betrag. Stimmt er, nutze Mein ELSTER."
+  energy_ownership_changed:
+    kind: not_covered
+    title: "Das sanierte Zuhause hat den Besitzer gewechselt"
+    text: "Ein Teil am Zuhause wurde innerhalb der drei Jahre verkauft, verschenkt oder vererbt. Das rechnet opensteuer noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, frag eine Steuerberatung."
+  energy_share_invalid:
+    kind: entries
+    title: "Dein Anteil am Zuhause passt nicht"
+    text: "Dein Anteil muss größer als 0 sein und darf nicht größer sein als das Ganze."
+    action: "Trag zum Beispiel 1 von 2 Teilen ein, wenn dir die Hälfte gehört."
+  energy_completed_later:
+    kind: entries
+    title: "Die Sanierung wurde erst nach dem Steuerjahr fertig"
+    text: "Den Abzug gibt es erst ab dem Jahr, in dem die Arbeiten fertig sind."
+    action: "Prüfe das Jahr. Stimmt es, nimm die Sanierung hier heraus und trag sie in dem Jahr ein, in dem sie fertig wurde."
+  monument_income_use:
+    kind: not_covered
+    title: "Denkmal zum ersten Mal vermietet oder für die Arbeit genutzt"
+    text: "Es ist nicht eindeutig geregelt, wie viel von den Kosten nach dem Wechsel noch zählt."
+    action: "Frag für das Denkmal eine Steuerberatung."
+  inheritance_prior_gifts:
+    kind: not_covered
+    title: "Erbschaftsteuer mit früheren Geschenken"
+    text: "Freibetrag und Steuer müssten zwischen Geschenken und Erbe aufgeteilt werden. Die Beträge dafür fragt opensteuer nicht ab."
+    action: "Beantworte die erste Frage zum Erbe mit Nein, dann rechnet opensteuer den Rest. Für den Abzug frag eine Steuerberatung."
+  inheritance_relief_combined:
+    kind: not_covered
+    title: "Weniger Steuer wegen Erbschaftsteuer geht hier nicht"
+    text: "Du hast auch eine Sanierung oder Geld mit niedrigerem Steuersatz, etwa eine Abfindung. Was zuerst abgezogen wird, ist nicht veröffentlicht."
+    action: "Beantworte die erste Frage zum Erbe mit Nein, dann rechnet opensteuer den Rest. Für den Abzug frag eine Steuerberatung."
+  inheritance_tax_too_high:
+    kind: entries
+    title: "Die Erbschaftsteuer ist höher als das Erbe"
+    text: "Die Steuer kann nicht höher sein als der Betrag, von dem sie berechnet wurde. Vermutlich hast du zwei Beträge vertauscht."
+    action: "Vergleich beide Beträge mit dem Erbschaftsteuerbescheid."
+
+  # Capital income and insurance
+  holdings:
+    kind: not_covered
+    title: "Einzelne Aktien und Fonds können wir nicht berechnen"
+    text: "Dein Fall enthält eine Liste einzelner Wertpapiere. opensteuer rechnet nur mit den Summen aus der Steuerbescheinigung der Bank."
+    action: "Trag die Summen aus der Jahressteuerbescheinigung der Bank ein und lass die Liste weg."
+  couple_loss_split:
+    kind: not_covered
+    title: "Unklar, wem von euch der Verlust gehört"
+    text: "Ihr habt beide Verluste, und nur ein Teil davon ist verbraucht. Wem der Rest für das nächste Jahr gehört, ist nicht eindeutig."
+    action: "Nutzt Mein ELSTER. Das Finanzamt schreibt dann in den Bescheid, wem was gehört."
+  insurance_bought_or_managed:
+    kind: not_covered
+    title: "Gekaufter oder selbst gesteuerter Versicherungsvertrag"
+    text: "Du hast den Vertrag von jemandem gekauft, oder das Geld darin wird nur für dich angelegt. Dafür gelten eigene Regeln, die opensteuer noch nicht rechnet."
+    action: "Prüfe die Antwort. Stimmt sie, frag für diesen Vertrag eine Steuerberatung."
+  insurance_payout_year:
+    kind: entries
+    title: "Die Versicherung wurde in einem anderen Jahr ausgezahlt"
+    text: "Eine Auszahlung gehört in das Jahr, in dem du das Geld bekommen hast."
+    action: "Prüfe das Datum. Stimmt es, nimm den Vertrag hier heraus und trag ihn im richtigen Jahr ein."
+  insurance_fund_part_invalid:
+    kind: entries
+    title: "Der Gewinn aus Fonds passt nicht zur Versicherung"
+    text: "Der Gewinn aus Fonds muss zwischen 0 € und dem ganzen Gewinn aus dem Vertrag liegen."
+    action: "Übernimm den Betrag aus der Abrechnung der Versicherung."
+  insurance_half_gain:
+    kind: not_covered
+    title: "Versicherung mit Verlust oder Fonds"
+    text: "Bei deinem Vertrag wird nur die Hälfte des Gewinns versteuert. Mit einem Verlust oder mit Fonds rechnet opensteuer das noch nicht."
+    action: "Prüfe Auszahlung und Beiträge. Stimmen sie, frag für diesen Vertrag eine Steuerberatung."
+  old_fund_loss:
+    kind: entries
+    title: "Verlust bei Fonds von früher"
+    text: "Hier zählen nur Gewinne. Verluste aus diesen Fonds gehören zu den normalen Verlusten aus Geldanlagen."
+    action: "Trag hier 0 € ein. Den Verlust trägst du bei den Zahlen aus der Steuerbescheinigung ein."
+
+  # Other income, losses and special rates
+  carryforward_invalid:
+    kind: entries
+    title: "Ein Verlust aus früheren Jahren ist falsch gespeichert"
+    text: "Ein Betrag aus dem Vorjahr ist doppelt vorhanden, negativ oder gehört zu keiner Person in diesem Fall."
+    action: "Vergleich die Beträge mit dem letzten Bescheid des Finanzamts. Stammt der Fall aus einer Datei, lade eine berichtigte Datei."
+  loss_carried_back_invalid:
+    kind: entries
+    title: "So viel Verlust geht nicht ins Vorjahr"
+    text: "Ins Vorjahr kannst du höchstens den Verlust aus diesem Jahr mitnehmen. Es gibt auch einen Höchstbetrag. Hast du auf das Mitnehmen verzichtet, geht gar nichts."
+    action: "Vergleich den Betrag mit dem Bescheid. Willst du nichts mitnehmen, trag 0 € ein."
+  loss_carryback_received_invalid:
+    kind: entries
+    title: "Der Verlust aus einem späteren Jahr ist zu hoch"
+    text: "Davon können wir höchstens so viel abziehen, wie du in diesem Jahr an Einkommen hattest."
+    action: "Übernimm den Betrag aus dem geänderten Bescheid des Finanzamts."
+  loss_carryback_other_filing:
+    kind: not_covered
+    title: "Ihr habt die Steuererklärung früher anders abgegeben"
+    text: "Zum Beispiel habt ihr sie in dem früheren Jahr getrennt abgegeben und jetzt zusammen. Einen Verlust in dieses Jahr mitnehmen rechnet opensteuer dann nicht."
+    action: "Beantrag das über Mein ELSTER oder frag eine Steuerberatung. Es heißt dort „Verlustrücktrag“."
+  loss_carryback_year_refused:
+    kind: not_covered
+    title: "Das frühere Jahr können wir nicht berechnen"
+    text: "Der Verlust soll in ein früheres Jahr. Dieses Jahr kann opensteuer aber nicht berechnen, deshalb ist offen, wie viel Verlust dort zählt."
+    action: "Sieh dir zuerst an, was bei dem früheren Jahr fehlt."
+  loss_without_waiver:
+    kind: not_covered
+    title: "Verlust aus privaten Verkäufen oder Nebenverdiensten"
+    text: "Ein solcher Verlust zählt zuerst im Vorjahr. Das rechnet opensteuer noch nicht."
+    action: "Prüfe den Betrag. Stimmt er, nutze Mein ELSTER, damit das Finanzamt den Verlust speichert."
+  crypto_incomplete:
+    kind: entries
+    title: "Bei deinen Coins fehlt noch etwas"
+    text: "Für mindestens einen Verkauf wissen wir nicht, wann oder für wie viel Geld du die Coins gekauft hast."
+    action: "Beantworte die offenen Fragen auf der Seite Krypto."
+  services_loss_carryforward:
+    kind: not_covered
+    title: "Alte Verluste und neue Nebenverdienste"
+    text: "Kleine Nebenverdienste sind steuerfrei. Ob dabei der alte Verlust vorher abgezogen wird, ist nicht eindeutig geregelt."
+    action: "Prüfe den Betrag. Stimmt er, nutze Mein ELSTER oder frag eine Steuerberatung."
+  special_rates_combined:
+    kind: not_covered
+    title: "Mehrere besondere Steuersätze in einem Jahr"
+    text: "Bei dir treffen zusammen: ein niedrigerer Steuersatz, eine Abfindung oder Ähnliches und steuerfreies Geld, das den Steuersatz erhöht. Wie man das zusammen rechnet, hat das Finanzministerium nicht veröffentlicht."
+    action: "Frag für dieses Jahr eine Steuerberatung."
+  special_rates_with_loss:
+    kind: not_covered
+    title: "Abfindung oder Verkauf, aber sonst ein Minus"
+    text: "Ohne das Geld mit dem niedrigeren Steuersatz hättest du in diesem Jahr ein Minus. Das rechnet opensteuer noch nicht."
+    action: "Prüfe deine Verluste und Abzüge. Stimmen sie, frag eine Steuerberatung."
+  volunteer_as_employee:
+    kind: entries
+    title: "Der Lohn aus dem Ehrenamt fehlt"
+    text: "Du bist dafür angestellt, und der Arbeitgeber hat nichts steuerfrei gelassen. Der Lohn dafür ist aber nicht eingetragen."
+    action: "Trag den Lohn beim Ehrenamt ein. Hast du keinen Lohn bekommen, beantworte die Frage mit Nein."
+
+  # Income from abroad
+  foreign_wage_proof_missing:
+    kind: entries
+    title: "Der Nachweis für den Lohn aus dem Ausland fehlt"
+    text: "Steuerfrei bleibt der Lohn nur, wenn du belegst, dass die Steuer im anderen Land bezahlt ist oder das Land auf sie verzichtet hat."
+    action: "Hast du den Nachweis, antworte mit Ja. Sonst nimm den Eintrag heraus und trag den Lohn beim Arbeitgeber ein."
+  foreign_exemption_denied:
+    kind: entries
+    title: "Dieses Geld ist in Deutschland nicht steuerfrei"
+    text: "Du hast angegeben, dass das andere Land keine oder nur wenig Steuer nimmt, weil es sich nicht zuständig fühlt. Dann besteuert Deutschland das Geld."
+    action: "Wähl bei diesem Eintrag, dass Deutschland auch besteuert. Trag das Geld zusätzlich bei deinen anderen Angaben ein."
+  foreign_loss:
+    kind: not_covered
+    title: "Verlust aus dem Ausland"
+    text: "Verluste aus dem Ausland zählen nur in wenigen Fällen. Das rechnet opensteuer noch nicht."
+    action: "Prüfe den Betrag. Stimmt er, frag eine Steuerberatung."
+  foreign_costs_only_for_wages:
+    kind: entries
+    title: "Ausgaben gibt es hier nur bei Lohn"
+    text: "Bei allem anderen Geld aus dem Ausland trägst du ein, was nach den Ausgaben übrig blieb."
+    action: "Zieh die Ausgaben vom Betrag ab und lass das Feld für die Ausgaben leer."
+  foreign_income_not_german_rules:
+    kind: entries
+    title: "Der Betrag muss nach deutschen Regeln gerechnet sein"
+    text: "Du hast angegeben, dass der Betrag nicht nach deutschen Regeln ausgerechnet ist. Dann können wir nicht damit rechnen."
+    action: "Rechne den Betrag nach deutschen Regeln aus. Eine Steuerberatung kann dir helfen. Antworte dann mit Ja."
+  foreign_rental:
+    kind: not_covered
+    title: "Miete aus dem Ausland, die Deutschland besteuert"
+    text: "Ein vermietetes Haus oder eine Wohnung in diesem Land rechnet opensteuer noch nicht."
+    action: "Frag für diese Immobilie eine Steuerberatung."
+  foreign_income_not_in_german:
+    kind: entries
+    title: "Geld aus dem Ausland fehlt bei deinen anderen Angaben"
+    text: "Deutschland besteuert dieses Geld auch. Deshalb muss es zusätzlich dort stehen, wo du deinen Lohn, Gewinn oder deine Rente einträgst."
+    action: "Trag den Betrag beim Arbeitgeber, bei der Firma oder bei der Rente ein und bestätige es hier."
+  foreign_method_living_abroad:
+    kind: entries
+    title: "Diese Antwort passt nicht zu deiner Wohnung im Ausland"
+    text: "Du hast das ganze Jahr im Ausland gewohnt. Dann gehört hierher nur Geld, das Deutschland nicht besteuert."
+    action: "Wähl bei diesem Eintrag die letzte Antwort, also dass du nicht in Deutschland gewohnt hast. Oder prüfe, wo du gewohnt hast."
+  foreign_method_not_living_abroad:
+    kind: entries
+    title: "Diese Antwort passt nur, wenn du im Ausland gewohnt hast"
+    text: "Du hast angegeben, dass du bei diesem Geld nicht in Deutschland gewohnt hast. Bei den Fragen zum Wohnen steht aber nichts vom Ausland."
+    action: "Prüfe die Angaben zum Wohnen oder wähl eine andere Antwort."
+  foreign_extraordinary_wrong:
+    kind: entries
+    title: "Die Abfindung aus dem Ausland passt nicht"
+    text: "Die Abfindung oder der Lohn für mehrere Jahre kann nicht höher sein als der ganze Betrag. Besteuert Deutschland das Geld auch, gehört die Abfindung zu deinen anderen Angaben."
+    action: "Ändere den Betrag oder trag 0 € ein."
+  foreign_tax_deduction:
+    kind: not_covered
+    title: "Steuer aus dem Ausland wie eine Ausgabe"
+    text: "Bei Lohn und Renten kann opensteuer die Steuer aus dem Ausland nur direkt von der deutschen Steuer abziehen, nicht wie eine Ausgabe."
+    action: "Antworte bei diesem Eintrag mit Nein oder frag eine Steuerberatung."
+  foreign_tax_choice_differs:
+    kind: entries
+    title: "Zwei verschiedene Antworten für dasselbe Land"
+    text: "Die Steuer aus einem Land zählt entweder überall wie eine Ausgabe oder nirgends."
+    action: "Gib bei allen Einträgen aus diesem Land dieselbe Antwort."
+  foreign_wages_active_pension:
+    kind: not_covered
+    title: "Lohn aus dem Ausland und steuerfreier Lohn im Rentenalter"
+    text: "Es ist nicht geregelt, wie sich die Ausgaben für den Job auf diesen Lohn verteilen."
+    action: "Frag für dieses Jahr eine Steuerberatung."
+  foreign_tax_and_trade_tax:
+    kind: not_covered
+    title: "Steuer aus dem Ausland und Gewerbesteuer zugleich"
+    text: "Beides senkt deine Steuer und hängt voneinander ab. Zusammen rechnet opensteuer das noch nicht."
+    action: "Nutze Mein ELSTER oder frag eine Steuerberatung."
+  foreign_tax_other:
+    kind: not_covered
+    title: "Steuer aus einem anderen Land, aber kein Geld von dort"
+    text: "Ein Betrag allein reicht nicht. Wir brauchen für jedes Land das Geld, das du von dort bekommen hast, und die Steuer darauf."
+    action: "Trag hier 0 € ein. Trag das Geld und die Steuer für jedes Land einzeln beim Geld aus dem Ausland ein."
+
+  # Rental
+  rental_abroad:
+    kind: not_covered
+    title: "Vermietung im Ausland"
+    text: "Für ein Haus oder eine Wohnung im Ausland gelten eigene Regeln. Die rechnet opensteuer hier nicht."
+    action: "Prüfe die Antwort. Stimmt sie, frag für diese Immobilie eine Steuerberatung."
+  rental_corrections_too_high:
+    kind: entries
+    title: "Mehr Miete abgezogen als eingenommen"
+    text: "Du hast Mieten abgezogen, die zu einem anderen Jahr gehören. Danach bleibt weniger als 0 € übrig."
+    action: "Prüfe die Mieten für Dezember und Januar."
+  rental_land_cost_too_high:
+    kind: entries
+    title: "Der Boden kostet mehr als das ganze Haus"
+    text: "Der Preis für den Boden ist ein Teil des Kaufpreises und kann nicht höher sein."
+    action: "Prüfe den Kaufpreis und den Preis für den Boden."
+  rental_spread_not_allowed:
+    kind: entries
+    title: "Diese Reparatur lässt sich nicht so verteilen"
+    text: "Große Reparaturen kannst du nur bei Häusern verteilen, in denen vor allem gewohnt wird, und nur auf wenige Jahre."
+    action: "Prüfe beide Angaben oder trag die Kosten auf einmal bei den Reparaturen ein."
+  rental_declining_not_allowed:
+    kind: entries
+    title: "Der höhere Abzug passt nicht zu diesem Gebäude"
+    text: "Er heißt „degressive Abschreibung“. Es gibt ihn nur für neue Wohnhäuser mit Baubeginn oder Kauf in einem bestimmten Zeitraum. Gekauft sein muss das Haus spätestens in dem Jahr, in dem es fertig wurde."
+    action: "Prüfe die Daten zu Bau und Kauf. Stimmen sie, wähl diesen Abzug nicht."
+  rental_owner_dates:
+    kind: entries
+    title: "Zwei Daten zum Haus passen nicht zusammen"
+    text: "Du hast das Haus nach deinen Angaben bekommen, bevor es der Person davor gehörte."
+    action: "Prüfe, wann die Person davor gekauft hat und wann du es geerbt oder geschenkt bekommen hast."
+  rental_special_transfer_year:
+    kind: not_covered
+    title: "Extra-Abzug für Neubau im Jahr der Erbschaft"
+    text: "Du hast die Wohnung erst in diesem Jahr geerbt oder geschenkt bekommen. Wie ihr euch den Extra-Abzug für dieses Jahr teilt, ist nicht klar geregelt."
+    action: "Frag dafür bei einer Steuerberatung oder einem Lohnsteuerhilfeverein nach."
+  rental_special_not_allowed:
+    kind: entries
+    title: "Der Extra-Abzug für Neubau passt hier nicht"
+    text: "Er heißt „Sonderabschreibung“. Es gibt ihn nur für neue Wohnungen mit Bauantrag in einem bestimmten Zeitraum. Gekauft sein müssen sie spätestens in dem Jahr, in dem sie fertig wurden."
+    action: "Prüfe die Daten zu Bauantrag, Kauf und Fertigstellung. Stimmen sie, wähl diesen Abzug nicht."
+  rental_area_contradicts:
+    kind: entries
+    title: "Die vermietete Fläche ist zu groß"
+    text: "Die vermietete Fläche kann nicht größer sein als die ganze Fläche."
+    action: "Prüfe beide Flächen."
+  rental_days_too_many:
+    kind: entries
+    title: "Mehr Tage, als das Jahr hat"
+    text: "Die Tage, an denen vermietet war, du selbst dort warst oder alles leer stand, ergeben zusammen mehr als ein Jahr."
+    action: "Ändere die Tage. Jeder Tag zählt nur einmal."
+  holiday_flat_without_forecast:
+    kind: not_covered
+    title: "Ferienwohnung, die auf Dauer kein Geld bringt"
+    text: "Nutzt du die Wohnung auch selbst und bringt sie auf Dauer keinen Gewinn, gilt sie oft als privates Hobby. Das kann opensteuer nicht entscheiden."
+    action: "Prüfe die Antwort, ob die Wohnung auf Dauer Gewinn bringt. Bleibt es beim Nein, frag eine Steuerberatung."
+  rental_local_rent_missing:
+    kind: entries
+    title: "Die übliche Miete am Ort fehlt"
+    text: "Du vermietest billiger als üblich. Deshalb brauchen wir die Miete, die am Ort normal ist. Sie muss über 0 € liegen."
+    action: "Trag die übliche Miete ein, zum Beispiel aus dem Mietspiegel."
+  photovoltaics_too_large:
+    kind: not_covered
+    title: "Die Solaranlage ist zu groß, um steuerfrei zu sein"
+    text: "Eine so große Anlage gilt als eigene Firma und gehört nicht zur Vermietung."
+    action: "Prüfe die Leistung in Kilowatt. Stimmt sie, frag eine Steuerberatung."
+  rental_sale_in_partnership:
+    kind: not_covered
+    title: "Verkauf über eine Gesellschaft oder einen Fonds"
+    text: "Den Gewinn rechnet das Finanzamt für alle Beteiligten zusammen aus. Dein Teil steht in einem eigenen Bescheid."
+    action: "Antworte hier beim Verkauf mit Nein. Trag die Beträge aus dem „Feststellungsbescheid“ ein."
+  rental_sale_outside_year:
+    kind: entries
+    title: "Der Kaufvertrag liegt nicht im Steuerjahr"
+    text: "Für den Verkauf zählt der Tag, an dem der Vertrag geschlossen wurde."
+    action: "Prüfe das Datum. Stimmt es, antworte hier beim Verkauf mit Nein und trag ihn im Jahr des Vertrags ein."
+  rental_sale_own_use:
+    kind: not_covered
+    title: "Verkauf eines Hauses, in dem du auch selbst gewohnt hast"
+    text: "Für den Teil, in dem du selbst gewohnt hast, kann der Gewinn steuerfrei sein. Das kann opensteuer noch nicht aufteilen."
+    action: "Frag für den Verkauf eine Steuerberatung."
+  rental_end_date_missing:
+    kind: entries
+    title: "Das Ende der Vermietung fehlt"
+    text: "Du hast das Gebäude verkauft. Sein Wertverlust zählt nur bis zu dem Tag, an dem du es übergeben hast."
+    action: "Trag den Tag der Übergabe ein."
+  monument_not_building:
+    kind: entries
+    title: "Den Abzug für ein Denkmal gibt es nur bei Gebäuden"
+    text: "Du hast Arbeiten am Denkmal eingetragen. Bei der Art der Immobilie steht aber kein Gebäude."
+    action: "Prüfe die Art der Immobilie oder lösch die Arbeiten am Denkmal."
+  monument_combined:
+    kind: entries
+    title: "Abzug für Denkmal und für Neubau zugleich"
+    text: "Die höheren Abzüge für neue Gebäude und der Abzug für ein Denkmal gehen nicht zusammen."
+    action: "Wähl nur eine der beiden Möglichkeiten."
+  monument_conditions_missing:
+    kind: entries
+    title: "Für das Denkmal fehlt die Bescheinigung"
+    text: "Ohne die Bescheinigung der Behörde gibt es den höheren Abzug nicht."
+    action: "Hast du die Bescheinigung, antworte mit Ja. Sonst trag die Kosten als Reparatur oder als Baukosten ein."
+
+  # Business: profit
+  retained_profits:
+    kind: not_covered
+    title: "Niedrigerer Steuersatz für Gewinn, der in der Firma bleibt"
+    text: "Dafür braucht man eine Bilanz. opensteuer erstellt keine Bilanzen."
+    action: "Lass den Antrag weg oder frag dafür eine Steuerberatung."
+  profit_method_mixed:
+    kind: entries
+    title: "Der Gewinn ist zweimal eingetragen"
+    text: "Du hast einen fertigen Gewinn eingetragen und zusätzlich Zahlen, aus denen wir den Gewinn ausrechnen. Nur eines davon kann zählen."
+    action: "Entscheide dich für einen Weg und lösch die Angaben zum anderen."
+  trade_tax_without_trade:
+    kind: entries
+    title: "Gewerbesteuer ohne Gewerbe"
+    text: "Freiberufler und Landwirte zahlen keine Gewerbesteuer. Du hast aber welche eingetragen."
+    action: "Lösch die Gewerbesteuer oder leg die Tätigkeit als Gewerbe an."
+  small_business_with_vat:
+    kind: entries
+    title: "Mehrwertsteuer, obwohl du Kleinunternehmer bist"
+    text: "Als Kleinunternehmer schreibst du keine Mehrwertsteuer auf Rechnungen und bekommst auch keine zurück. Es sind aber solche Beträge eingetragen."
+    action: "Prüfe die Antwort zum Kleinunternehmer oder setz die Mehrwertsteuer auf 0 €."
+  business_special_items:
+    kind: not_covered
+    title: "Besonderheiten in der Firma"
+    text: "Zum Beispiel Rücklagen, ein Geschäftsjahr, das nicht im Januar beginnt, oder ein Wechsel zur Bilanz. Das rechnet opensteuer noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, lass den Gewinn von einer Steuerberatung ausrechnen und trag ihn als fertigen Betrag ein."
+  interest_barrier:
+    kind: not_covered
+    title: "Sehr hohe Zinsen in der Firma"
+    text: "Bei so hohen Zinsen zählt nur ein Teil als Ausgabe. Diese Grenze rechnet opensteuer noch nicht."
+    action: "Prüfe die Zinsen. Stimmen sie, frag eine Steuerberatung."
+  reimbursement_as_revenue:
+    kind: entries
+    title: "Geld von Kunden für Reisen ist eine Einnahme"
+    text: "In der eigenen Firma gibt es keinen Arbeitgeber, der Reisen bezahlt. Was Kunden dafür zahlen, gehört zu den Einnahmen."
+    action: "Trag den Betrag bei den Einnahmen ein und hier 0 €."
+  flat_expenses_not_allowed:
+    kind: entries
+    title: "Den festen Betrag statt Ausgaben gibt es hier nicht"
+    text: "Du willst einen festen Betrag statt deiner echten Ausgaben. Du hast aber angegeben, dass die Bedingungen dafür nicht stimmen."
+    action: "Prüfe die Antwort oder trag deine echten Ausgaben ein."
+  flat_expenses_combined:
+    kind: not_covered
+    title: "Fester Betrag zusammen mit großen Käufen oder Auto"
+    text: "Es ist nicht geregelt, wie der feste Betrag neben dem Verkauf von Geräten, einem geplanten Kauf oder einem privat gefahrenen Firmenwagen zählt."
+    action: "Trag deine echten Ausgaben ein statt des festen Betrags."
+  flat_expenses_with_vat:
+    kind: not_covered
+    title: "Fester Betrag zusammen mit Mehrwertsteuer"
+    text: "Wie der feste Betrag bei Firmen mit Mehrwertsteuer gerechnet wird, hat das Finanzministerium nicht veröffentlicht."
+    action: "Trag deine echten Ausgaben ein statt des festen Betrags."
+  wood_rates_combined:
+    kind: not_covered
+    title: "Holz aus Schäden zusammen mit anderen Sonderfällen"
+    text: "Für Holz aus Schäden gelten niedrigere Steuersätze. Bei dir kommt etwas dazu, zum Beispiel eine Abfindung, ein Firmenverkauf, ein Verlust beim Holz oder ein niedriges Einkommen. Wie man das zusammen rechnet, ist nicht veröffentlicht."
+    action: "Frag für dieses Jahr eine Steuerberatung."
+
+  # Company car of an employee
+  company_car_months:
+    kind: entries
+    title: "Die Monate beim Firmenwagen passen nicht"
+    text: "Der letzte Monat liegt vor dem ersten, oder zwei Zeiträume überschneiden sich."
+    action: "Prüfe, von wann bis wann jeder Betrag auf der Abrechnung stand."
+  company_car_amounts:
+    kind: entries
+    title: "Die Beträge beim Firmenwagen passen nicht zum Arbeitsweg"
+    text: "Aus den beiden Beträgen auf der Abrechnung ergibt sich, wie weit dein Weg zur Arbeit ist. Das passt nicht zu den Kilometern, die du eingetragen hast."
+    action: "Prüfe beide Beträge und die Kilometer. Nimm die Beträge für einen Monat."
+  company_car_days_unreadable:
+    kind: entries
+    title: "Die Tage mit dem Firmenwagen sind nicht lesbar"
+    text: "In der Liste steht etwas, das kein Datum ist. Das kann nach dem Laden einer älteren Datei passieren."
+    action: "Wähl die Tage noch einmal aus."
+  company_car_days_outside:
+    kind: entries
+    title: "Fahrten in Monaten ohne Firmenwagen"
+    text: "Mindestens ein Tag liegt in einem Monat, für den kein Betrag auf der Abrechnung stand."
+    action: "Nimm diese Tage weg oder prüfe die Monate beim Firmenwagen."
+  company_car_exceeds_wage:
+    kind: entries
+    title: "Der Firmenwagen kostet mehr als dein Lohn"
+    text: "Die Beträge für den Firmenwagen sind höher als der ganze Lohn. Er ist darin aber enthalten."
+    action: "Prüfe die Beträge. Trag beim Firmenwagen ein, was für einen Monat gilt."
+  company_car_trips_two_jobs:
+    kind: not_covered
+    title: "Sehr viele Fahrten mit Firmenwagen von zwei Firmen"
+    text: "Im Jahr zählt nur eine bestimmte Zahl von Fahrten. Wie sie sich auf zwei Firmen verteilt, ist nicht geregelt."
+    action: "Lass bei einer Firma die Tage weg. Dann bleibt es bei dem Betrag auf der Abrechnung."
+
+  # Business: assets
+  asset_dates_contradict:
+    kind: entries
+    title: "Kauf und Verkauf passen nicht zusammen"
+    text: "Das Kaufdatum kann nicht stimmen. Oder der Verkauf liegt vor dem Kauf oder nach dem Ende der Firma."
+    action: "Prüfe Monat und Jahr von Kauf und Verkauf."
+  asset_sale_without_month:
+    kind: entries
+    title: "Der Monat des Verkaufs fehlt"
+    text: "Du hast einen Verkaufspreis eingetragen. Der Wertverlust zählt aber nur bis zum Monat des Verkaufs."
+    action: "Trag den Monat ein oder lösch den Verkaufspreis."
+  asset_mostly_private:
+    kind: entries
+    title: "Fast nur privat genutzt"
+    text: "Was du fast nur privat nutzt, gehört nicht zur Firma."
+    action: "Prüfe, wie viel du es privat nutzt. Stimmt die Zahl, lösch diesen Eintrag."
+  asset_vehicle_private_share:
+    kind: entries
+    title: "Private Fahrten gehören zum Firmenwagen"
+    text: "Private Fahrten rechnen wir beim Firmenwagen aus dem Listenpreis, dem Fahrtenbuch oder deiner Schätzung."
+    action: "Setz den privaten Teil hier auf 0 und trag die Fahrten beim Firmenwagen ein."
+  asset_building_private_share:
+    kind: entries
+    title: "Bei Gebäuden zählt nur der Teil der Firma"
+    text: "Einen privaten Teil kannst du bei Gebäuden hier nicht eintragen."
+    action: "Trag nur die Kosten für den Teil der Firma ein und setz den privaten Teil auf 0."
+  asset_vat_after_private_use:
+    kind: entries
+    title: "Mehrwertsteuer bei etwas, das vorher dir privat gehörte"
+    text: "Nutzt du etwas Privates jetzt für die Firma, bekommst du dafür keine Mehrwertsteuer zurück."
+    action: "Setz die Mehrwertsteuer hier auf 0 €."
+  asset_prior_depreciation_too_high:
+    kind: entries
+    title: "Früher wurde zu viel abgezogen"
+    text: "Es kann nicht mehr abgezogen worden sein, als die Sache gekostet hat."
+    action: "Prüfe den alten Preis und den Betrag, der schon abgezogen wurde."
+  asset_book_value_wrong:
+    kind: entries
+    title: "Der Restwert passt nicht zum Kaufpreis"
+    text: "Der Wert vom Anfang des Jahres ist höher als der Kaufpreis oder zu niedrig."
+    action: "Übernimm den Restwert aus dem „Anlagenverzeichnis“ des Vorjahres."
+  asset_method_not_allowed:
+    kind: entries
+    title: "So darfst du das nicht über die Jahre verteilen"
+    text: "Jede Art, die Kosten zu verteilen, gilt nur für bestimmte Dinge, Preise und Kaufzeiten."
+    action: "Prüfe Art, Preis und Kaufdatum. Oder wähl, dass jedes Jahr gleich viel zählt."
+  asset_from_private_method:
+    kind: entries
+    title: "Bei Dingen, die vorher privat waren, geht das nicht"
+    text: "Du hast die Sache nicht für die Firma gekauft, sie gehörte dir schon privat. Deshalb gibt es einige Vorteile nicht."
+    action: "Wähl, dass jedes Jahr gleich viel zählt. Lass den Abzug für geplante Käufe und den Extra-Abzug weg."
+  asset_pool_incomplete:
+    kind: entries
+    title: "Nicht alle Käufe sind im „Sammelposten“"
+    text: "Den „Sammelposten“ gibt es nur für alle passenden Dinge eines Jahres zusammen."
+    action: "Wähl dasselbe bei allen Dingen aus diesem Kaufjahr, die ohne Mehrwertsteuer mehr als 250 € und höchstens 1.000 € gekostet haben."
+  asset_old_building:
+    kind: not_covered
+    title: "Älteres Gebäude der Firma"
+    text: "Für ältere Gebäude zählt jedes Jahr ein anderer Prozentsatz der Kosten als für neuere. Diese alte Regel kennt opensteuer noch nicht."
+    action: "Frag für dieses Gebäude eine Steuerberatung."
+  asset_building_other_depreciation:
+    kind: not_covered
+    title: "Besondere Regel für ein Gebäude der Firma"
+    text: "Du willst die Kosten schneller oder am Anfang stärker zählen lassen. Bei Gebäuden der Firma rechnet opensteuer das noch nicht."
+    action: "Prüfe die Art des Gebäudes. Stimmt sie, frag eine Steuerberatung."
+  special_depreciation_not_allowed:
+    kind: entries
+    title: "Der Extra-Abzug passt hier nicht"
+    text: "Er heißt „Sonderabschreibung“. Es gibt ihn nur für gekaufte bewegliche Dinge, nur in den ersten Jahren und nur bis zu einer Höchstsumme. Im Jahr vor dem Kauf darf der Gewinn nicht zu hoch gewesen sein."
+    action: "Prüfe diese Angaben oder setz den Extra-Abzug auf 0 €."
+  special_depreciation_reversed:
+    kind: not_covered
+    title: "Den Extra-Abzug musst du zurücknehmen"
+    text: "Du hast die Sache zu früh verkauft oder privat genutzt. Deshalb ändern sich frühere Jahre, und das rechnet opensteuer nicht."
+    action: "Prüfe Verkauf und private Nutzung. Stimmen sie, frag eine Steuerberatung."
+  investment_deduction_not_allowed:
+    kind: entries
+    title: "Den Abzug für geplante Käufe gibt es hier nicht"
+    text: "Er heißt „Investitionsabzugsbetrag“. Es zählt nur ein Teil der Kosten bis zu einer Höchstsumme. Der Gewinn darf nicht zu hoch sein, und die Firma darf nicht verkauft oder geschlossen werden."
+    action: "Prüfe diese Angaben oder setz den Abzug auf 0 €."
+  investment_deduction_amounts:
+    kind: entries
+    title: "Die Beträge zum früher geplanten Kauf passen nicht"
+    text: "Du hast in früheren Jahren einen Betrag für einen geplanten Kauf abgezogen. Beim Kauf kannst du höchstens den Rest davon auflösen und die Kosten höchstens um diesen Betrag senken."
+    action: "Vergleich die Beträge mit dem Abzug aus den Vorjahren."
+  investment_deduction_reversed:
+    kind: not_covered
+    title: "Den Abzug für den geplanten Kauf musst du zurücknehmen"
+    text: "Du nutzt die Sache nicht lange genug fast nur für die Firma. Deshalb ändern sich frühere Jahre, und das rechnet opensteuer nicht."
+    action: "Prüfe Verkauf und private Nutzung. Stimmen sie, frag eine Steuerberatung."
+  electric_vehicle_business_closed:
+    kind: not_covered
+    title: "Elektroauto im letzten Jahr der Firma"
+    text: "Für Elektroautos gibt es einen besonders hohen Abzug. Wie viel davon vor dem Verkauf oder dem Ende der Firma zählt, ist nicht geregelt."
+    action: "Wähl, dass jedes Jahr gleich viel zählt, oder frag eine Steuerberatung."
+
+  # Business: cars and trips
+  car_kilometres_contradict:
+    kind: entries
+    title: "Die Kilometer eines Autos passen nicht zusammen"
+    text: "Private Fahrten, Fahrten zur Arbeit und Fahrten nach Hause ergeben mehr als alle gefahrenen Kilometer."
+    action: "Prüfe die Kilometer im Fahrtenbuch."
+  car_dates_contradict:
+    kind: entries
+    title: "Die Daten des Autos passen nicht zusammen"
+    text: "Nach deinen Angaben wurde das Auto erst nach dem Steuerjahr gekauft oder erst nach dem Kauf zugelassen."
+    action: "Vergleich die Daten mit Kaufvertrag und Fahrzeugschein."
+  car_private_use_contradicts:
+    kind: entries
+    title: "Die Angaben zu privaten Fahrten passen nicht zusammen"
+    text: "Du hast bei der Frage nach privaten Fahrten etwas anderes gesagt als bei den Monaten oder Kilometern des Autos."
+    action: "Prüfe die Antwort und die Angaben bei jedem Auto."
+  car_list_price_missing:
+    kind: entries
+    title: "Der Listenpreis des Autos fehlt"
+    text: "Aus dem Listenpreis rechnen wir aus, was die privaten Fahrten wert sind. Er muss über 0 € liegen."
+    action: "Trag den Preis ein, den das Auto neu laut Hersteller kostete, mit Mehrwertsteuer. Das ist nicht dein Kaufpreis."
+  car_asset_link_wrong:
+    kind: entries
+    title: "Die Nummer des Autos passt nicht"
+    text: "Die Nummer gehört zu etwas, das kein Auto ist, oder schon zu einem anderen Auto. Oder es gibt sie nicht."
+    action: "Trag die Nummer des richtigen Autos ein. Bei einem geleasten Auto trägst du 0 ein."
+  car_without_business_vehicle:
+    kind: entries
+    title: "Firmenwagen eingetragen, aber keiner in der Firma"
+    text: "Du hast angegeben, dass kein Auto zur Firma gehört."
+    action: "Prüfe die Antwort oder lösch den Firmenwagen."
+  car_missing:
+    kind: entries
+    title: "Der Firmenwagen fehlt"
+    text: "Du fährst ein Auto der Firma privat, zur Arbeit oder nach Hause. Es ist aber keines eingetragen."
+    action: "Füg jedes dieser Autos hinzu."
+  car_commute_months_wrong:
+    kind: entries
+    title: "Die Monate für den Arbeitsweg passen nicht"
+    text: "Alle Autos zusammen müssen auf 1 bis 12 Monate kommen. Fährst du in einem Monat zwei Autos, zählt das häufiger genutzte."
+    action: "Verteil die Monate auf die Autos."
+  car_family_trips_too_many:
+    kind: entries
+    title: "Zu viele Fahrten nach Hause mit dem Firmenwagen"
+    text: "Bei den Autos stehen mehr Fahrten nach Hause als bei deiner zweiten Wohnung am Arbeitsort."
+    action: "Ändere eine der beiden Zahlen."
+  car_costs_not_included:
+    kind: entries
+    title: "Die Autokosten fehlen in den Kosten der Firma"
+    text: "Die Kosten oder Zinsen der einzelnen Autos sind höher als der ganze Betrag, den du für die Firma eingetragen hast."
+    action: "Trag bei den Kosten der Firma die Kosten aller Autos mit ein."
+  car_business_share_contradicts:
+    kind: entries
+    title: "Fährt das Auto vor allem für die Firma?"
+    text: "Deine Antwort darauf passt nicht zu den Kilometern."
+    action: "Ändere die Kilometer oder die Antwort."
+  car_method_not_allowed:
+    kind: entries
+    title: "So darfst du private Fahrten hier nicht rechnen"
+    text: "Fährt ein Auto vor allem für die Firma, brauchst du das Fahrtenbuch oder den festen Prozentsatz vom Listenpreis. Bei allen anderen Autos geht der feste Prozentsatz nicht."
+    action: "Wähl einen anderen Weg für die privaten Fahrten."
+  electric_car_sold:
+    kind: not_covered
+    title: "Elektroauto im Jahr des Verkaufs"
+    text: "Für Elektroautos gibt es einen besonders hohen Abzug. Was davon im Jahr des Verkaufs noch zählt, ist nicht geregelt."
+    action: "Frag für dieses Auto eine Steuerberatung."
+  car_trips_entered_twice:
+    kind: entries
+    title: "Fahrten sind doppelt eingetragen"
+    text: "Dieselben Kilometer oder Fahrten stehen an zwei Stellen."
+    action: "Trag Kilometer für die Firma nur beim Fahrzeug ein und setz die andere Stelle auf 0."
+  vehicle_choice_contradicts:
+    kind: entries
+    title: "Kilometer oder Kosten passen nicht zum Fahrzeug"
+    text: "Bei deinem privaten Auto zählen Kilometer. Bei einem Auto der Firma zählen die echten Kosten."
+    action: "Prüfe, welches Fahrzeug du nutzt, und lösch die Angaben, die nicht dazu passen."
+  commute_tickets_and_car:
+    kind: not_covered
+    title: "Tickets und Firmenwagen für den Weg zur Arbeit"
+    text: "Du fährst teils mit dem Firmenwagen und teils mit Bus oder Bahn. Beides zusammen rechnet opensteuer noch nicht."
+    action: "Trag nur eines von beiden ein oder frag eine Steuerberatung."
+  commute_cap_several_activities:
+    kind: not_covered
+    title: "Sehr lange Arbeitswege bei mehreren Tätigkeiten"
+    text: "Ohne eigenes Auto gibt es für Arbeitswege einen Höchstbetrag im Jahr. Wie er sich auf mehrere Tätigkeiten verteilt, ist nicht geregelt."
+    action: "Prüfe die Wege. Stimmen sie, frag eine Steuerberatung."
+  own_car_as_company_car:
+    kind: entries
+    title: "In der eigenen Firma gibt es kein Auto vom Arbeitgeber"
+    text: "Fährst du mit dem Auto deiner Firma nach Hause, gehören die Fahrten zum Firmenwagen."
+    action: "Antworte beim Auto vom Arbeitgeber mit Nein und trag die Fahrten beim Firmenwagen ein."
+  family_trips_without_household:
+    kind: entries
+    title: "Fahrten nach Hause ohne eigene Wohnung dort"
+    text: "Fahrten nach Hause zählen nur, wenn du dort eine eigene Wohnung hast. Sonst sind es private Fahrten."
+    action: "Prüfe die Antwort. Stimmt sie, antworte bei den Fahrten nach Hause mit dem Firmenwagen mit Nein."
+
+  # Business: sale or closure
+  disposal_outside_year:
+    kind: entries
+    title: "Der Verkauf liegt nicht im Steuerjahr"
+    text: "Der Gewinn gehört in das Jahr, in dem du die Firma oder deinen Anteil daran übergeben oder die Firma geschlossen hast."
+    action: "Prüfe das Datum. Stimmt es, gib den Verkauf im richtigen Jahr an."
+  disposal_special:
+    kind: not_covered
+    title: "Besonderer Verkauf der Firma"
+    text: "Zum Beispiel nur ein Teil der Firma, Zahlung als Rente oder in Raten oder Anteile an einer Gesellschaft. Das rechnet opensteuer noch nicht."
+    action: "Prüfe die Antwort. Stimmt sie, frag für den Verkauf eine Steuerberatung."
+  disposal_allowance_not_allowed:
+    kind: entries
+    title: "Kein Freibetrag für den Verkauf"
+    text: "Den Freibetrag gibt es nur einmal im Leben. Du musst ein bestimmtes Alter haben oder auf Dauer berufsunfähig sein."
+    action: "Prüfe diese Angaben oder verzichte auf den Freibetrag."
+  disposal_reduced_rate_not_allowed:
+    kind: entries
+    title: "Kein niedrigerer Steuersatz für den Verkauf"
+    text: "Den niedrigeren Steuersatz gibt es nur einmal im Leben. Du musst ein bestimmtes Alter haben oder auf Dauer berufsunfähig sein."
+    action: "Prüfe diese Angaben oder verzichte auf den niedrigeren Steuersatz."
+  disposal_relief_twice:
+    kind: entries
+    title: "Vorteil für mehr als einen Verkauf gewählt"
+    text: "Den Freibetrag und den niedrigeren Steuersatz gibt es jeweils nur für einen einzigen Verkauf."
+    action: "Behalt den Vorteil bei einer Firma und nimm ihn bei der anderen heraus."
+
+  # Agriculture and forestry
+  farm_average_rate_and_cash:
+    kind: entries
+    title: "Der Gewinn des Hofs ist auf zwei Arten gerechnet"
+    text: "Du kannst entweder feste Sätze je Fläche nehmen („Durchschnittssätze“) oder Einnahmen minus Ausgaben. Beides zusammen geht nicht."
+    action: "Wähl nur eine von beiden."
+  farm_cash_other_year:
+    kind: not_covered
+    title: "Einnahmen und Ausgaben, aber das Jahr beginnt nicht im Januar"
+    text: "opensteuer rechnet Einnahmen minus Ausgaben nur von Januar bis Dezember."
+    action: "Rechne den Gewinn jedes Wirtschaftsjahres selbst aus. Antworte bei Einnahmen und Ausgaben mit Nein und trag die fertigen Gewinne ein."
+  farm_year_mid_month:
+    kind: not_covered
+    title: "Wirtschaftsjahr beginnt mitten im Monat"
+    text: "Das Gesetz sagt nicht, wie ein solches Jahr aufgeteilt wird."
+    action: "Prüfe die Antwort. Stimmt sie, frag eine Steuerberatung."
+  farm_months_contradict:
+    kind: entries
+    title: "Die Monate der Wirtschaftsjahre passen nicht zusammen"
+    text: "Ein Wirtschaftsjahr hat mehr Monate im Steuerjahr als insgesamt. Oder alle zusammen ergeben mehr als zwölf."
+    action: "Prüfe die Monate bei jedem Wirtschaftsjahr."
+  farm_year_count_wrong:
+    kind: entries
+    title: "Die Zahl der Wirtschaftsjahre passt nicht"
+    text: "Für die Art deines Wirtschaftsjahres hast du zu viele oder zu wenige Jahre eingetragen."
+    action: "Füg das fehlende Jahr hinzu oder lösch eines. Hat der Hof in diesem Jahr begonnen oder geendet, wähl bei der Art ein verkürztes Wirtschaftsjahr."
+  farm_average_rate_not_allowed:
+    kind: entries
+    title: "Feste Sätze je Fläche gehen bei diesem Hof nicht"
+    text: "Diese „Durchschnittssätze“ gibt es nur für kleinere Höfe mit Feldern oder Wiesen, auch gepachteten, die keine Bücher führen müssen. Auch nach einem Wechsel in den letzten Jahren gehen sie nicht."
+    action: "Prüfe Flächen und Tiere oder wähl einen anderen Weg für den Gewinn."
+  farm_transition_result:
+    kind: entries
+    title: "Dieser Betrag gehört in den Gewinn"
+    text: "Du bist zur Bilanz gewechselt, und dein Wirtschaftsjahr beginnt nicht im Januar. Dann gehört das Ergebnis des Wechsels zum Gewinn dieses Wirtschaftsjahres."
+    action: "Rechne den Betrag in den Gewinn ein und trag hier 0 € ein."
+  tariff_smoothing:
+    kind: not_covered
+    title: "Ausgleich für schwankende Gewinne vom Hof"
+    text: "Dafür müssten wir frühere Jahre noch einmal berechnen. opensteuer kennt dafür nicht alle Regeln."
+    action: "Verzichte hier darauf oder beantrag ihn über Mein ELSTER. Er heißt dort „Tarifermäßigung“."
+  wood_special_order:
+    kind: not_covered
+    title: "Sonderregel für Holz nach großen Schäden"
+    text: "Nach großen Schäden im Wald gibt es eigene Verordnungen. In jeder stehen andere Steuersätze, und die kennt opensteuer nicht."
+    action: "Prüfe die Antwort. Stimmt sie, frag eine Steuerberatung."
+  wood_notice_contradicts:
+    kind: entries
+    title: "Beträge aus einem Bescheid, den es nicht gibt"
+    text: "Du hast Geld aus Holz laut einem Bescheid eingetragen. Du hast aber angegeben, dass es keinen Bescheid gibt."
+    action: "Antworte beim Bescheid mit Ja oder setz die Beträge auf 0 €."
+  wood_damage_too_high:
+    kind: entries
+    title: "Mehr Holz aus Schäden als Holz insgesamt"
+    text: "Das Holz aus Schäden ist ein Teil der ganzen Menge und kann nicht größer sein."
+    action: "Prüfe beide Mengen."
+  wood_income_with_average_rate:
+    kind: entries
+    title: "Gewinn aus Holz bei festen Sätzen für den Hof"
+    text: "Du rechnest den Hof mit festen Sätzen („Durchschnittssätze“). Dann rechnen wir den Gewinn aus Holz selbst aus deinen Einnahmen aus."
+    action: "Lösch den Betrag und trag nur die Einnahmen ein."
+
+  # E3o: employment lines of the official forms
+  disability_costs_not_met:
+    kind: entries
+    title: "Echte Fahrtkosten gehen hier nicht"
+    text: "Statt des festen Betrags je Kilometer zählen die echten Kosten nur mit einer Schwerbehinderung ab einem bestimmten Grad. Deine Angaben dazu reichen nicht oder fehlen."
+    action: "Prüfe den Grad der Behinderung und das Zeichen G im Ausweis. Oder beantworte die Frage mit Nein."
+  disability_costs_part_of_year:
+    kind: not_covered
+    title: "Behinderung nur einen Teil des Jahres"
+    text: "Die echten Fahrtkosten zählen erst ab dem Tag, der im Bescheid steht. Ein Jahr mit beiden Regeln rechnet opensteuer noch nicht."
+    action: "Beantworte die Frage nach den echten Kosten mit Nein, dann gilt der feste Betrag für das ganze Jahr. Oder frag eine Steuerberatung."
+  driver_days_too_many:
+    kind: entries
+    title: "Zu viele Nächte im Lkw oder Bus"
+    text: "Den Betrag für Fahrerinnen und Fahrer gibt es nur an Tagen, an denen es auch Geld für das Essen gibt."
+    action: "Prüfe die Tage mit Übernachtung im Fahrzeug und die Reisetage."
+  service_pension_special_too_high:
+    kind: entries
+    title: "Sterbegeld und Pension passen nicht zusammen"
+    text: "Sterbegeld, einmalige Auszahlungen und Nachzahlungen sind ein Teil der Pension und können nicht höher sein."
+    action: "Vergleich Zeile 8 und Zeile 32 deiner Lohnsteuerbescheinigung."
+  side_job_allowance_split:
+    kind: not_covered
+    title: "Ehrenamt mit Lohn und ohne Anstellung"
+    text: "Du hast beides, und der steuerfreie Betrag reicht nicht für alles. Wie er dann aufgeteilt wird, ist nicht geregelt."
+    action: "Prüfe die Beträge. Stimmen sie, frag eine Steuerberatung."
+  side_job_pay_not_in_wages:
+    kind: entries
+    title: "Der Lohn aus dem Ehrenamt ist zu hoch"
+    text: "Du hast angegeben, dass dieser Lohn auf einer Lohnsteuerbescheinigung steht. Er ist aber höher als der Lohn, den du von dort eingetragen hast."
+    action: "Prüfe den Lohn aus dem Ehrenamt und den Betrag aus Zeile 3 deiner Bescheinigungen."
+  # E3p
+  maintenance_received_two_payers:
+    kind: not_covered
+    title: "Unterhalt von zwei früheren Ehepartnern"
+    text: "Der Höchstbetrag gilt für jeden, der dir Unterhalt zahlt, einzeln. Zahlen zwei zusammen mehr als diesen Betrag, kann opensteuer noch nicht rechnen."
+    action: "Nutze für diesen Fall Mein ELSTER oder frag eine Steuerberatung."
+  recurring_from_corporations:
+    kind: not_covered
+    title: "Zahlungen einer Stiftung oder eines Vereins"
+    text: "Für diese Zahlungen gibt es eigene Regeln, die opensteuer noch nicht kennt."
+    action: "Trag sie in Mein ELSTER in den Zeilen 12 und 13 der Anlage SO ein."
+  parliament_member:
+    kind: not_covered
+    title: "Geld als Abgeordneter"
+    text: "Für Geld aus einem Mandat im Parlament gelten eigene Regeln, die opensteuer noch nicht kennt."
+    action: "Trag sie in Mein ELSTER in den Zeilen 23 bis 32 der Anlage SO ein."
+  pension_adjustment_too_high:
+    kind: entries
+    title: "Die Erhöhungen sind höher als die Rente"
+    text: "Die Erhöhungen stecken schon in den Zahlungen des Jahres und können nicht höher sein."
+    action: "Prüfe die Zahlungen im Jahr und den Betrag der Erhöhungen."
+  pension_one_off_too_high:
+    kind: entries
+    title: "Die Einmalzahlung ist höher als die Rente"
+    text: "Die Einmalzahlung steckt schon in den Zahlungen des Jahres und kann nicht höher sein."
+    action: "Prüfe die Zahlungen im Jahr und die Einmalzahlung."
+  pension_one_off_later:
+    kind: entries
+    title: "Einmalzahlung nach dem ersten Rentenjahr"
+    text: "Eine spätere Einmalzahlung wird wie eine eigene Rente behandelt, die in diesem Jahr beginnt."
+    action: "Zieh sie von den Zahlungen ab und leg dafür eine weitere Rente mit Beginn in diesem Jahr an."
+  pension_fund_with_service_pension:
+    kind: not_covered
+    title: "Mehrere Pensionen mit steuerfreiem Teil"
+    text: "Den steuerfreien Teil gibt es für Pensionen und Pensionsfonds zusammen nur einmal. Wie er sich verteilt, rechnet opensteuer noch nicht."
+    action: "Nutze für diesen Fall Mein ELSTER oder frag eine Steuerberatung."
+  foreign_pension_kind:
+    kind: entries
+    title: "Diese Art gibt es nur bei Renten aus Deutschland"
+    text: "Nr. 2 und Nr. 4 stehen auf der „Leistungsmitteilung“ eines deutschen Anbieters. Eine Rente aus dem Ausland hat eine andere Art."
+    action: "Wähl eine andere Art, zum Beispiel die gesetzliche oder die private Rente."
+  foreign_pension_treaty_unknown:
+    kind: not_covered
+    title: "Offen, welches Land die Rente besteuert"
+    text: "Das hängt vom Steuerabkommen mit dem Land und von der Art der Rente ab. opensteuer entscheidet das nicht für dich, weil sich die Steuer stark unterscheiden kann."
+    action: "Frag dein Finanzamt oder schau in einen früheren Steuerbescheid. Wähl dann die passende Antwort."
+  foreign_pension_residence:
+    kind: entries
+    title: "Rente aus dem Ausland und Wohnung im Ausland"
+    text: "Hast du ganz oder zeitweise im Ausland gewohnt, gehört diese Rente zum Geld aus dem Ausland."
+    action: "Lösch die Rente hier und trag sie beim Geld aus dem Ausland ein."
+  foreign_pension_insurance:
+    kind: entries
+    title: "Krankenversicherung auf eine steuerfreie Rente"
+    text: "Beiträge für eine Rente, die in Deutschland steuerfrei ist, zählen hier nicht."
+    action: "Zieh sie bei deiner Versicherung ab und beantworte die Frage dann mit Nein."
+  foreign_pension_lump_sum:
+    kind: not_covered
+    title: "Einmalige Auszahlung oder Nachzahlung aus dem Ausland"
+    text: "Für solche Zahlungen kann weniger Steuer anfallen. Das rechnet opensteuer hier noch nicht."
+    action: "Nutze für diesen Fall Mein ELSTER oder frag eine Steuerberatung."
+  foreign_pension_twice:
+    kind: entries
+    title: "Rente aus dem Ausland doppelt eingetragen"
+    text: "Eine Rente aus demselben Land steht bei deinen Renten und noch einmal beim Geld aus dem Ausland."
+    action: "Lösch den Eintrag beim Geld aus dem Ausland."
+
+  # E3n: burdens, adult children, shared household
+  care_costs_halved_between_spouses:
+    kind: not_covered
+    title: "Eigene Pflege, wenn ihr eure Kosten halbiert"
+    text: "Ihr wollt alle Ausgaben je zur Hälfte angeben. Dann gehört auch die Hälfte der Pflegekosten des anderen dazu, und das rechnet opensteuer noch nicht."
+    action: "Beantworte die Frage nach dem Halbieren mit Nein, wenn ihr das nicht wollt. Sonst nutze Mein ELSTER."
+  burden_services_above_costs:
+    kind: entries
+    title: "Haushaltshilfe und Handwerker sind zu hoch"
+    text: "Diese Beträge müssen in deinen Kosten für Pflege, Umbau oder Schäden stecken. Nimmst du den festen Betrag wegen Behinderung, zählen Kosten für die eigene Pflege nicht."
+    action: "Prüfe die Beträge und zieh ab, was du zurückbekommen hast."
+  period_reversed:
+    kind: entries
+    title: "Das Ende liegt vor dem Beginn"
+    text: "Bei einem Zeitraum für dein Kind liegt der letzte Tag vor dem ersten."
+    action: "Prüfe die beiden Daten."
+  childcare_refund_too_high:
+    kind: not_covered
+    title: "Mehr zurückbekommen als für Betreuung bezahlt"
+    text: "Du hast mehr zurückbekommen, als du in diesem Jahr für die Betreuung bezahlt hast. Der Rest ändert ein früheres Jahr, und das rechnet opensteuer nicht."
+    action: "Prüfe die Beträge. Gehört das Geld zu einem früheren Jahr, melde es deinem Finanzamt."
+  energy_area_invalid:
+    kind: entries
+    title: "Die Flächen passen nicht zusammen"
+    text: "Die Fläche, in der du selbst wohnst, muss größer als 0 sein. Sie kann nicht größer sein als das ganze Gebäude."
+    action: "Prüfe die beiden Flächen."
+  energy_area_and_share:
+    kind: not_covered
+    title: "Mehrere Eigentümer, und du bewohnst nur einen Teil"
+    text: "Das Haus gehört mehreren Personen, und du wohnst nur in einem Teil davon. Wie beides zusammen zählt, rechnet opensteuer noch nicht."
+    action: "Wohnt jeder in seiner eigenen Wohnung, antworte bei der Frage nach mehreren Eigentümern mit Nein und trag nur die Kosten deiner Wohnung ein. Sonst nutze Mein ELSTER."
+  household_caps_several_persons:
+    kind: not_covered
+    title: "Höchstbeträge bei mehreren Mitbewohnern"
+    text: "Den Höchstbetrag für Haushaltshilfen und Handwerker gibt es für alle in der Wohnung zusammen. Wie er sich ohne Absprache auf mehr als zwei Erwachsene verteilt, ist nicht geregelt."
+    action: "Einigt euch, wer wie viel bekommt, und trag deinen Teil ein."
+  household_caps_one_own:
+    kind: not_covered
+    title: "Nur einer hatte vorher eine eigene Wohnung"
+    text: "Eure Kosten liegen über den Höchstbeträgen. Ob ihr mehr bekommt, wenn nur einer von euch einen Teil des Jahres allein gewohnt hat, ist nicht geregelt."
+    action: "Prüfe die Antworten zur eigenen Wohnung. Stimmen sie, frag eine Steuerberatung."
+  own_household_above_total:
+    kind: entries
+    title: "Die Kosten der früheren Wohnungen sind zu hoch"
+    text: "Die Kosten für eure früheren Wohnungen sind zusammen höher als die Summe, die ihr für Haushaltshilfen oder Handwerker eingetragen habt."
+    action: "Prüfe die Beträge. Die Summe muss alle Wohnungen enthalten."
+  # E3q: partnerships, sales of shares, business leftovers
+  participation_loss_contradicts:
+    kind: entries
+    title: "Verlust und Gewinn aus der Beteiligung passen nicht"
+    text: "Der Verlust, der nicht zählt, ist höher als dein ganzer Verlust. Oder die Verluste aus früheren Jahren sind höher als dein Gewinn."
+    action: "Vergleich die Beträge mit dem Bescheid. Ein Verlust hat ein Minus davor."
+  participation_disposal_shares:
+    kind: not_covered
+    title: "Verkauf mit Anteilen an einer GmbH"
+    text: "In dem Gewinn stecken Anteile an einer GmbH oder AG. Freibetrag und niedrigerer Steuersatz müssten dann auf zwei Teile verteilt werden. Das rechnet opensteuer nicht."
+    action: "Prüfe die Antwort. Stimmt sie, lass den Verkauf von einer Steuerberatung rechnen."
+  participation_special_cases:
+    kind: not_covered
+    title: "Seltener Fall im Bescheid der Beteiligung"
+    text: "Dafür braucht man Bescheide aus anderen Jahren oder Beträge, nach denen opensteuer nicht fragt."
+    action: "Prüfe die Antwort. Stimmt sie, frag für diesen Bescheid eine Steuerberatung."
+  share_sale_percent:
+    kind: entries
+    title: "Die Prozente passen nicht"
+    text: "Die Prozente müssen über 0 liegen und höchstens 100 sein. Du kannst nicht mehr verkaufen, als du in den letzten fünf Jahren höchstens hattest."
+    action: "Prüfe beide Angaben. Es zählt dein Anteil an der ganzen Firma."
+  share_sale_loss_mixed:
+    kind: not_covered
+    title: "Verlust aus verschieden gekauften Anteilen"
+    text: "Bei einem Teil deiner Anteile zählt der Verlust vielleicht, bei einem anderen nicht. Dafür muss man ihn auf die einzelnen Käufe verteilen."
+    action: "Lass den Verlust von einer Steuerberatung aufteilen."
+  share_sale_event:
+    kind: not_covered
+    title: "Kein normaler Verkauf der Anteile"
+    text: "Zum Beispiel ein Wegzug ins Ausland, ein Umbau der Firma, ein Tausch oder eine Zahlung als Rente. Dafür braucht man den geschätzten Wert der Anteile oder Zahlen aus anderen Jahren. Das rechnet opensteuer nicht."
+    action: "Prüfe die Auswahl. Stimmt sie, frag eine Steuerberatung."
+  share_sale_below_minimum:
+    kind: entries
+    title: "Der Anteil ist zu klein für diesen Eintrag"
+    text: "War dein Anteil in den letzten fünf Jahren nie groß genug, zählt der Gewinn wie ein normaler Gewinn aus Aktien."
+    action: "Lösch diesen Eintrag und trag den Gewinn bei Zinsen und Geldanlagen ein."
+  exit_tax:
+    kind: not_covered
+    title: "Weggezogen mit größerem Anteil an einer Firma oder einem Fonds"
+    text: "Beim Wegzug werden diese Anteile so besteuert, als hättest du sie verkauft. Dafür muss man ihren Wert schätzen. Das rechnet opensteuer nicht."
+    action: "Frag möglichst früh eine Steuerberatung. Die Steuer kannst du oft in Raten zahlen."
+  abroad_special_cases:
+    kind: not_covered
+    title: "Seltener Fall mit Geld aus dem Ausland"
+    text: "Eine feste Steuer auf Auslandsgeld, im Ausland versteuerten Lohn vom deutschen Staat, Geld als Mitinhaber einer Firma, das zwei Länder versteuern, und alte Verluste von dort rechnet opensteuer nicht."
+    action: "Prüfe die Antwort. Stimmt sie, frag eine Steuerberatung."
+  # E3r: maintenance limit (docs/engine/e3r-foreign-church.md)
+  support_relations_mixed:
+    kind: not_covered
+    title: "Unterhalt im eigenen Haushalt und für andere zugleich"
+    text: "Lebt eine Person mit dir zusammen, wird euer Geld geteilt. Für alle anderen gilt eine Grenze nach deinem Einkommen. Wie beides zusammen geht, hat das Finanzministerium nicht geregelt."
+    action: "Frag für den Unterhalt dein Finanzamt oder eine Steuerberatung."
+  support_household_part_year:
+    kind: not_covered
+    title: "Nur einen Teil des Jahres zusammen gewohnt"
+    text: "Dein Unterhalt ist höher als der Anteil für die gemeinsamen Monate. Wie euer Geld dann geteilt wird, hat das Finanzministerium nicht geregelt."
+    action: "Frag für den Unterhalt dein Finanzamt oder eine Steuerberatung."
+  # Lay questions (docs/engine/e4c-lay-answers.md)
+  foreign_method_unknown:
+    kind: not_covered
+    title: "Offen, ob du dafür hier Steuern zahlst"
+    text: "Mit diesem Land hat Deutschland ein Steuerabkommen, oder du hast nur einen Teil des Jahres hier gewohnt. Dann kann das Geld hier steuerfrei sein oder nicht. Wir raten das nicht."
+    action: "Frag dein Finanzamt oder deinen Arbeitgeber und ändere dann die Antwort."
+  foreign_exempt_without_treaty:
+    kind: entries
+    title: "Dieses Geld ist hier nicht steuerfrei"
+    text: "Mit diesem Land hat Deutschland kein Steuerabkommen. Deshalb zahlst du auch hier Steuern, und die Steuer von dort wird angerechnet."
+    action: "Ändere die Antwort zur Steuer in Deutschland."
+  # E3r: maintenance limit, foreign leftovers, church tax, pensions (docs/engine/e3r-foreign-church.md)
+  border_conditions_not_met:
+    kind: entries
+    title: "Kein Fall für „Grenzgänger“"
+    text: "Für dich gelten die besonderen Regeln für tägliches Pendeln nicht. Entweder warst du zu oft nicht zu Hause, oder der Ort oder der Arbeitgeber passt nicht. Dann zählt dein Lohn wie anderer Lohn aus dem Ausland."
+    action: "Prüfe die Angaben. Stimmen sie, beantworte die Frage nach dem Pendeln über die Grenze mit Nein."
+  border_part_time_unclear:
+    kind: not_covered
+    title: "Offen, ob du „Grenzgänger“ bist"
+    text: "Du hast nicht das ganze Jahr oder nicht jeden Tag in der Schweiz gearbeitet und warst oft über Nacht weg. Wie die Grenze dann genau gekürzt wird, hängt von deinem Vertrag ab. Wir raten das nicht."
+    action: "Frag dein Finanzamt."
+  border_method_wrong:
+    kind: entries
+    title: "Dieser Lohn ist hier nicht steuerfrei"
+    text: "Wer täglich über die Grenze pendelt, zahlt die Steuer in Deutschland. Du hast angegeben, dass der Lohn hier steuerfrei ist. Beides passt nicht zusammen."
+    action: "Prüfe beide Antworten und ändere eine davon."
+  border_tax_not_creditable:
+    kind: entries
+    title: "Diese Steuer holst du dir im anderen Land zurück"
+    text: "Frankreich und Österreich dürfen bei täglichem Pendeln keine Steuer nehmen. Deshalb zieht das deutsche Finanzamt sie auch nicht ab."
+    action: "Lass dir die Steuer dort erstatten und trag hier 0 ein."
+  border_gross_too_low:
+    kind: entries
+    title: "Bruttolohn kleiner als der Lohn"
+    text: "Der Bruttolohn im Schweizer Lohnausweis kann nicht kleiner sein als der Lohn, den du eingetragen hast."
+    action: "Prüfe beide Beträge."
+  residence_period_wrong:
+    kind: entries
+    title: "Zeitraum in Deutschland passt nicht"
+    text: "Beide Tage müssen im Jahr dieser Steuererklärung liegen, und der erste darf nicht nach dem letzten kommen."
+    action: "Prüfe die beiden Tage."
+  rental_abroad_credited:
+    kind: entries
+    title: "Diese Miete ist hier nicht steuerfrei"
+    text: "Miete aus diesem Land versteuerst du auch in Deutschland, und die Steuer von dort wird angerechnet."
+    action: "Ändere die Antwort zur Steuer in Deutschland."
+  rental_abroad_not_taxable:
+    kind: entries
+    title: "Miete aus dem Ausland gehört nicht hierher"
+    text: "Du hast das ganze Jahr im Ausland gewohnt. Dann versteuert Deutschland deine Miete von dort nicht."
+    action: "Lösch die Immobilie und trag die Miete unter „Geld aus dem Ausland“ ein."
+  rental_abroad_relief:
+    kind: not_covered
+    title: "Besondere Abschreibung im Ausland"
+    text: "Für Denkmäler und neue Wohnungen gibt es Vorteile nur in Deutschland oder in der EU. Für dieses Haus rechnen wir sie nicht."
+    action: "Prüfe, ob das Haus wirklich im Ausland liegt. Stimmt es, frag eine Steuerberatung."
+  rental_abroad_sale:
+    kind: not_covered
+    title: "Haus im Ausland verkauft"
+    text: "Welches Land den Gewinn aus dem Verkauf besteuert, steht im Steuerabkommen. Das rechnen wir noch nicht."
+    action: "Frag eine Steuerberatung, die sich mit dem Ausland auskennt."
+  limited_joint:
+    kind: entries
+    title: "Hier geht nur eine Erklärung für dich allein"
+    text: "Mit dem Formular „ESt 1 C“ gibt jeder seine eigene Steuererklärung ab, auch wenn ihr verheiratet seid."
+    action: "Leg eine Erklärung nur für dich an. Oder beantworte die Frage nach dem Formular „ESt 1 C“ mit Nein."
+  limited_extended:
+    kind: not_covered
+    title: "Umzug in ein Land mit sehr niedrigen Steuern"
+    text: "Dann darf Deutschland noch zehn Jahre lang mehr von deinem Geld besteuern. Das rechnen wir nicht."
+    action: "Frag eine Steuerberatung, die sich mit dem Ausland auskennt."
+  limited_wages_final:
+    kind: entries
+    title: "Für diesen Lohn gibt es keine Erklärung"
+    text: "Die Steuer auf deinen Lohn ist mit dem Abzug beim Arbeitgeber erledigt. Dann gehört der Lohn nicht in diese Steuererklärung."
+    action: "Lösch den Arbeitgeber. Oder ändere die Antwort, warum du für den Lohn eine Erklärung abgibst."
+  limited_wages_no_choice:
+    kind: entries
+    title: "Freiwillig geht das nur für Menschen aus der EU"
+    text: "Du brauchst einen Pass aus der EU, Island, Liechtenstein, Norwegen oder der Schweiz, und du musst dort auch wohnen. Sonst ist die Steuer auf deinen Lohn mit dem Abzug beim Arbeitgeber erledigt."
+    action: "Prüfe die Angaben zu Pass und Wohnort. Stimmen sie, lösch den Arbeitgeber."
+  limited_withheld:
+    kind: not_covered
+    title: "Besonderer Abzug bei Wohnung im Ausland"
+    text: "Wurde dir für Auftritte, Rechte oder Ähnliches schon Steuer abgezogen, ist sie meist damit erledigt. Auch die Mobilitätsprämie rechnen wir hier nicht."
+    action: "Nimm diese Angaben heraus oder frag eine Steuerberatung."
+  limited_capital:
+    kind: entries
+    title: "Zinsen und Dividenden gehören nicht hierher"
+    text: "Wer im Ausland wohnt, hat die deutsche Steuer darauf mit dem Abzug bei der Bank erledigt. In diese Erklärung kommen sie nicht."
+    action: "Nimm die Angaben zu Zinsen, Dividenden und Aktien heraus."
+  limited_special_rates:
+    kind: not_covered
+    title: "Besonderer Steuersatz bei Wohnung im Ausland"
+    text: "Du hast Geld, für das ein eigener Steuersatz gilt, etwa eine Abfindung oder einen Verkaufsgewinn. Wie das hier zusammengeht, ist nicht geregelt."
+    action: "Frag eine Steuerberatung, die sich mit dem Ausland auskennt."

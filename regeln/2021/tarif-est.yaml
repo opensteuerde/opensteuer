@@ -1,0 +1,24 @@
+# Einkommensteuertarif und Solidaritätszuschlag 2021. Alle Zahlen als Zeichenketten (Decimal).
+# geprueft: true nur, wenn der Wert gegen die Primärquelle (Bundesgesetzblatt, gesetze-im-internet.de) gelesen wurde (QUELLE.md).
+jahr: 2021
+einkommensteuer:
+  fundstelle: "§ 32a Abs. 1 EStG in der Fassung des Art. 1 Nr. 2 des Zweiten Familienentlastungsgesetzes vom 01.12.2020 (BGBl. 2020 I S. 2616, Nr. 58), Tarif für den Veranlagungszeitraum 2021"
+  geprueft: false
+  # Zone mit bis (einschließlich, volle Euro) und Formel: quadratisch (a·y + b)·y + c mit
+  # y = (zvE − basis) / 10.000, linear satz·zvE − abzug; ohne Formel: 0 €
+  zonen:
+    - {bis: "9744"}
+    - {bis: "14753", formel: quadratisch, basis: "9744", a: "995.21", b: "1400", c: "0"}
+    - {bis: "57918", formel: quadratisch, basis: "14753", a: "208.85", b: "2397", c: "950.96"}
+    - {bis: "274612", formel: linear, satz: "0.42", abzug: "9136.63"}
+    - {formel: linear, satz: "0.45", abzug: "17374.99"}
+  rundung: "zvE und Steuer auf volle Euro abrunden (§ 32a Abs. 1 Satz 1 und 6 EStG)"
+  splitting_fundstelle: "§ 32a Abs. 5 und 6 EStG (Splitting: doppelte Steuer auf die Hälfte des gemeinsamen zvE)"
+solidaritaetszuschlag:
+  satz_prozent: "5.5"
+  freigrenze: "16956"
+  freigrenze_zusammen: "33912"
+  milderung_prozent: "11.9"
+  rundung: "Bruchteile eines Cents bleiben außer Ansatz (§ 4 Satz 3 SolzG 1995)"
+  fundstelle: "§ 3 Abs. 3 SolzG 1995 in der Fassung des Gesetzes zur Rückführung des Solidaritätszuschlags 1995 vom 10.12.2019 (BGBl. 2019 I S. 2115), erstmals Veranlagungszeitraum 2021; Satz und Milderungssatz § 4 SolzG 1995"
+  geprueft: false

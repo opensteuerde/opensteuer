@@ -1,0 +1,189 @@
+# Lines of the annual tax certificate of a bank, "Muster I" (docs/app/e6a-bank-certificate.md).
+# Wording: BMF 23.05.2022 (BStBl I S. 860) for income up to 2025, BMF 16.05.2025 for income from 2026.
+# `texts`: the printed wording, one list per variant. The first part has to be there, the others may follow.
+# `zeile`: line of the Anlage KAP printed beside it. `years`: lines that moved.
+# `to`: the questions the amount belongs to, with its sign. `negative`: a minus is possible.
+# `aside`: known and not needed. `attention`: no question fits, so the person has to look at it.
+lines:
+  capital_income:
+    name: "Höhe der Kapitalerträge"
+    texts:
+      - ["Höhe der Kapitalerträge", "nach Berücksichtigung der teilweisen Steuerfreistellung im Sinne des § 20 Abs. 1 Nr. 6 Satz 9 EStG", "(ohne Kapitalerträge aus Lebensversicherungen im Sinne des § 20 Abs. 1 Nr. 6 Satz 2 EStG)"]
+    zeile: "7"
+    to: {cap_other: "+"}
+  share_gain:
+    name: "Gewinn aus Aktienveräußerungen"
+    texts:
+      - ["Gewinn aus Aktienveräußerungen", "im Sinne des § 20 Abs. 2 Satz 1 Nr. 1 EStG"]
+      - ["Gewinne aus der Veräußerung von Aktien", "im Sinne des § 20 Abs. 2 Satz 1 Nr. 1 EStG"]
+    zeile: "8"
+    to: {cap_other: "-", cap_shares: "+"}
+  derivative_gain:
+    name: "Einkünfte aus Stillhalterprämien und Gewinne aus Termingeschäften"
+    texts:
+      - ["Einkünfte aus Stillhalterprämien im Sinne des § 20 Abs. 1 Nr. 11 EStG und Gewinne aus Termingeschäften", "im Sinne des § 20 Abs. 2 Satz 1 Nr. 3 EStG"]
+    zeile: "9"
+    aside: "Steckt schon in den Kapitalerträgen."
+  old_fund_gain:
+    name: "Gewinne aus der Veräußerung bestandsgeschützter Alt-Anteile"
+    texts:
+      - ["Gewinne aus der Veräußerung bestandsgeschützter Alt-Anteile", "im Sinne des § 56 Abs. 6 Satz 1 Nr. 2 InvStG", "(nach Teilfreistellung)"]
+    zeile: "10"
+    to: {old_fund_gains: "+"}
+  substitute_base:
+    name: "Ersatzbemessungsgrundlage"
+    texts:
+      - ["Ersatzbemessungsgrundlage im Sinne des § 43a Abs. 2 Satz 7, 10, 13 und 14 EStG", "nach Teilfreistellung", "und im Sinne des § 56 Abs. 3 Satz 4 InvStG", "Enthalten in den bescheinigten Kapitalerträgen"]
+    zeile: "11"
+    attention: "Die Bank kannte den Kaufpreis nicht und hat geschätzt. Weißt du den echten Gewinn, ändere ihn bei „Zinsen und Dividenden“."
+  other_loss:
+    name: "Höhe des nicht ausgeglichenen Verlustes ohne Verlust aus der Veräußerung von Aktien"
+    texts:
+      - ["Höhe des nicht ausgeglichenen Verlustes ohne Verlust aus der Veräußerung von Aktien"]
+    zeile: "12"
+    to: {cap_other: "-"}
+  share_loss:
+    name: "Höhe des nicht ausgeglichenen Verlustes aus der Veräußerung von Aktien"
+    texts:
+      - ["Höhe des nicht ausgeglichenen Verlustes aus der Veräußerung von Aktien", "im Sinne des § 20 Abs. 2 Satz 1 Nr. 1 EStG"]
+    zeile: "13"
+    to: {cap_shares: "-"}
+  derivative_loss:
+    name: "Höhe des Verlustes im Sinne des § 20 Abs. 6 Satz 5 EStG"
+    texts:
+      - ["Höhe des Verlustes im Sinne des § 20 Abs. 6 Satz 5 EStG"]
+    zeile: "14"
+    attention: "Verlust aus Termingeschäften, den die Bank noch nicht abgezogen hat. Er zählt inzwischen wie andere Verluste. Zieh ihn selbst bei „Zinsen und Dividenden“ ab."
+  worthless_loss:
+    name: "Höhe des Verlustes im Sinne des § 20 Abs. 6 Satz 6 EStG"
+    texts:
+      - ["Höhe des Verlustes im Sinne des § 20 Abs. 6 Satz 6 EStG"]
+    zeile: "15"
+    attention: "Verlust, weil etwas wertlos wurde. Die Bank hat ihn noch nicht abgezogen, wir fragen nicht danach. Er zählt inzwischen wie andere Verluste. Zieh ihn selbst ab, bei Aktien im Feld „Aktien“, sonst bei „Zinsen und Dividenden“."
+  allowance_used:
+    name: "Höhe des in Anspruch genommenen Sparer-Pauschbetrages"
+    texts:
+      - ["Höhe des in Anspruch genommenen Sparer-Pauschbetrages"]
+    zeile: "16 oder 17"
+    aside: "Den Freibetrag rechnen wir selbst."
+  insurance_income:
+    name: "Höhe der Kapitalerträge aus Lebensversicherungen"
+    texts:
+      - ["Höhe der Kapitalerträge aus Lebensversicherungen im Sinne des § 20 Abs. 1 Nr. 6 Satz 2 EStG", "nach Berücksichtigung der teilweisen Steuerfreistellung im Sinne des § 20 Abs. 1 Nr. 6 Satz 9 EStG"]
+    zeile: "30"
+    negative: true
+    attention: "Trag die Auszahlung selbst ein, im Thema „Versicherung ausgezahlt“."
+  insurance_tax:
+    name: "Einbehaltene Kapitalertragsteuer (Lebensversicherung)"
+    texts:
+      - ["einbehaltene Kapitalertragsteuer"]
+    zeile: "43"
+    attention: "Diese Steuer gehört zur Lebensversicherung. Wir können sie noch nicht übernehmen."
+  insurance_soli:
+    name: "Solidaritätszuschlag (Lebensversicherung)"
+    texts:
+      - ["Solidaritätszuschlag"]
+    zeile: "44"
+    after: insurance_tax
+    attention: "Gehört zur Lebensversicherung. Wir können ihn noch nicht übernehmen."
+  insurance_church:
+    name: "Kirchensteuer zur Kapitalertragsteuer (Lebensversicherung)"
+    texts:
+      - ["Kirchensteuer zur Kapitalertragsteuer"]
+    zeile: "45"
+    after: insurance_tax
+    several: true
+    attention: "Gehört zur Lebensversicherung. Wir können sie noch nicht übernehmen."
+  tax:
+    name: "Kapitalertragsteuer"
+    texts:
+      - ["Kapitalertragsteuer"]
+    zeile: "37"
+    to: {capital_tax_withheld: "+"}
+  soli:
+    name: "Solidaritätszuschlag"
+    texts:
+      - ["Solidaritätszuschlag"]
+    zeile: "38"
+    to: {capital_soli_withheld: "+"}
+  church:
+    name: "Kirchensteuer zur Kapitalertragsteuer"
+    texts:
+      - ["Kirchensteuer zur Kapitalertragsteuer"]
+    zeile: "39"
+    several: true
+    to: {capital_church_tax_withheld: "+"}
+  foreign_credited:
+    name: "Summe der angerechneten ausländischen Steuer"
+    texts:
+      - ["Summe der angerechneten ausländischen Steuer"]
+    zeile: "40"
+    negative: true
+    aside: "Hat die Bank schon abgezogen."
+  foreign_open:
+    name: "Summe der anrechenbaren noch nicht angerechneten ausländischen Steuer"
+    texts:
+      - ["Summe der anrechenbaren noch nicht angerechneten ausländischen Steuer"]
+    zeile: "41"
+    negative: true
+    to: {cap_foreign_tax: "+"}
+    attention: "Hier steht ein Minus. Dann musst du Erträge nachmelden, das können wir nicht ausrechnen. Frag deine Bank oder das Finanzamt."
+  old_accumulated:
+    name: "Noch nicht dem Steuerabzug unterworfene Erträge aus alten ausländischen Fonds"
+    texts:
+      - ["Summe der als zugeflossen geltenden, noch nicht dem Steuerabzug unterworfenen Erträge aus Anteilen an ausländischen Investmentfonds im Sinne des § 7 Abs. 1 Satz 1 Nr. 3 InvStG 2004 in Verbindung mit § 56 Abs. 3 Satz 6 InvStG", "(Diese Summe ist in der bescheinigten Höhe der Kapitalerträge enthalten und in der Anlage KAP von der Höhe der Kapitalerträge abzuziehen.)"]
+    attention: "Steckt in den Kapitalerträgen und gehört dort nicht hinein. Zieh den Betrag selbst bei „Zinsen und Dividenden“ ab."
+  share_gain_before:
+    name: "Gewinn aus Aktienveräußerungen vor Verrechnung mit sonstigen Verlusten"
+    texts:
+      - ["Gewinn aus Aktienveräußerungen im Sinne des § 20 Abs. 2 Satz 1 Nr. 1 EStG vor Verrechnung mit sonstigen Verlusten", "im Sinne des § 20 Abs. 2 EStG"]
+      - ["Gewinne aus der Veräußerung von Aktien im Sinne des § 20 Abs. 2 Satz 1 Nr. 1 EStG vor Verrechnung mit sonstigen Verlusten", "im Sinne des § 20 Abs. 2 EStG"]
+    aside: "Nur zur Information. Für die Steuer zählt der Gewinn weiter oben."
+  derivative_gain_before:
+    name: "Stillhalterprämien und Termingeschäfte vor Verrechnung mit sonstigen Verlusten"
+    texts:
+      - ["Einkünfte aus Stillhalterprämien im Sinne des § 20 Abs. 1 Nr. 11 EStG und Gewinne aus Termingeschäften im Sinne des § 20 Abs. 2 Satz 1 Nr. 3 EStG vor Verrechnung mit sonstigen Verlusten", "im Sinne des § 20 Abs. 2 EStG"]
+    aside: "Nur zur Information."
+  compensation:
+    name: "Entschädigungen, die als Ersatz für entgangene oder entgehende Einnahmen gewährt wurden"
+    texts:
+      - ["Entschädigungen, die als Ersatz für entgangene oder entgehende Einnahmen gewährt wurden"]
+    zeile: "35 oder 36"
+    aside: "Steckt schon in den Kapitalerträgen."
+
+# Tables for information after the lines: named once, whatever they contain.
+tables:
+  doubtful_old_funds:
+    start: "Als bestandsgeschützte Alt-Anteile im Sinne des § 56 Abs. 6 InvStG behandelte Alt-Anteile"
+    name: "Tabelle zu alten Fonds"
+    attention: "Das Finanzamt prüft hier, ob besondere Regeln für teure alte Fonds gelten. Wir können das nicht."
+  substitute_table:
+    start: "Alt-Anteile im Sinne des § 56 Abs. 2 Satz 1 InvStG, die keine bestandsgeschützten Alt-Anteile"
+    name: "Tabelle zu Fonds ohne bekannten Kaufpreis"
+    attention: "Die Bank hat den Gewinn geschätzt. Weißt du den echten, ändere ihn bei „Zinsen und Dividenden“."
+  capital_returned:
+    start: "Gegenüber dem Steuerpflichtigen wurden nach § 44b Abs. 1 EStG"
+    name: "Tabelle zu steuerfrei zurückgezahltem Kapital"
+    aside: "Steuerfrei, du musst nichts eintragen."
+  partnership_funds:
+    start: "Es wurden Anteile an Investmentvermögen in der Rechtsform einer Personengesellschaft"
+    name: "Tabelle zu Fonds als Personengesellschaft"
+    attention: "Davon ging keine Steuer ab. Diese Einkünfte musst du selbst angeben."
+
+years:
+  2026:
+    old_fund_gain: "9"
+    substitute_base: "10"
+    other_loss: "11"
+    share_loss: "12"
+    allowance_used: "13 oder 14"
+    insurance_income: "26"
+    insurance_tax: "45"
+    insurance_soli: "46"
+    insurance_church: "47"
+    tax: "39"
+    soli: "40"
+    church: "41"
+    foreign_credited: "42"
+    foreign_open: "43"
+    compensation: "37 oder 38"

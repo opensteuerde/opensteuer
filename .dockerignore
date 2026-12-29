@@ -1,0 +1,12 @@
+.git
+.claude
+.omc
+.venv
+**/node_modules
+**/__pycache__
+web/dist
+web/dist-site
+privat
+*.db
+*.db-*
+.env*

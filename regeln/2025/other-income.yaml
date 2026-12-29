@@ -1,0 +1,18 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: other-income
+parameters:
+  other_services_limit:
+    value: "256"
+    unit: EUR
+    citation: "§ 22 Nr. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__22.html"
+    checked: true
+    note: "Freigrenze: income of the year below this amount is not taxable (all or nothing). Verified 16.12.2026: current official text of section 22 Nr. 3 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  private_sales_limit:
+    value: "1000"
+    unit: EUR
+    citation: "§ 23 Abs. 3 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__23.html"
+    checked: true
+    note: "Freigrenze: the total gain of the calendar year below this amount stays tax-free (all or nothing). 2025 text not read. Verified 16.12.2026: current official text of section 23 Abs. 3 Satz 5 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amended 2024."

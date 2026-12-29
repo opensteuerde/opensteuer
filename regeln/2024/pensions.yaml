@@ -1,0 +1,276 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: pensions
+parameters:
+  statutory_taxable_share:
+    value:
+      "2005": "50.0"
+      "2032": "87.0"
+      "2006": "52.0"
+      "2033": "87.5"
+      "2007": "54.0"
+      "2034": "88.0"
+      "2008": "56.0"
+      "2035": "88.5"
+      "2009": "58.0"
+      "2036": "89.0"
+      "2010": "60.0"
+      "2037": "89.5"
+      "2011": "62.0"
+      "2038": "90.0"
+      "2012": "64.0"
+      "2039": "90.5"
+      "2013": "66.0"
+      "2040": "91.0"
+      "2014": "68.0"
+      "2041": "91.5"
+      "2015": "70.0"
+      "2042": "92.0"
+      "2016": "72.0"
+      "2043": "92.5"
+      "2017": "74.0"
+      "2044": "93.0"
+      "2018": "76.0"
+      "2045": "93.5"
+      "2019": "78.0"
+      "2046": "94.0"
+      "2020": "80.0"
+      "2047": "94.5"
+      "2021": "81.0"
+      "2048": "95.0"
+      "2022": "82.0"
+      "2049": "95.5"
+      "2023": "82.5"
+      "2050": "96.0"
+      "2024": "83.0"
+      "2051": "96.5"
+      "2025": "83.5"
+      "2052": "97.0"
+      "2026": "84.0"
+      "2053": "97.5"
+      "2027": "84.5"
+      "2054": "98.0"
+      "2028": "85.0"
+      "2055": "98.5"
+      "2029": "85.5"
+      "2056": "99.0"
+      "2030": "86.0"
+      "2057": "99.5"
+      "2031": "86.5"
+      "2058": "100.0"
+    unit: table
+    citation: "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-22/inhalt.html"
+    checked: true
+    note: "Percent of the annual pension that is taxable, by year of the pension start; key 2005 also covers earlier years. Read 22.12.2026 in the EStH 2024, § 22 EStG in the version for 2024."
+  annuity_yield_share:
+    value:
+      "0": "59"
+      "2": "58"
+      "4": "57"
+      "6": "56"
+      "9": "55"
+      "11": "54"
+      "13": "53"
+      "15": "52"
+      "17": "51"
+      "19": "50"
+      "21": "49"
+      "23": "48"
+      "25": "47"
+      "27": "46"
+      "28": "45"
+      "30": "44"
+      "32": "43"
+      "33": "42"
+      "35": "41"
+      "36": "40"
+      "38": "39"
+      "39": "38"
+      "41": "37"
+      "42": "36"
+      "43": "35"
+      "45": "34"
+      "46": "33"
+      "48": "32"
+      "49": "31"
+      "50": "30"
+      "51": "29"
+      "53": "28"
+      "54": "27"
+      "55": "26"
+      "57": "25"
+      "58": "24"
+      "59": "23"
+      "60": "22"
+      "62": "21"
+      "63": "20"
+      "64": "19"
+      "65": "18"
+      "67": "17"
+      "68": "16"
+      "69": "15"
+      "71": "14"
+      "72": "13"
+      "74": "12"
+      "75": "11"
+      "76": "10"
+      "78": "9"
+      "80": "8"
+      "81": "7"
+      "83": "6"
+      "85": "5"
+      "88": "4"
+      "92": "3"
+      "94": "2"
+      "97": "1"
+    unit: table
+    citation: "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. bb Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-22/inhalt.html"
+    checked: true
+    note: "Ertragsanteil in percent; key = first completed year of age of the range at the start of the pension (ab 97 = key 97). Read 22.12.2026 in the EStH 2024, § 22 EStG in the version for 2024."
+  pension_lump_sum:
+    value: "102"
+    unit: EUR
+    citation: "§ 9a Satz 1 Nr. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-der-Einnahmen-ueber-die-Wk-8-9a/Paragraf-9a/inhalt.html"
+    checked: true
+    note: "Werbungskosten-Pauschbetrag for income under § 22 Nr. 1, 1a and 5 in total, per taxpayer, not above the income. Read 22.12.2026 in the EStH 2024, § 9a EStG in the version for 2024."
+  service_pension_table:
+    value:
+      "2005": {percent: "40.0", max: "3000", surcharge: "900"}
+      "2006": {percent: "38.4", max: "2880", surcharge: "864"}
+      "2007": {percent: "36.8", max: "2760", surcharge: "828"}
+      "2008": {percent: "35.2", max: "2640", surcharge: "792"}
+      "2009": {percent: "33.6", max: "2520", surcharge: "756"}
+      "2010": {percent: "32.0", max: "2400", surcharge: "720"}
+      "2011": {percent: "30.4", max: "2280", surcharge: "684"}
+      "2012": {percent: "28.8", max: "2160", surcharge: "648"}
+      "2013": {percent: "27.2", max: "2040", surcharge: "612"}
+      "2014": {percent: "25.6", max: "1920", surcharge: "576"}
+      "2015": {percent: "24.0", max: "1800", surcharge: "540"}
+      "2016": {percent: "22.4", max: "1680", surcharge: "504"}
+      "2017": {percent: "20.8", max: "1560", surcharge: "468"}
+      "2018": {percent: "19.2", max: "1440", surcharge: "432"}
+      "2019": {percent: "17.6", max: "1320", surcharge: "396"}
+      "2020": {percent: "16.0", max: "1200", surcharge: "360"}
+      "2021": {percent: "15.2", max: "1140", surcharge: "342"}
+      "2022": {percent: "14.4", max: "1080", surcharge: "324"}
+      "2023": {percent: "14.0", max: "1050", surcharge: "315"}
+      "2024": {percent: "13.6", max: "1020", surcharge: "306"}
+      "2025": {percent: "13.2", max: "990", surcharge: "297"}
+      "2026": {percent: "12.8", max: "960", surcharge: "288"}
+      "2027": {percent: "12.4", max: "930", surcharge: "279"}
+      "2028": {percent: "12.0", max: "900", surcharge: "270"}
+      "2029": {percent: "11.6", max: "870", surcharge: "261"}
+      "2030": {percent: "11.2", max: "840", surcharge: "252"}
+      "2031": {percent: "10.8", max: "810", surcharge: "243"}
+      "2032": {percent: "10.4", max: "780", surcharge: "234"}
+      "2033": {percent: "10.0", max: "750", surcharge: "225"}
+      "2034": {percent: "9.6", max: "720", surcharge: "216"}
+      "2035": {percent: "9.2", max: "690", surcharge: "207"}
+      "2036": {percent: "8.8", max: "660", surcharge: "198"}
+      "2037": {percent: "8.4", max: "630", surcharge: "189"}
+      "2038": {percent: "8.0", max: "600", surcharge: "180"}
+      "2039": {percent: "7.6", max: "570", surcharge: "171"}
+      "2040": {percent: "7.2", max: "540", surcharge: "162"}
+      "2041": {percent: "6.8", max: "510", surcharge: "153"}
+      "2042": {percent: "6.4", max: "480", surcharge: "144"}
+      "2043": {percent: "6.0", max: "450", surcharge: "135"}
+      "2044": {percent: "5.6", max: "420", surcharge: "126"}
+      "2045": {percent: "5.2", max: "390", surcharge: "117"}
+      "2046": {percent: "4.8", max: "360", surcharge: "108"}
+      "2047": {percent: "4.4", max: "330", surcharge: "99"}
+      "2048": {percent: "4.0", max: "300", surcharge: "90"}
+      "2049": {percent: "3.6", max: "270", surcharge: "81"}
+      "2050": {percent: "3.2", max: "240", surcharge: "72"}
+      "2051": {percent: "2.8", max: "210", surcharge: "63"}
+      "2052": {percent: "2.4", max: "180", surcharge: "54"}
+      "2053": {percent: "2.0", max: "150", surcharge: "45"}
+      "2054": {percent: "1.6", max: "120", surcharge: "36"}
+      "2055": {percent: "1.2", max: "90", surcharge: "27"}
+      "2056": {percent: "0.8", max: "60", surcharge: "18"}
+      "2057": {percent: "0.4", max: "30", surcharge: "9"}
+      "2058": {percent: "0.0", max: "0", surcharge: "0"}
+    unit: table
+    citation: "§ 19 Abs. 2 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/d-Nichtselbstaendige-Arbeit-19-19a/Paragraf-19/inhalt.html"
+    checked: true
+    note: "Versorgungsfreibetrag (percent of the base, maximum in EUR) and Zuschlag (EUR) by year of the start of the pension benefit; key 2005 also covers earlier years (row bis 2005), the last row 2058 (0) covers all later starts. All 54 rows compared programmatically with the text of § 19 Abs. 2 Satz 3 read on gesetze-im-internet.de (21.12.2026). The buzer.de amendment list shows the table unchanged since 01.01.2023 (Wachstumschancengesetz of 27.03.2024), so it is valid for VZ 2025 and VZ 2026. Read 22.12.2026 in the EStH 2024, § 19 EStG in the version for 2024."
+  service_pension_lump_sum:
+    value: "102"
+    unit: EUR
+    citation: "§ 9a Satz 1 Nr. 1 Buchst. b EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-der-Einnahmen-ueber-die-Wk-8-9a/Paragraf-9a/inhalt.html"
+    checked: true
+    note: "Werbungskosten lump sum for Versorgungsbezuege instead of the employee lump sum, at most the income after Versorgungsfreibetrag and Zuschlag (Satz 2). Read 22.12.2026 in the EStH 2024, § 9a EStG in the version for 2024."
+  temporary_annuity_yield_share:
+    value:
+      "1": {percent: "0"}
+      "2": {percent: "1"}
+      "3": {percent: "2", age: "97"}
+      "4": {percent: "4", age: "92"}
+      "5": {percent: "5", age: "88"}
+      "6": {percent: "7", age: "83"}
+      "7": {percent: "8", age: "81"}
+      "8": {percent: "9", age: "80"}
+      "9": {percent: "10", age: "78"}
+      "10": {percent: "12", age: "75"}
+      "11": {percent: "13", age: "74"}
+      "12": {percent: "14", age: "72"}
+      "13": {percent: "15", age: "71"}
+      "14": {percent: "16", age: "69"}
+      "16": {percent: "18", age: "67"}
+      "18": {percent: "19", age: "65"}
+      "19": {percent: "20", age: "64"}
+      "20": {percent: "21", age: "63"}
+      "21": {percent: "22", age: "62"}
+      "22": {percent: "23", age: "60"}
+      "23": {percent: "24", age: "59"}
+      "24": {percent: "25", age: "58"}
+      "25": {percent: "26", age: "57"}
+      "26": {percent: "27", age: "55"}
+      "27": {percent: "28", age: "54"}
+      "28": {percent: "29", age: "53"}
+      "29": {percent: "30", age: "51"}
+      "31": {percent: "31", age: "50"}
+      "32": {percent: "32", age: "49"}
+      "33": {percent: "33", age: "48"}
+      "34": {percent: "34", age: "46"}
+      "35": {percent: "35", age: "45"}
+      "37": {percent: "36", age: "43"}
+      "38": {percent: "37", age: "42"}
+      "39": {percent: "38", age: "41"}
+      "40": {percent: "39", age: "39"}
+      "42": {percent: "40", age: "38"}
+      "43": {percent: "41", age: "36"}
+      "45": {percent: "42", age: "35"}
+      "46": {percent: "43", age: "33"}
+      "48": {percent: "44", age: "32"}
+      "49": {percent: "45", age: "30"}
+      "51": {percent: "46", age: "28"}
+      "53": {percent: "47", age: "27"}
+      "54": {percent: "48", age: "25"}
+      "56": {percent: "49", age: "23"}
+      "58": {percent: "50", age: "21"}
+      "60": {percent: "51", age: "19"}
+      "62": {percent: "52", age: "17"}
+      "64": {percent: "53", age: "15"}
+      "66": {percent: "54", age: "13"}
+      "68": {percent: "55", age: "11"}
+      "70": {percent: "56", age: "9"}
+      "72": {percent: "57", age: "6"}
+      "75": {percent: "58", age: "4"}
+      "77": {percent: "59", age: "2"}
+    unit: table
+    citation: "§ 55 Abs. 2 EStDV"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-22/inhalt.html"
+    checked: true
+    note: "Ertragsanteil in percent of an abgekuerzte Leibrente by term; key = first year of the term range of column 1. `age` (column 3) is the age at the start from which the table of section 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. bb applies instead; rows 1 and 2 have no column 3. All 56 rows (79 terms) compared programmatically with the text read on gesetze-im-internet.de (21.12.2026). The buzer.de amendment list shows no change of section 55 since 23.11.2010. Read 22.12.2026 in the EStH 2024, § 55 EStDV in the version for 2024."
+  temporary_annuity_lifetime_term:
+    value: "80"
+    unit: years
+    citation: "§ 55 Abs. 2 EStDV (last row: ab 80)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-22/inhalt.html"
+    checked: true
+    note: "From a term of 80 years the Ertragsanteil is always taken from the lifetime table of section 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. bb. Read 22.12.2026 in the EStH 2024, § 55 EStDV in the version for 2024."

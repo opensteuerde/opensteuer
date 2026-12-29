@@ -1,0 +1,149 @@
+/* Design tokens, see docs/app/design.md. The only place with raw colours, sizes and radii. */
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+
+  --text-meta: 0.875rem;
+  --text-ui: 1rem;
+  --text-body: 1.0625rem;
+  --text-title: 1.25rem;
+  --text-question: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
+  --text-figure: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  --text-display: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+
+  /* Neutral paper. The colour comes from the register tabs below. */
+  --ground: #f1f2f4;
+  --ground-strong: #e2e4e9;
+  --page: #ffffff;
+  --surface: #f6f7f8;
+  --surface-strong: #eaecef;
+  --line: #e3e5e9;
+  --line-button: #c3c7cf;
+  --line-control: #858b97;
+  --ink: #17181c;
+  --ink-soft: #5a5f6b;
+  --accent: #17181c;
+  --accent-hover: #3a3d46;
+  --accent-soft: #eaecef;
+  --on-accent: #ffffff;
+  --good: #0a7350;
+  /* The highlighter: what was chosen and what comes out. Always with dark ink on it. */
+  --marker: #ffdd2d;
+  --marker-soft: #fff6c4;
+  --on-marker: #17181c;
+  /* The dark sheet: a result that is still open, and the small amount notes. */
+  --deep: #17181c;
+  --deep-line: #3a3d46;
+  --on-deep: #ffffff;
+  --on-deep-soft: #b9bdc7;
+  --missing: #9a3f00;
+  --missing-soft: #ffe9d9;
+  --error: #b3261e;
+  --error-soft: #fcebe9;
+
+  /* Register tabs, one per area of life. White text is readable on each of them. */
+  --tab-person: #2b47e0;
+  --tab-work: #c8380f;
+  --tab-family: #b3246b;
+  --tab-home: #0a7350;
+  --tab-health: #006c84;
+  --tab-provision: #6a35c9;
+  --tab-money: #8a5700;
+  --tab-other: #4a5263;
+  --on-tab: #ffffff;
+
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-sheet: 28px;
+  --radius-field: 12px;
+  --control-height: 3rem;
+  /* Something is typed here: a little more room than a button. */
+  --field-height: 3.375rem;
+  --shadow-float: 0 16px 48px rgb(23 24 28 / 18%);
+  --backdrop: rgb(23 24 28 / 45%);
+  --speed: 160ms;
+}
+
+@media (min-width: 1024px) and (not (pointer: coarse)) {
+  :root {
+    --control-height: 2.75rem;
+    --field-height: 3.125rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111216;
+    --ground-strong: #2a2c34;
+    --page: #1c1e24;
+    --surface: #23252c;
+    --surface-strong: #2d3038;
+    --line: #30333c;
+    --line-button: #4b4f5b;
+    --line-control: #868c99;
+    --ink: #f3f4f6;
+    --ink-soft: #b0b5c0;
+    --accent: #f3f4f6;
+    --accent-hover: #ffffff;
+    --accent-soft: #2d3038;
+    --on-accent: #17181c;
+    --good: #63d3a6;
+    --marker-soft: #3b3716;
+    --deep: #2a2c34;
+    --deep-line: #4b4f5b;
+    --missing: #ffb486;
+    --missing-soft: #45260f;
+    --error: #ffa69e;
+    --error-soft: #471d19;
+    --shadow-float: 0 16px 48px rgb(0 0 0 / 50%);
+    --backdrop: rgb(0 0 0 / 60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0ms;
+  }
+}
+
+/* Registered as a colour, so that the way from one area to the next is a blend. */
+@property --tab {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a5263;
+}
+
+/* The tab of an area: `--tab` carries white text, `--tab-ink` stands on paper, `--tab-soft` lies behind it. */
+[data-tab] {
+  --tab: var(--tab-other);
+  --tab-deep: color-mix(in srgb, var(--tab) 78%, black);
+  --tab-ink: var(--tab);
+  --tab-soft: color-mix(in srgb, var(--tab) 12%, var(--page));
+}
+[data-tab='about'] {
+  --tab: var(--tab-person);
+}
+:is([data-tab='job'], [data-tab='business']) {
+  --tab: var(--tab-work);
+}
+:is([data-tab='family'], [data-tab='children']) {
+  --tab: var(--tab-family);
+}
+:is([data-tab='home'], [data-tab='rental'], [data-tab='farm']) {
+  --tab: var(--tab-home);
+}
+[data-tab='health'] {
+  --tab: var(--tab-health);
+}
+[data-tab='provision'] {
+  --tab: var(--tab-provision);
+}
+:is([data-tab='money'], [data-tab='capital']) {
+  --tab: var(--tab-money);
+}
+@media (prefers-color-scheme: dark) {
+  [data-tab] {
+    --tab-ink: color-mix(in srgb, var(--tab) 45%, white);
+    --tab-soft: color-mix(in srgb, var(--tab) 38%, var(--page));
+  }
+}

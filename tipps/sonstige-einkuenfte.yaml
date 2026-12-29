@@ -1,0 +1,697 @@
+# Tippkatalog sonstige Einkünfte, Ehrenamt, Übungsleiter, Anlage SO (Präfix so-)
+tipps:
+  - id: so-uebungsleiterpauschale
+    titel: "Übungsleiterpauschale: 3.300 € im Jahr steuerfrei (ab 2026)"
+    bereich: sonstige-einkuenfte
+    vordruck: [N, S, SO]
+    zielgruppe: [alle]
+    laientext: >
+      Gibst du nebenbei Unterricht, trainierst eine Mannschaft, betreust Jugendliche oder pflegst Kranke für einen Verein, eine Schule oder eine Kirche, bleiben bis zu 3.300 € im Jahr steuerfrei (2025 noch 3.000 €).
+    wann: >
+      Nebenberufliche Tätigkeit als Übungsleiter, Ausbilder, Erzieher, Betreuer oder in vergleichbarer Weise (auch künstlerisch oder Pflege alter, kranker oder behinderter Menschen) für eine gemeinnützige, mildtätige oder kirchliche Einrichtung oder eine öffentlich-rechtliche Körperschaft (Stadt, Uni, Volkshochschule). Tätigkeit darf höchstens ein Drittel einer Vollzeittätigkeit ausmachen.
+    wirkung: >
+      Einnahmen bis 3.300 € pro Jahr (ab VZ 2026) bzw. 3.000 € (VZ 2025) sind steuerfrei; es gibt keine Zwölftelung bei nur kurzer Tätigkeit. Betrag je Person, nicht je Tätigkeit.
+    werte:
+      - {jahr: 2025, name: uebungsleiterfreibetrag, wert: "3000", einheit: EUR}
+      - {jahr: 2026, name: uebungsleiterfreibetrag, wert: "3300", einheit: EUR}
+    belege: ["Vertrag oder Vereinbarung mit Art und Umfang der Tätigkeit", "Zahlungsnachweise", "Bescheinigung des Auftraggebers über steuerfreie Zahlungen"]
+    erkennung:
+      daten: ["frage:uebungsleiter_taetigkeit", "kontor:einnahmen_verein", "lohnsteuerbescheinigung"]
+      skizze: "nebenberufliche_einnahmen_gemeinnuetzig > 0"
+    fallen:
+      - "Die Pauschale gilt je Person und Jahr, auch bei mehreren Auftraggebern, nur einmal."
+      - "Wer den Freibetrag bereits beim Arbeitgeber/Verein im Lohnsteuerabzug nutzt, darf ihn nicht ein zweites Mal in der Steuererklärung ansetzen."
+      - "Hauptberufliche Tätigkeit (mehr als ein Drittel Vollzeit) oder Tätigkeit für einen Arbeitgeber, bei dem du auch Hauptberuf hast, ist ausgeschlossen."
+      - "Erhöhung auf 3.300 € gilt ab 1.1.2026 (gesetzliche Fassung des § 3 Nr. 26 geprüft); für 2025 gilt 3.000 €."
+    rechtsgrundlage: "§ 3 Nr. 26 EStG"
+    quellen:
+      - {titel: "§ 3 EStG - Steuerfreie Einnahmen (Nr. 26, 26a, 26b)", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Steuervorteile 2026: Mehr Geld fürs Ehrenamt", url: "https://www.steuertipps.de/beruf-ausbildung/steuererklaerung-steuervorteile-fuer-ehrenamtliche", herausgeber: "steuertipps.de", abgerufen: "2026-12-16"}
+      - {titel: "Übungsleiterpauschale und Ehrenamtspauschale 2026", url: "https://www.smartsteuer.de/online/steuerwissen/ehrenamtspauschale-und-uebungsleiterpauschale-2025/", herausgeber: "smartsteuer", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: so-ehrenamtspauschale
+    titel: "Ehrenamtspauschale: 960 € im Jahr steuerfrei (ab 2026)"
+    bereich: sonstige-einkuenfte
+    vordruck: [N, S, SO]
+    zielgruppe: [alle]
+    laientext: >
+      Für ehrenamtliche Arbeit im Verein oder bei der Gemeinde (Vorstand, Kassenwart, Platzwart, Gerätewart, Schiedsrichter), die keine Übungsleitertätigkeit ist, bleiben bis zu 960 € im Jahr steuerfrei (2025: 840 €).
+    wann: >
+      Nebenberufliche Tätigkeit im Dienst oder Auftrag einer gemeinnützigen Körperschaft oder öffentlich-rechtlichen Einrichtung (Vorstand, Kassenwart, Reinigung, Platzpflege, Betreuer ohne Übungsleiter-Charakter); Tätigkeit nebenberuflich.
+    wirkung: >
+      960 € pro Jahr (ab VZ 2026), 840 € (VZ 2025) steuerfrei. Auch für Aufwandsentschädigung, Vergütung und Auslagen, die nicht einzeln abgerechnet werden.
+    werte:
+      - {jahr: 2025, name: ehrenamtsfreibetrag, wert: "840", einheit: EUR}
+      - {jahr: 2026, name: ehrenamtsfreibetrag, wert: "960", einheit: EUR}
+    belege: ["Satzungsgrundlage/Beschluss für Vergütung", "Zahlungsnachweise", "Bescheinigung des Vereins"]
+    erkennung:
+      daten: ["frage:ehrenamt", "kontor:einnahmen_verein"]
+      skizze: "ehrenamt_einnahmen > 0"
+    fallen:
+      - "Vereinssatzung muss Vergütung ausdrücklich zulassen, sonst droht dem Verein Gemeinnützigkeitsverlust (Steuer des Empfängers bleibt dennoch steuerfrei, Streit mit dem Verein)."
+      - "Gilt nicht für Tätigkeit, für die schon Übungsleiterfreibetrag oder Steuerbefreiung nach Nr. 12 (Aufwandsentschädigung aus öffentlichen Kassen) gewährt wird (kein Doppelansatz derselben Tätigkeit)."
+      - "Mehrere ehrenamtliche Tätigkeiten teilen sich denselben Jahresbetrag."
+    rechtsgrundlage: "§ 3 Nr. 26a EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Steuervorteile 2026: Mehr Geld fürs Ehrenamt", url: "https://www.steuertipps.de/beruf-ausbildung/steuererklaerung-steuervorteile-fuer-ehrenamtliche", herausgeber: "steuertipps.de", abgerufen: "2026-12-16"}
+    gueltig_ab: 2007
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: so-kein-doppelansatz-uebungsleiter-ehrenamt
+    titel: "Übungsleiter- und Ehrenamtspauschale richtig kombinieren"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO, N]
+    zielgruppe: [alle]
+    laientext: >
+      Hast du zwei verschiedene Tätigkeiten, zum Beispiel Trainer und Kassenwart, kannst du beide Pauschalen nutzen. Für dieselbe Tätigkeit zählt aber nur eine.
+    wann: >
+      Zwei oder mehr gemeinnützige Nebentätigkeiten, die klar abgrenzbar sind (z. B. Trainer im Sportverein und Kassenwart); verschiedene Verträge.
+    wirkung: >
+      Übungsleiter 3.300 € plus Ehrenamt 960 € = bis zu 4.260 € steuerfrei im Jahr 2026 (2025: 3.000 € + 840 € = 3.840 €), wenn beide Tätigkeiten getrennt vereinbart und abgerechnet werden.
+    werte:
+      - {jahr: 2025, name: summe_beider_pauschalen, wert: "3840", einheit: EUR}
+      - {jahr: 2026, name: summe_beider_pauschalen, wert: "4260", einheit: EUR}
+    belege: ["Getrennte Verträge/Verträge mit Tätigkeitsbeschreibung", "Getrennte Abrechnung der Zahlungen"]
+    erkennung:
+      daten: ["frage:uebungsleiter_taetigkeit", "frage:ehrenamt"]
+      skizze: "uebungsleiter_taetigkeit and ehrenamt_taetigkeit and taetigkeiten_verschieden"
+    fallen:
+      - "Nr. 26a ist ausgeschlossen, soweit für dieselbe Tätigkeit Nr. 12, 26 oder 26b gewährt wird."
+      - "Vereine rechnen oft pauschal; Tätigkeiten im Vertrag trennen."
+      - "Mehrere Auftraggeber teilen sich einen Freibetrag derselben Art: nicht je Verein."
+    rechtsgrundlage: "§ 3 Nr. 26, 26a EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2007
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: so-uebungsleiter-ausgaben-ueber-pauschale
+    titel: "Ausgaben oberhalb der Pauschale: nur der Überhang zählt"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO, N, S]
+    zielgruppe: [alle]
+    laientext: >
+      Bekommst du mehr als 3.300 € (oder 960 €), ist der Rest steuerpflichtig. Auf die Kosten, die du für die Tätigkeit hattest (Fahrtkosten, Material), kommt es dann an: Sie zählen nur, soweit sie die steuerfreien Einnahmen übersteigen.
+    wann: >
+      Einnahmen über dem Freibetrag und echte Ausgaben, die im Zusammenhang mit der Tätigkeit stehen (Fahrten, Lehrmaterial, Fortbildung).
+    wirkung: >
+      Ausgaben sind als Betriebsausgaben/Werbungskosten nur abziehbar, soweit sie die steuerfreien Einnahmen übersteigen. Unklar: Ob stattdessen auf die Pauschale verzichtet und die tatsächlichen Kosten angesetzt werden dürfen, ist nicht geprüft.
+    werte:
+      - {jahr: 2025, name: uebungsleiterfreibetrag, wert: "3000", einheit: EUR}
+      - {jahr: 2026, name: uebungsleiterfreibetrag, wert: "3300", einheit: EUR}
+    belege: ["Belege zu den Ausgaben", "Aufstellung Einnahmen und Ausgaben"]
+    erkennung:
+      daten: ["kontor:einnahmen_verein", "kontor:belege_ausgaben"]
+      skizze: "einnahmen_gemeinnuetzig > freibetrag and ausgaben_taetigkeit > freibetrag"
+    fallen:
+      - "Ausgaben, die mit den steuerfreien Einnahmen zusammenhängen, sind nicht abziehbar, soweit sie die steuerfreien Einnahmen nicht übersteigen (§ 3 Nr. 26 Satz 2)."
+      - "Ergebnis geht in Anlage S/N/G, je nachdem, ob du Selbstständiger oder Arbeitnehmer bist (Unklar: Zuordnung im Einzelfall)."
+    rechtsgrundlage: "§ 3 Nr. 26 Satz 2, § 3c Abs. 1 EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-nebenberuflichkeit-und-sozialversicherung
+    titel: "Pauschale, Minijob und Sozialversicherung nicht verwechseln"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Steuerfreie Einnahmen aus der Übungsleiter- oder Ehrenamtspauschale zählen meist nicht für die Sozialversicherung. Für den Minijob gilt ein Betrag, der darüber hinausgeht, also genau prüfen, welcher Teil frei und welcher Teil beitragspflichtig ist.
+    wann: >
+      Du bekommst Entgelt vom Verein oder einer gemeinnützigen Einrichtung und bist dort auch als Minijobber oder Teilzeitkraft angestellt.
+    wirkung: >
+      Der steuerfreie Teil bis zur Pauschale wird bei der Sozialversicherung nicht mitgerechnet; Übersteigendes wird steuerpflichtig (Lohnsteuer/Minijob) und kann beitragspflichtig sein. Das Entgelt für den Minijob wird dadurch geringer.
+    werte:
+      - {jahr: 2025, name: uebungsleiterfreibetrag, wert: "3000", einheit: EUR}
+      - {jahr: 2026, name: uebungsleiterfreibetrag, wert: "3300", einheit: EUR}
+    belege: ["Arbeitsvertrag/Honorarvereinbarung", "Lohnabrechnungen"]
+    erkennung:
+      daten: ["frage:uebungsleiter_taetigkeit", "lohnsteuerbescheinigung"]
+      skizze: "uebungsleiter_einnahmen > 0 and minijob_beim_gleichen_verein"
+    fallen:
+      - "Dieselbe Tätigkeit kann nicht zugleich als Minijob mit Pauschale und regulärer Lohnsteuer behandelt werden."
+      - "Unklar: Genaue Behandlung in der Sozialversicherung (Haufe: Anhebung der Pauschalen) nicht gegen Rechtsquelle geprüft."
+      - "Wer bereits einen Hauptberuf beim selben Verein hat, hat keinen Anspruch."
+    rechtsgrundlage: "§ 3 Nr. 26, 26a EStG; § 1 SvEV"
+    quellen:
+      - {titel: "Anhebung der Ehrenamts- und Übungsleiterpauschale zum 1. Januar 2026", url: "https://www.haufe.de/personal/entgelt/steuerfreie-aufwandsentschaedigung-in-der-sozialversicherung_78_365070.html", herausgeber: "Haufe", abgerufen: "2026-12-16"}
+      - {titel: "Übungsleiterpauschale Ehrenamt 2026", url: "https://magazin.minijob-zentrale.de/uebungsleiterpauschale-ehrenamt-2026/", herausgeber: "Minijob-Zentrale", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-rechtlicher-betreuer-aufwandspauschale
+    titel: "Rechtlicher Betreuer: Aufwandspauschale und Vergütung"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO, S]
+    zielgruppe: [alle]
+    laientext: >
+      Bist du ehrenamtlicher rechtlicher Betreuer, bleibt die gesetzliche Aufwandspauschale steuerfrei. Zusammen mit Einnahmen als Übungsleiter gilt die Grenze von 3.300 € für beide zusammen.
+    wann: >
+      Betreuung nach § 1878 BGB (Aufwandspauschale); Betreuung gegen Vergütung ist gesondert zu beurteilen.
+    wirkung: >
+      Aufwandspauschale bis 3.300 € steuerfrei, soweit sie zusammen mit Übungsleiter-Einnahmen nicht über 3.300 € (ab 2026) bzw. 3.000 € (2025) liegt.
+    werte:
+      - {jahr: 2025, name: gemeinsamer_freibetrag_26_26b, wert: "3000", einheit: EUR}
+      - {jahr: 2026, name: gemeinsamer_freibetrag_26_26b, wert: "3300", einheit: EUR}
+    belege: ["Gerichtsbeschluss über die Betreuung", "Abrechnung der Aufwandspauschale"]
+    erkennung:
+      daten: ["frage:betreuer"]
+      skizze: "betreuer_aufwandspauschale > 0"
+    fallen:
+      - "Auslagen werden vom Gericht oder dem Betreuten ersetzt, nicht doppelt ansetzen."
+      - "Berufsbetreuer: andere Behandlung (Einkünfte aus selbstständiger Arbeit)."
+    rechtsgrundlage: "§ 3 Nr. 26b EStG; § 1878 BGB"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2023
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-unterhalt-empfang-realsplitting
+    titel: "Unterhalt vom Ex-Partner: Versteuern in Anlage SO, nur bei Realsplitting"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO, Unterhalt]
+    zielgruppe: [alle]
+    laientext: >
+      Bekommst du Unterhalt vom geschiedenen oder getrennt lebenden Ehepartner und der zahlende Partner setzt ihn bei sich von der Steuer ab, musst du ihn als Einkommen angeben. Du darfst nur zustimmen, wenn du die Steuernachteile ersetzt bekommst.
+    wann: >
+      Unterhaltszahler beantragt Realsplitting (Anlage U) und du stimmst zu (Anlage U/Zustimmung). Abziehbarer Höchstbetrag beim Zahler: 13.805 € plus Kranken- und Pflegeversicherungsbeiträge. Erhaltene Beträge bis dahin sind bei dir steuerpflichtig.
+    wirkung: >
+      Beim Empfänger steuerpflichtig bis zur Höhe des Abzugs beim Zahler (Anlage SO). Ohne Zustimmung: Unterhalt bleibt steuerfrei. Lohnt sich insgesamt, wenn Zahler-Steuerersparnis größer ist als dein Steuernachteil; Nachteilsausgleich verlangen.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_realsplitting, wert: "13805", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_realsplitting, wert: "13805", einheit: EUR}
+    belege: ["Unterhaltsvereinbarung/Urteil", "Zahlungsnachweise", "Anlage U des Zahlenden"]
+    erkennung:
+      daten: ["frage:unterhalt_erhalten", "kontor:einnahmen_unterhalt"]
+      skizze: "unterhalt_erhalten > 0 and zahler_realsplitting"
+    fallen:
+      - "Zustimmung von Nachteilsausgleich (Steuern, Krankenkassenbeitrag, ggf. Sozialleistungen) abhängig machen; Nachteilsausgleich ist für den Zahler abziehbar (sa-)."
+      - "Zustimmung gilt bis auf Widerruf; Widerruf nur vor Beginn des Kalenderjahres."
+      - "Zahlungen von Kindesunterhalt sind nie steuerpflichtig, nur Ehegattenunterhalt."
+      - "Bei Zusammenveranlagung nicht relevant."
+    rechtsgrundlage: "§ 22 Nr. 1a EStG; § 10 Abs. 1a Nr. 1 EStG"
+    quellen:
+      - {titel: "§ 10 EStG - Sonderausgaben (Abs. 1a Nr. 1 Realsplitting)", url: "https://www.gesetze-im-internet.de/estg/__10.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Wann muss ich Unterhaltsleistungen in der Steuererklärung angeben?", url: "https://www.lohnsteuer-kompakt.de/fag/2025/2073/wann_muss_ich_unterhaltsleistungen_in_der_steuererklaerung_angeben", herausgeber: "Lohnsteuer kompakt", abgerufen: "2026-12-16"}
+    gueltig_ab: 1979
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: so-unterhalt-ohne-realsplitting-steuerfrei
+    titel: "Unterhalt ohne Realsplitting bleibt steuerfrei"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Zahlungen von Unterhalt, für die der Zahler kein Realsplitting beantragt, musst du nicht versteuern. Frag, ob der Zahler das Realsplitting nutzen will, bevor du zustimmst.
+    wann: >
+      Ehegattenunterhalt, Kindesunterhalt oder freiwillige Zuwendungen ohne Realsplitting-Antrag des Zahlers.
+    wirkung: >
+      Keine Besteuerung beim Empfänger, kein Abzug beim Zahler (außer Kindesunterhalt über Kindergeld/Freibeträge).
+    werte: []
+    belege: ["Unterhaltsvereinbarung", "Zahlungsbelege"]
+    erkennung:
+      daten: ["frage:unterhalt_erhalten"]
+      skizze: "unterhalt_erhalten > 0 and not zahler_realsplitting"
+    fallen:
+      - "§ 22 Nr. 1: Bezüge, die freiwillig oder an gesetzlich Unterhaltsberechtigte gezahlt werden, sind grundsätzlich nicht dem Empfänger zuzurechnen."
+      - "Zustimmung zum Realsplitting nicht übereilt geben."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 2 EStG"
+    quellen:
+      - {titel: "§ 22 EStG - Arten der sonstigen Einkünfte", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1979
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-freigrenze-256-euro
+    titel: "Gelegenheitseinkünfte unter 256 € bleiben steuerfrei"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Verdienst du gelegentlich Geld, etwa durch Vermittlung oder Vermietung beweglicher Sachen (z. B. Anhänger, Boot), und der Gewinn liegt unter 256 € im Jahr, zahlst du keine Steuer darauf. Ab 256 € wird der gesamte Gewinn steuerpflichtig.
+    wann: >
+      Einkünfte aus gelegentlichen Vermittlungen oder aus der Vermietung beweglicher Gegenstände (z. B. Auto, Boot, Wohnwagen, Werkzeug), keine andere Einkunftsart; Gewinn (Einnahmen minus Werbungskosten) im Jahr unter 256 €.
+    wirkung: >
+      Unter der Freigrenze: steuerfrei. Erreicht oder übersteigt der Gewinn 256 €: voll steuerpflichtig (keine Staffel).
+    werte:
+      - {jahr: 2025, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+      - {jahr: 2026, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+    belege: ["Aufstellung der Einnahmen und Werbungskosten"]
+    erkennung:
+      daten: ["frage:gelegenheitseinkuenfte", "kontor:einnahmen_sonstige"]
+      skizze: "22_nr3_einkuenfte < 256"
+    fallen:
+      - "Freigrenze, kein Freibetrag: 256 € Gewinn ist voll steuerpflichtig."
+      - "Verluste aus § 22 Nr. 3 sind nicht ausgleichsfähig, nur mit Gewinnen derselben Art verrechenbar."
+      - "Regelmäßiger Verleih oder Vermietung kann Gewerbe sein (Abgrenzung)."
+    rechtsgrundlage: "§ 22 Nr. 3 Satz 2 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: so-vermietung-bewegliche-sachen
+    titel: "Bewegliche Sachen vermieten: Kosten gegenrechnen"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Vermietest du gelegentlich etwas, zum Beispiel dein Wohnmobil, einen Anhänger, Werkzeug oder Boot, versteuerst du den Gewinn, nicht die ganzen Einnahmen. Kosten wie Abschreibung, Versicherung und Wartung ziehst du ab.
+    wann: >
+      Vermietung beweglicher Sachen ohne gewerblichen Umfang (kein Unternehmen), z. B. gelegentliche Vermietung eines Fahrzeugs, nicht Wohnraum.
+    wirkung: >
+      Einnahmen minus Werbungskosten (anteilige Abschreibung, Versicherung, Reparatur, Anteil Unterhalt) ergibt die Einkünfte; unter 256 € steuerfrei.
+    werte:
+      - {jahr: 2025, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+      - {jahr: 2026, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+    belege: ["Mietverträge/Quittungen", "Belege zu Kosten und Abschreibung"]
+    erkennung:
+      daten: ["frage:vermietung_bewegliche_sachen", "kontor:einnahmen_sonstige"]
+      skizze: "vermietung_beweglich_einnahmen > 0"
+    fallen:
+      - "Häufige Vermietung (z. B. regelmäßig mehrere Fahrzeuge): Gewerbebetrieb mit Gewerbeanmeldung (se-)."
+      - "Gewinn entsteht erst nach Abzug aller Kosten; Verluste sind nicht ausgleichsfähig."
+      - "Unklar: Behandlung von Kfz-Vermietung bei Carsharing-Plattformen nicht geprüft."
+    rechtsgrundlage: "§ 22 Nr. 3 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-verlustabzug-sonstige-einkuenfte
+    titel: "Verluste aus gelegentlichen Leistungen: nur mit Gewinnen gleicher Art verrechenbar"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Machst du aus einer gelegentlichen Nebentätigkeit (Vermittlung, Vermietung beweglicher Sachen) einen Verlust, kannst du ihn nicht mit anderem Einkommen verrechnen. Er mindert nur künftige oder frühere Gewinne derselben Art.
+    wann: >
+      Werbungskosten übersteigen die Einnahmen aus Leistungen nach § 22 Nr. 3 EStG.
+    wirkung: >
+      Verlust wird festgestellt und als Verlustvortrag/-rücktrag nur mit Einkünften aus gleichartigen Leistungen verrechnet (§ 10d EStG); Ausgleich mit anderen Einkunftsarten ausgeschlossen.
+    werte: []
+    belege: ["Aufstellung der Einnahmen und Kosten", "Verlustfeststellungsbescheid"]
+    erkennung:
+      daten: ["kontor:einnahmen_sonstige"]
+      skizze: "22_nr3_einkuenfte < 0"
+    fallen:
+      - "Keine Verrechnung mit Arbeitslohn oder anderen Einkünften."
+      - "Verlustvortrag nur durch gesonderte Feststellung sicherbar (Antrag/Bescheid)."
+    rechtsgrundlage: "§ 22 Nr. 3 Satz 3, 4 EStG; § 10d EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-nebenberuflichkeit-pruefen
+    titel: "Nebenberuflich heißt: höchstens ein Drittel einer Vollzeitstelle"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Die steuerfreien Pauschalen gibt es nur für Tätigkeiten neben dem Hauptberuf. Sie dürfen nicht mehr als ein Drittel der Zeit einer Vollzeitstelle ausmachen. Rentner, Studenten und Hausfrauen gelten ebenfalls als nebenberuflich tätig.
+    wann: >
+      Tätigkeit für gemeinnützige Einrichtung oder öffentlich-rechtliche Körperschaft neben einem Hauptberuf, Studium, Rente oder Haushaltsführung.
+    wirkung: >
+      Erfüllt die Tätigkeit die Nebenberuflichkeit, sind Übungsleiter- und Ehrenamtspauschale anwendbar; sonst entfallen sie für diese Tätigkeit.
+    werte: []
+    belege: ["Vereinbarung zu Arbeitszeit/Umfang", "Stundenzettel bei Zweifel"]
+    erkennung:
+      daten: ["frage:uebungsleiter_taetigkeit"]
+      skizze: "wochenstunden_taetigkeit <= 0.33 * vollzeit_wochenstunden"
+    fallen:
+      - "Unklar: Die Drittelgrenze stammt aus der Verwaltungsanweisung (Lohnsteuer-Richtlinien), nicht aus dem Gesetzestext; nicht gegen die Quelle geprüft."
+      - "Mehrere gleichartige Tätigkeiten werden zusammengerechnet."
+    rechtsgrundlage: "§ 3 Nr. 26 EStG; R 3.26 LStR"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-pauschale-im-lohnsteuerabzug-pruefen
+    titel: "Bescheinigung prüfen: Wurde die Pauschale schon im Lohn berücksichtigt?"
+    bereich: sonstige-einkuenfte
+    vordruck: [N, SO]
+    zielgruppe: [arbeitnehmer]
+    laientext: >
+      Zahlt dir ein Verein oder eine Stadt als Arbeitgeber Geld, das steuerfrei bleibt, steht das nicht in deiner Lohnsteuerbescheinigung. Gib steuerfreie Pauschalen in der Steuererklärung nur an, wenn sie dort noch nicht berücksichtigt sind, und prüfe, ob der Verein sie zu Unrecht versteuert hat.
+    wann: >
+      Du bist als Übungsleiter oder Ehrenamtlicher angestellt und der Arbeitgeber hat die Pauschale ganz oder teilweise nicht berücksichtigt.
+    wirkung: >
+      Zu Unrecht versteuerter Betrag kann über die Steuererklärung (Anlage N/SO) korrigiert werden: steuerfreier Teil bis 3.300 € bzw. 960 € (2026).
+    werte:
+      - {jahr: 2025, name: uebungsleiterfreibetrag, wert: "3000", einheit: EUR}
+      - {jahr: 2025, name: ehrenamtsfreibetrag, wert: "840", einheit: EUR}
+      - {jahr: 2026, name: uebungsleiterfreibetrag, wert: "3300", einheit: EUR}
+      - {jahr: 2026, name: ehrenamtsfreibetrag, wert: "960", einheit: EUR}
+    belege: ["Lohnsteuerbescheinigung", "Bescheinigung des Arbeitgebers über steuerfreie Zahlungen"]
+    erkennung:
+      daten: ["lohnsteuerbescheinigung", "frage:uebungsleiter_taetigkeit"]
+      skizze: "lohnsteuerbescheinigung.steuerpflichtig_enthaelt_uebungsleiter"
+    fallen:
+      - "Keine doppelte Anwendung: Was der Arbeitgeber bereits steuerfrei ausgezahlt hat, wird nicht erneut angesetzt."
+      - "Auf Anlage N/SO erscheinen nur steuerpflichtige Beträge."
+    rechtsgrundlage: "§ 3 Nr. 26, 26a EStG; § 41b EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-auslagenersatz-und-aufwandsspende
+    titel: "Auslagenersatz vom Verein und Aufwandsspende nutzen"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO, Hauptvordruck]
+    zielgruppe: [alle]
+    laientext: >
+      Zahlt dir der Verein deine nachgewiesenen Auslagen zurück (Fahrtkosten, Material), ist das steuerfrei und verbraucht keine Pauschale. Verzichtest du auf die Erstattung, kannst du den Verzicht als Spende bescheinigen lassen.
+    wann: >
+      Du hast für den Verein Geld ausgelegt und eine Einzelabrechnung vorgelegt; oder du verzichtest auf die Erstattung (Aufwandsspende).
+    wirkung: >
+      Auslagenersatz mit Belegen: steuerfrei, zählt nicht zur Übungsleiter-/Ehrenamtspauschale. Aufwandsspende: wie jede Spende abziehbar (siehe sa-), wenn Anspruch vorab vereinbart und Verzicht zeitnah erklärt.
+    werte: []
+    belege: ["Einzelabrechnungen mit Belegen", "Zuwendungsbestätigung (Aufwandsspende)", "Vereinbarung (Satzung/Vertrag)"]
+    erkennung:
+      daten: ["frage:ehrenamt", "kontor:einnahmen_verein"]
+      skizze: "auslagen_ersatz_belegt > 0"
+    fallen:
+      - "Pauschaler Auslagenersatz ohne Einzelnachweis zählt als Vergütung und gehört zur Pauschale."
+      - "Aufwandsspende nur, wenn der Anspruch vorher durch Vertrag oder Satzung bestand und nicht nur nachträglich konstruiert wird (Unklar: Formalitäten nicht geprüft)."
+    rechtsgrundlage: "§ 3 Nr. 50 EStG; § 10b EStG"
+    quellen:
+      - {titel: "Steuervorteile 2026: Mehr Geld fürs Ehrenamt", url: "https://www.steuertipps.de/beruf-ausbildung/steuererklaerung-steuervorteile-fuer-ehrenamtliche", herausgeber: "steuertipps.de", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-private-veraeusserungsgeschaefte-verweis
+    titel: "Verkäufe von Immobilien, Krypto und Wertgegenständen: Verweis auf ka-"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [anleger, alle]
+    laientext: >
+      Gewinne aus dem Verkauf von Kryptowährungen, Gold, Kunst oder Immobilien innerhalb der Spekulationsfristen gehören in die Anlage SO. Wie du sie steuerfrei hältst, steht in den Kapital-Tipps (ka-).
+    wann: >
+      Verkauf innerhalb der Haltefrist (Grundstücke zehn Jahre, andere Wirtschaftsgüter ein Jahr); Gewinn unter der Freigrenze.
+    wirkung: >
+      Gewinne aus privaten Veräußerungsgeschäften sind bis zur Freigrenze von 1.000 € (ab 2024) steuerfrei; darüber voll steuerpflichtig. Details und Strategien in ka-.
+    werte:
+      - {jahr: 2025, name: freigrenze_privates_veraeusserungsgeschaeft, wert: "1000", einheit: EUR}
+      - {jahr: 2026, name: freigrenze_privates_veraeusserungsgeschaeft, wert: "1000", einheit: EUR}
+    belege: ["Kauf- und Verkaufsbelege", "Wallet-/Börsenhistorie"]
+    erkennung:
+      daten: ["frage:private_veraeusserung", "kontor:krypto"]
+      skizze: "veraeusserungsgewinn > 0"
+    fallen:
+      - "Unklar: Höhe der Freigrenze ab 2024 nicht gegen § 23 EStG geprüft; Details im Bereich ka-."
+      - "Nur Verweis; Tipps zu Krypto, Gold, Immobilien stehen in ka-."
+    rechtsgrundlage: "§ 22 Nr. 2, § 23 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1999
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: so-photovoltaik-kleinanlage-verweis
+    titel: "Photovoltaik auf dem Dach: Steuerfreiheit prüfen (Verweis se-)"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Kleine Solaranlagen auf Einfamilienhäusern sind seit 2022 steuerfrei, auch beim Verkauf von Strom. Wann das gilt und wie du dich als Betreiber anmeldest, steht in den Tipps zur Selbstständigkeit (se-).
+    wann: >
+      Photovoltaikanlage auf eigenem Haus; Leistung bis 30 kWp (Einfamilienhaus) bzw. 15 kWp je Wohnung (Mehrfamilienhaus).
+    wirkung: >
+      Einnahmen aus Einspeisung und Eigenverbrauch steuerfrei (Nullsteuer); trotzdem Marktstammdatenregister und ggf. Anlage SO/G prüfen.
+    werte: []
+    belege: ["Anmeldung Marktstammdatenregister", "Einspeisevergütungs-Abrechnung"]
+    erkennung:
+      daten: ["frage:photovoltaik", "kontor:einspeiseverguetung"]
+      skizze: "pv_anlage and leistung_kwp <= 30"
+    fallen:
+      - "Unklar: Grenzen (30 kWp / 15 kWp je Einheit) in dieser Datei nicht geprüft; gehört zu se-."
+      - "Nur Verweis auf se-."
+    rechtsgrundlage: "§ 3 Nr. 72 EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2022
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: so-leistungen-altersvorsorge-vertraege
+    titel: "Auszahlungen aus Riester-, Rürup- und Betriebsrente richtig erklären"
+    bereich: sonstige-einkuenfte
+    vordruck: [R, SO]
+    zielgruppe: [rentner]
+    laientext: >
+      Zahlungen aus Riester-Verträgen, Rürup-Rente und manchen Betriebsrenten stehen auf einer Bescheinigung des Anbieters. Übertrage sie sorgfältig, denn einzelne Teile werden anders besteuert, andere sind steuerfrei oder entfallen.
+    wann: >
+      Auszahlungen aus Altersvorsorgeverträgen (Riester, Rürup, Pensionsfonds, Direktversicherung) laut § 22 Nr. 5 EStG.
+    wirkung: >
+      Richtige Aufteilung in steuerpflichtige und nicht steuerpflichtige Teile (Kapitalauszahlung, Rentenanteil, schädliche Verwendung). Fehler kosten oft viel Steuer.
+    werte: []
+    belege: ["Leistungsmitteilung des Anbieters (§ 22 Nr. 5 Satz 7 EStG)", "Rentenbezugsmitteilung"]
+    erkennung:
+      daten: ["frage:altersvorsorge_leistungen", "kontor:leistungsmitteilung"]
+      skizze: "leistungsmitteilung_anbieter > 0"
+    fallen:
+      - "Dieser Tipp gehört inhaltlich zu Anlage R (re-); hier nur Verweis."
+      - "Riester-Auszahlung bei schädlicher Verwendung hat Rückzahlungspflicht der Zulagen; besondere Regeln."
+      - "Unklar: Konkrete Besteuerungsregeln nicht in dieser Datei geprüft."
+    rechtsgrundlage: "§ 22 Nr. 5 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2002
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-abgeordnetenbezuege
+    titel: "Abgeordnetenbezüge: Steuerfrei bleibende Teile und Fünftelregelung"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Abgeordnete versteuern ihre Diäten als sonstige Einkünfte. Aufwandsentschädigungen und Wahlkampfkosten sind nicht absetzbar. Für Übergangsgelder kann die Fünftelregelung helfen.
+    wann: >
+      Entschädigungen, Amtszulagen und Übergangsgelder nach Abgeordneten- oder Europaabgeordnetengesetz.
+    wirkung: >
+      Steuerpflichtig als sonstige Einkünfte. Bei Übergangs- und Überbrückungsgeld ist die ermäßigte Besteuerung (§ 34) entsprechend anwendbar.
+    werte: []
+    belege: ["Abrechnung der Bezüge", "Bescheinigung der Parlamentsverwaltung"]
+    erkennung:
+      daten: ["frage:abgeordneter"]
+      skizze: "abgeordnetenbezuege > 0"
+    fallen:
+      - "Die mit der Aufwandsentschädigung abgegoltenen Aufwendungen und Wahlkampfkosten sind keine Werbungskosten."
+      - "Nische: nur wenige Nutzer betroffen."
+    rechtsgrundlage: "§ 22 Nr. 4 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-wiederkehrende-bezuege-freiwillig
+    titel: "Freiwillige Zuwendungen und Unterhalt sind beim Empfänger steuerfrei"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Regelmäßige Zahlungen, die dir jemand freiwillig oder als gesetzlich geschuldeten Unterhalt gibt, etwa Eltern an das Kind oder Taschengeld, musst du nicht versteuern.
+    wann: >
+      Wiederkehrende Bezüge, die freiwillig, aufgrund freiwillig begründeter Rechtspflicht oder an gesetzlich Unterhaltsberechtigte gezahlt werden.
+    wirkung: >
+      Nicht dem Empfänger zuzurechnen, keine Steuer. Ausnahme bei Zahlungen von Körperschaften außerhalb steuerbegünstigter Zwecke und bestimmten Stiftungsbezügen.
+    werte: []
+    belege: ["Nachweis der freiwilligen Zahlung / des Unterhalts"]
+    erkennung:
+      daten: ["frage:wiederkehrende_bezuege"]
+      skizze: "wiederkehrende_bezuege_freiwillig > 0"
+    fallen:
+      - "Schenkungsteuer kann bei hohen Beträgen anfallen (Freibeträge beachten)."
+      - "Renten gegen Gegenleistung sind keine freiwilligen Zuwendungen (siehe re-)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 2 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: so-lottogewinn-preisgeld
+    titel: "Lottogewinn ist steuerfrei, Preisgeld aus Teilnahme nicht immer"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Lotto-, Casino- und Glücksspielgewinne sind in Deutschland steuerfrei. Preisgelder aus Shows oder Wettbewerben, für die du eine Leistung erbringst, sind dagegen steuerpflichtig und gehören in die Anlage SO.
+    wann: >
+      Gewinn aus Glücksspiel (steuerfrei); Preisgeld aus Wettbewerb, TV-Show oder Quiz mit vertraglicher Leistung (steuerpflichtig).
+    wirkung: >
+      Lottogewinn: kein Steuerabzug beim Gewinn; erst Erträge daraus (Zinsen, Mieten) werden versteuert. Preisgeld als Entgelt für Leistung: sonstige Einkünfte/Einkünfte aus Gewerbe, ggf. unter Freigrenze 256 €.
+    werte:
+      - {jahr: 2025, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+      - {jahr: 2026, name: freigrenze_22_nr_3, wert: "256", einheit: EUR}
+    belege: ["Gewinnmitteilung", "Vertrag mit Veranstalter (bei Preisgeld)"]
+    erkennung:
+      daten: ["frage:gewinn_erhalten"]
+      skizze: "gewinn_art in ('lotto','preisgeld')"
+    fallen:
+      - "Verschenkst du Teile des Gewinns, kann Schenkungsteuer entstehen."
+      - "Zinsen auf den Gewinn gehören in die Anlage KAP."
+      - "Berufspokerspieler und Gewerbe: eigene Behandlung (Unklar: nicht geprüft)."
+    rechtsgrundlage: "§ 2 Abs. 1 EStG (keine Einkunftsart); § 22 Nr. 3 EStG"
+    quellen:
+      - {titel: "Gewinn aus Glücksspiel und Co. versteuern", url: "https://www.buhl.de/steuer/ratgeber/lottogewinn-versteuern/", herausgeber: "Buhl (WISO Steuer)", abgerufen: "2026-12-16"}
+      - {titel: "Keine Steuern auf Lottogewinne", url: "https://www.vlh.de/kaufen-investieren/geldanlage/keine-steuern-auf-lottogewinne.html", herausgeber: "VLH", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-schmerzensgeld-steuerfrei
+    titel: "Schmerzensgeld und Schadensersatz: meist steuerfrei"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Schmerzensgeld für erlittene Schäden ist nicht steuerpflichtig. Ersetzt eine Zahlung aber entgangenen Verdienst oder Zinsen, kann sie als Einkommen zählen.
+    wann: >
+      Schmerzensgeld nach Unfall oder Körperverletzung; Schadensersatz für Sachschäden; Ersatz von Verdienstausfall.
+    wirkung: >
+      Schmerzensgeld: steuerfrei (keine Einkunftsart). Ersatz für ausgefallene steuerpflichtige Einnahmen, z. B. Verdienstausfall, ist steuerpflichtig (Ersatzeinnahme).
+    werte: []
+    belege: ["Vergleichs- oder Urteilsdokument mit Aufteilung", "Versicherungsabrechnung"]
+    erkennung:
+      daten: ["frage:schadensersatz_erhalten"]
+      skizze: "schmerzensgeld > 0"
+    fallen:
+      - "Unklar: Nicht gegen Rechtsquelle geprüft; Suchtreffer zu Schmerzensgeld enthielten keine Angabe."
+      - "Auf Aufteilung im Vergleich achten: Schmerzensgeld vs. Verdienstausfall."
+      - "Zinsen auf den Betrag sind steuerpflichtig (KAP)."
+    rechtsgrundlage: "§ 2 Abs. 1 EStG; allgemeine Rechtsprechung"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-aktivrente-abgrenzung
+    titel: "Aktivrente und Ehrenamtspauschale: Beides getrennt nutzen"
+    bereich: sonstige-einkuenfte
+    vordruck: [N, SO]
+    zielgruppe: [rentner]
+    laientext: >
+      Arbeitest du nach Erreichen der Regelaltersgrenze weiter, bleiben bis zu 2.000 € im Monat steuerfrei (Aktivrente). Das ist ein anderer Topf als die Übungsleiter- und Ehrenamtspauschalen, du kannst sie für verschiedene Tätigkeiten nutzen.
+    wann: >
+      Rentner mit Beschäftigung (Arbeitnehmer) und zusätzlicher Nebentätigkeit für Verein.
+    wirkung: >
+      Aktivrente: bis 24.000 € im Jahr steuerfrei (§ 3 Nr. 21); Übungsleiter 3.300 €, Ehrenamt 960 € (2026) getrennt.
+    werte:
+      - {jahr: 2026, name: aktivrente_jahresbetrag, wert: "24000", einheit: EUR}
+      - {jahr: 2026, name: uebungsleiterfreibetrag, wert: "3300", einheit: EUR}
+      - {jahr: 2026, name: ehrenamtsfreibetrag, wert: "960", einheit: EUR}
+    belege: ["Arbeitsvertrag", "Lohnabrechnung", "Vertrag mit Verein"]
+    erkennung:
+      daten: ["frage:aktivrente", "frage:ehrenamt"]
+      skizze: "regelaltersgrenze_erreicht and ehrenamt_taetigkeit"
+    fallen:
+      - "Verweis re- für Aktivrente (Voraussetzungen dort); hier nur Abgrenzung."
+      - "Aktivrente nur für Einnahmen aus nichtselbständiger Arbeit mit Rentenversicherungsbeiträgen des Arbeitgebers."
+      - "Steuerfreiheit gilt nicht, wenn die Einnahmen bereits anderweitig steuerfrei sind."
+    rechtsgrundlage: "§ 3 Nr. 21 EStG; § 3 Nr. 26, 26a EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: so-vertrag-und-nachweise-ehrenamt
+    titel: "Vertrag und Zahlungsnachweise für die Pauschalen sichern"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Damit das Finanzamt die Pauschalen anerkennt, hilft eine kurze schriftliche Vereinbarung mit Art der Tätigkeit, Zeitaufwand und Vergütung. Zahlung per Überweisung dokumentiert Höhe und Zeitpunkt.
+    wann: >
+      Alle Tätigkeiten mit steuerfreien Pauschalen, besonders bei Vereinen ohne eigene Buchhaltung.
+    wirkung: >
+      Verhindert Nachfragen und Streit mit dem Finanzamt und schützt die Gemeinnützigkeit des Vereins; kein direkter Steuervorteil, aber sichert die Pauschale.
+    werte: []
+    belege: ["Schriftliche Vereinbarung", "Überweisungsbelege", "Satzung/Beschluss"]
+    erkennung:
+      daten: ["frage:uebungsleiter_taetigkeit", "frage:ehrenamt"]
+      skizze: "pauschale_beantragt and vereinbarung_vorhanden == false"
+    fallen:
+      - "Vereinssatzung muss Vergütung zulassen (sonst gemeinnützigkeitsschädlich für den Verein)."
+      - "Bei Pauschalen über dem Freibetrag steuerpflichtigen Teil im Blick behalten."
+    rechtsgrundlage: "§ 3 Nr. 26, 26a EStG; AO § 55"
+    quellen:
+      - {titel: "Steuervorteile 2026: Mehr Geld fürs Ehrenamt", url: "https://www.steuertipps.de/beruf-ausbildung/steuererklaerung-steuervorteile-fuer-ehrenamtliche", herausgeber: "steuertipps.de", abgerufen: "2026-12-16"}
+    gueltig_ab: 2000
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: so-haftungsprivileg-ehrenamt-hinweis
+    titel: "Haftungsprivileg für Vereinsvorstände: Grenze steigt mit Pauschalen"
+    bereich: sonstige-einkuenfte
+    vordruck: [SO]
+    zielgruppe: [alle]
+    laientext: >
+      Ehrenamtliche Vereinsvorstände haften nur eingeschränkt, solange ihre Vergütung unter einer Grenze liegt. Diese Grenze folgt der Ehrenamtspauschale und wurde 2026 angehoben.
+    wann: >
+      Vorstandsmitglieder, die bis zur Pauschale vergütet werden.
+    wirkung: >
+      Haftungsprivileg gilt bei Vergütung bis zur erhöhten Grenze; kein direkter Steuereffekt, aber relevant für die Entscheidung, die Pauschale auszureizen.
+    werte: []
+    belege: ["Vorstandsbeschluss"]
+    erkennung:
+      daten: ["frage:vereinsvorstand"]
+      skizze: "vereinsvorstand and verguetung > 0"
+    fallen:
+      - "Unklar: Genaue Grenze für 2026 (Quelle CMS: Anhebung) nicht gegen BGB/EStG geprüft."
+      - "Rein zivilrechtlich; keine Steuerwirkung."
+    rechtsgrundlage: "§ 31a BGB (Unklar)"
+    quellen:
+      - {titel: "Vereinfachungen im Gemeinnützigkeitsrecht zum Jahr 2026", url: "https://cms.law/de/deu/legal-updates/vereinfachungen-im-gemeinnuetzigkeitsrecht-zum-jahr-2026", herausgeber: "CMS", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft

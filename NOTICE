@@ -1,0 +1,8 @@
+opensteuer
+Copyright 2026 QAD Soft
+
+Licensed under AGPL-3.0-or-later with the additional permission in ERIC-AUSNAHME.md. Rule files (regeln/) are CC0-1.0, tips
+(tipps/) are CC-BY-SA-4.0. Texts: LICENSES/, assignment: REUSE.toml. Material of others: THIRD_PARTY.md.
+
+ERiC is not included. ERiC ("ELSTER Rich Client") is a proprietary library of the German tax administration with its own licence.
+opensteuer is not connected with ELSTER or the tax administration.

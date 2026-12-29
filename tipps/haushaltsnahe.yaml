@@ -1,0 +1,757 @@
+# Tippkatalog haushaltsnahe Dienstleistungen, Handwerker, Minijob, energetische Sanierung (Präfix hh-)
+tipps:
+  - id: hh-handwerkerleistungen
+    titel: "Handwerkerrechnungen: 20 % der Arbeitskosten von der Steuer abziehen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Wenn ein Handwerker bei dir zu Hause repariert, streicht oder modernisiert, holst du dir 20 % der reinen Arbeitskosten direkt von deiner Steuer zurück. Material und Anfahrt zählen nur, soweit die Rechnung sie als Arbeits- oder Fahrtkosten ausweist.
+    wann: >
+      Renovierungs-, Erhaltungs- oder Modernisierungsarbeiten in deiner selbst genutzten Wohnung oder deinem Haus (Eigentümer und Mieter) in der EU/im EWR. Rechnung mit getrennt ausgewiesenen Arbeitskosten und unbare Zahlung auf das Konto des Handwerkers.
+    wirkung: >
+      Steuerermäßigung 20 % der Arbeitskosten (inkl. Maschinen- und Fahrtkosten), höchstens 1.200 € pro Jahr (= bei 6.000 € Arbeitskosten ausgeschöpft). Gilt unverändert für 2025 und 2026. Die Ermäßigung mindert die Steuer direkt, nicht das Einkommen.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+      - {jahr: 2025, name: arbeitskosten_fuer_hoechstbetrag, wert: "6000", einheit: EUR}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: arbeitskosten_fuer_hoechstbetrag, wert: "6000", einheit: EUR}
+    belege: ["Rechnung mit getrennt ausgewiesenen Arbeitskosten (inkl. Fahrt- und Maschinenkosten)", "Überweisungsbeleg / Kontoauszug"]
+    erkennung:
+      daten: ["frage:handwerker_im_haushalt", "kontor:rechnungen_handwerker", "kontor:kontoauszug"]
+      skizze: "sum(handwerker_arbeitskosten_unbar) > 0 and wohnung_selbst_genutzt"
+    fallen:
+      - "Nur die Arbeitskosten zählen, nicht das Material; Pauschalrechnungen ohne Aufteilung werden nicht anerkannt (Finanzamt schätzt nur ausnahmsweise)."
+      - "Barzahlung, PayPal-Konto des Handwerkers ohne eigenes Bankkonto oder Anzahlung in bar schließen den Abzug aus."
+      - "Keine Ermäßigung, wenn für dieselbe Maßnahme KfW-Zuschuss oder zinsverbilligtes Darlehen genutzt wird."
+      - "Höchstbetrag gilt pro Haushalt und Jahr, nicht pro Rechnung."
+    rechtsgrundlage: "§ 35a Abs. 3, Abs. 5 EStG; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "§ 35a EStG - Steuerermäßigung bei Aufwendungen für haushaltsnahe Beschäftigungsverhältnisse, Dienstleistungen und Handwerkerleistungen", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: hh-haushaltsnahe-dienstleistungen
+    titel: "Putzhilfe, Gartenpflege & Co.: 20 % bis 4.000 € Steuerermäßigung"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Für Reinigung, Gartenarbeit, Wäschedienst, Fensterputzer oder Einkaufshilfe bekommst du 20 % der Kosten von der Steuer zurück, bis zu 4.000 € im Jahr. Du brauchst eine Rechnung und musst per Überweisung zahlen.
+    wann: >
+      Dienstleistung, die normalerweise Haushaltsmitglieder erledigen (Putzen, Kochen, Wäsche, Garten, Kinder- und Tierbetreuung im Haushalt), im Haushalt in der EU/im EWR, durch Firma, Dienstleistungsagentur oder Selbstständigen. Auch angestellte Haushaltshilfen (sozialversicherungspflichtig) fallen unter dieselbe Grenze.
+    wirkung: >
+      20 % der Aufwendungen (Arbeits- und Fahrtkosten, bei Agentur auch Lohn und Material nach Rechnung), höchstens 4.000 € pro Jahr (= 20.000 € Aufwand). Gilt 2025 und 2026 gleich. Der Höchstbetrag gilt für alle Dienstleistungen zusammen; Handwerker (1.200 €) und Minijob im Haushalt (510 €) haben eigene Höchstbeträge daneben.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2025, name: aufwand_fuer_hoechstbetrag, wert: "20000", einheit: EUR}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: aufwand_fuer_hoechstbetrag, wert: "20000", einheit: EUR}
+    belege: ["Rechnung mit Leistungsbeschreibung und Arbeitskosten", "Überweisungsbeleg / Kontoauszug"]
+    erkennung:
+      daten: ["frage:haushaltshilfe", "kontor:rechnungen_dienstleister", "kontor:kontoauszug"]
+      skizze: "sum(haushaltsnahe_dienstleistungen_unbar) > 0"
+    fallen:
+      - "Barzahlung ist ausgeschlossen, auch bei Rechnung."
+      - "Nicht begünstigt: Leistungen, die nicht im Haushalt oder Haushaltsumfeld erbracht werden (z. B. Reinigung außer Haus in der Wäscherei), sowie Kurse, Schulungen und Gutachten. Unklar: Grenzfälle nicht anhand der BMF-Anlage 1 geprüft."
+      - "Rechnung muss Arbeits- und Materialkosten trennen; reine Warenlieferung ist nicht begünstigt."
+    rechtsgrundlage: "§ 35a Abs. 2, Abs. 5 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: hh-minijob-im-haushalt
+    titel: "Minijobber im Haushalt anmelden: 20 % bis 510 € zurück"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Beschäftigst du eine Putzhilfe, Gartenhelfer oder Betreuer als Minijobber über das Haushaltsscheck-Verfahren, bekommst du 20 % deiner Gesamtkosten zurück, höchstens 510 € im Jahr.
+    wann: >
+      Geringfügige Beschäftigung im Privathaushalt nach § 8a SGB IV (Anmeldung bei der Minijob-Zentrale / Haushaltsscheck). Aufwendungen: Arbeitslohn plus Pauschalabgaben und Umlagen des Arbeitgebers.
+    wirkung: >
+      20 % der Aufwendungen, höchstens 510 € pro Jahr (= 2.550 € Aufwand). Gilt 2025 und 2026. Bei sozialversicherungspflichtigen Beschäftigten greift stattdessen der 4.000-€-Rahmen (siehe hh-haushaltsnahe-dienstleistungen).
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "510", einheit: EUR}
+      - {jahr: 2025, name: aufwand_fuer_hoechstbetrag, wert: "2550", einheit: EUR}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "510", einheit: EUR}
+      - {jahr: 2026, name: aufwand_fuer_hoechstbetrag, wert: "2550", einheit: EUR}
+    belege: ["Bescheinigung der Minijob-Zentrale (Jahresbescheinigung) oder Haushaltsscheck-Abrechnungen", "Kontoauszüge (Lastschrift der Minijob-Zentrale)"]
+    erkennung:
+      daten: ["frage:minijob_haushalt", "kontor:minijob_zentrale", "kontor:kontoauszug"]
+      skizze: "minijob_haushalt_aufwand > 0"
+    fallen:
+      - "Ohne Anmeldung (Schwarzarbeit) kein Abzug."
+      - "Unklar: Entgeltgrenze für Minijobs (556 € monatlich 2025, 603 € monatlich 2026) selbst nicht geprüft."
+      - "Aufwendungen zählen nur im Jahr der Zahlung (Abbuchung)."
+    rechtsgrundlage: "§ 35a Abs. 1 EStG; § 8a SGB IV"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: hh-sozialversicherungspflichtige-haushaltshilfe
+    titel: "Festangestellte Haushaltshilfe oder Pflegekraft: bis 4.000 € Ermäßigung"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Stellst du eine Haushaltshilfe oder Betreuungskraft regulär mit Sozialversicherung an, bekommst du 20 % ihrer Kosten (Lohn plus deine Abgaben) zurück, höchstens 4.000 € im Jahr.
+    wann: >
+      Haushaltsnahes Beschäftigungsverhältnis ohne Minijob-Status, mit Anmeldung bei Sozialversicherung und Lohnabrechnung; Tätigkeit im Haushalt.
+    wirkung: >
+      20 % von bis zu 20.000 € (Bruttolohn und Arbeitgeberabgaben), höchstens 4.000 € Ermäßigung pro Jahr, gemeinsamer Höchstbetrag mit sonstigen haushaltsnahen Dienstleistungen.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+    belege: ["Lohnabrechnungen", "Zahlungsnachweise für Lohn und Abgaben", "Arbeitsvertrag"]
+    erkennung:
+      daten: ["frage:angestellte_haushaltshilfe", "kontor:lohnabrechnungen"]
+      skizze: "angestellte_haushaltshilfe_kosten > 0"
+    fallen:
+      - "Lohn muss unbar fließen; Barlohn schließt den Abzug aus."
+      - "Verwandte im Haushalt mit Pflegegeld: Verträge unter nahen Angehörigen müssen fremdüblich sein (Unklar: Einzelheiten nicht geprüft)."
+    rechtsgrundlage: "§ 35a Abs. 2 Satz 1 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-nebenkostenabrechnung-mieter
+    titel: "Mieter: Haushaltsnahe Kosten aus der Nebenkostenabrechnung absetzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      In deiner Nebenkostenabrechnung stecken Posten wie Hausmeister, Gartenpflege, Treppenreinigung oder Winterdienst. Den Arbeitskostenanteil davon holst du dir zu 20 % von der Steuer zurück, auch wenn dein Vermieter die Firma beauftragt hat.
+    wann: >
+      Du bist Mieter (oder Eigentümer in einer Eigentümergemeinschaft). Der Vermieter oder Verwalter weist die begünstigten Arbeitskosten in der Abrechnung oder auf einer Bescheinigung aus. Zahlung der Nebenkosten per Überweisung oder Dauerauftrag.
+    wirkung: 20 % des ausgewiesenen Arbeitskostenanteils; zählt je nach Art der Leistung zum Höchstbetrag für Dienstleistungen
+      (4.000 €) oder für Handwerker (1.200 €).
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege:
+    - Nebenkostenabrechnung mit ausgewiesenen Arbeitskosten oder Bescheinigung nach Muster des BMF-Schreibens
+    erkennung:
+      daten: ["kontor:nebenkostenabrechnung", "frage:mieter"]
+      skizze: "ist_mieter and nebenkosten_arbeitskosten_ausgewiesen > 0"
+    fallen:
+    - Verbrauchskosten für Heizung, Wasser und Strom sind nicht begünstigt
+    - Fehlen die Angaben in der Abrechnung, genügt eine Bescheinigung des Vermieters oder Verwalters
+    rechtsgrundlage: § 35a Abs. 2, 3, 5 EStG; BMF-Schreiben vom 09.11.2016
+    quellen:
+    - titel: § 35a EStG
+      url: https://www.gesetze-im-internet.de/estg/__35a.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: Anwendungsschreiben zu § 35a EStG vom 09.11.2016 (Amtliches Einkommensteuer-Handbuch 2025)
+      url: https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/inhalt.html
+      herausgeber: BMF
+      abgerufen: '2026-12-22'
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: hh-eigentuemergemeinschaft-verwalterabrechnung
+    titel: "Wohnungseigentümer: Bescheinigung der Hausverwaltung nutzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Gehört dir eine Eigentumswohnung, enthält die Jahresabrechnung der Verwaltung deinen Anteil an Hausmeister, Gartenpflege, Aufzugwartung und Reparaturen. Den Arbeitskostenanteil kannst du zu 20 % absetzen, wenn die Verwaltung ihn ausweist.
+    wann: >
+      Du wohnst selbst in der Eigentumswohnung (oder nutzt sie als Haushalt). Verwalter erstellt die Bescheinigung mit Arbeitskostenanteil; Zahlungen per Überweisung oder Lastschrift.
+    wirkung: >
+      20 % deines Anteils der begünstigten Arbeitskosten (Dienstleistungen bis 4.000 €, Handwerker bis 1.200 €). Auch Zuführungen zur Erhaltungsrücklage zählen erst, wenn Maßnahmen bezahlt sind.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege: ["Jahresabrechnung mit Aufstellung der haushaltsnahen Leistungen", "Bescheinigung des Verwalters"]
+    erkennung:
+      daten: ["kontor:hausgeldabrechnung", "frage:eigentuemer_selbstgenutzt"]
+      skizze: "eigentuemer_selbstgenutzt and verwalter_bescheinigung_arbeitskosten > 0"
+    fallen:
+      - "Erhaltungsrücklage (Instandhaltungsrücklage): Einzahlung allein ist nicht begünstigt, erst die bezahlte Maßnahme."
+      - "Vermietete Einheiten: nicht hier, sondern als Werbungskosten bei Vermietung (vm-)."
+    rechtsgrundlage: "§ 35a Abs. 2, 3 EStG; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "Ausweis haushaltsnaher Dienstleistungen in Betriebs- und Heizkostenabrechnungen (Anwendungsschreiben des BMF)", url: "https://www.minol.de/wp-content/uploads/sites/9/2025/08/Ausweis_haushaltsnaher_Dienstleistungen_in_Betriebs-und_Heizkostenabrechnungen_Anwendungsschreiben_des_BMF.pdf", herausgeber: "Minol (Wiedergabe BMF)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-hausmeister-treppenreinigung-gartenpflege
+    titel: "Hausmeister, Treppenhausreinigung, Gartenpflege, Schneeräumen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Hausmeisterdienste, Treppenhausreinigung, Gartenpflege und Winterdienst gelten als haushaltsnahe Dienstleistungen. Bei Mietern stehen sie meist in den Nebenkosten, bei Eigentümern auf den Rechnungen.
+    wann: >
+      Leistung wird im oder am Haushalt erbracht (Grundstück, Hausflur, Garten) und die Rechnung weist Arbeitskosten aus.
+    wirkung: >
+      20 % der Arbeitskosten innerhalb des 4.000-€-Höchstbetrags. Bereitschaftsdienst ohne Leistung (reine Rufbereitschaft) ist nicht begünstigt.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+    belege: ["Rechnung oder Nebenkostenabrechnung mit Arbeitskosten", "Nachweis der unbaren Zahlung"]
+    erkennung:
+      daten: ["kontor:nebenkostenabrechnung", "kontor:rechnungen_dienstleister"]
+      skizze: "hausmeister + treppenreinigung + gartenpflege + winterdienst > 0"
+    fallen:
+      - "Die als eigene Leistung vergütete bloße Bereitschaft zur Leistung im Bedarfsfall ist nicht begünstigt."
+      - "Anlagen im Gewerbe oder in Vermietungsobjekten: kein Abzug (Werbungskosten)."
+    rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Haushaltsnahe Dienstleistungen und Handwerkerleistungen im Mietrecht", url: "https://www.berliner-mieterverein.de/recht/infoblaetter/info-117-haushaltsnahe-dienstleistungen-und-handwerkerleistungen-im-mietrecht-nach-%C2%A735a-estg-steuerbescheinigung-ueber-betriebskosten/", herausgeber: "Berliner Mieterverein", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-winterdienst-oeffentlicher-gehweg
+    titel: "Winterdienst und Gehwegreinigung auch außerhalb des Grundstücks"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Räumt ein Dienst den Gehweg vor deinem Haus, den du selbst räumen müsstest, zählt das auch dann, wenn der Gehweg der Stadt gehört. Der Haushalt endet für die Steuer nicht automatisch an der Grundstücksgrenze.
+    wann: >
+      Du bist als Eigentümer oder Mieter zum Räumen/Reinigen des öffentlichen Gehwegs vor deinem Grundstück verpflichtet (Satzung) und beauftragst eine Firma oder zahlst anteilig über die Nebenkosten.
+    wirkung: >
+      20 % der Arbeitskosten innerhalb des 4.000-€-Höchstbetrags. Die Verwaltung lässt Winterdienst und Reinigung öffentlicher Gehwege vor dem Grundstück zu, soweit eine Räum-/Reinigungspflicht besteht.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege: ["Rechnung/Nebenkostenabrechnung mit Arbeitskosten", "ggf. Hinweis auf kommunale Räumpflicht (Satzung)"]
+    erkennung:
+      daten: ["kontor:nebenkostenabrechnung", "frage:winterdienst"]
+      skizze: "winterdienst_kosten > 0"
+    fallen:
+      - "Leistungen auf reinen Straßenabschnitten ohne Bezug zur eigenen Räumpflicht bleiben außen vor."
+      - "BFH (VI R 55/12, 20.03.2014) ließ Leistungen auf dem öffentlichen Gehweg zu; BMF folgt dem seit 2014/2016. Einzelfall im BMF-Schreiben 2021 prüfen."
+    rechtsgrundlage: "§ 35a Abs. 2 EStG; BFH VI R 55/12; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "BFH Urteil VI R 55/12 vom 20.03.2014 (Winterdienst auf öffentlichem Gehweg)", url: "https://www.anwalt24.de/urteile/bfh/2014-03-20/vi-r-55_12", herausgeber: "anwalt24.de (Wiedergabe BFH)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2014
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-pflege-und-betreuungsleistungen
+    titel: "Pflegedienst und Betreuung: 20 % steuerlich ansetzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe, AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Zahlst du einen ambulanten Pflegedienst, Betreuungskräfte oder Essen auf Rädern für dich oder einen Angehörigen, kannst du 20 % der Kosten von der Steuer abziehen, soweit Pflegekasse und Zuschüsse nicht schon bezahlt haben.
+    wann: >
+      Pflege-, Betreuungs- und Haushaltshilfeleistungen für eine pflegebedürftige Person im Haushalt. Es zählt der Eigenanteil nach Abzug von Leistungen der Pflegekasse, Zuschüssen und Erstattungen; unbar bezahlt.
+    wirkung: >
+      20 % bis zu 4.000 € Ermäßigung pro Jahr. Alternative: dieselben Kosten als außergewöhnliche Belastung (siehe ab-pflegekosten-statt-pflegepauschbetrag), aber nicht für denselben Betrag beides.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+    belege: ["Rechnungen des Pflegedienstes mit Abrechnung gegenüber der Pflegekasse", "Kontoauszug", "Pflegegradbescheid"]
+    erkennung:
+      daten: ["frage:pflegebeduerftig_im_haushalt", "kontor:rechnungen_pflegedienst"]
+      skizze: "pflegekosten_eigenanteil > 0"
+    fallen:
+      - "Eine Aufwendung kann nicht zugleich nach § 35a und als außergewöhnliche Belastung (§ 33) angesetzt werden; der Steuerpflichtige wählt, was mehr bringt (ab-)."
+      - "Unklar: Mindestpflegegrad für die Begünstigung ambulanter Leistungen nicht geprüft."
+      - "Reine Pflegesachleistungen, die die Kasse zahlt, scheiden aus."
+    rechtsgrundlage: "§ 35a Abs. 2 Satz 2 EStG; § 33 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-heimunterbringung
+    titel: "Pflegeheim und Seniorenresidenz: Anteil für Haushaltsleistungen absetzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe, AgB]
+    zielgruppe: [rentner, alle]
+    laientext: >
+      Lebst du oder ein Angehöriger in einem Heim, kann ein Teil der Heimkosten (Reinigung, Wäsche, Essenszubereitung) als haushaltsnahe Dienstleistung abgezogen werden. Das Heim muss den Anteil in der Rechnung angeben.
+    wann: >
+      Unterbringung in Altenheim, Altenwohnheim, Pflegeheim oder Seniorenresidenz in der EU/im EWR; das Heim weist Kosten für haushaltsnahe Leistungen gesondert aus. Bei Pflegeheim außerdem: Pflegekosten (Eigenanteil) siehe oben.
+    wirkung: >
+      20 % des Haushaltsanteils der Heimkosten bis 4.000 € Ermäßigung pro Jahr. Unterkunft und Verpflegung selbst sind nicht begünstigt.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "4000", einheit: EUR}
+    belege: ["Heimrechnung mit Aufteilung in Unterkunft, Verpflegung, Pflege, haushaltsnahe Leistungen", "Heimvertrag", "Kontoauszug"]
+    erkennung:
+      daten: ["frage:heimunterbringung", "kontor:heimrechnung"]
+      skizze: "heimkosten_haushaltsanteil > 0"
+    fallen:
+      - "Das Heim muss Haushaltsleistungen getrennt ausweisen; Pauschalrechnung ohne Aufteilung hilft nicht (Heim kann Bescheinigung ausstellen)."
+      - "Bei zusätzlichem Ansatz als außergewöhnliche Belastung wird die Haushaltsersparnis abgezogen (siehe ab-pflegekosten-statt-pflegepauschbetrag)."
+    rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-haustierbetreuung
+    titel: "Haustierbetreuung im eigenen Haushalt"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Füttert oder betreut jemand dein Haustier bei dir zu Hause, zählt das als haushaltsnahe Dienstleistung. Tierarztkosten zählen dagegen nicht.
+    wann: >
+      Tiersitter oder Gassi-Dienst, soweit im Haushalt oder im räumlichen Umfeld erbracht; Rechnung mit Arbeitskosten, Zahlung unbar.
+    wirkung: >
+      20 % der Arbeitskosten innerhalb des 4.000-€-Höchstbetrags.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege: ["Rechnung des Tiersitters", "Überweisungsbeleg"]
+    erkennung:
+      daten: ["frage:haustier_betreuung", "kontor:rechnungen_dienstleister"]
+      skizze: "tierbetreuung_im_haushalt > 0"
+    fallen:
+      - "Unterbringung in Tierpension außerhalb des Haushalts ist nicht begünstigt."
+      - "Tierarztleistungen und Tierfutter fallen nicht darunter."
+      - "Unklar: Behandlung von Gassi-Runden außerhalb des Grundstücks nicht anhand der BMF-Anlage 1 geprüft."
+    rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-schornsteinfeger-wartung-pruefungen
+    titel: "Schornsteinfeger, Heizungswartung und Prüfungen als Handwerkerleistung"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Die Rechnung des Schornsteinfegers, die Wartung deiner Heizung oder Therme und regelmäßige Prüfungen (zum Beispiel Elektro, Gas, Rauchmelder) zählen als Handwerkerleistung. Die Arbeitskosten bringen dir 20 % Steuerermäßigung.
+    wann: >
+      Leistung im selbst genutzten Haushalt, Rechnung mit Arbeitskosten; bei Mietern meist in den Nebenkosten (Schornsteinfeger) oder auf eigener Rechnung (Wartungsvertrag).
+    wirkung: >
+      20 % der Arbeitskosten, im Rahmen des gemeinsamen Handwerker-Höchstbetrags von 1.200 €. Schornsteinfeger-Messungen und -Kehrungen, Feuerstättenschau und Heizungswartung gelten laut BMF-Verzeichnis als begünstigt.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+    belege: ["Schornsteinfegerrechnung/Wartungsrechnung mit Arbeitskosten", "Kontoauszug"]
+    erkennung:
+      daten: ["kontor:rechnungen_handwerker", "kontor:nebenkostenabrechnung"]
+      skizze: "schornsteinfeger + heizungswartung + pruefungen > 0"
+    fallen:
+      - "Der Höchstbetrag 1.200 € gilt für alle Handwerkerleistungen zusammen."
+      - "Unklar: Einzeleinordnung jeder Prüfungsart (z. B. Dichtheitsprüfung) nur anhand des BMF-Verzeichnisses prüfen, hier nicht geprüft."
+      - "Reine Gutachten (z. B. Wertgutachten, Energieberatung) sind nicht begünstigt (siehe hh-gutachten-abgrenzung)."
+    rechtsgrundlage: "§ 35a Abs. 3 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Haushaltsnahe Dienstleistungen und Handwerkerleistungen im Mietrecht", url: "https://www.berliner-mieterverein.de/recht/infoblaetter/info-117-haushaltsnahe-dienstleistungen-und-handwerkerleistungen-im-mietrecht-nach-%C2%A735a-estg-steuerbescheinigung-ueber-betriebskosten/", herausgeber: "Berliner Mieterverein", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-gutachten-abgrenzung
+    titel: "Gutachten und Beratung sind nicht begünstigt, die Ausführung schon"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Ein Energieberater, Gutachter oder Architekt bringt dir keine 20 %-Ermäßigung nach diesem Paragrafen. Die Handwerker, die die Arbeit danach ausführen, schon. Prüfungen durch Handwerker (z. B. Elektro- oder Gasprüfung) zählen eher als Handwerkerleistung.
+    wann: >
+      Du lässt Gutachten, Planung oder Beratung erstellen und anschließend ausführen.
+    wirkung: >
+      Kein Abzug für Gutachter-, Architekten-, Statiker-, Energieberaterkosten nach § 35a. Ausnahme: Kosten eines Energieberaters bei geförderter Sanierung nach § 35c (50 % der Beraterkosten). Wertgutachten für Erbfälle oder Vermietung ggf. anderweitig absetzbar.
+    werte:
+      - {jahr: 2025, name: energieberater_anteil_35c, wert: "0.50", einheit: Anteil}
+      - {jahr: 2026, name: energieberater_anteil_35c, wert: "0.50", einheit: Anteil}
+    belege: ["Rechnungen getrennt nach Beratung/Planung und Ausführung"]
+    erkennung:
+      daten: ["kontor:rechnungen_handwerker", "kontor:rechnungen_gutachter"]
+      skizze: "gutachten_kosten > 0"
+    fallen:
+      - "Rechnungen so trennen lassen, dass Beratung und Ausführung getrennt stehen."
+      - "Energieberater bei § 35c: nur für eine Maßnahme nach § 35c, 50 % der Beraterkosten."
+      - "Unklar: Behandlung von Prüfaufträgen (z. B. Wartungsprüfung) nur im BMF-Verzeichnis zu prüfen, nicht geprüft."
+    rechtsgrundlage: "§ 35a Abs. 3 EStG; § 35c Abs. 1 EStG; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "§ 35c EStG - Steuerermäßigung für energetische Maßnahmen", url: "https://www.gesetze-im-internet.de/estg/__35c.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-unbare-zahlung-pflicht
+    titel: "Nur unbar bezahlen: Barzahlung kostet den ganzen Abzug"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Zahle Handwerker und Haushaltshilfen immer per Überweisung, Lastschrift, EC- oder Kreditkarte. Wer bar zahlt, verliert die gesamte Steuerermäßigung, auch wenn die Rechnung in Ordnung ist.
+    wann: >
+      Immer bei Handwerker- und Dienstleistungsrechnungen (Minijob im Haushalt ausgenommen: dort gibt es das Haushaltsscheck-Verfahren).
+    wirkung: >
+      Entscheidet über 20 % der Arbeitskosten (bis zu 1.200 € bzw. 4.000 € Ermäßigung pro Jahr).
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+      - {jahr: 2025, name: hoechstbetrag_dienstleistungen, wert: "4000", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_dienstleistungen, wert: "4000", einheit: EUR}
+    belege: ["Kontoauszug mit Buchung auf das Konto des Leistenden"]
+    erkennung:
+      daten: ["kontor:kontoauszug", "kontor:rechnungen_handwerker"]
+      skizze: "rechnung_ohne_bankzahlung > 0"
+    fallen:
+      - "Barzahlung vor Ort mit Quittung genügt nicht; die Zahlung muss auf das Konto des Leistenden erfolgen."
+      - "Bei Dauerauftrag oder Lastschrift (Miete inkl. Nebenkosten) genügt der Nachweis über den Kontoauszug."
+      - "Anzahlungen und Abschläge ebenfalls unbar."
+    rechtsgrundlage: "§ 35a Abs. 5 Satz 3 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: hh-rechnung-arbeitskosten-ausweisen
+    titel: "Rechnung: Arbeitskosten, Material und Fahrtkosten getrennt ausweisen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: Nur die Arbeitskosten zählen, nicht das Material. Lass dir deshalb Lohn, Maschinen, Anfahrt und
+      Material auf der Rechnung getrennt aufführen.
+    wann: >
+      Bei jeder Handwerker- und Dienstleistungsrechnung, insbesondere bei Pauschalpreisen.
+    wirkung: Arbeitskosten einschließlich Maschinen- und Fahrtkosten zählen, Materialkosten nicht.
+    werte: []
+    belege: ["Rechnung mit getrennt ausgewiesenen Arbeits-, Maschinen-, Fahrt- und Materialkosten", "Hinweis auf Arbeitskostenanteil falls zunächst fehlend: Nachträgliche Rechnungskorrektur vom Handwerker"]
+    erkennung:
+      daten: ["kontor:rechnungen_handwerker"]
+      skizze: "rechnung.arbeitskosten_getrennt == false"
+    fallen:
+    - Eine eigene Schätzung des Arbeitslohns genügt nicht
+    - Der Handwerker kann den Anteil auch in Prozent angeben (Rn. 40 des BMF-Schreibens)
+    rechtsgrundlage: § 35a Abs. 5 EStG; BMF-Schreiben vom 09.11.2016, Rn. 39 und 40
+    quellen:
+    - titel: § 35a EStG
+      url: https://www.gesetze-im-internet.de/estg/__35a.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: Anwendungsschreiben zu § 35a EStG vom 09.11.2016 (Amtliches Einkommensteuer-Handbuch 2025)
+      url: https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/inhalt.html
+      herausgeber: BMF
+      abgerufen: '2026-12-22'
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: hh-aufteilung-partner-mitbewohner
+    titel: "Zwei Erwachsene im Haushalt: Höchstbeträge nur einmal"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [paare, alle]
+    laientext: >
+      Ehepaare teilen sich die Höchstbeträge bei gemeinsamer Veranlagung. Wohnen zwei Unverheiratete zusammen, gibt es die Höchstbeträge nur einmal pro Haushalt. Teilt euch die Rechnungen so, dass beide Konten belastet werden, wenn es sich lohnt.
+    wann: >
+      Zwei oder mehr Personen im selben Haushalt (Paar ohne Trauschein, WG, Wohngemeinschaft, Eltern mit erwachsenen Kindern); Zahlung per Überweisung vom eigenen Konto.
+    wirkung: >
+      Höchstbeträge (1.200 €, 4.000 €, 510 €) gelten für den Haushalt insgesamt; Leben zwei Alleinstehende im Haushalt, kann jeder Höchstbetrag nur einmal in Anspruch genommen werden und wird nach Aufteilung zwischen beiden verteilt. Jeder Partner kann nur seine eigenen Zahlungen ansetzen.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+    belege: ["Kontoauszug des Zahlenden", "Rechnung auf den Namen des Zahlenden (oder beide)"]
+    erkennung:
+      daten: ["frage:haushalt_mit_weiteren_erwachsenen", "kontor:kontoauszug"]
+      skizze: "zweiter_erwachsener_im_haushalt and not zusammenveranlagung"
+    fallen:
+      - "Die Aufteilung muss nach Zahlung erfolgen; Ansatz nur durch denjenigen, der zahlt und Auftraggeber ist."
+      - "Ehepaare: bei Einzelveranlagung (§ 26a) kann jeder Ehegatte den Höchstbetrag nur zur Hälfte nutzen, falls nicht anders vereinbart (Unklar: Einzelregel nicht geprüft)."
+    rechtsgrundlage: "§ 35a Abs. 5 Satz 4 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-energetische-sanierung-35c
+    titel: "Energetische Sanierung am Eigenheim: 20 % über drei Jahre bis 40.000 €"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Dämmung, neue Fenster, Lüftungsanlage oder Heizungserneuerung am selbst bewohnten Haus, das älter als zehn Jahre ist, bringen dir 20 % der Kosten als Steuerermäßigung, verteilt auf drei Jahre, bis zu 40.000 € je Objekt. Eine Firma muss die Arbeiten ausführen und dir eine Bescheinigung ausstellen.
+    wann: >
+      Selbst genutztes Wohneigentum in der EU/im EWR, bei Beginn der Maßnahme älter als zehn Jahre; Fachunternehmen führt die Arbeit aus und stellt Bescheinigung nach amtlichem Muster aus; Maßnahme zwischen 2020 und Ende 2029 abgeschlossen; keine Doppelförderung mit KfW/BAFA-Zuschuss.
+    wirkung: >
+      7 % der Kosten im Jahr der Fertigstellung und im Folgejahr (je max. 14.000 €), 6 % im dritten Jahr (max. 12.000 €), insgesamt höchstens 40.000 € je Wohnobjekt. Kosten eines Energieberaters: 50 % anrechenbar.
+    werte:
+      - {jahr: 2025, name: satz_jahr_1_und_2, wert: "0.07", einheit: Anteil}
+      - {jahr: 2025, name: satz_jahr_3, wert: "0.06", einheit: Anteil}
+      - {jahr: 2025, name: hoechstbetrag_gesamt, wert: "40000", einheit: EUR}
+      - {jahr: 2026, name: satz_jahr_1_und_2, wert: "0.07", einheit: Anteil}
+      - {jahr: 2026, name: satz_jahr_3, wert: "0.06", einheit: Anteil}
+      - {jahr: 2026, name: hoechstbetrag_gesamt, wert: "40000", einheit: EUR}
+    belege: ["Bescheinigung des Fachunternehmens nach amtlichem Muster", "Rechnungen und Überweisungsbelege", "Gebäudealter (Baujahr)"]
+    erkennung:
+      daten: ["frage:energetische_sanierung", "kontor:rechnungen_handwerker", "kontor:bescheinigung_35c"]
+      skizze: "eigenheim_baujahr < jahr - 10 and energetische_massnahme_abgeschlossen and bescheinigung_vorhanden"
+    fallen:
+      - "Befristet: Maßnahmen müssen vor dem 1.1.2030 abgeschlossen sein; Verlängerung für 2026 nicht gefunden (Haufe/Finanzamt NRW nennen Ende 2029)."
+      - "Entweder § 35c oder § 35a für dieselbe Maßnahme, nie beides; ebenso kein Ansatz als Sonderausgabe/Werbungskosten."
+      - "Keine Ermäßigung bei geförderten Maßnahmen mit zinsverbilligtem Darlehen oder steuerfreiem Zuschuss (KfW/BAFA). Bei Heizungstausch deshalb: Förderantrag vs. Steuerermäßigung rechnen."
+      - "Verteilung auf 3 Jahre: Steuerermäßigung kann sich erst in 2027 und 2028 auswirken; Steuer muss entstehen, sonst verfällt Ermäßigung."
+      - "Schreiben BMF vom 21.8.2025 zu Einzelfragen § 35c EStG beachten (neu gefasst)."
+    rechtsgrundlage: "§ 35c EStG; Energetische Sanierungsmaßnahmen-Verordnung (ESanMV); BMF-Schreiben 21.8.2025"
+    quellen:
+      - {titel: "§ 35c EStG - Steuerermäßigung für energetische Maßnahmen bei zu eigenen Wohnzwecken genutzten Gebäuden", url: "https://www.gesetze-im-internet.de/estg/__35c.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Energetische Sanierung: Kosten von der Steuer absetzen", url: "https://www.haufe.de/immobilien/wirtschaft-politik/energetische-sanierung-steuerliche-foerderung_84342_539834.html", herausgeber: "Haufe", abgerufen: "2026-12-16"}
+      - {titel: "Maßnahmen zur energetischen Gebäudesanierung", url: "https://www.finanzamt.nrw.de/en/node/286", herausgeber: "Finanzverwaltung NRW", abgerufen: "2026-12-16"}
+    gueltig_ab: 2020
+    gueltig_bis: 2029
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: hh-kein-doppelabzug-agb-und-35a
+    titel: "Keine doppelte Berücksichtigung: § 35a oder außergewöhnliche Belastung"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe, AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Dieselbe Rechnung kannst du nicht zweimal absetzen, zum Beispiel als Pflegekosten und als Haushaltshilfe. Rechne beide Wege durch und nimm den günstigeren, oder verteile die Kosten sinnvoll.
+    wann: >
+      Pflege- und Betreuungskosten, Heimkosten, Behindertenumbauten oder Haushaltshilfe bei Krankheit.
+    wirkung: >
+      Außergewöhnliche Belastungen wirken nur über der zumutbaren Belastung (siehe ab-zumutbare-belastung-stufen), die Ermäßigung nach § 35a wirkt ab dem ersten Euro. Oft ist § 35a besser, wenn die zumutbare Belastung nicht überschritten wird.
+    werte:
+      - {jahr: 2025, name: satz_35a, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz_35a, wert: "0.20", einheit: Anteil}
+    belege: ["Rechnungen mit Aufteilung", "Berechnung beider Varianten"]
+    erkennung:
+      daten: ["kontor:rechnungen_pflegedienst", "kontor:heimrechnung"]
+      skizze: "pflegekosten > 0 and agb_ueber_zumutbarer_belastung == false"
+    fallen:
+      - "§ 35a Abs. 5 Satz 1 EStG: Ermäßigung entfällt, soweit die Aufwendungen als Sonderausgaben oder außergewöhnliche Belastungen berücksichtigt wurden."
+      - "Behinderten-Pauschbetrag und Pflege-Pauschbetrag schließen Einzelnachweis typischer Kosten aus (ab-)."
+    rechtsgrundlage: "§ 35a Abs. 5 EStG; § 33 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: hh-wartung-garantie-notruf
+    titel: "Wartungsverträge, Garantiearbeiten und Hausnotruf"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Wartungsverträge für Heizung, Aufzug oder Hausnotruf zählen mit ihrem Arbeitskostenanteil. Reparaturen auf Garantie ohne Kosten für dich bringen natürlich nichts, bei Garantiearbeiten gegen Aufpreis kann es sich aber lohnen.
+    wann: >
+      Wiederkehrende Wartung im Haushalt oder bei Eigentümergemeinschaft; Hausnotruf-Systeme in der eigenen Wohnung; Rechnung weist Arbeitskosten aus.
+    wirkung: >
+      20 % der Arbeitskosten (Wartung als Handwerker innerhalb 1.200 €; Notrufbereitschaft als Dienstleistung innerhalb 4.000 €).
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege: ["Wartungsrechnung mit Arbeitskosten", "Kontoauszug"]
+    erkennung:
+      daten: ["kontor:rechnungen_handwerker"]
+      skizze: "wartungsvertrag_kosten > 0"
+    fallen:
+      - "Unklar: Zuordnung von Notrufpauschalen (Dienstleistung vs. Bereitschaft) nicht geprüft."
+      - "Kostenlose Garantieleistungen ohne Zahlung bringen nichts."
+      - "Bei Mietern: Wartung der Gemeinschaftsanlagen steht in der Nebenkostenabrechnung (siehe hh-nebenkostenabrechnung-mieter)."
+    rechtsgrundlage: "§ 35a Abs. 2, 3 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-umzug
+    titel: "Umzugsunternehmen: Arbeitskosten als Handwerker/Dienstleistung ansetzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Beauftragst du eine Umzugsfirma für einen privaten Umzug, kannst du deren Arbeitskosten mit 20 % absetzen. Zieh also nicht zu viele Kosten in bar ab, bezahle per Überweisung.
+    wann: >
+      Privater Umzug (nicht beruflich veranlasst), Rechnung mit ausgewiesenen Arbeitskosten; Zahlung unbar.
+    wirkung: >
+      20 % der Arbeitskosten innerhalb des 4.000-€-Höchstbetrags (Umzugsdienstleistung). Bei beruflich veranlasstem Umzug stattdessen Werbungskosten (wk-), kein § 35a.
+    werte:
+      - {jahr: 2025, name: satz, wert: "0.20", einheit: Anteil}
+      - {jahr: 2026, name: satz, wert: "0.20", einheit: Anteil}
+    belege: ["Rechnung mit Arbeitskosten", "Überweisungsbeleg"]
+    erkennung:
+      daten: ["frage:umzug", "kontor:rechnungen_dienstleister"]
+      skizze: "umzug_privat and umzugsfirma_kosten > 0"
+    fallen:
+      - "Beruflicher Umzug: Werbungskosten, dann kein § 35a für dieselben Kosten."
+      - "Unklar: Einordnung als Dienstleistung statt Handwerker laut BMF-Anlage 1 nicht geprüft."
+      - "Material (Kartons) und Verpackungsmaterial zählt nicht."
+    rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-renovierung-mieter-schoenheitsreparaturen
+    titel: "Renovierung und Schönheitsreparaturen als Mieter absetzen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Lässt du als Mieter Wände streichen, Böden verlegen oder Fenster reparieren, zählt der Lohnanteil der Rechnung. Auch wenn dein Vermieter die Kosten später nicht zurückzahlt, holst du 20 % der Arbeitskosten vom Finanzamt.
+    wann: >
+      Renovierung, Erhaltung oder Modernisierung in deiner gemieteten Wohnung; Rechnung auf deinen Namen mit Arbeitskosten; unbar gezahlt.
+    wirkung: >
+      20 % der Arbeitskosten, max. 1.200 € pro Jahr. Auch Auszugsrenovierung gehört dazu, solange es sich um den Haushalt handelt.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+    belege: ["Rechnung mit Arbeitskosten", "Überweisungsbeleg", "Mietvertrag"]
+    erkennung:
+      daten: ["frage:renovierung_mietwohnung", "kontor:rechnungen_handwerker"]
+      skizze: "ist_mieter and renovierung_arbeitskosten > 0"
+    fallen:
+      - "Eigenleistung (selbst streichen): nur Material nicht begünstigt, Lohn entfällt."
+      - "Erstattung vom Vermieter oder Nachmieter mindert die Aufwendungen."
+      - "Renovierung einer Wohnung, die du erst beziehst: begünstigt, wenn es dein Haushalt ist (Einzug im selben Jahr genügt nicht immer; Unklar: Einzelfall)."
+    rechtsgrundlage: "§ 35a Abs. 3 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: hh-neubau-nicht-beguenstigt
+    titel: "Neubau und Erstellung sind ausgeschlossen: Nachträgliche Arbeiten schon"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Beim Neubau gibt es keine Steuerermäßigung für Handwerker, solange das Haus noch nicht fertiggestellt ist. Nach dem Einzug, beim Ausbau (Dachboden, Garage, Außenanlagen) kann es sich lohnen.
+    wann: >
+      Handwerkerleistung nach Fertigstellung (Bezugsfertigkeit) des Gebäudes; später durchgeführter Ausbau oder Erweiterung; Außenanlagen und Garten nach Einzug.
+    wirkung: >
+      Leistungen vor Fertigstellung: keine Ermäßigung. Danach 20 % der Arbeitskosten bis 1.200 €. Lege die Zeitpunkte (Fertigstellung) in Rechnungen fest, wenn der Bau im Jahr der Fertigstellung noch läuft.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_steuerermaessigung, wert: "1200", einheit: EUR}
+    belege: ["Bauabnahmeprotokoll / Fertigstellungsdatum", "Rechnungen nach Fertigstellung"]
+    erkennung:
+      daten: ["frage:neubau", "kontor:rechnungen_handwerker"]
+      skizze: "neubau_baujahr == jahr and handwerkerleistungen_nach_fertigstellung > 0"
+    fallen:
+      - "Erweiterungen (Anbau, Dachausbau) nach Einzug sind begünstigt, wenn sie nicht Teil der ursprünglichen Herstellung sind (BMF-Schreiben zu § 35a)."
+      - "Unklar: Abgrenzung bei Herstellung über mehrere Jahre nicht geprüft."
+    rechtsgrundlage: "§ 35a Abs. 3 EStG; BMF-Schreiben zu § 35a EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: hh-vorauszahlung-abschlaege-zahlungsjahr
+    titel: "Abschläge, Vorauszahlungen und Nachzahlungen: Welches Jahr zählt?"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: Maßgeblich ist das Jahr, in dem du zahlst, nicht das Jahr der Arbeit. Verteilst du die Zahlung einer
+      großen Rechnung auf zwei Jahre, kannst du den Höchstbetrag zweimal nutzen.
+    wann: >
+      Abschlagszahlungen an Handwerker (unbar), Nebenkostenvorauszahlungen und Nachzahlungen aus Abrechnung, Rechnung am Jahresende.
+    wirkung: 'Eine Abschlagszahlung vor und der Rest nach dem Jahreswechsel nutzt den Höchstbetrag zweier Jahre:
+      2 x 1.200 € statt 1 x 1.200 €.'
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_handwerker, wert: "1200", einheit: EUR}
+    belege: ["Kontoauszüge mit Zahlungsdatum", "Nebenkostenabrechnung mit Zahlungsdatum der Nachzahlung"]
+    erkennung:
+      daten: ["kontor:kontoauszug", "kontor:rechnungen_handwerker"]
+      skizze: "handwerker_zahlungen_jahr > 6000 or dienstleistungen_zahlungen_jahr > 20000"
+    fallen:
+    - Regelmäßig wiederkehrende Ausgaben, die innerhalb von zehn Tagen um den Jahreswechsel gezahlt werden, gehören
+      in das Jahr, zu dem sie wirtschaftlich gehören (§ 11 Abs. 2 Satz 2 EStG)
+    - Mieter können Nebenkosten auch erst im Jahr der Abrechnung geltend machen (Rn. 47 des BMF-Schreibens)
+    - Ein nicht genutzter Höchstbetrag verfällt am Jahresende
+    rechtsgrundlage: § 35a Abs. 3, § 11 Abs. 2 EStG; BMF-Schreiben vom 09.11.2016, Rn. 44 und 47
+    quellen:
+    - titel: § 35a EStG
+      url: https://www.gesetze-im-internet.de/estg/__35a.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: § 11 EStG
+      url: https://www.gesetze-im-internet.de/estg/__11.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: Anwendungsschreiben zu § 35a EStG vom 09.11.2016 (Amtliches Einkommensteuer-Handbuch 2025)
+      url: https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/inhalt.html
+      herausgeber: BMF
+      abgerufen: '2026-12-22'
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: hh-steuerermaessigung-nur-bei-steuer
+    titel: "Wirkt nur, wenn du Einkommensteuer zahlst: Höchstbeträge kluger verteilen"
+    bereich: haushaltsnahe
+    vordruck: [Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Die Ermäßigung zieht direkt von der Steuer ab. Zahlst du in einem Jahr kaum Steuer (zum Beispiel Rentner, Studenten oder Elternzeit), geht sie ins Leere. Verschiebe größere Rechnungen dann in ein Jahr mit höherer Steuer.
+    wann: >
+      Niedriges Einkommen oder Jahr mit sehr niedriger Steuerlast; Möglichkeit, Rechnungen oder Zahlungen zeitlich zu steuern.
+    wirkung: >
+      Ermäßigung höchstens in Höhe der festgesetzten tariflichen Einkommensteuer; kein Vortrag, keine Auszahlung über die Steuer hinaus.
+    werte: []
+    belege: ["Steuerberechnung/Steuerbescheid"]
+    erkennung:
+      daten: ["kontor:steuerberechnung"]
+      skizze: "festzusetzende_steuer < haushaltsnahe_ermaessigung"
+    fallen:
+      - "Ermäßigung mindert die tarifliche Steuer, keine Erstattung über null."
+      - "Kein Übertrag ins nächste Jahr."
+    rechtsgrundlage: "§ 35a Abs. 1-3 EStG; § 2 Abs. 6 EStG"
+    quellen:
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2006
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft

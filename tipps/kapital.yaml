@@ -1,0 +1,1445 @@
+tipps:
+- id: ka-sparer-pauschbetrag
+  titel: Sparer-Pauschbetrag voll ausnutzen (1.000 € / 2.000 €)
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  - alle
+  laientext: Die ersten 1.000 € Zinsen, Dividenden und Kursgewinne im Jahr (Ehepaare 2.000 €) sind steuerfrei.
+    Prüfe, dass Du ihn über Freistellungsaufträge oder die Steuererklärung ganz nutzt.
+  wann: Alle mit Kapitalerträgen; bei Ehegatten/Lebenspartnern gemeinsamer Betrag bei Zusammenveranlagung.
+  wirkung: Bis 1.000 € (Alleinstehende) bzw. 2.000 € (Zusammenveranlagung) Kapitalerträge steuerfrei,
+    d. h. bis ca. 264 € bzw. 528 € Steuerersparnis (26,375 %).
+  werte:
+  - jahr: 2025
+    name: sparer_pauschbetrag_einzel
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2026
+    name: sparer_pauschbetrag_einzel
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2025
+    name: sparer_pauschbetrag_zusammen
+    wert: '2000'
+    einheit: EUR
+  - jahr: 2026
+    name: sparer_pauschbetrag_zusammen
+    wert: '2000'
+    einheit: EUR
+  belege:
+  - Jahressteuerbescheinigungen der Banken
+  - Freistellungsaufträge
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:kapitalertraege
+    skizze: kapitalertraege_brutto > 0 and nutzung_pauschbetrag < pauschbetrag
+  fallen:
+  - Tatsächliche Werbungskosten (z. B. Depotgebühren, Kreditzinsen) sind nicht abziehbar
+  - Wenn Bank mehr Steuer einbehielt, in der Veranlagung zurückholen (Anlage KAP)
+  rechtsgrundlage: § 20 Abs. 9 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-freistellungsauftrag-verteilen
+  titel: Freistellungsaufträge richtig verteilen und anpassen
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  - alle
+  laientext: Verteile den steuerfreien Betrag so auf Deine Banken, dass jede nur so viel bekommt, wie
+    sie wirklich Erträge für Dich abrechnet. Prüfe einmal im Jahr, ob einer Bank zu viel und einer zu
+    wenig zugeteilt ist.
+  wann: Mehrere Banken/Broker, Summe der Freistellungsaufträge höchstens 1.000 € (2.000 € Ehepaar); Erträge
+    bei Bank A über, bei Bank B unter dem zugeteilten Betrag.
+  wirkung: Keine unnötige Abgeltungsteuer; Erstattung sonst nur über Steuererklärung (Anlage KAP).
+  werte:
+  - jahr: 2026
+    name: fsa_summe_max_einzel
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2026
+    name: fsa_summe_max_zusammen
+    wert: '2000'
+    einheit: EUR
+  belege:
+  - Freistellungsaufträge
+  - Jahressteuerbescheinigungen
+  erkennung:
+    daten:
+    - freistellungsauftrag_bank
+    - steuerbescheinigung_bank
+    skizze: sum(fsa) <= pauschbetrag and exists bank where ertraege > fsa and exists bank where ertraege
+      < fsa
+  fallen:
+  - Summe aller Freistellungsaufträge darf Pauschbetrag nicht übersteigen
+  - Änderung gilt für Zukunft ab Eingang, nicht rückwirkend
+  - Für Erträge ohne Steuerabzug (Ausland) kein Freistellungsauftrag nötig, aber Anlage KAP
+  - Banken melden Aufträge an das BZSt; Überschreitung ist unzulässig
+  rechtsgrundlage: § 44a Abs. 1 EStG, § 20 Abs. 9 EStG
+  quellen:
+  - titel: § 44a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__44a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-guenstigerpruefung
+  titel: 'Günstigerprüfung: persönlicher Steuersatz unter 25 %'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  - alle
+  laientext: Wenn Dein persönlicher Steuersatz unter 25 % liegt, lässt Du Zinsen und Gewinne lieber nach
+    Deinem normalen Satz besteuern. Dafür setzt Du in der Anlage KAP den Antrag auf Günstigerprüfung.
+    Das Finanzamt rechnet dann das Günstigere aus.
+  wann: Geringes zu versteuerndes Einkommen (Studenten, Teilzeit, Rentner, Elternzeit) bei gleichzeitig
+    höheren Kapitalerträgen; typisch Grenzsteuersatz unter 25 %.
+  wirkung: Rückerstattung der zu viel gezahlten Abgeltungsteuer (25 % + Soli + ggf. Kirchensteuer); je
+    nach Fall mehrere hundert Euro.
+  werte:
+  - jahr: 2025
+    name: abgeltungsteuer
+    wert: '25'
+    einheit: Prozent
+  - jahr: 2026
+    name: abgeltungsteuer
+    wert: '25'
+    einheit: Prozent
+  belege:
+  - Steuerbescheinigungen aller Banken
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:kapitalertraege
+    - lohnsteuerbescheinigung
+    skizze: grenzsteuersatz < 0.25 and kapitalertraege_nach_pauschbetrag > 0
+  fallen:
+  - Antrag gilt für alle Kapitalerträge einheitlich (nicht pro Bank)
+  - Bei Zusammenveranlagung gilt Antrag für beide
+  - Werbungskostenabzug bleibt ausgeschlossen (nur Pauschbetrag)
+  - 'Anlage KAP: Kästchen zur Günstigerprüfung im Kopf der Anlage (Zeilennr. je Vordruckjahr prüfen)'
+  rechtsgrundlage: § 32d Abs. 6 EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-verlustverrechnungstoepfe
+  titel: 'Verlusttöpfe: Aktienverluste und sonstige Verluste getrennt'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Verluste aus Aktien kannst Du nur mit Aktiengewinnen verrechnen. Alle anderen Verluste (ETFs,
+    Fonds, Zinsen, Anleihen) gehen in einen zweiten Topf. Wer das weiß, plant Verkäufe besser.
+  wann: Depot mit Aktien-, Fonds-, ETF-Verkäufen; Verluste und Gewinne im selben Jahr.
+  wirkung: Verrechnung auch über Jahre (Verlustvortrag) mit späteren Kapitalerträgen; Steuerersparnis
+    26,375 % des Verlusts.
+  werte: []
+  belege:
+  - Jahressteuerbescheinigung (Verlusttöpfe)
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: aktienverluste > 0 or sonstige_verluste > 0
+  fallen:
+  - Aktienverluste nur mit Aktiengewinnen (§ 20 Abs. 6 Satz 4)
+  - 'Seit JStG 2024: Termingeschäfte nicht mehr getrennt, siehe ka-termingeschaefte-aufhebung'
+  - Ohne Bescheinigung nach § 43a Abs. 3 bei mehreren Banken keine Verrechnung zwischen Banken
+  rechtsgrundlage: § 20 Abs. 6 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-termingeschaefte-aufhebung
+  titel: 'Verluste aus Termingeschäften: 20.000-€-Grenze fällt weg (JStG 2024)'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Verluste aus Optionen oder Futures darfst Du jetzt ohne die frühere Grenze von 20.000 € mit
+    anderen Kapitalerträgen verrechnen. Gilt auch für Altjahre, solange sie noch offen sind.
+  wann: Verluste aus Termingeschäften, Optionsscheinen, Zertifikaten (Totalverlust), auch Forderungsausfälle
+    wie P2P-Kredite.
+  wirkung: Volle Verrechnung statt Deckel und eigenem Verlusttopf; Antrag Berichtigung offener Steuerbescheide
+    (Verlust ab 2021 prüfen).
+  werte:
+  - jahr: 2025
+    name: verrechnungsgrenze_termingeschaefte
+    wert: '0'
+    einheit: EUR
+  belege:
+  - Jahressteuerbescheinigung
+  - Brokerabrechnungen
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: termingeschaeft_verlust > 0
+  fallen:
+  - '§ 20 Abs. 6 Satz 5/6 (alte Fassung) durch JStG 2024 gestrichen (Normtext geprüft: Abs. 6 hat nur
+    noch Satz 1–5)'
+  - 'Zeitliche Anwendung: alle offenen Fälle; Unklar: genauer Rückwirkungsbeginn (Fachquellen nennen 2021)
+    prüfen'
+  rechtsgrundlage: § 20 Abs. 6, § 52 Abs. 28 EStG; JStG 2024
+  quellen:
+  - titel: 'Verluste aus Termingeschäften: Das ändert sich'
+    url: https://www.vlh.de/kaufen-investieren/geldanlage/verluste-aus-termingeschaeften-das-aendert-sich.html
+    herausgeber: VLH
+    abgerufen: '2026-12-16'
+  - titel: Ade Verlustabzugsbeschränkung für Termingeschäfte
+    url: https://cms.law/de/deu/legal-updates/ade-verlustabzugsbeschraenkung-fuer-termingeschaefte-gesetzgeber-bereinigt-verfassungswidrigkeit
+    herausgeber: CMS
+    abgerufen: '2026-12-16'
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-verlustbescheinigung-15-12
+  titel: Verlustbescheinigung bis 15. Dezember beantragen
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Hast Du bei einer Bank Verluste und bei einer anderen Gewinne, brauchst Du bis zum 15. Dezember
+    eine Verlustbescheinigung, damit beide in der Steuererklärung verrechnet werden. Für 2026 ist die
+    Frist heute (16.12.) verstrichen. Notiere Dir den 15.12.2027 für das nächste Jahr.
+  wann: Mehrere Depots bei verschiedenen Instituten, Verlust bei einem; Antrag muss vor dem 16.12. bei
+    der Bank eingegangen sein.
+  wirkung: Verrechnung von Verlusten über Bankgrenzen hinweg (bis 26,375 % des Verlusts). Ohne Bescheinigung
+    bleibt der Verlust bei der Bank für spätere Jahre.
+  werte: []
+  belege:
+  - Antrag an die Bank
+  - Verlustbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:mehrere_depots
+    skizze: mehrere_depots and verlust_bei_bank_a and gewinn_bei_bank_b
+  fallen:
+  - 'Für 2026 abgelaufen: Frist war 15.12.2026, es gibt keine Verlängerung'
+  - Die Verlusttöpfe bleiben dann bei der Bank bestehen und werden im Folgejahr automatisch verrechnet
+  - Bescheinigung setzt Verlusttopf auf null
+  - Eingang bei Bank zählt, nicht Absendedatum
+  rechtsgrundlage: § 43a Abs. 3 Satz 4 EStG, § 20 Abs. 6 Satz 5 EStG
+  quellen:
+  - titel: 'Verlustbescheinigung 2026: Diese Frist solltest du nicht verpassen'
+    url: https://www.smartsteuer.de/online/blog/verlustbescheinigung-2026-diese-frist-solltest-du-nicht-verpassen/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  - titel: Verlustbescheinigung bis 15. Dezember beantragen
+    url: https://www.buhl.de/steuer/ratgeber/verlustbescheinigung-steuererklaerung/
+    herausgeber: WISO/Buhl
+    abgerufen: '2026-12-16'
+  - titel: § 43a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__43a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-verluste-jahreswechsel-gestaltung
+  titel: 'Jahresende: Gewinne und Verluste bewusst realisieren'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Kurz vor Jahresende kannst Du Kursgewinne bis zum Freibetrag verkaufen und sofort zurückkaufen,
+    um künftige Steuer zu sparen. Oder Verluste verkaufen, um Gewinne zu verrechnen.
+  wann: Ungenutzter Sparer-Pauschbetrag oder Verluste bei einer Bank, Börsen noch offen. Letzter Handelstag
+    für 2026 vor Jahresende prüfen.
+  wirkung: Gewinn bis zum Pauschbetrag steuerfrei realisieren, neue höhere Anschaffungskosten; Verluste
+    verrechnen. Gilt nur für das Jahr des Verkaufs.
+  werte: []
+  belege:
+  - Orderbestätigungen
+  erkennung:
+    daten:
+    - frage:depot
+    skizze: pauschbetrag_ungenutzt > 0 and unrealisierte_gewinne > 0
+  fallen:
+  - Transaktionskosten und Spread können den Vorteil auffressen
+  - Teilfreistellung beachten
+  - Bei Aktienverlusten Verlusttopf-Regel beachten
+  rechtsgrundlage: § 20 Abs. 2, 6, 9 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-kirchensteuer-kapitalertraege
+  titel: Kirchensteuer auf Kapitalerträge und Günstigerprüfung
+  bereich: kapital
+  vordruck:
+  - KAP
+  - Hauptvordruck
+  zielgruppe:
+  - anleger
+  laientext: Bist Du in der Kirche, zieht die Bank auf Zinsen und Dividenden zusätzlich Kirchensteuer
+    ab. Mit Anlage KAP kannst Du zu viel gezahlte Steuer zurückholen, und die Kirchensteuer wirkt als
+    Sonderausgabe mit.
+  wann: Kirchenmitglied; Bank zieht Kirchensteuer (8 % oder 9 %) auf die Abgeltungsteuer ab.
+  wirkung: Effektive Belastung rund 27,8–28,0 % statt 26,375 %. Abzug der Kirchensteuer als Sonderausgabe
+    ist in der Satzberechnung berücksichtigt.
+  werte:
+  - jahr: 2026
+    name: kirchensteuer_satz_8_prozent_effektiv
+    wert: '27.82'
+    einheit: Prozent
+  - jahr: 2026
+    name: kirchensteuer_satz_9_prozent_effektiv
+    wert: '27.99'
+    einheit: Prozent
+  belege:
+  - Steuerbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:konfession
+    skizze: kirchenmitglied and kapitalertraege_mit_steuerabzug > 0
+  fallen:
+  - Der Kirchensteuerabzug läuft über das BZSt automatisch; Sperrvermerk möglich, dann Pflichtveranlagung
+  - Nachforderung der Kirche möglich
+  rechtsgrundlage: § 32d Abs. 1 Satz 3 f. EStG, § 51a EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2015
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-auslaendische-quellensteuer
+  titel: Ausländische Quellensteuer anrechnen oder zurückholen
+  bereich: kapital
+  vordruck:
+  - KAP
+  - Anlage Ausland
+  zielgruppe:
+  - anleger
+  laientext: Auf ausländische Dividenden wird oft schon im Ausland Steuer abgezogen. Ein Teil davon kann deine
+    deutsche Steuer senken. Den Rest gibt es nur beim ausländischen Finanzamt zurück.
+  wann: Dividenden ausländischer Aktien, auf die im Ausland Steuer einbehalten wurde und die auf der Steuerbescheinigung
+    als noch nicht angerechnet stehen.
+  wirkung: Angerechnet wird höchstens die deutsche Steuer auf denselben Ertrag, und nur soweit im Ausland kein
+    Anspruch auf Ermäßigung besteht. Viele Doppelbesteuerungsabkommen begrenzen die ausländische Steuer auf 15
+    %.
+  werte:
+  - jahr: 2026
+    name: anrechenbar_max_dba
+    wert: '15'
+    einheit: Prozent
+  belege:
+  - Steuerbescheinigung
+  - Formular Quellenstaat
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:auslandsdividenden
+    skizze: quellensteuer_gezahlt > 0.15 * dividende
+  fallen:
+  - Banken rechnen meist schon beim Steuerabzug an; nur der offene Rest gehört in die Erklärung
+  - Fristen für die Erstattung im Ausland beachten
+  rechtsgrundlage: § 32d Abs. 5, § 43a Abs. 3 Satz 1 EStG; Doppelbesteuerungsabkommen
+  quellen:
+  - titel: § 32d EStG
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 43a EStG
+    url: https://www.gesetze-im-internet.de/estg/__43a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-auslandsbroker-keine-steuer
+  titel: 'Broker ohne deutschen Steuerabzug: Anlage KAP ist Pflicht'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Handelst Du über ausländische Broker oder Apps, führen die oft keine deutsche Steuer ab.
+    Dann musst Du alle Gewinne selbst in der Anlage KAP eintragen, sonst riskierst Du Nachzahlung.
+  wann: Depot oder Konto bei Anbietern ohne deutschen Steuerabzug (siehe Fallen), Gewinne, Zinsen, Dividenden,
+    Krypto.
+  wirkung: Erträge ordnungsgemäß erklären; Verrechnung von Verlusten zwischen Anbietern über die Veranlagung
+    möglich; Pflichtveranlagung statt Abgeltung.
+  werte: []
+  belege:
+  - Jahresreport/Steuerreport des Anbieters
+  erkennung:
+    daten:
+    - frage:broker
+    - steuerreport
+    skizze: broker in {'ausland_ohne_abzug'}
+  fallen:
+  - 'Deutsche Steuer führen in der Regel ab: Trade Republic, Scalable Capital, Quirion (jeweils deutsche
+    Depotbank); Zuordnung ausländischer Produkte im Einzelfall prüfen'
+  - 'Kein deutscher Steuerabzug: Interactive Brokers Ireland, Revolut (Revolut Securities Europe), Wise
+    (Wise Assets), ausländische Kryptobörsen. Unklar: genaue Struktur einzelner Anbieter vor Angabe prüfen'
+  - 'Oskar (Robo-Advisor): Unklar, Depotbank prüfen'
+  - 'Bitpanda: Unklar, je nach Produkt (Krypto/Wertpapiere/Metalle) unterschiedlich'
+  - Kryptoveräußerungen gehören in Anlage SO, nicht in KAP
+  rechtsgrundlage: § 32d Abs. 3 EStG, § 20 EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  - titel: 'Anlage KAP 2025: Einkünfte aus Kapitalvermögen'
+    url: https://www.haufe.de/id/beitrag/anlage-kap-einkuenfte-aus-kapitalvermoegen-2025-HI16887021.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: ka-vorabpauschale-etf
+  titel: 'Vorabpauschale bei ETFs: Basiszins 2025 und 2026'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Bei ETFs, die Erträge nicht ausschütten, fällt jährlich eine kleine Steuer an (Vorabpauschale).
+    Sorge dafür, dass auf dem Verrechnungskonto genug Geld liegt, damit die Bank sie abbuchen kann.
+  wann: Thesaurierende oder wenig ausschüttende Fonds/ETFs im Depot; Wertsteigerung im Jahr.
+  wirkung: 'Basisertrag = Anfangswert × 70 % × Basiszins; 2025: 2,53 % Basiszins (1,771 % Basisertrag),
+    2026: 3,20 % (2,24 %). Teilfreistellung mindert. Steuer fällig am 4.1. des Folgejahres.'
+  werte:
+  - jahr: 2025
+    name: basiszins
+    wert: '2.53'
+    einheit: Prozent
+  - jahr: 2026
+    name: basiszins
+    wert: '3.20'
+    einheit: Prozent
+  - jahr: 2026
+    name: basisertrag_faktor
+    wert: '0.7'
+    einheit: ''
+  belege:
+  - Steuerbescheinigung der Bank
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:etf_thesaurierend
+    skizze: etf_thesaurierend and etf_wert > 0
+  fallen:
+  - Zufluss 1. Werktag des Folgejahres, hier 4.1.2027
+  - Bei nicht ausreichender Kontodeckung meldet die Bank dem Finanzamt, dann Nachzahlung
+  - Freistellungsauftrag deckt Vorabpauschale
+  - Spätere Verkaufsgewinne werden um Vorabpauschale gekürzt, also keine Doppelbesteuerung
+  rechtsgrundlage: § 18 InvStG
+  quellen:
+  - titel: Basiszins zur Berechnung der Vorabpauschale zum 2.1.2026
+    url: https://www.haufe.de/steuern/finanzverwaltung/18-abs-4-invstg-basiszins-zur-berechnung-der-vorabpauschale_164_481896.html
+    herausgeber: Haufe (BMF 13.1.2026)
+    abgerufen: '2026-12-16'
+  - titel: 'Vorabpauschale für Fonds: Was für 2025 und 2026 gilt'
+    url: https://www.lohnsteuer-kompakt.de/steuerwissen/vorabpauschale-fuer-fonds-was-fuer-2025-und-2026-gilt
+    herausgeber: Lohnsteuer kompakt
+    abgerufen: '2026-12-16'
+  - titel: § 18 InvStG (Normtext)
+    url: https://www.gesetze-im-internet.de/invstg_2018/__18.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2018
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-teilfreistellung
+  titel: Teilfreistellung bei Investmentfonds (30/15/60/80 %)
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Bei Fonds und ETFs bleibt ein Teil der Erträge steuerfrei, je nach Fondsart. Das passiert
+    automatisch, aber prüfe, ob Dein Fonds richtig eingestuft ist.
+  wann: Aktienfonds, Mischfonds, Immobilienfonds im Privatvermögen.
+  wirkung: 'Steuerfrei: Aktienfonds 30 %, Mischfonds 15 %, Immobilienfonds 60 %, Auslandsimmobilienfonds
+    80 %. Gilt für Ausschüttung, Vorabpauschale, Verkaufsgewinn.'
+  werte:
+  - jahr: 2025
+    name: teilfreistellung_aktienfonds
+    wert: '30'
+    einheit: Prozent
+  - jahr: 2025
+    name: teilfreistellung_mischfonds
+    wert: '15'
+    einheit: Prozent
+  - jahr: 2025
+    name: teilfreistellung_immobilien
+    wert: '60'
+    einheit: Prozent
+  - jahr: 2025
+    name: teilfreistellung_auslandsimmo
+    wert: '80'
+    einheit: Prozent
+  belege:
+  - Fonds-Factsheet
+  - Steuerbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: fonds_im_depot
+  fallen:
+  - 'Mindestanlage Aktien: Aktienfonds mind. 51 % Aktien, Mischfonds mind. 25 %'
+  - Verluste werden ebenfalls um Teilfreistellung gekürzt
+  - 'Falsche Einstufung durch die Bank: Nachweis über Fonds-Gesellschaft, dann Anlage KAP korrigieren'
+  rechtsgrundlage: § 20 InvStG
+  quellen:
+  - titel: § 20 InvStG (Normtext)
+    url: https://www.gesetze-im-internet.de/invstg_2018/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2018
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-krypto-haltefrist
+  titel: 'Kryptowährungen: nach einem Jahr steuerfrei verkaufen'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Bitcoin und andere Kryptowerte, die Du länger als ein Jahr hältst, kannst Du steuerfrei verkaufen.
+    Auch unter einem Jahr bleiben Gewinne bis 1.000 € im Jahr steuerfrei, darüber wird alles versteuert.
+  wann: Kauf und Verkauf von Kryptowerten im Privatvermögen, auch Tausch Krypto gegen Krypto.
+  wirkung: Gewinne nach Ablauf der Haltefrist von einem Jahr steuerfrei; bei Verkauf innerhalb eines Jahres
+    Freigrenze 1.000 € Gesamtgewinn aus privaten Veräußerungsgeschäften (ab 2024). Wird die Grenze überschritten,
+    ist der volle Gewinn steuerpflichtig.
+  werte:
+  - jahr: 2025
+    name: freigrenze_veraeusserung
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2026
+    name: freigrenze_veraeusserung
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2025
+    name: haltefrist
+    wert: '1'
+    einheit: Jahr
+  belege:
+  - Transaktionshistorie aller Börsen und Wallets
+  - Kaufbelege
+  erkennung:
+    daten:
+    - frage:krypto
+    - kryptoreport
+    skizze: krypto_gewinn_innerhalb_1_jahr > 0
+  fallen:
+  - 'Freigrenze, nicht Freibetrag: überschritten = alles steuerpflichtig'
+  - Jede Tauschtransaktion zählt als Veräußerung
+  - Gewinn über § 23 Abs. 3 Satz 5 EStG (1.000 € Freigrenze, Normtext geprüft)
+  - Verlust nur mit Gewinnen aus privaten Veräußerungsgeschäften verrechenbar
+  rechtsgrundlage: § 23 Abs. 1 Satz 1 Nr. 2, Abs. 3 EStG
+  quellen:
+  - titel: § 23 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__23.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben Einzelfragen zur ertragsteuerrechtlichen Behandlung bestimmter Kryptowerte (6.3.2025)
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html
+    herausgeber: Bundesministerium der Finanzen
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben zu Kryptowerten
+    url: https://kpmg.com/de/de/home/themen/2025/03/bmf-kryptowerte.html
+    herausgeber: KPMG
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: ka-krypto-staking-lending
+  titel: 'Staking, Lending und Airdrops: Freigrenze 256 €'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Erträge aus Staking, Lending oder Airdrops zählen zu den sonstigen Einkünften. Bis 256 €
+    im Jahr bleiben sie steuerfrei, darüber sind sie komplett steuerpflichtig.
+  wann: Erträge aus passivem Staking, Lending, Airdrops, Hard Forks; keine gewerbliche Tätigkeit.
+  wirkung: Steuerfrei bis 256 € Summe sonstiger Leistungen im Jahr (Freigrenze); danach voll mit persönlichem
+    Steuersatz. Bei Veräußerung der erhaltenen Token später § 23.
+  werte:
+  - jahr: 2025
+    name: freigrenze_sonstige_leistungen
+    wert: '256'
+    einheit: EUR
+  - jahr: 2026
+    name: freigrenze_sonstige_leistungen
+    wert: '256'
+    einheit: EUR
+  belege:
+  - Staking-Berichte der Plattform
+  erkennung:
+    daten:
+    - frage:krypto_staking
+    - kryptoreport
+    skizze: staking_ertraege > 0
+  fallen:
+  - 'Nach BMF 6.3.2025 verlängern Staking und Lending laut Fachquellen die Haltefrist nicht; Unklar: Randnummer
+    im Schreiben prüfen'
+  - Aktives Staking/Mining kann gewerblich sein
+  - Zufluss im Zeitpunkt der Gutschrift, Kurs in Euro
+  - Das BMF-Schreiben datiert vom 6.3.2025 (nicht 10.3.)
+  rechtsgrundlage: § 22 Nr. 3 EStG
+  quellen:
+  - titel: § 22 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__22.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben Einzelfragen zur ertragsteuerrechtlichen Behandlung bestimmter Kryptowerte (6.3.2025)
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html
+    herausgeber: Bundesministerium der Finanzen
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben zu Kryptowerten
+    url: https://kpmg.com/de/de/home/themen/2025/03/bmf-kryptowerte.html
+    herausgeber: KPMG
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-krypto-bmf-2025-fifo
+  titel: 'Krypto: FIFO und Einzelzuordnung nach BMF-Schreiben 2025'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Wenn Du Kryptowerte verkaufst, musst Du klären, welche Einheiten Du verkauft hast. Das Finanzamt
+    sieht Einzelzuordnung als Regel und FIFO als Ersatz. Dokumentiere Deine Wallets genau.
+  wann: Mehrere Käufe derselben Kryptowährung zu unterschiedlichen Kursen, mehrere Wallets/Börsen.
+  wirkung: Mit Einzelzuordnung kannst Du die günstigsten Haltefristen und Gewinne gestalten; FIFO nur,
+    wenn Einzelzuordnung nicht möglich ist, wallet-bezogen.
+  werte: []
+  belege:
+  - Wallet- und Börsenhistorie
+  - Transaktionsprotokolle
+  erkennung:
+    daten:
+    - kryptoreport
+    skizze: krypto_kaeufe_mehrere
+  fallen:
+  - Regelung im BMF-Schreiben vom 6.3.2025 (nicht 10.3.), das das Schreiben vom 10.5.2022 ersetzt
+  - 'Unklar: Übergangsregelungen/Fristen ab 2026 vor Anwendung im Schreiben prüfen'
+  - Dokumentationspflicht liegt beim Steuerpflichtigen
+  rechtsgrundlage: § 23 Abs. 1 Satz 1 Nr. 2 EStG; BMF 6.3.2025
+  quellen:
+  - titel: BMF-Schreiben Einzelfragen zur ertragsteuerrechtlichen Behandlung bestimmter Kryptowerte (6.3.2025)
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html
+    herausgeber: Bundesministerium der Finanzen
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben zu Kryptowerten
+    url: https://kpmg.com/de/de/home/themen/2025/03/bmf-kryptowerte.html
+    herausgeber: KPMG
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-dac8-meldepflicht
+  titel: 'DAC8: Plattformen melden Deine Krypto-Geschäfte ab 2026'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Seit 1. Januar 2026 melden Krypto-Plattformen Deine Transaktionen an das Finanzamt. Das Finanzamt
+    kann Deine Angaben ab 2027 abgleichen, also erkläre alles sauber.
+  wann: Nutzung europäischer oder ausländischer Krypto-Dienstleister mit Meldepflicht (Börsen, Broker,
+    Verwahrer).
+  wirkung: Keine direkte Steuerersparnis, aber Risiko durch nicht erklärte Gewinne; gilt für Transaktionen
+    ab 2026, erste Meldung 2027.
+  werte: []
+  belege:
+  - Transaktionsberichte
+  erkennung:
+    daten:
+    - frage:krypto
+    skizze: krypto_aktiv and veranlagungsjahr >= 2026
+  fallen:
+  - Meldung an das BZSt, Weitergabe an Wohnsitzstaat
+  - Betroffen auch Nicht-EU-Anbieter mit Kunden in Deutschland
+  - 'Genauer Meldeinhalt und -termin: Unklar, Fachquellen widersprechen sich bei Erstmeldedatum'
+  rechtsgrundlage: Kryptowerte-Steuertransparenzgesetz (KStTG), DAC8
+  quellen:
+  - titel: 'DAC8: Meldepflicht für Kryptotransaktionen ab 2026'
+    url: https://www.forvismazars.com/de/en/who-we-are/news/press-media/newsletters/steuern/newsletter-steuern-1-2026/dac8-meldepflicht-fuer-kryptotransaktionen-ab-2026
+    herausgeber: Forvis Mazars
+    abgerufen: '2026-12-16'
+  - titel: Bundesrat stimmt DAC8-Umsetzungsgesetz zu
+    url: https://www.haufe.de/steuern/gesetzgebung-politik/dac8-umsetzungsgesetz_168_635554.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2026
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-krypto-dokumentation
+  titel: Krypto-Steuerreport erstellen und Belege aufbewahren
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Führe für jedes Kryptogeschäft Datum, Menge, Kurs und Gebühr auf. Ein Steuerreport spart
+    später viel Arbeit und schützt vor Schätzungen.
+  wann: Alle Krypto-Nutzer, besonders mit vielen Transaktionen oder mehreren Plattformen.
+  wirkung: Vermeidet Schätzung durch das Finanzamt; ermöglicht Verlustnachweis (Verlust nur mit Gewinnen
+    § 23 verrechenbar).
+  werte: []
+  belege:
+  - Transaktionshistorie (CSV)
+  - Wallet-Adressen
+  erkennung:
+    daten:
+    - kryptoreport
+    skizze: krypto_aktiv
+  fallen:
+  - 'Aufbewahrung: Unklar: genaue Frist für Privatpersonen prüfen (in der Praxis mindestens bis Bestandskraft)'
+  - Plattform kann schließen, Daten frühzeitig sichern
+  rechtsgrundlage: § 90 AO (Mitwirkungspflichten), § 23 EStG
+  quellen:
+  - titel: BMF-Schreiben Einzelfragen zur ertragsteuerrechtlichen Behandlung bestimmter Kryptowerte (6.3.2025)
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html
+    herausgeber: Bundesministerium der Finanzen
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-kryptoetn-wertpapier
+  titel: Krypto-ETN und -ETC werden wie Wertpapiere besteuert
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Krypto-ETNs und -ETCs im Depot gelten als Wertpapiere. Gewinne sind steuerpflichtig, ohne
+    Haltefrist, mit Abgeltungsteuer durch Deine Bank. Kryptowährung direkt zu halten ist anders.
+  wann: Krypto-Zertifikate, ETNs und ETCs im Wertpapierdepot.
+  wirkung: Besteuerung nach § 20 mit 25 % Abgeltungsteuer; keine steuerfreie Haltefrist.
+  werte: []
+  belege:
+  - Steuerbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: depot_enthaelt_krypto_etn
+  fallen:
+  - Haltefrist ein Jahr gilt nicht
+  - 'Anbieter prüfen, ob deutscher Steuerabzug erfolgt. Unklar: je nach Struktur (Wertpapier vs. Zertifikat)'
+  rechtsgrundlage: § 20 Abs. 2 Satz 1 Nr. 7 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: ka-immobilie-10-jahre
+  titel: 'Immobilienverkauf: nach 10 Jahren steuerfrei (Eigennutzung Ausnahme)'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  - vermieter
+  laientext: Verkaufst Du eine Immobilie nach mehr als zehn Jahren, ist der Gewinn steuerfrei. Selbst
+    bewohnte Wohnungen sind oft früher steuerfrei. Details stehen im Bereich Vermietung.
+  wann: Verkauf einer Immobilie innerhalb von 10 Jahren nach Kauf; Eigennutzung im Verkaufsjahr und den
+    zwei Jahren davor ausnehmen.
+  wirkung: Gewinn steuerpflichtig bei Verkauf innerhalb 10 Jahren (Freigrenze 1.000 € im Jahr), sonst
+    steuerfrei; Eigennutzung gesamte Besitzzeit oder Verkaufsjahr plus zwei Jahre befreit.
+  werte:
+  - jahr: 2025
+    name: spekulationsfrist
+    wert: '10'
+    einheit: Jahre
+  - jahr: 2025
+    name: freigrenze
+    wert: '1000'
+    einheit: EUR
+  belege:
+  - Kaufvertrag
+  - Nachweis Eigennutzung
+  erkennung:
+    daten:
+    - frage:immobilie
+    skizze: immobilie_verkauf and haltedauer < 10
+  fallen:
+  - Bei Vermietung/Teilvermietung nur anteilig
+  - Verweis auf vm-
+  rechtsgrundlage: § 23 Abs. 1 Satz 1 Nr. 1 EStG
+  quellen:
+  - titel: § 23 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__23.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-edelmetalle
+  titel: 'Gold und Silber: nach 1 Jahr steuerfrei'
+  bereich: kapital
+  vordruck:
+  - SO
+  zielgruppe:
+  - anleger
+  laientext: Gold, Silber und andere Edelmetalle (Barren, Münzen) kannst Du nach einem Jahr steuerfrei
+    verkaufen. Innerhalb eines Jahres sind Gewinne bis 1.000 € im Jahr frei.
+  wann: Physisches Edelmetall im Privatvermögen; Verkauf.
+  wirkung: Gewinn nach 1 Jahr steuerfrei; innerhalb 1 Jahres steuerpflichtig oberhalb der Freigrenze von
+    1.000 €.
+  werte:
+  - jahr: 2025
+    name: haltefrist
+    wert: '1'
+    einheit: Jahr
+  - jahr: 2025
+    name: freigrenze
+    wert: '1000'
+    einheit: EUR
+  belege:
+  - Kaufbeleg
+  erkennung:
+    daten:
+    - frage:edelmetalle
+    skizze: edelmetall_verkauf
+  fallen:
+  - 'Gold-ETC/ETN: Unklar: Einordnung (Wertpapier vs. physischer Anspruch) prüfen'
+  - Verluste nur mit § 23-Gewinnen
+  rechtsgrundlage: § 23 Abs. 1 Satz 1 Nr. 2 EStG
+  quellen:
+  - titel: § 23 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__23.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: ka-p2p-crowdinvesting
+  titel: 'P2P-Kredite und Crowdinvesting: Zinsen und Ausfälle'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Zinsen aus P2P-Krediten und Crowdinvesting sind steuerpflichtig. Ausfälle kannst Du jetzt
+    leichter steuerlich nutzen. Die Plattform führt in der Regel keine Steuer ab, also trage alles in
+    Anlage KAP ein.
+  wann: Darlehen über Plattformen (Crowdinvesting, Nachrangdarlehen, Privatkredite).
+  wirkung: Zinsen werden versteuert (25 % bzw. persönlicher Satz); Forderungsausfälle seit JStG 2024 ohne
+    Deckel verrechenbar.
+  werte: []
+  belege:
+  - Jahresübersicht Plattform
+  - Insolvenzmitteilung
+  erkennung:
+    daten:
+    - frage:p2p
+    skizze: p2p_zinsen > 0 or p2p_ausfall > 0
+  fallen:
+  - Kein Steuerabzug durch ausländische oder nicht-bankliche Plattformen
+  - Ausfallverluste verrechenbar nur mit Kapitalerträgen
+  - 'Unklar: Einordnung bestimmter Nachrangdarlehen (§ 20 Abs. 1 Nr. 7) prüfen'
+  rechtsgrundlage: § 20 Abs. 1 Nr. 7, Abs. 2 Satz 2, Abs. 6 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: 'Verluste aus Termingeschäften: Das ändert sich'
+    url: https://www.vlh.de/kaufen-investieren/geldanlage/verluste-aus-termingeschaeften-das-aendert-sich.html
+    herausgeber: VLH
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-zinsen-finanzamt
+  titel: 'Zinsen vom Finanzamt: Erstattungszinsen steuerpflichtig, Nachzahlungszinsen nicht abziehbar'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - alle
+  laientext: Zahlt das Finanzamt Dir Zinsen auf eine Erstattung, musst Du sie in der Anlage KAP angeben.
+    Zinsen, die Du auf eine Nachzahlung zahlst, kannst Du nicht absetzen.
+  wann: Steuerbescheid mit Erstattungs- oder Nachzahlungszinsen nach § 233a AO.
+  wirkung: 'Erstattungszinsen sind Kapitalerträge (Sparer-Pauschbetrag anwendbar); Nachzahlungszinsen
+    mindern die Steuer nicht. Zinssatz seit 2019: 1,8 % pro Jahr (0,15 % je Monat), Unklar: Satz für Jahre
+    ab 2019 prüfen.'
+  werte:
+  - jahr: 2026
+    name: zinssatz_233a
+    wert: '1.8'
+    einheit: Prozent
+  belege:
+  - Steuerbescheid mit Zinsberechnung
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: zinsen_233a > 0
+  fallen:
+  - 'Brief nennt ''ab 2019''; Besteuerung Erstattungszinsen gilt schon länger, Unklar: nachprüfen'
+  - Nachzahlungszinsen nicht abziehbar (§ 12 Nr. 3 EStG)
+  rechtsgrundlage: § 233a AO, § 20 Abs. 1 Nr. 7, § 12 Nr. 3 EStG
+  quellen:
+  - titel: § 233a AO (Normtext)
+    url: https://www.gesetze-im-internet.de/ao_1977/__233a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: ka-kapitallebensversicherung
+  titel: 'Kapitallebensversicherung: Halbeinkünfte nach 12 Jahren und Alter 62'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Bei einer Kapitallebensversicherung ab 2005 ist nur die Hälfte des Gewinns steuerpflichtig,
+    wenn der Vertrag mindestens 12 Jahre läuft und Du bei Auszahlung mindestens 62 bist. Verträge vor
+    2005 sind meist steuerfrei.
+  wann: Kapitallebens- oder Rentenversicherung gegen Einmalzahlung, Vertragsbeginn nach 2004.
+  wirkung: Versteuerung nur von 50 % des Gewinns mit persönlichem Steuersatz bei 12 Jahren Laufzeit und
+    Alter ab 62; sonst voll steuerpflichtig.
+  werte:
+  - jahr: 2025
+    name: mindestlaufzeit
+    wert: '12'
+    einheit: Jahre
+  - jahr: 2025
+    name: mindestalter
+    wert: '62'
+    einheit: Jahre
+  belege:
+  - Versicherungsschein
+  - Mitteilung des Versicherers
+  erkennung:
+    daten:
+    - frage:lebensversicherung
+    skizze: klv_auszahlung and vertragsbeginn >= 2005
+  fallen:
+  - 'Verträge vor 2005: Auszahlung steuerfrei bei 12 Jahren Laufzeit (Altvertrag)'
+  - Altersgrenze 62 gilt für Verträge ab 2012 (vorher 60)
+  - Verweis auf vs-
+  rechtsgrundlage: § 20 Abs. 1 Nr. 6 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: ka-verlustvortrag-altverluste
+  titel: Verluste feststellen lassen und Altverluste nutzen
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Verluste aus Kapitalanlagen verfallen nicht. Sie werden vorgetragen und mindern spätere Gewinne.
+    Prüfe in jedem Bescheid, dass Dein Verlustvortrag richtig festgestellt wurde.
+  wann: Verlust aus Aktien oder anderen Anlagen in früheren Jahren, der noch nicht verrechnet wurde.
+  wirkung: Verrechnung künftiger Kapitalerträge (bis 26,375 % des Verlusts gespart).
+  werte: []
+  belege:
+  - Bescheid über Verlustfeststellung
+  - Verlustbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheid
+    - steuerbescheinigung_bank
+    skizze: verlustvortrag_kapital > 0
+  fallen:
+  - Verlustvortrag bei Banken verfällt nicht, bleibt bei der Bank, wenn kein Antrag
+  - Bei Zusammenveranlagung gemeinsamer Verlustausgleich
+  rechtsgrundlage: § 20 Abs. 6 EStG, § 10d Abs. 4 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-wertlose-aktien
+  titel: 'Wertlose Aktien und Ausbuchung: Verlust geltend machen'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Wird eine Aktie wertlos oder vom Depot ausgebucht, kannst Du den Verlust ansetzen, wenn Du
+    den Vorgang belegst. Die frühere Grenze von 20.000 € gilt nicht mehr.
+  wann: Insolvenz oder Ausbuchung von Wertpapieren, Totalverlust.
+  wirkung: Verlust verrechenbar mit Aktiengewinnen (Aktienverlusttopf) ohne Betragsgrenze; Steuerersparnis
+    bis 26,375 % des Verlusts.
+  werte:
+  - jahr: 2025
+    name: deckel_wertlose_wp
+    wert: '0'
+    einheit: EUR
+  belege:
+  - Ausbuchungsmitteilung der Bank
+  - Insolvenzbeleg
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: ausbuchung_wp
+  fallen:
+  - 'Altes Recht: 20.000 € Deckel für Verluste aus Ausbuchung (§ 20 Abs. 6 Satz 6), seit JStG 2024 gestrichen
+    (Normtext geprüft)'
+  - 'Bei Ausbuchung gegen Nominalbetrag 0 € kann es noch Streit mit Banken geben. Unklar: Anwendung der
+    Bank prüfen'
+  rechtsgrundlage: § 20 Abs. 2, 6 EStG; JStG 2024
+  quellen:
+  - titel: 'Aktienverluste: Neue Falle bei ausgebuchten oder wertlosen Papieren'
+    url: https://www.lohnsteuer-kompakt.de/steuerwissen/aktienverluste-neue-falle-bei-ausgebuchten-oder-wertlosen-papieren/
+    herausgeber: Lohnsteuer kompakt
+    abgerufen: '2026-12-16'
+  - titel: Ade Verlustabzugsbeschränkung für Termingeschäfte
+    url: https://cms.law/de/deu/legal-updates/ade-verlustabzugsbeschraenkung-fuer-termingeschaefte-gesetzgeber-bereinigt-verfassungswidrigkeit
+    herausgeber: CMS
+    abgerufen: '2026-12-16'
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-beteiligung-ab-1-prozent
+  titel: 'Beteiligung ab 1 %: Teileinkünfteverfahren statt Abgeltungsteuer'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  - selbststaendige
+  laientext: Hältst Du mindestens 25 % an einer Firma, oder mindestens 1 % und arbeitest dort, kannst
+    Du Dividenden nach Deinem normalen Satz versteuern lassen. Das lohnt sich oft bei Betriebsausgaben
+    und niedrigem Steuersatz.
+  wann: GmbH-Gesellschafter mit Beteiligung ≥ 25 % oder ≥ 1 % und beruflicher Tätigkeit für die Gesellschaft.
+  wirkung: Dividenden zu 60 % steuerpflichtig (Teileinkünfte), Werbungskosten zu 60 % abziehbar (z. B.
+    Schuldzinsen). Wirkt günstig bei Grenzsteuersatz unter ca. 42 %.
+  werte:
+  - jahr: 2026
+    name: teileinkuenfte_steuerpflichtig
+    wert: '60'
+    einheit: Prozent
+  belege:
+  - Gesellschafterliste
+  - Beteiligungsnachweis
+  erkennung:
+    daten:
+    - frage:beteiligung
+    skizze: beteiligung >= 25 or (beteiligung >= 1 and berufl_taetig)
+  fallen:
+  - Antrag bindet in der Regel für 5 Jahre (Widerruf möglich)
+  - Antrag spätestens mit der Steuererklärung
+  - Verlust aus Beteiligung ebenfalls zu 60 %
+  rechtsgrundlage: § 32d Abs. 2 Nr. 3 EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-gesellschafterdarlehen
+  titel: 'Gesellschafterdarlehen: Zinsen und Ausfall'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - selbststaendige
+  - anleger
+  laientext: Hast Du Deiner Firma ein Darlehen gegeben, werden die Zinsen nach Deinem normalen Satz besteuert.
+    Fällt das Darlehen aus, kann der Verlust steuerlich zählen.
+  wann: Darlehen an eine Kapitalgesellschaft, an der Du beteiligt bist.
+  wirkung: 'Zinsen: persönlicher Steuersatz statt 25 %; Ausfall: Verlust oder nachträgliche Anschaffungskosten.'
+  werte: []
+  belege:
+  - Darlehensvertrag
+  - Zinsnachweise
+  erkennung:
+    daten:
+    - frage:gesellschafterdarlehen
+    skizze: gesellschafterdarlehen
+  fallen:
+  - 'Unklar: Behandlung des Ausfalls (nachträgliche Anschaffungskosten, § 17 EStG) im Einzelfall prüfen'
+  - Zinsen sind nahestehenden Personen zuzuordnen
+  rechtsgrundlage: § 32d Abs. 2 Nr. 1 EStG, § 17 EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: ka-nahestehende-personen
+  titel: 'Zinsen von nahestehenden Personen: kein Abgeltungsteuersatz'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Gibst Du einem Angehörigen oder Gesellschafter ein Darlehen, werden die Zinsen nach Deinem
+    normalen Steuersatz versteuert, nicht pauschal mit 25 %. Prüfe, ob sich der Darlehensgeber das leisten
+    kann.
+  wann: Darlehen an Familie, Gesellschafter oder nahestehende Firma, bei denen der Schuldner die Zinsen
+    abzieht.
+  wirkung: Zinsen unterliegen dem persönlichen Steuersatz, keine Abgeltung; Anlage KAP Pflicht.
+  werte: []
+  belege:
+  - Darlehensvertrag
+  - Zinsbescheinigung
+  erkennung:
+    daten:
+    - frage:darlehen_nahestehend
+    skizze: darlehen_an_nahestehende
+  fallen:
+  - Ausschluss gilt nur, wenn Schuldner die Zinsen steuerlich abziehen kann
+  - Fremdvergleich bei Familienverträgen beachten
+  rechtsgrundlage: § 32d Abs. 2 Nr. 1 Buchst. a EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: ka-kinder-kapitalertraege
+  titel: 'Kinder: Freistellungsauftrag und NV-Bescheinigung'
+  bereich: kapital
+  vordruck:
+  - KAP
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: Auch Deine Kinder haben einen eigenen steuerfreien Sparbetrag und einen Grundfreibetrag.
+    Gib der Bank einen Freistellungsauftrag oder eine NV-Bescheinigung vom Finanzamt, damit auf Kinderkonten
+    keine Steuer abgezogen wird.
+  wann: Kinder mit eigenem Sparbuch, Depot oder Kinderkonto und Zinsen/Dividenden.
+  wirkung: Je Kind 1.000 € Sparer-Pauschbetrag steuerfrei; NV-Bescheinigung (3 Jahre gültig) befreit vom
+    Steuerabzug, wenn keine Steuer anfällt.
+  werte:
+  - jahr: 2025
+    name: sparer_pauschbetrag_kind
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2026
+    name: sparer_pauschbetrag_kind
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2025
+    name: nv_gueltigkeit_max
+    wert: '3'
+    einheit: Jahre
+  belege:
+  - Freistellungsauftrag
+  - NV-Bescheinigung
+  erkennung:
+    daten:
+    - frage:kinderkonto
+    skizze: kind.kapitalertraege > 0
+  fallen:
+  - Kapitalerträge des Kindes werden dem Kind zugerechnet, nicht den Eltern
+  - Unterhaltspflicht und Schenkung formal sauber dokumentieren
+  - NV-Bescheinigung beim Finanzamt beantragen, gilt max. 3 Jahre
+  rechtsgrundlage: § 44a Abs. 2 Satz 1 Nr. 2 EStG, § 20 Abs. 9 EStG
+  quellen:
+  - titel: § 44a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__44a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-nv-bescheinigung
+  titel: Nichtveranlagungsbescheinigung für Geringverdiener
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - alle
+  laientext: Zahlst Du ohnehin keine Steuer, beantrage beim Finanzamt eine NV-Bescheinigung. Dann zieht
+    die Bank keine Abgeltungsteuer ab.
+  wann: Geringes Einkommen (Studenten, Rentner, Nebenverdienst), Einkommen unter Grundfreibetrag.
+  wirkung: Kein Steuerabzug, bis zu 3 Jahre gültig.
+  werte:
+  - jahr: 2025
+    name: grundfreibetrag
+    wert: '12096'
+    einheit: EUR
+  - jahr: 2026
+    name: grundfreibetrag
+    wert: '12348'
+    einheit: EUR
+  belege:
+  - Antrag beim Finanzamt
+  - Einkommensprognose
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: einkommen_prognose < grundfreibetrag and kapitalertraege > 0
+  fallen:
+  - Muss rechtzeitig vor dem Zufluss vorliegen
+  - Alternativ Freistellungsauftrag nutzen (nur bis 1.000 €)
+  rechtsgrundlage: § 44a Abs. 2 Satz 1 Nr. 2 EStG
+  quellen:
+  - titel: § 44a EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__44a.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-stueckzinsen
+  titel: Stückzinsen beim Anleihekauf als negative Einnahme
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Zahlst Du beim Kauf einer Anleihe Stückzinsen, mindern sie Deine steuerpflichtigen Erträge
+    im selben Jahr. Das steht in der Abrechnung der Bank.
+  wann: Kauf festverzinslicher Wertpapiere zwischen Zinsterminen.
+  wirkung: Gezahlte Stückzinsen verrechnen mit anderen Kapitalerträgen (kein Werbungskosten-Abzug).
+  werte: []
+  belege:
+  - Wertpapierabrechnung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: stueckzinsen_gezahlt > 0
+  fallen:
+  - Bank verrechnet automatisch im Verlusttopf
+  - Bei Ausland ohne Steuerabzug selbst eintragen
+  rechtsgrundlage: § 20 Abs. 2 Satz 1 Nr. 7 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: ka-ehegatten-gemeinsam
+  titel: 'Ehegatten: gemeinsamer Sparer-Pauschbetrag und Verlustausgleich'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - paare
+  laientext: Ehepaare haben zusammen 2.000 € frei. Verteilt Euer Freistellungsvolumen passend auf beide
+    Konten. Verluste des einen gleichen Gewinne des anderen aus, aber nur über die Steuererklärung.
+  wann: Verheiratete/Lebenspartner mit getrennten Depots, Zusammenveranlagung.
+  wirkung: 2.000 € gemeinsamer Pauschbetrag, Verrechnung der Verluste beider Partner (bei Verlustbescheinigung).
+  werte:
+  - jahr: 2025
+    name: sparer_pauschbetrag_zusammen
+    wert: '2000'
+    einheit: EUR
+  - jahr: 2026
+    name: sparer_pauschbetrag_zusammen
+    wert: '2000'
+    einheit: EUR
+  belege:
+  - Steuerbescheinigungen beider Partner
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    - frage:ehegatte
+    skizze: verheiratet and zusammenveranlagt and kapitalertraege > 0
+  fallen:
+  - Pauschbetrag wird beim ersten Partner angerechnet, Rest beim anderen
+  - Jeder Partner füllt eigene Anlage KAP
+  - Gemeinsamer Verlustausgleich vor Verlustfeststellung (Normtext § 20 Abs. 6)
+  rechtsgrundlage: § 20 Abs. 9 Satz 2–3, Abs. 6 EStG
+  quellen:
+  - titel: § 20 EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__20.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-kap-antrag-pflicht
+  titel: 'Anlage KAP freiwillig: wann sich die Steuererklärung für Kapitalerträge lohnt'
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: 'Auch wenn Deine Bank die Steuer schon abgeführt hat, kann eine Steuererklärung Geld bringen:
+    bei ungenutztem Freibetrag, Verlusten, niedrigem Einkommen oder Quellensteuer.'
+  wann: Banken haben Abgeltungsteuer einbehalten; Verluste bei anderer Bank, ungenutzter Sparer-Pauschbetrag,
+    niedrigerer Steuersatz.
+  wirkung: Erstattung zu viel gezahlter Abgeltungsteuer, Verlustverrechnung, Günstigerprüfung.
+  werte: []
+  belege:
+  - Steuerbescheinigungen
+  - Verlustbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: abgeltungsteuer_gezahlt > 0 and (ungenutzter_pauschbetrag or verluste_andere_bank or niedriger_steuersatz)
+  fallen:
+  - 'Frist: Antragsveranlagung bis Ende des 4. Jahres nach dem Steuerjahr (vf-)'
+  - Alle Kapitalerträge angeben, nicht nur Teile
+  rechtsgrundlage: § 32d Abs. 4 EStG
+  quellen:
+  - titel: § 32d EStG (Normtext)
+    url: https://www.gesetze-im-internet.de/estg/__32d.html
+    herausgeber: gesetze-im-internet.de
+    abgerufen: '2026-12-16'
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: ka-dividenden-ausland-bezuege
+  titel: Dividenden und Zinsen aus Fonds richtig erklären
+  bereich: kapital
+  vordruck:
+  - KAP
+  zielgruppe:
+  - anleger
+  laientext: Ausschüttungen und Erträge aus Fonds stehen in der Jahressteuerbescheinigung der Bank. Übernimm
+    die Zahlen genau in die Anlage KAP, besonders bei Auslandsdepots.
+  wann: Fonds- oder Aktienerträge, Steuerbescheinigung vorhanden.
+  wirkung: Korrekte Übernahme vermeidet Rückfragen und Fehler; Anrechnung der Quellensteuer.
+  werte: []
+  belege:
+  - Jahressteuerbescheinigung
+  erkennung:
+    daten:
+    - steuerbescheinigung_bank
+    skizze: steuerbescheinigung_bank_vorhanden
+  fallen:
+  - Bei mehreren Banken je eine Anlage KAP-Zeile prüfen
+  - Bescheinigung kann um Korrekturen ergänzt werden (Ersatzbescheinigung)
+  rechtsgrundlage: § 20 EStG
+  quellen:
+  - titel: Anlage KAP Ausfüllhilfe
+    url: https://www.smartsteuer.de/online/ausfuellhilfen/anlage-kap-ausfuellhilfe/
+    herausgeber: smartsteuer
+    abgerufen: '2026-12-16'
+  - titel: 'Anlage KAP 2025: Einkünfte aus Kapitalvermögen'
+    url: https://www.haufe.de/id/beitrag/anlage-kap-einkuenfte-aus-kapitalvermoegen-2025-HI16887021.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

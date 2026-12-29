@@ -1,0 +1,128 @@
+# German texts that differ from base.yaml in 2023.
+questions:
+  remove:
+    - "src.{source}.active_pension_tax_free"
+    - "src.{source}.active_pension_missed"
+    - "src.{source}.active_pension_full_health"
+    - "tp.{taxpayer}.active_pension_months"
+    - "src.{source}.dhh_service_housing"
+    - "src.{source}.rental_pv_before_2025"
+    - "tp.{taxpayer}.fund_items"
+    - "tp.{taxpayer}.fund_{n}_type"
+    - "tp.{taxpayer}.fund_{n}_value_start"
+    - "tp.{taxpayer}.fund_{n}_value_end"
+    - "tp.{taxpayer}.fund_{n}_distributions"
+    - "tp.{taxpayer}.fund_{n}_months_before"
+  change:
+    # Wage tax certificate 2023: Nr. 9 and 10 stand beside Nr. 3, with their own taxes in Nr. 11 to 13.
+    src.{source}.gross_wage:
+      help: "Trag den Betrag aus Zeile 3 genau so ein. Was in Zeile 9 oder 10 steht, ist darin nicht enthalten und kommt extra."
+      where_to_find: Lohnsteuerbescheinigung Nr. 3, Bruttoarbeitslohn einschl. Sachbezüge ohne 9. und 10.
+    src.{source}.severance:
+      help: "Trag die ganze Abfindung ein, egal ob sie in Zeile 10 oder in Zeile 19 steht. Bist du unsicher, frag deinen Arbeitgeber."
+      where_to_find: "Lohnsteuerbescheinigung Zeile 10 oder 19, sonst Abrechnung des Arbeitgebers"
+    src.{source}.multi_year_wage:
+      help: "Es muss für mehr als zwölf Monate Arbeit sein, verteilt auf mindestens zwei Jahre. Trag den ganzen Betrag ein, egal ob er in Zeile 10 oder in Zeile 19 steht."
+      where_to_find: "Lohnsteuerbescheinigung Zeile 10 oder 19, sonst Abrechnung des Arbeitgebers"
+    src.{source}.service_pension_multi_year:
+      help: "Der Betrag steckt weder in Zeile 3 noch in Zeile 8. Trag ihn genau so ein."
+    # § 9a Satz 3 EStG (beside the lump sum) applies from 2026.
+    src.{source}.union_fees:
+      help: Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung. Sie bringt {year} nur etwas, wenn alle Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen.
+    src.{source}.dhh_rent_necessary:
+      help: Es zählt, was so eine Wohnung am Arbeitsort üblicherweise kostet. Trag bei den Kosten nur diesen Betrag ein und tipp dann auf Ja.
+    # Nr. 28 can hold the minimum lump sum instead of paid contributions.
+    # Until 2023 a day of home office is a day without a return for Austria (agreement of April 2019, Rn. 9).
+    tp.{taxpayer}.abroad_{n}_border_days_away:
+      hint: "Nur wegen der Arbeit. Bei Österreich zählt {year} auch jeder Tag im Homeoffice mit."
+      help: "Bei Frankreich und Österreich zählen auch Tage, an denen du außerhalb des Grenzgebiets gearbeitet hast. Urlaub und Krankheit zählen nie, Homeoffice zählt bei der Schweiz und bei Frankreich nicht. Gab es keine Tage, trag 0 ein."
+    tp.{taxpayer}.private_basic_health:
+      where_to_find: "Jahresbescheinigung deiner privaten Krankenversicherung. In Zeile 28 der Lohnsteuerbescheinigung kann ein anderer Betrag stehen."
+    src.{source}.eur_asset_{n}_method:
+      help: "Der Sammelposten gilt für alle Käufe eines Jahres über {param:business.pool_lower_limit_net} bis {param:business.pool_upper_limit_net} ohne Umsatzsteuer. Nur bei Kauf 2020 bis 2022 geht auch degressiv. Bei Gebäuden, Grundstücken und Wertpapieren lässt du das Feld leer."
+      options:
+        immediate: 'Sofort ganz (kleiner Preis)'
+        digital: 'Computer oder Software, ganz im Kaufjahr'
+        pool: 'Sammelposten, verteilt auf fünf Jahre'
+        straight: 'Linear, jedes Jahr der gleiche Betrag'
+        declining: 'Degressiv, jedes Jahr etwas weniger'
+        switched: 'Erst degressiv, jetzt linear'
+    # Lines of the Anlage SZ 2022; in the forms from 2024 on they are 17, 20 and 23.
+    src.{source}.eur_over_withdrawals_prior:
+      label: "Zeile 16 der letzten „Anlage SZ“"
+      question: "Welcher Betrag steht in Zeile 16 der letzten „Anlage SZ“?"
+      where_to_find: "Anlage SZ vom Vorjahr, Zeile 16"
+    src.{source}.eur_withdrawals_prior:
+      label: "Zeile 19 der letzten „Anlage SZ“"
+      question: "Welcher Betrag steht in Zeile 19 der letzten „Anlage SZ“?"
+      where_to_find: "Anlage SZ vom Vorjahr, Zeile 19"
+    src.{source}.eur_contributions_prior:
+      label: "Zeile 22 der letzten „Anlage SZ“"
+      question: "Welcher Betrag steht in Zeile 22 der letzten „Anlage SZ“?"
+      where_to_find: "Anlage SZ vom Vorjahr, Zeile 22"
+    # Deductions of 2017 to 2019 could be used until the end of 2023 (§ 52 Abs. 16 Satz 3 to 5 EStG).
+    src.{source}.eur_iab_open_prior:
+      label: "Offene Abzüge seit 2017"
+      hint: "Es zählen die Abzüge aus 2017 bis 2022, für die du noch nichts gekauft hast."
+      help: "Hast du einen Abzug schon zurückgenommen, zählt er nicht mehr. Zusammen mit dem neuen Abzug sind höchstens {param:business.investment_deduction_total_limit} erlaubt."
+      where_to_find: "Steuererklärungen für 2017 bis 2022"
+    src.{source}.eur_iab_expiring:
+      question: "Welcher Abzug aus 2017 bis 2020 ist Ende 2023 noch nicht genutzt?"
+      where_to_find: "Steuererklärungen für 2017 bis 2020"
+    src.{source}.eur_asset_{n}_iab_addition:
+      where_to_find: "Steuererklärungen für 2017 bis 2022"
+  add:
+    src.{source}.pension_energy_payment:
+      label: "Energiepreispauschale"
+      question: "Wie viel „Energiepreispauschale“ hat dir die Rentenversicherung erst 2023 gezahlt?"
+      hint: "Die meisten bekamen die 300 Euro schon 2022. Trag dann 0 ein."
+      question_named: "Wie viel „Energiepreispauschale“ hat die Rentenversicherung {name} erst 2023 gezahlt?"
+      help: "Sie zählt in dem Jahr, in dem sie auf dem Konto ankam. Im Formular trägst du sie nicht ein, das Finanzamt kennt sie schon."
+      where_to_find: "Kontoauszug vom Dezember 2022 oder Anfang 2023"
+      form: Anlage R, Energiepreispauschale (nicht einzutragen)
+    src.{source}.reduced_wages:
+      label: "Ermäßigt besteuerter Lohn (Nr. 10)"
+      question: "Welcher Betrag steht in Zeile 10?"
+      hint: "Meist steht dort nichts. Trag dann 0 ein."
+      help: "Dort steht eine Abfindung oder Lohn für mehrere Jahre. Trag später auch unter „Abfindung“ ein, was es war."
+      where_to_find: "Lohnsteuerbescheinigung Nr. 10"
+      form: Anlage N, ermäßigt besteuerter Arbeitslohn
+    src.{source}.reduced_wage_tax:
+      label: "Lohnsteuer dazu (Nr. 11)"
+      question: "Wie viel Lohnsteuer steht in Zeile 11?"
+      hint: "Sie gehört zu den Beträgen aus Zeile 9 und 10."
+      help: "Das hat dein Arbeitgeber schon für dich ans Finanzamt gezahlt. Steht dort nichts, trag 0 ein."
+      where_to_find: "Lohnsteuerbescheinigung Nr. 11, Einbehaltene Lohnsteuer von 9. und 10."
+      form: Anlage N, Lohnsteuer auf ermäßigt besteuerten Arbeitslohn
+    src.{source}.reduced_solidarity_withheld:
+      label: "Solidaritätszuschlag dazu (Nr. 12)"
+      question: "Wie viel Solidaritätszuschlag steht in Zeile 12?"
+      hint: "Er gehört zu den Beträgen aus Zeile 9 und 10."
+      help: "Bei den meisten steht hier nichts. Trag dann 0 ein."
+      where_to_find: "Lohnsteuerbescheinigung Nr. 12, Einbehaltener Solidaritätszuschlag von 9. und 10."
+      form: Anlage N, Solidaritätszuschlag auf ermäßigt besteuerten Arbeitslohn
+    src.{source}.reduced_church_tax_withheld:
+      label: "Kirchensteuer dazu (Nr. 13)"
+      question: "Wie viel Kirchensteuer steht in Zeile 13?"
+      hint: "Sie gehört zu den Beträgen aus Zeile 9 und 10."
+      help: "Steht dort nichts, trag 0 ein."
+      where_to_find: "Lohnsteuerbescheinigung Nr. 13, Einbehaltene Kirchensteuer des Arbeitnehmers von 9. und 10."
+      form: Anlage N, Kirchensteuer auf ermäßigt besteuerten Arbeitslohn
+nodes:
+  change:
+    union_fees:
+      explanation: "{year} bringen diese Beiträge nur etwas, wenn alle deine Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen."
+    active_pension_wages:
+      explanation: "Steuerfreien Lohn im Rentenalter gibt es erst ab 2026. Für {year} steht hier immer 0. Der Name dafür ist Aktivrente."
+    childcare_expenses:
+      explanation: "Zwei Drittel deiner Kosten für Kita, Hort oder Tagesmutter, höchstens {param:special-expenses.childcare_cap_per_child} je Kind. Das gilt für Kinder unter 14, bei Behinderung auch länger."
+screens:
+  remove: [active_pension, fund_item]
+tips:
+  change:
+    childcare:
+      text: "Kita, Hort und Tagesmutter zählen zu zwei Dritteln, höchstens {param:special-expenses.childcare_cap_per_child} je Kind. Das Essen zählt nicht."
+    severance:
+      text: "Für eine Abfindung zahlst du oft weniger Steuer. Hat der Arbeitgeber das nicht beachtet, holst du es mit der Steuererklärung nach."
+    commute:
+      text: 'Du bekommst {param:employment.commuting_allowance_tiers.1} je Kilometer und Arbeitstag, ab dem 21. Kilometer {param:employment.commuting_allowance_tiers.21}. Es zählt nur der Hinweg.'

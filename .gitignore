@@ -1,0 +1,27 @@
+# State of tools
+.omc/
+# Real tax data never belongs here (ADR-0002)
+privat/
+*.pfx
+*.p12
+.env
+.env.*
+node_modules/
+__pycache__/
+.venv/
+.hypothesis/
+*.egg-info/
+web/dist/
+web/dist-browser/
+web/.browser/
+web/dist-site/
+.claude/worktrees/
+# Settings of the assistant beside a database; the file holds the key of the user
+*.assistant.json
+*.disclaimer.json
+*.tsbuildinfo
+# The native app: the project comes from project.yml, the page from web/ (scripts/native-build.sh)
+native/*.xcodeproj/
+native/Generated/
+native/Page/
+native/build/

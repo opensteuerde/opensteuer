@@ -1,0 +1,818 @@
+{
+  "year": 2026,
+  "steps": [
+    {
+      "node": "employment_income",
+      "entity": "a",
+      "label": "Lohn minus Ausgaben für den Job",
+      "block": "income",
+      "op": "add",
+      "amount": "49353.20",
+      "origin": "employment_income@a"
+    },
+    {
+      "node": "sum_of_income",
+      "entity": null,
+      "label": "Dein ganzes Einkommen",
+      "block": "income",
+      "op": "equals",
+      "amount": "49353.20",
+      "origin": "sum_of_income"
+    },
+    {
+      "node": "special_expenses",
+      "entity": null,
+      "label": "Versicherungen, Spenden und Ähnliches",
+      "block": "income",
+      "op": "subtract",
+      "amount": "10247.31",
+      "origin": "special_expenses"
+    },
+    {
+      "node": null,
+      "entity": null,
+      "label": "Rundung auf volle Euro",
+      "block": "income",
+      "op": "subtract",
+      "amount": "0.89",
+      "origin": null
+    },
+    {
+      "node": "taxable_income",
+      "entity": null,
+      "label": "Einkommen, das versteuert wird",
+      "block": "income",
+      "op": "equals",
+      "amount": "39105.00",
+      "origin": "taxable_income"
+    },
+    {
+      "node": "tariff_tax",
+      "entity": null,
+      "label": "Steuer auf dein Einkommen",
+      "block": "tax",
+      "op": "add",
+      "amount": "6927.00",
+      "origin": "tariff_tax"
+    },
+    {
+      "node": "household_reduction",
+      "entity": null,
+      "label": "Weniger Steuer durch Handwerker und Haushaltshilfen",
+      "block": "tax",
+      "op": "subtract",
+      "amount": "236.00",
+      "origin": "household_reduction"
+    },
+    {
+      "node": "assessed_income_tax",
+      "entity": null,
+      "label": "Deine Einkommensteuer für das Jahr",
+      "block": "tax",
+      "op": "equals",
+      "amount": "6691.00",
+      "origin": "assessed_income_tax"
+    },
+    {
+      "node": "assessed_income_tax",
+      "entity": null,
+      "label": "Deine Einkommensteuer für das Jahr",
+      "block": "balance",
+      "op": "add",
+      "amount": "6691.00",
+      "origin": "assessed_income_tax"
+    },
+    {
+      "node": "withheld_income_tax",
+      "entity": null,
+      "label": "Schon abgezogene Einkommensteuer",
+      "block": "balance",
+      "op": "subtract",
+      "amount": "8400.00",
+      "origin": "withheld_income_tax"
+    },
+    {
+      "node": "balance",
+      "entity": null,
+      "label": "Geld zurück oder nachzahlen",
+      "block": "balance",
+      "op": "equals",
+      "amount": "-1709.00",
+      "origin": "balance"
+    }
+  ],
+  "settlement": {
+    "tax": "6691.00",
+    "paid": "8400.00",
+    "balance": "-1709.00"
+  },
+  "sections": {
+    "work": [
+      {
+        "node": "wages",
+        "label": "Dein Lohn vor den Abzügen",
+        "amount": "51266.00"
+      },
+      {
+        "node": "work_expenses",
+        "label": "Ausgaben für den Job",
+        "amount": "1912.80"
+      }
+    ],
+    "family": [],
+    "home": [
+      {
+        "node": "household_reduction",
+        "label": "Weniger Steuer durch Handwerker und Haushaltshilfen",
+        "amount": "236.00"
+      }
+    ],
+    "health": [
+      {
+        "node": "basic_health_provisions",
+        "label": "Kranken- und Pflegeversicherung",
+        "amount": "5229.57"
+      }
+    ],
+    "pension": [
+      {
+        "node": "pension_provisions",
+        "label": "Beiträge für die Rente",
+        "amount": "4767.74"
+      }
+    ],
+    "capital": [],
+    "other": [
+      {
+        "node": "donations_deduction",
+        "label": "Spenden, die abgezogen werden",
+        "amount": "250.00"
+      }
+    ]
+  },
+  "deductions": [
+    {
+      "node": "special_expenses",
+      "entity": null,
+      "label": "Versicherungen, Spenden und Ähnliches",
+      "effect": "income",
+      "origin": "special_expenses",
+      "amount": "10247.31"
+    },
+    {
+      "node": "work_expenses",
+      "entity": "a",
+      "label": "Ausgaben für den Job",
+      "effect": "income",
+      "origin": "work_expenses@a",
+      "amount": "1912.80"
+    },
+    {
+      "node": "household_reduction",
+      "entity": null,
+      "label": "Weniger Steuer durch Handwerker und Haushaltshilfen",
+      "effect": "tax",
+      "origin": "household_reduction",
+      "amount": "236.00"
+    }
+  ],
+  "origins": {
+    "employment_income@a": {
+      "node": "employment_income",
+      "entity": "a",
+      "label": "Lohn minus Ausgaben für den Job",
+      "explanation": "Dein Lohn, von dem die Ausgaben für den Job schon abgezogen sind. Auch eine Pension zählt hier mit. Im Bescheid heißt das Einkünfte aus nichtselbständiger Arbeit.",
+      "citation": "§ 19, § 2 Abs. 2 Satz 1 Nr. 2 EStG",
+      "value": "49353.20",
+      "parts": [
+        {
+          "label": "Dein Lohn vor den Abzügen",
+          "entity": "a",
+          "kind": "money",
+          "value": "51266.00",
+          "ref": "wages@a",
+          "op": "add"
+        },
+        {
+          "label": "Ausgaben für den Job",
+          "entity": "a",
+          "kind": "money",
+          "value": "1912.80",
+          "ref": "work_expenses@a",
+          "op": "subtract"
+        }
+      ],
+      "rules": []
+    },
+    "wages@a": {
+      "node": "wages",
+      "entity": "a",
+      "label": "Dein Lohn vor den Abzügen",
+      "explanation": "Der Lohn aus deinen Lohnsteuerbescheinigungen. Eine Pension und steuerfreier Lohn für ein Ehrenamt sind nicht dabei, zu viel berechneter Firmenwagen ist abgezogen. Im Bescheid heißt das Bruttoarbeitslohn.",
+      "citation": "§ 19 Abs. 1 EStG",
+      "value": "51266.00",
+      "parts": [
+        {
+          "label": "Welcher Betrag steht in Zeile 3?",
+          "entity": null,
+          "kind": "money",
+          "value": "51266.00",
+          "op": "add",
+          "key": "src.s1.gross_wage",
+          "where": "Lohnsteuerbescheinigung Nr. 3, Bruttoarbeitslohn einschl. Sachbezüge",
+          "form": "Anlage N, Bruttoarbeitslohn"
+        }
+      ],
+      "rules": []
+    },
+    "work_expenses@a": {
+      "node": "work_expenses",
+      "entity": "a",
+      "label": "Ausgaben für den Job",
+      "explanation": "Alles, was du für die Arbeit bezahlt hast, meist mindestens 1.230 €. Im Bescheid heißt das Werbungskosten.",
+      "citation": "§ 9, § 9a Satz 1 Nr. 1 Buchst. a, Satz 2 und 3 EStG",
+      "value": "1912.80",
+      "parts": [
+        {
+          "label": "Weg zur Arbeit",
+          "entity": "a",
+          "kind": "money",
+          "value": "1732.80",
+          "ref": "commuting_allowance@a",
+          "op": "add"
+        },
+        {
+          "label": "Tage im Homeoffice",
+          "entity": "a",
+          "kind": "money",
+          "value": "180.00",
+          "ref": "home_office_allowance@a",
+          "op": "add"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Mindestens angesetzt (Pauschbetrag)",
+          "value": "1230",
+          "unit": "EUR",
+          "citation": "§ 9a Satz 1 Nr. 1 Buchst. a EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__9a.html"
+        }
+      ]
+    },
+    "commuting_allowance@a": {
+      "node": "commuting_allowance",
+      "entity": "a",
+      "label": "Weg zur Arbeit",
+      "explanation": "Ein fester Betrag für jeden Kilometer zur Arbeit, nur für den Hinweg. Das Fachwort ist Entfernungspauschale oder Pendlerpauschale.",
+      "citation": "§ 9 Abs. 1 Satz 3 Nr. 4, Abs. 2 EStG",
+      "value": "1732.80",
+      "parts": [
+        {
+          "label": "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+          "entity": null,
+          "kind": "number",
+          "value": "24",
+          "op": null,
+          "key": "src.s1.commuting_km",
+          "where": "Routenplaner",
+          "form": "Anlage N, Entfernungspauschale"
+        },
+        {
+          "label": "An wie vielen Tagen im Jahr bist du zur Arbeit gefahren?",
+          "entity": null,
+          "kind": "number",
+          "value": "190",
+          "op": null,
+          "key": "src.s1.commuting_days",
+          "where": "Kalender, Arbeitszeitnachweise",
+          "form": "Anlage N, Arbeitstage"
+        },
+        {
+          "label": "Bist du mit dem eigenen Auto gefahren?",
+          "entity": null,
+          "kind": "yes_no",
+          "value": "true",
+          "op": null,
+          "key": "src.s1.commuting_own_car",
+          "where": "Eigene Angabe",
+          "form": "Anlage N, Entfernungspauschale"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Je Kilometer und Arbeitstag",
+          "value": "0.38",
+          "unit": "EUR",
+          "citation": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__9.html"
+        }
+      ]
+    },
+    "home_office_allowance@a": {
+      "node": "home_office_allowance",
+      "entity": "a",
+      "label": "Tage im Homeoffice",
+      "explanation": "Ein fester Betrag für jeden Tag, an dem du überwiegend zu Hause gearbeitet hast. Das Fachwort ist Homeoffice-Pauschale.",
+      "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+      "value": "180.00",
+      "parts": [
+        {
+          "label": "An wie vielen Tagen im Jahr hast du zu Hause gearbeitet?",
+          "entity": null,
+          "kind": "number",
+          "value": "30",
+          "op": null,
+          "key": "src.s1.home_office_days",
+          "where": "Kalender, Arbeitgeberbescheinigung",
+          "form": "Anlage N, Homeoffice-Pauschale"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Je Tag",
+          "value": "6",
+          "unit": "EUR",
+          "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__4.html"
+        },
+        {
+          "label": "Höchstens Tage im Jahr",
+          "value": "210",
+          "unit": "days",
+          "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__4.html"
+        }
+      ]
+    },
+    "sum_of_income": {
+      "node": "sum_of_income",
+      "entity": null,
+      "label": "Dein ganzes Einkommen",
+      "explanation": "Alles, was du verdient hast, zusammengezählt: Lohn, Gewinn, Miete, Rente und anderes. Die Ausgaben dafür sind schon abgezogen.",
+      "citation": "§ 2 Abs. 3 EStG",
+      "value": "49353.20",
+      "parts": [
+        {
+          "label": "Lohn minus Ausgaben für den Job",
+          "entity": "a",
+          "kind": "money",
+          "value": "49353.20",
+          "ref": "employment_income@a",
+          "op": "add"
+        }
+      ],
+      "rules": []
+    },
+    "special_expenses": {
+      "node": "special_expenses",
+      "entity": null,
+      "label": "Versicherungen, Spenden und Ähnliches",
+      "explanation": "Zum Beispiel Versicherungen, Spenden, Kirchensteuer und Kinderbetreuung. Sie senken dein Einkommen. Im Bescheid heißen sie Sonderausgaben.",
+      "citation": "§ 10, § 10b, § 10c EStG",
+      "value": "10247.31",
+      "parts": [
+        {
+          "label": "Spenden, die abgezogen werden",
+          "entity": null,
+          "kind": "money",
+          "value": "250.00",
+          "ref": "donations_deduction",
+          "op": "add"
+        },
+        {
+          "label": "Beiträge für die Rente",
+          "entity": null,
+          "kind": "money",
+          "value": "4767.74",
+          "ref": "pension_provisions",
+          "op": "add"
+        },
+        {
+          "label": "Kranken-, Pflege- und andere Versicherungen",
+          "entity": null,
+          "kind": "money",
+          "value": "5229.57",
+          "ref": "other_provisions",
+          "op": "add"
+        }
+      ],
+      "rules": []
+    },
+    "donations_deduction": {
+      "node": "donations_deduction",
+      "entity": null,
+      "label": "Spenden, die abgezogen werden",
+      "explanation": "Der Teil deiner Spenden, der dein Einkommen senkt. Es gibt einen Höchstbetrag, der von deinem Einkommen abhängt.",
+      "citation": "§ 10b Abs. 1, 2 EStG",
+      "value": "250.00",
+      "parts": [
+        {
+          "label": "Wie viel hast du für gute Zwecke gespendet?",
+          "entity": null,
+          "kind": "money",
+          "value": "250.00",
+          "op": "add",
+          "key": "hh.donations",
+          "where": "Spendenbescheinigungen, bei kleinen Beträgen der Kontoauszug",
+          "form": "Anlage Sonderausgaben"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Höchstens vom Gesamtbetrag der Einkünfte",
+          "value": "20",
+          "unit": "percent",
+          "citation": "§ 10b Abs. 1 Satz 1 Nr. 1 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__10b.html"
+        }
+      ]
+    },
+    "pension_provisions": {
+      "node": "pension_provisions",
+      "entity": null,
+      "label": "Beiträge für die Rente",
+      "explanation": "Beiträge zur Rentenversicherung, zum Versorgungswerk und zur Rürup-Rente bis zu einem Höchstbetrag. Was dein Arbeitgeber steuerfrei zahlt, ist abgezogen. Im Bescheid heißt das Altersvorsorgeaufwendungen.",
+      "citation": "§ 10 Abs. 1 Nr. 2, Abs. 3 EStG",
+      "value": "4767.74",
+      "parts": [
+        {
+          "label": "Welcher Betrag steht in Zeile 23?",
+          "entity": null,
+          "kind": "money",
+          "value": "4767.74",
+          "op": null,
+          "key": "src.s1.pension_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 23 a und b zusammen, Arbeitnehmeranteil zur Rentenversicherung oder zum Versorgungswerk",
+          "form": "Anlage Vorsorgeaufwand, Rentenversicherung"
+        },
+        {
+          "label": "Welcher Betrag steht in Zeile 22?",
+          "entity": null,
+          "kind": "money",
+          "value": "4767.74",
+          "op": null,
+          "key": "src.s1.pension_employer",
+          "where": "Lohnsteuerbescheinigung Nr. 22 a und b zusammen, Arbeitgeberanteil zur Rentenversicherung oder zum Versorgungswerk",
+          "form": "Anlage Vorsorgeaufwand, Rentenversicherung"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Höchstbetrag",
+          "value": "30826",
+          "unit": "EUR",
+          "citation": "§ 10 Abs. 3 Satz 1 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__10.html"
+        }
+      ]
+    },
+    "other_provisions": {
+      "node": "other_provisions",
+      "entity": null,
+      "label": "Kranken-, Pflege- und andere Versicherungen",
+      "explanation": "Kranken- und Pflegeversicherung zählen ohne Extras immer ganz. Andere Versicherungen zählen nur, wenn der Höchstbetrag noch nicht erreicht ist. Im Bescheid heißt das sonstige Vorsorgeaufwendungen.",
+      "citation": "§ 10 Abs. 1 Nr. 3, 3a, Abs. 4 EStG",
+      "value": "5229.57",
+      "parts": [
+        {
+          "label": "Kranken- und Pflegeversicherung",
+          "entity": "a",
+          "kind": "money",
+          "value": "5229.57",
+          "ref": "basic_health_provisions@a",
+          "op": null
+        },
+        {
+          "label": "Beitrag für das Krankengeld",
+          "entity": "a",
+          "kind": "money",
+          "value": "179.00",
+          "ref": "sick_pay_contributions@a",
+          "op": null
+        },
+        {
+          "label": "Welcher Betrag steht in Zeile 27?",
+          "entity": null,
+          "kind": "money",
+          "value": "666.46",
+          "op": null,
+          "key": "src.s1.unemployment_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 27, Arbeitnehmerbeiträge zur Arbeitslosenversicherung",
+          "form": "Anlage Vorsorgeaufwand, Arbeitslosenversicherung"
+        },
+        {
+          "label": "Zahlt jemand anderes einen Teil deiner Krankenversicherung?",
+          "entity": null,
+          "kind": "yes_no",
+          "value": "true",
+          "op": null,
+          "key": "tp.a.health_cost_support",
+          "where": "Gehaltsabrechnung oder Rentenbescheid, bei „Zuschuss zur Krankenversicherung“",
+          "form": "Anlage Vorsorgeaufwand, Basiskranken- und Pflegeversicherung"
+        }
+      ],
+      "rules": []
+    },
+    "basic_health_provisions@a": {
+      "node": "basic_health_provisions",
+      "entity": "a",
+      "label": "Kranken- und Pflegeversicherung",
+      "explanation": "Was du selbst für Krankenkasse und Pflegeversicherung gezahlt hast, ohne Extras. Zuschüsse und Rückzahlungen sind abgezogen.",
+      "citation": "§ 10 Abs. 1 Nr. 3 EStG",
+      "value": "5229.57",
+      "parts": [
+        {
+          "label": "Welcher Betrag steht in Zeile 25?",
+          "entity": null,
+          "kind": "money",
+          "value": "4485.78",
+          "op": null,
+          "key": "src.s1.health_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 25, Arbeitnehmerbeiträge zur gesetzlichen Krankenversicherung",
+          "form": "Anlage Vorsorgeaufwand, Krankenversicherung"
+        },
+        {
+          "label": "Welcher Betrag steht in Zeile 26?",
+          "entity": null,
+          "kind": "money",
+          "value": "922.79",
+          "op": null,
+          "key": "src.s1.care_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 26, Arbeitnehmerbeiträge zur sozialen Pflegeversicherung",
+          "form": "Anlage Vorsorgeaufwand, Pflegeversicherung"
+        },
+        {
+          "label": "Bekommst du Geld von der Krankenkasse, wenn du länger als 6 Wochen krank bist?",
+          "entity": null,
+          "kind": "yes_no",
+          "value": "true",
+          "op": null,
+          "key": "src.s1.health_sick_pay",
+          "where": "Versicherungsbescheinigung der Krankenkasse",
+          "form": "Anlage Vorsorgeaufwand, Krankengeldanspruch"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Kürzung der Krankenversicherung wegen Krankengeld",
+          "value": "4",
+          "unit": "percent",
+          "citation": "§ 10 Abs. 1 Nr. 3 Satz 4 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__10.html"
+        }
+      ]
+    },
+    "sick_pay_contributions@a": {
+      "node": "sick_pay_contributions",
+      "entity": "a",
+      "label": "Beitrag für das Krankengeld",
+      "explanation": "Der kleine Teil deiner Krankenversicherung, der das Krankengeld bezahlt. Er zählt bei den weiteren Versicherungen.",
+      "citation": "§ 10 Abs. 1 Nr. 3 Satz 4, Nr. 3a EStG",
+      "value": "179.00",
+      "parts": [
+        {
+          "label": "Welcher Betrag steht in Zeile 25?",
+          "entity": null,
+          "kind": "money",
+          "value": "4485.78",
+          "op": null,
+          "key": "src.s1.health_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 25, Arbeitnehmerbeiträge zur gesetzlichen Krankenversicherung",
+          "form": "Anlage Vorsorgeaufwand, Krankenversicherung"
+        },
+        {
+          "label": "Welcher Betrag steht in Zeile 26?",
+          "entity": null,
+          "kind": "money",
+          "value": "922.79",
+          "op": null,
+          "key": "src.s1.care_employee",
+          "where": "Lohnsteuerbescheinigung Nr. 26, Arbeitnehmerbeiträge zur sozialen Pflegeversicherung",
+          "form": "Anlage Vorsorgeaufwand, Pflegeversicherung"
+        },
+        {
+          "label": "Bekommst du Geld von der Krankenkasse, wenn du länger als 6 Wochen krank bist?",
+          "entity": null,
+          "kind": "yes_no",
+          "value": "true",
+          "op": null,
+          "key": "src.s1.health_sick_pay",
+          "where": "Versicherungsbescheinigung der Krankenkasse",
+          "form": "Anlage Vorsorgeaufwand, Krankengeldanspruch"
+        }
+      ],
+      "rules": []
+    },
+    "taxable_income": {
+      "node": "taxable_income",
+      "entity": null,
+      "label": "Einkommen, das versteuert wird",
+      "explanation": "Von diesem Betrag wird deine Steuer berechnet. Im Bescheid heißt er zu versteuerndes Einkommen.",
+      "citation": "§ 2 Abs. 5, § 32a Abs. 1 Satz 1 EStG",
+      "value": "39105.00",
+      "parts": [
+        {
+          "label": "Einkommen nach allen Abzügen",
+          "entity": null,
+          "kind": "money",
+          "value": "39105.89",
+          "ref": "income",
+          "op": "add"
+        },
+        {
+          "label": "Rundung auf volle Euro",
+          "entity": null,
+          "kind": "money",
+          "value": "0.89",
+          "ref": null,
+          "op": "subtract"
+        }
+      ],
+      "rules": []
+    },
+    "income": {
+      "node": "income",
+      "entity": null,
+      "label": "Einkommen nach allen Abzügen",
+      "explanation": "Was übrig bleibt, wenn alte Verluste, Versicherungen, Spenden, Krankheitskosten und Ähnliches abgezogen sind. Im Bescheid heißt das Einkommen.",
+      "citation": "§ 2 Abs. 4 EStG",
+      "value": "39105.89",
+      "parts": [
+        {
+          "label": "Einkommen nach den ersten Freibeträgen",
+          "entity": null,
+          "kind": "money",
+          "value": "49353.20",
+          "ref": "total_income",
+          "op": "add"
+        },
+        {
+          "label": "Versicherungen, Spenden und Ähnliches",
+          "entity": null,
+          "kind": "money",
+          "value": "10247.31",
+          "ref": "special_expenses",
+          "op": "subtract"
+        }
+      ],
+      "rules": []
+    },
+    "total_income": {
+      "node": "total_income",
+      "entity": null,
+      "label": "Einkommen nach den ersten Freibeträgen",
+      "explanation": "Die Summe deiner Einkünfte minus Freibeträge für Ältere, Alleinerziehende und Landwirte. Im Bescheid heißt das Gesamtbetrag der Einkünfte.",
+      "citation": "§ 2 Abs. 3 EStG",
+      "value": "49353.20",
+      "parts": [
+        {
+          "label": "Dein ganzes Einkommen",
+          "entity": null,
+          "kind": "money",
+          "value": "49353.20",
+          "ref": "sum_of_income",
+          "op": "add"
+        }
+      ],
+      "rules": []
+    },
+    "tariff_tax": {
+      "node": "tariff_tax",
+      "entity": null,
+      "label": "Steuer auf dein Einkommen",
+      "explanation": "Die Einkommensteuer, bevor etwas direkt davon abgezogen wird. Das Fachwort ist tarifliche Einkommensteuer.",
+      "citation": "§ 32a Abs. 1, 5 EStG",
+      "value": "6927.00",
+      "parts": [
+        {
+          "label": "Einkommen, das versteuert wird",
+          "entity": null,
+          "kind": "money",
+          "value": "39105.00",
+          "ref": "taxable_income",
+          "op": null
+        }
+      ],
+      "rules": []
+    },
+    "household_reduction": {
+      "node": "household_reduction",
+      "entity": null,
+      "label": "Weniger Steuer durch Handwerker und Haushaltshilfen",
+      "explanation": "Ein Teil der Kosten für Handwerker, Putzhilfe und andere Hilfen im Haushalt wird direkt von der Steuer abgezogen.",
+      "citation": "§ 35a EStG",
+      "value": "236.00",
+      "parts": [
+        {
+          "label": "Wie viel hast du für die Arbeit von Handwerkern bezahlt?",
+          "entity": null,
+          "kind": "money",
+          "value": "1180.00",
+          "op": null,
+          "key": "hh.craftsmen_labour",
+          "where": "Rechnung und Kontoauszug",
+          "form": "Anlage Haushaltsnahe Aufwendungen, Handwerkerleistungen"
+        }
+      ],
+      "rules": [
+        {
+          "label": "Anteil der Kosten, der die Steuer senkt",
+          "value": "20",
+          "unit": "percent",
+          "citation": "§ 35a Abs. 1 bis 3 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__35a.html"
+        },
+        {
+          "label": "Höchstens für Handwerker",
+          "value": "1200",
+          "unit": "EUR",
+          "citation": "§ 35a Abs. 3 EStG",
+          "source": "https://www.gesetze-im-internet.de/estg/__35a.html"
+        }
+      ]
+    },
+    "assessed_income_tax": {
+      "node": "assessed_income_tax",
+      "entity": null,
+      "label": "Deine Einkommensteuer für das Jahr",
+      "explanation": "Die Einkommensteuer nach allen Abzügen. Was du schon gezahlt hast, ist hier noch nicht abgezogen. Im Bescheid heißt sie festgesetzte Einkommensteuer.",
+      "citation": "§ 2 Abs. 6 EStG, § 31 Satz 4 EStG",
+      "value": "6691.00",
+      "parts": [
+        {
+          "label": "Steuer auf dein Einkommen",
+          "entity": null,
+          "kind": "money",
+          "value": "6927.00",
+          "ref": "tariff_tax",
+          "op": "add"
+        },
+        {
+          "label": "Weniger Steuer durch Handwerker und Haushaltshilfen",
+          "entity": null,
+          "kind": "money",
+          "value": "236.00",
+          "ref": "household_reduction",
+          "op": "subtract"
+        }
+      ],
+      "rules": []
+    },
+    "withheld_income_tax": {
+      "node": "withheld_income_tax",
+      "entity": null,
+      "label": "Schon abgezogene Einkommensteuer",
+      "explanation": "Vor allem Lohnsteuer vom Arbeitgeber und Steuer, die die Bank von Zinsen abgezogen hat. Jede Art wird auf volle Euro aufgerundet.",
+      "citation": "§ 36 Abs. 2 Nr. 2, Abs. 3 EStG",
+      "value": "8400.00",
+      "parts": [
+        {
+          "label": "Wie viel Lohnsteuer steht in Zeile 4?",
+          "entity": null,
+          "kind": "money",
+          "value": "8400.00",
+          "op": "add",
+          "key": "src.s1.wage_tax",
+          "where": "Lohnsteuerbescheinigung Nr. 4, Einbehaltene Lohnsteuer von 3.",
+          "form": "Anlage N, einbehaltene Lohnsteuer"
+        }
+      ],
+      "rules": []
+    },
+    "balance": {
+      "node": "balance",
+      "entity": null,
+      "label": "Geld zurück oder nachzahlen",
+      "explanation": "Deine Steuer minus alles, was schon gezahlt wurde. Steht ein Minus davor, bekommst du Geld zurück. Im Bescheid heißt das Erstattung oder Nachzahlung.",
+      "citation": "§ 36 Abs. 2 und 4 EStG",
+      "value": "-1709.00",
+      "parts": [
+        {
+          "label": "Deine Einkommensteuer für das Jahr",
+          "entity": null,
+          "kind": "money",
+          "value": "6691.00",
+          "ref": "assessed_income_tax",
+          "op": "add"
+        },
+        {
+          "label": "Schon abgezogene Einkommensteuer",
+          "entity": null,
+          "kind": "money",
+          "value": "8400.00",
+          "ref": "withheld_income_tax",
+          "op": "subtract"
+        }
+      ],
+      "rules": []
+    }
+  },
+  "filing_kind": "application",
+  "deadline": {
+    "mandatory": "2027-08-02",
+    "mandatory_citation": "§ 149 Abs. 2 Satz 1 AO",
+    "voluntary": "2030-12-31",
+    "voluntary_citation": "§ 169 Abs. 2 Satz 1 Nr. 2, § 170 Abs. 1 AO"
+  }
+}

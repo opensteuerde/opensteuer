@@ -1,0 +1,1288 @@
+# Register of the official forms for the income tax return 2023: which line takes which answer or node.
+#
+# A line number stands here only if it was read in the form itself; `line` is missing where it was not. The
+# labels are our own short words, not the wording of the forms. Rules: docs/app/e2c-form-lines.md.
+# `src.x`, `tp.x`, `child.x`, `link.x`, `hh.x` are the keys of the catalogue without their placeholders.
+year: 2023
+checked: true
+
+sources:
+  forms:
+    title: Amtliche Vordrucke 2023 zur Einkommensteuererklärung (Druckfassungen, einzelne Dateien)
+    url: https://www.smartsteuer.de/online/steuerformulare-2023-2022-2021-2020/
+    read: 2026-12-22
+  eur:
+    title: BMF-Schreiben zur Anlage EÜR 2023 mit Anlagen AVEÜR und SZ (Abdruck)
+    url: https://www.ihk-muenchen.de/ihk/documents/Recht-Steuern/Steuerrecht/BMF-Schreiben-2023.pdf
+    read: 2026-12-22
+
+forms:
+  - id: est1a
+    name: Hauptvordruck ESt 1 A
+    print: 2023ESt1A011, 2023ESt1A012
+    source: forms
+    per: household
+    when_not: {tp.limited_liability: ["true"]}
+    lines:
+      - {line: "8/20", label: Geburtsdatum, keys: [tp.birth_date]}
+      - {line: "11/23", label: Religion am 31.12. (EV = evangelisch / RK = römisch-katholisch / VD = keine), keys: [tp.church_member, tp.church_denomination], node: form_religion, note: "Den Schlüssel deiner Religionsgemeinschaft findest du in der Anleitung zum Hauptvordruck."}
+      - {line: "18", field: verwitwet, label: Verwitwet seit, keys: [tp.spouse_death_date]}
+      - {line: "18", field: geschieden, label: Geschieden seit, keys: [tp.marriage_dissolved_date]}
+      - {line: "34", kz: "17/18", label: Arbeitnehmer-Sparzulage beantragen, node: form_savings_bonus, as: check, keys: [tp.savings_funds, tp.savings_building], note: "Die Beträge meldet der Anbieter. Kreuze zusätzlich in Zeile 1 die Festsetzung der Sparzulage an."}
+      - {line: "35", kz: "120/121", label: Lohnersatzleistungen vom Amt oder der Kasse, keys: [tp.benefit_unemployment, tp.benefit_sickness, tp.benefit_parental, tp.benefit_other], round: down, edata: true, note: "Ohne Leistungen, die der Arbeitgeber gezahlt hat, zum Beispiel Kurzarbeitergeld. Die gehören in Zeile 23 der Anlage N."}
+      - {line: "36", kz: "136/137", label: "Lohnersatzleistungen aus EU, EWR oder der Schweiz", keys: [tp.benefit_foreign], round: down}
+
+  - id: est1c
+    name: Hauptvordruck ESt 1 C
+    print: 2023ESt1C151 bis 2023ESt1C154
+    source: forms
+    per: household
+    when: {tp.limited_liability: ["true"]}
+    lines:
+      - {line: "6", label: Geburtsdatum, keys: [tp.birth_date]}
+      - {line: "15", label: Aktueller Wohnsitzstaat, keys: [tp.residence_state], note: "Trage in den Zeilen 11 bis 14 deine Adresse und in Zeile 18 deine Staatsangehörigkeit ein."}
+      - {line: "36", kz: "178", label: Als Arbeitnehmer zur Erklärung verpflichtet, keys: [tp.limited_wage_assessment], codes: {mandatory: "1"}, note: "Der Lohn selbst steht in der Anlage N."}
+      - {line: "37", kz: "179", label: Als Arbeitnehmer mit Pass aus EU oder EWR die Erklärung beantragen, keys: [tp.limited_wage_assessment], codes: {application: "1"}}
+      - {line: "40", kz: "124", label: In Deutschland nicht steuerpflichtige Einkünfte, keys: ["tp.abroad_{n}_income"], node: form_foreign_income, pick: outside_all_year, round: down, note: "Ohne Zinsen, Dividenden und Gewinne aus Aktien und Fonds."}
+      - {line: "41", kz: "177", label: Davon außerordentliche Einkünfte, keys: ["tp.abroad_{n}_extraordinary"], node: form_foreign_income, pick: outside_all_year_special, round: down}
+      - {line: "42", kz: "120", label: Lohnersatzleistungen aus Deutschland, keys: [tp.benefit_unemployment, tp.benefit_sickness, tp.benefit_parental, tp.benefit_other], round: down}
+      - {line: "43", kz: "136", label: "Lohnersatzleistungen aus EU oder EWR", keys: [tp.benefit_foreign], round: down}
+      - {line: "46", kz: "17", label: Arbeitnehmer-Sparzulage beantragen, node: form_savings_bonus, as: check, keys: [tp.savings_funds, tp.savings_building]}
+      - {line: "48 oder 52", kz: "101 oder 100", label: Gezahlte Versorgungsleistung, keys: [tp.transfer_support_paid], round: up, note: "Eine gleichbleibende Rente gehört in Zeile 48 mit 100 Prozent, eine dauernde Last mit veränderlicher Höhe in Zeile 52. Das steht im Übergabevertrag."}
+      - {line: "56", kz: "123", label: Spenden und Beiträge an gemeinnützige Organisationen in Deutschland, keys: [hh.donations], round: up}
+      - {line: "57", kz: "133", label: "Spenden an Organisationen im EU-/EWR-Ausland", keys: [hh.donations_eu], when: {hh.donations_eu_conditions_met: ["true"]}, round: up}
+      - {line: "58", kz: "127", label: Beiträge und Spenden an politische Parteien, keys: [hh.party_donations], round: up}
+      - {line: "59", kz: "129", label: Beiträge und Spenden an unabhängige Wählervereinigungen, keys: [hh.voter_group_donations], round: up}
+      - {line: "60", kz: "220", label: Spenden in das Vermögen einer Stiftung, keys: [hh.foundation_donations], round: up}
+      - {line: "61", kz: "226", label: "Spenden in das Vermögen einer Stiftung im EU-/EWR-Ausland", keys: [hh.foundation_donations_eu], when: {hh.foundation_eu_conditions_met: ["true"]}, round: up}
+      - {line: "62", kz: "212", label: Davon in diesem Jahr abziehen, keys: [hh.foundation_deduct], round: up}
+      - {line: "63", kz: "214", label: Stiftungsspenden aus Vorjahren, keys: [hh.foundation_carried], round: up}
+
+  - id: provisions
+    name: Anlage Vorsorgeaufwand
+    print: 2023AnlVor241 bis 2023AnlVor243
+    source: forms
+    per: household
+    lines:
+      - {line: "4", kz: "300/400", label: Rentenversicherung (Arbeitnehmeranteil), keys: [src.pension_employee], round: up, edata: true}
+      - {line: "5", kz: "301/401", label: "Versorgungswerk und landwirtschaftliche Alterskasse", keys: [tp.occupational_scheme], round: up, edata: true, note: "Der steuerfreie Zuschuss des Arbeitgebers (Nr. 22 b) steht in Zeile 9."}
+      - {line: "6", kz: "302/402", label: "Gesetzliche Rentenversicherung, selbst gezahlt", keys: [tp.voluntary_pension_contributions], round: up, edata: true}
+      - {line: "7", kz: "309/409", label: "Erstattete Rentenbeiträge und steuerfreie Zuschüsse", keys: [tp.pension_refunds], round: down, edata: true}
+      - {line: "8", kz: "303/403", label: Basisrente (Rürup), keys: [tp.basic_pension_contributions], round: up, edata: true}
+      - {line: "9", kz: "304/404", label: Rentenversicherung (Arbeitgeberanteil), keys: [src.pension_employer], round: up, edata: true}
+      - {line: "11", kz: "320/420", label: Gesetzliche Krankenversicherung (Arbeitnehmer), keys: [src.health_employee], round: up, edata: true}
+      - {line: "12", kz: "322/422", label: Davon ohne Anspruch auf Krankengeld, keys: [src.health_sick_pay], node: form_provisions, pick: without_sick_pay, round: up, edata: true}
+      - {line: "13", kz: "323/423", label: Soziale Pflegeversicherung, keys: [src.care_employee], round: up, edata: true}
+      - {line: "14", kz: "324/424", label: Erstattete Beiträge zur gesetzlichen Kranken- und Pflegeversicherung, keys: [tp.health_refunds], node: form_provisions, pick: refund_statutory, round: down, edata: true, note: "Erstattungen der gesetzlichen Kasse stehen in Zeile 14, die der privaten Versicherung in Zeile 25. Bei freiwilliger Versicherung gilt Zeile 19."}
+      - {line: "16", kz: "326/426", label: "Gesetzliche Krankenversicherung, selbst gezahlt", keys: [tp.statutory_health_paid], round: up, edata: true}
+      - {line: "17", kz: "328/428", label: "Davon mit Anspruch auf Krankengeld", keys: [tp.statutory_sick_pay, tp.statutory_health_with_sick_pay], node: form_own_insurance, pick: with_sick_pay, round: up, edata: true}
+      - {line: "18", kz: "329/429", label: "Gesetzliche Pflegeversicherung, selbst gezahlt", keys: [tp.statutory_care_paid], round: up, edata: true}
+      - {line: "19", kz: "330/430", label: "Erstattete Beiträge zu den Zeilen 16 und 18", keys: [tp.statutory_refunds], round: down, edata: true}
+      - {line: "20", kz: "331/431", label: "Davon mit Anspruch auf Krankengeld", keys: [tp.statutory_refunds_with_sick_pay], node: form_own_insurance, pick: refunds, round: down, edata: true}
+      - {line: "21", kz: "332/432", label: "Zuschuss zu den Beiträgen, zum Beispiel der Rentenversicherung", keys: [tp.statutory_subsidy], round: down, edata: true}
+      - {line: "22", kz: "338/438", label: "Wahlleistungen der gesetzlichen Krankenversicherung", keys: [tp.extra_statutory_health], round: up}
+      - {line: "23", kz: "350/450", label: Private Basiskrankenversicherung, keys: [tp.private_basic_health], round: up, edata: true, note: "Der Teil für die Pflege-Pflichtversicherung gehört in Zeile 24. opensteuer fragt beide zusammen ab, die Aufteilung steht in der Bescheinigung der Versicherung."}
+      - {line: "25", kz: "352/452", label: Erstattete Beiträge zur privaten Kranken- und Pflegeversicherung, node: form_provisions, pick: refund_private, round: down, edata: true}
+      - {line: "26", kz: "353/453", label: "Zuschuss zur privaten Versicherung, nicht vom Arbeitgeber", keys: [tp.private_subsidy], round: down, edata: true}
+      - {line: "27", kz: "354/454", label: "Private Zusatzversicherungen für Krankheit und Pflege", keys: [tp.extra_private_health], round: up}
+      - {line: "28", kz: "333/433", label: "Krankenversicherung im Ausland", keys: [tp.foreign_health], round: up, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "29", kz: "334/434", label: "Davon ohne Anspruch auf Krankengeld", keys: [tp.foreign_health_without_sick_pay], round: up, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "30", kz: "335/435", label: "Pflegeversicherung im Ausland", keys: [tp.foreign_care], round: up, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "31", kz: "336/436", label: "Erstattete Beiträge aus dem Ausland", keys: [tp.foreign_refunds], round: down, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "32", kz: "337/437", label: "Davon ohne Anspruch auf Krankengeld und für die Pflege", keys: [tp.foreign_refunds_without_sick_pay], round: down, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "33", kz: "339/439", label: "Zusätzliche Leistungen im Ausland", keys: [tp.foreign_extra], round: up, when: {tp.foreign_insurer: ["social", "private_eu"]}}
+      - {line: "34", kz: "360/460", label: "Zuschuss des Arbeitgebers zur gesetzlichen Krankenversicherung", keys: [src.employer_subsidy_statutory], round: down, edata: true}
+      - {line: "35", kz: "361/461", label: "Zuschuss des Arbeitgebers zur privaten Krankenversicherung", keys: [src.employer_subsidy_private], round: down, edata: true}
+      - {line: "36", kz: "362/462", label: "Zuschuss des Arbeitgebers zur Pflegeversicherung", keys: [src.employer_subsidy_care], round: down, edata: true}
+      - {line: "39", kz: "601", label: "Private Krankenversicherung für Mitversicherte", keys: [hh.others_health], node: form_others_insurance, pick: health, round: up, note: "Steuer-ID, Name und Geburtsdatum der Person gehören in die Zeilen 37 und 38. Bei mehreren Personen liste sie in einer Anlage auf."}
+      - {line: "40", kz: "602", label: "Pflegeversicherung für Mitversicherte", keys: [hh.others_care], node: form_others_insurance, pick: care, round: up}
+      - {line: "41", kz: "603", label: "Erstattete Beiträge für Mitversicherte", keys: [hh.others_refunds], node: form_others_insurance, pick: refunds, round: down}
+      - {line: "42", kz: "604", label: "Zusatztarife für Mitversicherte", keys: [hh.others_extra], node: form_others_insurance, pick: extra, round: up}
+      - {line: "43", kz: "370/470", label: Arbeitslosenversicherung, keys: [src.unemployment_employee], round: up, edata: true}
+      - {line: "44", kz: "500", label: "Freiwillige Versicherung gegen Arbeitslosigkeit", keys: [tp.private_unemployment_insurance], round: up, joint: true}
+      - {line: "45", kz: "501", label: "Berufs- und Erwerbsunfähigkeitsversicherung", keys: [tp.disability_insurance], round: up, joint: true}
+      - {line: "46", kz: "502", label: "Unfall-, Haftpflicht- und Risikolebensversicherung", keys: [tp.other_insurance], joint: true, round: up, note: "Zusätzliche Beiträge zur Kranken- und Pflegeversicherung trägst du stattdessen in die Zeilen 20, 22 oder 27 ein, Berufsunfähigkeit in Zeile 45."}
+      - {line: "47", kz: "503", label: "Lebens- und Rentenversicherungen mit Auszahlung auf einmal, Beginn vor 2005", keys: [tp.old_endowment_insurance], round: up, joint: true, note: "Trage den vollen Beitrag ein. Das Finanzamt kürzt ihn selbst."}
+      - {line: "48", kz: "504", label: "Rentenversicherungen ohne Auszahlung auf einmal, Beginn vor 2005", keys: [tp.old_pension_insurance], round: up, joint: true}
+      - {line: "49", kz: "307/407", label: "Krankenversicherung ohne eigene Kosten oder mit Zuschuss: 2 = Nein", keys: [tp.health_cost_support], node: form_no_cost_support, note: "Die Zeile fragt nach dem Anspruch. Trage nur etwas ein, wenn du keinen Anspruch hast."}
+      - {line: "50", kz: "380/480", label: Beamtin oder Beamter, keys: [tp.civil_servant]}
+      - {line: "51", kz: "381/481", label: "Vorstand oder Gesellschafter-Geschäftsführer", keys: [tp.pension_exempt], node: form_own_insurance, pick: managing, as: check}
+      - {line: "52", kz: "382/482", label: "Aus anderem Grund nicht rentenversichert", keys: [tp.pension_exempt], node: form_own_insurance, pick: other_reason, as: check, note: "Nenne in Zeile 53 den Grund, zum Beispiel Praktikum."}
+      - {line: "54", kz: "383/483", label: "Altersversorgung aus dem Dienstverhältnis zugesagt", keys: [tp.pension_from_job], codes: {"true": "1", "false": "2"}}
+      - {line: "55", kz: "385/485", label: "Arbeitslohn ohne aktive Tätigkeit", keys: [tp.inactive_wages], round: up}
+
+  - id: special_expenses
+    name: Anlage Sonderausgaben
+    print: 2023AnlSonderausgaben401, 2023AnlSonderausgaben402
+    source: forms
+    per: household
+    when_not: {tp.limited_liability: ["true"]}
+    lines:
+      - {line: "4", kz: "103", field: gezahlt, label: Gezahlte Kirchensteuer, keys: [hh.church_tax_paid_other], round: up, note: "Kirchensteuer vom Lohn steht schon in der Anlage N. Kirchensteuer zur Abgeltungsteuer gehört nicht hierher."}
+      - {line: "4", kz: "104", field: erstattet, label: Erstattete Kirchensteuer, keys: [hh.church_tax_refunded], round: down}
+      - {line: "5", kz: "123", label: Spenden und Beiträge an gemeinnützige Organisationen in Deutschland, keys: [hh.donations], round: up}
+      - {line: "6", kz: "133", label: "Spenden an Organisationen im EU-/EWR-Ausland", keys: [hh.donations_eu], when: {hh.donations_eu_conditions_met: ["true"]}, round: up}
+      - {line: "7", kz: "127", label: Beiträge und Spenden an politische Parteien, keys: [hh.party_donations], round: up}
+      - {line: "8", kz: "129", label: "Beiträge und Spenden an unabhängige Wählervereinigungen", keys: [hh.voter_group_donations], round: up}
+      - {line: "9", kz: "208/209", label: Spenden in das Vermögen einer Stiftung, keys: [hh.foundation_donations], round: up, note: "Die Zeile trennt nach Person A und Person B. Trage den Teil jeder Person in ihre Spalte ein."}
+      - {line: "10", kz: "224/225", label: "Spenden in das Vermögen einer Stiftung im EU-/EWR-Ausland", keys: [hh.foundation_donations_eu], when: {hh.foundation_eu_conditions_met: ["true"]}, round: up, note: "Die Zeile trennt nach Person A und Person B. Trage den Teil jeder Person in ihre Spalte ein."}
+      - {line: "11", kz: "212/213", label: Davon in diesem Jahr abziehen, keys: [hh.foundation_deduct], round: up}
+      - {line: "12", kz: "214/215", label: Stiftungsspenden aus Vorjahren, keys: [hh.foundation_carried], round: up}
+      - {line: "13/14", kz: "200/201", label: Kosten der ersten Berufsausbildung, keys: [tp.vocational_training_costs], round: up}
+      - {line: "15 oder 22", kz: "101 oder 100", label: Gezahlte Versorgungsleistung, keys: [tp.transfer_support_paid], joint: true, round: up, note: "Eine gleichbleibende Rente gehört in Zeile 15 mit 100 Prozent, eine dauernde Last mit veränderlicher Höhe in Zeile 22. Das steht im Übergabevertrag."}
+      - {line: "29", kz: "116", label: "Unterhalt an den früheren oder getrennt lebenden Ehepartner", keys: [tp.maintenance_paid], node: form_maintenance, pick: amount_1, round: up, note: "Dazu gehört die Anlage U mit der Zustimmung der anderen Person. Das Formular hat Platz für zwei Personen."}
+      - {line: "31", kz: "118", label: "Davon Kranken- und Pflegeversicherung", keys: [tp.maintenance_insurance], node: form_maintenance, pick: insurance_1, round: up}
+      - {line: "32", kz: "119", label: "Davon Krankenversicherung mit Anspruch auf Krankengeld", keys: [tp.maintenance_insurance_sick_pay], node: form_maintenance, pick: with_sick_pay_1, round: up}
+      - {line: "33", kz: "140", label: "Unterhalt an eine zweite Person", keys: [tp.maintenance_paid, tp.maintenance_second_paid], node: form_maintenance, pick: amount_2, round: up, note: "Dazu gehört eine weitere Anlage U."}
+      - {line: "35", kz: "142", label: "Zweite Person: davon Kranken- und Pflegeversicherung", keys: [tp.maintenance_insurance, tp.maintenance_second_insurance], node: form_maintenance, pick: insurance_2, round: up}
+      - {line: "36", kz: "143", label: "Zweite Person: davon Krankenversicherung mit Anspruch auf Krankengeld", keys: [tp.maintenance_insurance_sick_pay, tp.maintenance_second_insurance_sick_pay], node: form_maintenance, pick: with_sick_pay_2, round: up}
+      - {line: "37", kz: "121", label: Zahlung aus dem schuldrechtlichen Versorgungsausgleich, keys: [tp.equalisation_paid_taxed], joint: true, round: up}
+      - {line: "40", kz: "131", label: Zahlung zur Vermeidung des Versorgungsausgleichs, keys: [tp.equalisation_avoidance_paid], joint: true, round: up}
+
+  - id: burdens
+    name: Anlage Außergewöhnliche Belastungen
+    print: 2023Anl-agB391, 2023Anl-agB392
+    source: forms
+    per: household
+    lines:
+      - {line: "4/7", kz: "105/155", label: Grad der Behinderung, keys: [tp.disability_degree], note: "Trage daneben die Gültigkeit deines Ausweises ein."}
+      - {line: "5/8", kz: "104/154", label: Merkzeichen G oder aG, keys: [tp.disability_mark_g, tp.disability_mark_ag], node: form_disability, pick: walking, as: check}
+      - {line: "6/9", kz: "103/153", label: "Merkzeichen Bl, TBl oder H", keys: [tp.disability_helpless_or_blind], node: form_disability, pick: helpless, as: check}
+      - {line: "10", kz: "380/381", label: Laufende Hinterbliebenenbezüge, keys: [tp.survivors_pension]}
+      - {line: "16", kz: "203", label: Pflegegrad der gepflegten Person, keys: [tp.care_grade], joint: true, codes: {"2": "2", "3": "3", "4": "4", "5": "4"}, note: "Hat die Person das Merkzeichen H, trage 4 ein. Name und Identifikationsnummer gehören in die Zeilen 13 bis 15."}
+      - {line: "16", kz: "203", field: Merkzeichen H, label: "Merkzeichen H der gepflegten Person", keys: [tp.care_mark_h], joint: true, codes: {"true": "4"}}
+      - {line: "11", kz: "200", label: "Wer pflegt: 1 = Person A, 2 = Person B, 3 = beide", keys: [tp.care_grade, tp.care_mark_h], node: form_carer, joint: true}
+      - {line: "12", kz: "201", label: Anzahl der weiteren Pflegenden, keys: [tp.care_persons_sharing], node: form_other_carers, joint: true, show_zero: true}
+      - {line: "17", kz: "250/251", label: Fahrtkostenpauschale ab Grad 80 oder ab 70 mit Merkzeichen G, keys: [tp.disability_degree], node: form_disability, pick: travel_small, as: check}
+      - {line: "18", kz: "252/253", label: "Fahrtkostenpauschale bei Merkzeichen aG, Bl, TBl oder H", keys: [tp.disability_helpless_or_blind, tp.disability_mark_ag], node: form_disability, pick: travel_large, as: check}
+      - {line: "20", kz: "302", label: Krankheitskosten, keys: [hh.illness_costs], round: up, note: "Du hast den Betrag nach Abzug der Erstattungen angegeben. Trage deshalb in Zeile 21 eine 0 ein."}
+      - {line: "23", kz: "304", label: "Pflegekosten", keys: [tp.care_own_costs, hh.care_others_costs], node: form_burdens, pick: care, joint: true, round: up}
+      - {line: "24", kz: "305", label: "Haushaltsersparnis und Erstattungen zu den Pflegekosten", keys: [tp.care_own_refunds, hh.care_others_refunds, tp.care_own_home_months, tp.care_own_home_days], node: form_burdens, pick: care_less, joint: true, round: down}
+      - {line: "26", kz: "306", label: "Behinderungsbedingte Aufwendungen", keys: [hh.disability_costs], round: up}
+      - {line: "27", kz: "307", label: "Erstattungen dazu", keys: [hh.disability_refunds], round: down}
+      - {line: "29", kz: "310", label: "Bestattungskosten", keys: [hh.funeral_costs], round: up}
+      - {line: "30", kz: "311", label: "Nachlass und Leistungen von Versicherungen und anderen", keys: [hh.funeral_refunds, hh.funeral_estate], round: down}
+      - {line: "32", kz: "312", label: "Sonstige außergewöhnliche Belastungen", keys: [hh.other_burden_costs], round: up}
+      - {line: "33", kz: "313", label: "Erstattungen dazu", keys: [hh.other_burden_refunds], round: down}
+      - {line: "34", kz: "370", label: "Pflege im Minijob, in Zeile 27 enthalten", keys: [hh.burden_minijob_costs], round: up}
+      - {line: "35", kz: "371", label: "Pflegedienst und Leistungen im Heim, in Zeile 27 enthalten", keys: [hh.burden_services_costs], round: up}
+      - {line: "36", kz: "372", label: "Arbeitslohn der Handwerker, in den Zeilen 27, 30 und 37 enthalten", keys: [hh.burden_craftsmen_costs], round: up}
+
+  - id: household_services
+    name: Anlage Haushaltsnahe Aufwendungen
+    print: 2023Anl35a381
+    source: forms
+    per: household
+    lines:
+      - {line: "4", kz: "202", label: Haushaltshilfe im Minijob, keys: [hh.household_minijob], round: up}
+      - {line: "5", kz: "212", label: Haushaltsnahe Dienstleistungen, keys: [hh.household_services], round: up}
+      - {line: "9", kz: "214", label: Lohnanteile der Handwerker, keys: [hh.craftsmen_labour], round: up, note: "Trage in den Zeilen 6 bis 8 die einzelnen Rechnungen ein, ihre Lohnanteile ergeben diese Summe."}
+      - {line: "10", kz: "223", label: "Anzahl der weiteren Personen im Haushalt", keys: [hh.household_others], note: "Nur bei Alleinstehenden und nur, wenn der gemeinsame Haushalt das ganze Jahr bestand. In Zeile 11 gehören Name und Geburtsdatum."}
+      - {line: "12", kz: "224", label: "Dein Anteil am Höchstbetrag für den Minijob", keys: [hh.household_split_minijob], as: percent}
+      - {line: "13", kz: "225", label: "Dein Anteil am Höchstbetrag für Dienstleistungen", keys: [hh.household_split_services], as: percent}
+      - {line: "14", kz: "226", label: "Dein Anteil am Höchstbetrag für Handwerker", keys: [hh.household_split_craftsmen], as: percent}
+      - {line: "15", kz: "219/220", label: "Einen Teil des Jahres allein gewohnt", keys: [tp.own_household_part_year], note: "Nur bei Ehepaaren."}
+
+  - id: energy
+    name: Anlage Energetische Maßnahmen
+    print: 2023Anl35c431 bis 2023Anl35c433
+    source: forms
+    per: household
+    count: hh.energy_objects
+    lines:
+      - {line: "7", kz: "303", label: "Gesamtfläche in m²", keys: ["hh.energy_{n}_total_area"]}
+      - {line: "7", kz: "304", label: "Davon selbst bewohnt in m²", keys: ["hh.energy_{n}_own_area"]}
+      - {line: "8", kz: "308", label: Schon in Vorjahren eine Ermäßigung bekommen, keys: ["hh.energy_{n}_prior_claims"], as: check, note: "Hast du schon eine Ermäßigung bekommen, trage 1 ein, sonst 2."}
+      - {line: "9", kz: "309", label: "Andere Förderung beantragt oder bekommen", keys: ["hh.energy_{n}_other_support"], codes: {"true": "1", "false": "2"}}
+      - {line: "21", kz: "310", label: Kosten der in diesem Jahr fertigen Maßnahmen, keys: ["hh.energy_{n}_costs"], when: {"hh.energy_{n}_completion_year": ["2023"]}, round: up, note: "Trage in den Zeilen 11 bis 20 die einzelnen Arbeiten ein, sie ergeben diese Summe."}
+      - {line: "22", kz: "311", label: Kosten der Energieberatung, keys: ["hh.energy_{n}_audit_costs"], when: {"hh.energy_{n}_completion_year": ["2023"]}, round: up}
+      - {line: "27", kz: "317", label: Anerkannte Kosten aus 2022, keys: ["hh.energy_{n}_costs"], when: {"hh.energy_{n}_completion_year": ["2022"]}, round: up}
+      - {line: "28", kz: "318", label: Anerkannte Kosten aus 2021, keys: ["hh.energy_{n}_costs"], when: {"hh.energy_{n}_completion_year": ["2021"]}, round: up}
+      - {line: "29", kz: "306/307", label: Dein Anteil am Eigentum in Prozent, keys: ["hh.energy_{n}_share_own", "hh.energy_{n}_share_whole"], node: form_energy_share, pick: "{n}", as: percent}
+
+  - id: other
+    name: Anlage Sonstiges
+    print: 2023AnlSonstiges411, 2023AnlSonstiges412
+    source: forms
+    per: household
+    lines:
+      - {line: "4", kz: "185", label: Geerbtes Vermögen mit Erbschaftsteuer, keys: [hh.inheritance_relief]}
+      - {line: "5", kz: "187", label: Einkünfte aus dem geerbten Vermögen, keys: [hh.inheritance_income], round: up}
+      - {line: "6", kz: "188", label: Festgesetzte Erbschaftsteuer, keys: [hh.inheritance_tax], round: up}
+      - {line: "7", kz: "189", label: Steuerpflichtiger Erwerb plus persönliche Freibeträge, keys: [hh.inheritance_taxable, hh.inheritance_allowances], round: down}
+      - {line: "9", kz: "151", label: Kosten für ein Kulturgut (§ 10g), keys: ["hh.monument_{n}_cost"], node: form_own_monuments, pick: cultural_asset, round: up, note: "Der Teil der bescheinigten Kosten, der in diesem Jahr zählt."}
+      - {line: "16", field: Spendenvortrag, label: Spendenvortrag zum 31.12.2022 festgestellt, node: form_claims, pick: donations_carried}
+      - {line: "17", field: Verlustvortrag, label: Verlustvortrag zum 31.12.2022 festgestellt, node: form_claims, pick: losses_carried}
+      - {line: "18", kz: "802", label: Kein Rücktrag eines Verlusts, node: form_claims, pick: no_carryback, as: check}
+      - {line: "20", field: Freibetrag, label: Restlicher Freibetrag für alte Fondsanteile festgestellt, keys: [tp.old_fund_allowance_left], as: info, round: up}
+      - {line: "21", kz: "222", label: Gemeinsame Kosten je zur Hälfte aufteilen, keys: [hh.separate_expenses_halved]}
+      - {line: "22", kz: "860", label: Forschungszulage bescheinigt oder festgesetzt, keys: [src.profit_research_allowance, "tp.participation_{n}_research_allowance"], as: info, round: cents, note: "Der Vordruck fragt nur, ob es eine Bescheinigung gibt. Das Finanzamt rechnet die Zulage nach ihrem Bescheid an."}
+      - {label: Bauabzugsteuer zur Anrechnung, keys: [src.profit_construction_tax, "tp.participation_{n}_construction_tax"], as: info, round: cents, note: "Die Vordrucke haben dafür kein Feld. Füge die Abrechnungen deiner Kunden bei."}
+
+  - id: employment
+    name: Anlage N
+    print: 2023AnlN031 bis 2023AnlN034
+    source: forms
+    per: person
+    kinds: [employment]
+    also_with: [tp.side_job_instructor_pay, tp.side_job_honorary_pay]
+    lines:
+      - {line: "4", kz: "168", field: Steuerklasse 1 bis 5, label: Steuerklasse, keys: [src.tax_class], node: form_wage_certificate, pick: class, edata: true}
+      - {line: "5", kz: "110", label: Bruttoarbeitslohn, keys: [src.gross_wage], node: form_wage_certificate, pick: gross, round: down, edata: true, note: "Lohn, von dem kein deutscher Arbeitgeber Steuer einbehalten hat, steht in Zeile 21 und ist hier abgezogen."}
+      - {line: "5", kz: "111", label: Bruttoarbeitslohn mit Steuerklasse 6, keys: [src.gross_wage], node: form_wage_certificate, pick: gross_six, round: down, edata: true}
+      - {line: "6", kz: "140", label: Lohnsteuer, keys: [src.wage_tax], node: form_wage_certificate, pick: tax, round: cents, edata: true}
+      - {line: "6", kz: "141", label: Lohnsteuer mit Steuerklasse 6, keys: [src.wage_tax], node: form_wage_certificate, pick: tax_six, round: cents, edata: true}
+      - {line: "7", kz: "150", label: Solidaritätszuschlag, keys: [src.solidarity_withheld], node: form_wage_certificate, pick: soli, round: cents, edata: true}
+      - {line: "7", kz: "151", label: Solidaritätszuschlag mit Steuerklasse 6, keys: [src.solidarity_withheld], node: form_wage_certificate, pick: soli_six, round: cents, edata: true}
+      - {line: "8", kz: "142", label: Kirchensteuer, keys: [src.church_tax_withheld], node: form_wage_certificate, pick: church, round: cents, edata: true, note: "Steht auf der Bescheinigung auch Kirchensteuer des Ehepartners, gehört dieser Teil in Zeile 9."}
+      - {line: "8", kz: "143", label: Kirchensteuer mit Steuerklasse 6, keys: [src.church_tax_withheld], node: form_wage_certificate, pick: church_six, round: cents, edata: true}
+      - {line: "10", kz: "197", label: Lohn wegen des Firmenwagens geändert, keys: [src.company_car_days, src.company_car_method, "src.company_car_{n}_paid"], node: form_wage_certificate, pick: company_car, as: check, note: "Trag 1 ein und in Zeile 5 den kleineren Lohn. Halte die Gehaltsabrechnungen und die Liste der Fahrten bereit."}
+      - {line: "11", kz: "200", label: Versorgungsbezüge, keys: [src.service_pension_gross], round: down, edata: true, note: "Hattest du mehrere Versorgungsbezüge, trage jeden in seine eigene Spalte ein."}
+      - {line: "12", kz: "201", label: Bemessungsgrundlage für den Versorgungsfreibetrag, keys: [src.service_pension_base], round: up, edata: true}
+      - {line: "13", kz: "206", label: Beginn des Versorgungsbezugs, keys: [src.service_pension_start_year], as: text, edata: true}
+      - {line: "14", kz: "202, 203", label: Monate ohne Versorgungsbezug, keys: [src.service_pension_gap_months], as: info, edata: true, note: "Die Zeile fragt nach dem ersten und letzten Monat der Zahlung. Beides steht auf der Lohnsteuerbescheinigung unter Nr. 31."}
+      - {line: "15", kz: "204", label: "Sterbegeld, Kapitalauszahlung oder Nachzahlung der Pension", keys: [src.service_pension_special], when: {src.service_pension_one_off: ["true"]}, round: down, edata: true, note: "Der Betrag bleibt zusätzlich in den Zeilen 5 und 11 enthalten."}
+      - {line: "13", kz: "216", label: "Beginn der Pension, zu der die Einmalzahlung gehört", keys: [src.service_pension_one_off_start_year], when: {src.service_pension_one_off: ["true"]}, as: text, edata: true, note: "Trage die Einmalzahlung mit diesem Jahr in die Spalte 2. Versorgungsbezug ein."}
+      - {line: "16", kz: "205", label: "Pension für mehrere Jahre", keys: [src.service_pension_multi_year], when: {src.service_pension_one_off: ["true"]}, round: down, edata: true, note: "Der Betrag ist in Zeile 5 nicht enthalten."}
+      - {line: "17", kz: "166", label: "Abfindung und Lohn für mehrere Jahre, ermäßigt besteuert", keys: [src.reduced_wages], round: down, edata: true, note: "Der Betrag steht in Zeile 10 der Lohnsteuerbescheinigung und ist in Zeile 5 nicht enthalten."}
+      - {line: "18", kz: "165", label: "Abfindung und Lohn für mehrere Jahre, nicht ermäßigt besteuert", keys: [src.severance, src.multi_year_wage], node: form_wage_certificate, pick: extraordinary_unreduced, round: down, edata: true, note: "Der Betrag bleibt zusätzlich in Zeile 5 enthalten."}
+      - {line: "19", kz: "146", label: "Lohnsteuer zu den Zeilen 16 und 17", keys: [src.reduced_wage_tax], round: cents, edata: true}
+      - {line: "19", kz: "152", label: "Solidaritätszuschlag zu den Zeilen 16 und 17", keys: [src.reduced_solidarity_withheld], round: cents, edata: true}
+      - {line: "20", kz: "148", label: "Kirchensteuer zu den Zeilen 16 und 17", keys: [src.reduced_church_tax_withheld], round: cents, edata: true, note: "Steht auf der Bescheinigung auch Kirchensteuer des Ehepartners, gehört dieser Teil in das Feld daneben."}
+      - {line: "21", kz: "115", label: Arbeitslohn ohne Steuerabzug, keys: ["tp.abroad_{n}_wage_tax_withheld", tp.side_job_instructor_pay, tp.side_job_honorary_pay], node: form_wage_certificate, pick: without_wage_tax, round: down, note: "Dazu zählt auch Lohn aus einem Ehrenamt über dem Freibetrag, der auf keiner Lohnsteuerbescheinigung steht."}
+      - {line: "22", kz: "118", label: Steuerfreier Lohn aus einem Ehrenamt, keys: [tp.side_job_instructor_pay, tp.side_job_honorary_pay], node: form_wage_certificate, pick: side_job_exempt, round: down, note: "Trage daneben die Tätigkeit ein, zum Beispiel Übungsleiter. Steht der Lohn auf der Lohnsteuerbescheinigung, bleibt die Zeile leer. Dann ist der steuerfreie Teil in Zeile 5 schon abgezogen."}
+      - {line: "23", kz: "119", label: Kurzarbeitergeld und andere Leistungen vom Arbeitgeber, keys: [src.benefit_employer], round: down, edata: true}
+      - {line: "24", kz: "139", label: Nach einem Abkommen steuerfreier Arbeitslohn, keys: ["tp.abroad_{n}_income"], node: form_foreign_income, pick: exempt_wages, round: down, note: "Summe aus den Anlagen N-AUS."}
+      - {line: "27", field: Anzahl, label: Anzahl der Anlagen N-AUS, keys: ["tp.abroad_{n}_income"], node: form_foreign_income, pick: exempt_states}
+      - {line: "31", kz: "115", label: "Weg zur Arbeit 1: tatsächliche Kosten wegen Behinderung", keys: [src.commuting_disability_costs], node: form_commuting, pick: disability_1, as: check, note: "Trage 1 ein."}
+      - {line: "32", kz: "110", label: "Weg zur Arbeit 1: Tage", keys: [src.commuting_days, "src.route_{n}_days"], node: form_commuting, pick: days_1, note: "Trage in Zeile 30 die Adresse der Tätigkeitsstätte ein."}
+      - {line: "33", kz: "111", label: "Weg zur Arbeit 1: einfache Entfernung in km", keys: [src.commuting_km, "src.route_{n}_km"], node: form_commuting, pick: km_1}
+      - {line: "34", kz: "112", label: "Weg zur Arbeit 1: davon mit dem Auto (km)", keys: [src.commuting_own_car, "src.route_{n}_own_car"], node: form_commuting, pick: km_car_1}
+      - {line: "36", field: km, label: "Weg zur Arbeit 1: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: [src.commuting_km, "src.route_{n}_km"], node: form_commuting, pick: km_other_1}
+      - {line: "37", kz: "114", label: Tickets für Bus und Bahn, keys: [src.public_transport_costs], node: form_commuting, pick: tickets, round: up, note: "Bei mehreren Wegen trägst du die Kosten bei dem Weg ein, für den du das Ticket hattest (Zeile 37, 45 oder 53)."}
+      - {line: "39", kz: "135", label: "Weg zur Arbeit 2: tatsächliche Kosten wegen Behinderung", keys: [src.commuting_disability_costs], node: form_commuting, pick: disability_2, as: check, note: "Trage 1 ein."}
+      - {line: "40", kz: "130", label: "Weg zur Arbeit 2: Tage", keys: ["src.route_{n}_days", src.commuting_days], node: form_commuting, pick: days_2}
+      - {line: "41", kz: "131", label: "Weg zur Arbeit 2: einfache Entfernung in km", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_2}
+      - {line: "42", kz: "132", label: "Weg zur Arbeit 2: davon mit dem Auto (km)", keys: ["src.route_{n}_own_car", src.commuting_own_car], node: form_commuting, pick: km_car_2}
+      - {line: "44", field: km, label: "Weg zur Arbeit 2: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_2}
+      - {line: "47", kz: "155", label: "Weg zur Arbeit 3: tatsächliche Kosten wegen Behinderung", keys: [src.commuting_disability_costs], node: form_commuting, pick: disability_3, as: check, note: "Trage 1 ein."}
+      - {line: "48", kz: "150", label: "Weg zur Arbeit 3: Tage", keys: ["src.route_{n}_days", src.commuting_days], node: form_commuting, pick: days_3}
+      - {line: "49", kz: "151", label: "Weg zur Arbeit 3: einfache Entfernung in km", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_3}
+      - {line: "50", kz: "152", label: "Weg zur Arbeit 3: davon mit dem Auto (km)", keys: ["src.route_{n}_own_car", src.commuting_own_car], node: form_commuting, pick: km_car_3}
+      - {line: "52", field: km, label: "Weg zur Arbeit 3: davon mit Bus, Bahn, Rad oder zu Fuß (km)", keys: ["src.route_{n}_km", src.commuting_km], node: form_commuting, pick: km_other_3}
+      - {label: Weitere Wege zur Arbeit, keys: [src.commuting_routes], node: form_commuting, pick: further_ways, note: "Die Anlage N hat Platz für drei Wege. Trage weitere Wege in einer eigenen Aufstellung ein."}
+      - {line: "54", kz: "290", label: Steuerfreier Fahrtkostenersatz des Arbeitgebers, keys: [src.commuting_tax_free_reimbursement], round: down, edata: true}
+      - {line: "54", kz: "295", label: Pauschal versteuerter Fahrtkostenzuschuss des Arbeitgebers, keys: [src.commuting_flat_taxed_reimbursement], round: down, edata: true}
+      - {line: "55", kz: "291", label: Fahrtkostenzuschuss der Agentur für Arbeit oder des Jobcenters, keys: [src.commuting_agency_subsidy], when: {src.commuting_special: ["true"]}, round: down}
+      - {line: "56", kz: "310", label: Beiträge zu Gewerkschaft und Berufsverbänden, keys: [src.union_fees], round: up}
+      - {line: "59", kz: "320", label: Arbeitsmittel, keys: ["src.equipment_{n}_price", "src.equipment_{n}_month", "src.equipment_{n}_life_years", "src.equipment_{n}_computer", "src.equipment_{n}_vat", "src.equipment_{n}_private_share", "src.equipment_{n}_year"], node: work_equipment_expenses, round: up, note: "Der Teil, der in diesem Jahr zählt. Beschreibe die Arbeitsmittel in den Zeilen 57 und 58."}
+      - {line: "60", kz: "325", label: Arbeitszimmer, keys: [src.home_office_room_months, src.home_office_room_costs], node: home_office_room_expenses, round: up}
+      - {line: "61", kz: "335", label: Tage im Homeoffice, keys: [src.home_office_days, src.home_office_days_in_room_months], node: form_work_expenses, pick: home_office_days, note: "Hast du dauerhaft keinen anderen Arbeitsplatz, gehören die Tage in Zeile 62. Tage aus Monaten mit Arbeitszimmer sind schon abgezogen."}
+      - {line: "63", kz: "330", label: Fortbildung, keys: [src.training_costs, src.training_reimbursement], node: training_expenses, round: up}
+      - {line: "64", field: EUR, label: Fähren und Flüge auf dem Arbeitsweg, keys: [src.commuting_ferry_costs], when: {src.commuting_special: ["true"]}, round: up, note: "Der Betrag ist in der Summe in Zeile 67 schon enthalten."}
+      - {line: "67", kz: "380", label: "Weitere Werbungskosten (Bewerbung, Konto, Telefon, Umzug und andere)", keys: [src.other_work_expenses, src.commuting_ferry_costs, src.commuting_other_costs, src.commuting_car_rate, src.commuting_empty_trips, tp.side_job_instructor_costs, tp.side_job_honorary_costs, src.application_costs, src.account_fee_flat, src.work_phone_monthly_costs, src.work_phone_months, src.moving_transport, src.moving_travel, src.moving_double_rent, src.moving_agent_fees, "src.moving_child_{n}_tuition", src.moving_other_costs, src.moving_reimbursement, src.moving_date, src.moving_own_dwelling], node: form_work_expenses, pick: other, round: up, note: "Beschreibe die Kosten in den Zeilen 65 und 66."}
+      - {line: "69", field: EUR, label: "Dienstreisen: Fahrtkosten", keys: [src.travel_car_km, src.travel_other_costs], node: form_work_expenses, pick: travel, round: up, note: "Fahrten mit dem eigenen Auto zählen mit der Pauschale je Kilometer."}
+      - {line: "70", field: EUR, label: "Dienstreisen: Übernachtung", keys: [src.travel_accommodation], round: up}
+      - {line: "72", kz: "410", label: "Dienstreisen: Summe ohne Verpflegung", keys: [src.travel_car_km, src.travel_other_costs, src.travel_accommodation], node: form_work_expenses, pick: travel_total, round: up}
+      - {line: "73", kz: "411", label: "Berufskraftfahrer: Tage mit Übernachtung im Fahrzeug", keys: [src.travel_driver_days], when: {src.travel_driver: ["true"]}}
+      - {line: "74", kz: "420", label: "Dienstreisen: steuerfreier Ersatz des Arbeitgebers", keys: [src.travel_reimbursement], round: down, note: "Der Teil für Verpflegung gehört in Zeile 80. opensteuer fragt beide Teile zusammen ab."}
+      - {line: "75", kz: "470", label: "Dienstreisen: Tage mit mehr als 8 Stunden", keys: [src.travel_days_partial], note: "An- und Abreisetage bei Reisen mit Übernachtung gehören in Zeile 76. Beide zählen gleich viel."}
+      - {line: "77", kz: "472", label: "Dienstreisen: Tage mit 24 Stunden", keys: [src.travel_days_full]}
+      - {line: "78", kz: "473", label: "Dienstreisen: Kürzung wegen gestellter Mahlzeiten", keys: [src.travel_full_breakfast_days, src.travel_full_lunch_days, src.travel_full_dinner_days, src.travel_part_breakfast_only_days, src.travel_part_one_main_meal_days, src.travel_part_two_meals_days], node: form_travel_meals, pick: cut, round: down}
+      - {line: "79", kz: "474", label: "Dienstreisen: Verpflegung im Ausland", keys: ["src.trip_abroad_{n}_place", "src.trip_abroad_{n}_days_full", "src.trip_abroad_{n}_days_partial", "src.trip_abroad_{n}_full_breakfast_days", "src.trip_abroad_{n}_full_lunch_days", "src.trip_abroad_{n}_full_dinner_days", "src.trip_abroad_{n}_part_breakfast_only_days", "src.trip_abroad_{n}_part_one_main_meal_days", "src.trip_abroad_{n}_part_breakfast_main_days", "src.trip_abroad_{n}_part_two_meals_days"], node: form_travel_meals, pick: abroad, round: up}
+      - {line: "81", kz: "682", label: Kosten der Pension, keys: [src.service_pension_costs], round: up}
+      - {line: "82", kz: "659", label: Kosten der Pension für mehrere Jahre, keys: [src.service_pension_multi_year_costs], when: {src.service_pension_one_off: ["true"]}, round: up}
+      - {line: "83", kz: "660", label: Kosten der Abfindung oder Nachzahlung, keys: [src.extraordinary_costs], round: up}
+      - {line: "84", kz: "657", label: Kosten zu steuerfreiem Arbeitslohn, keys: ["tp.abroad_{n}_costs"], node: form_foreign_income, pick: exempt_costs, round: up}
+      - {line: "85", kz: "656", label: Kosten zu Lohn ohne Steuerabzug, keys: [tp.side_job_instructor_costs, tp.side_job_honorary_costs], node: form_wage_certificate, pick: side_job_costs, round: up, note: "Der Betrag ist in Zeile 67 schon enthalten."}
+
+  - id: double_household
+    name: Anlage N-Doppelte Haushaltsführung
+    print: 2023AnlN-DHF481, 2023AnlN-DHF482
+    source: forms
+    per: source
+    kinds: [employment]
+    when: {src.double_household: ["true"]}
+    lines:
+      - {line: "8", kz: "507", label: Zweitwohnung im Ausland, keys: [src.dhh_abroad]}
+      - {line: "8", field: Staat, label: Staat der Zweitwohnung, keys: [src.dhh_state]}
+      - {line: "9", kz: "503", label: Eigener Hausstand am Heimatort, keys: [src.dhh_own_household], codes: {"true": "1", "false": "2"}, note: "Seit wann er besteht und wo er liegt, gehört auch in diesen Abschnitt."}
+      - {line: "11", kz: "505", label: Vorher auf Dienstreise am selben Ort, keys: [src.second_home_prior_trip, src.second_home_prior_trip_days], node: form_double_household, pick: prior_trip, as: check, note: "Trage 1 ein. Die Tage davor zählen zu den drei Monaten für die Verpflegung."}
+      - {line: "12", kz: "506", label: Alle Heimfahrten als Arbeitsweg statt der doppelten Haushaltsführung, keys: [src.second_home_commute_instead], as: check, note: "Trage 1 ein. Dann bleiben die Zeilen 13 bis 32 leer."}
+      - {line: "13", kz: "510", label: Fahrten mit einem Firmenwagen, keys: [src.dhh_company_car, src.second_home_own_trips], node: form_double_household, pick: company_car, codes: {"1": "1", "2": "2", "3": "3"}, note: "1 heißt Ja, 2 Nein und 3 teilweise. Bei 3 zählen die Zeilen darunter nur Fahrten ohne den Firmenwagen."}
+      - {line: "14", kz: "511", label: "Erste und letzte Fahrt mit dem Auto: Kilometer", keys: [src.dhh_first_last_trips], node: form_double_household, pick: first_last_km}
+      - {line: "14", kz: "512", label: "Erste und letzte Fahrt mit dem Auto: eigener Betrag je Kilometer", keys: [src.second_home_car_rate], node: form_double_household, pick: first_last_rate, round: cents, note: "Füge die Berechnung bei."}
+      - {line: "15", kz: "522", label: "Erste und letzte Fahrt mit dem Motorrad: Kilometer", keys: [src.second_home_motorcycle_km], node: form_double_household, pick: motorcycle_km}
+      - {line: "15", kz: "523", label: "Erste und letzte Fahrt mit dem Motorrad: eigener Betrag je Kilometer", keys: [src.second_home_motorcycle_rate], node: form_double_household, pick: motorcycle_rate, round: cents, note: "Füge die Berechnung bei."}
+      - {line: "16", kz: "513", label: "Erste und letzte Fahrt: Tickets", keys: [src.second_home_first_last_tickets], node: form_double_household, pick: first_last_tickets, round: up}
+      - {line: "17", kz: "514", label: "Heimfahrten: einfache Entfernung in km", keys: [src.dhh_trip_km], node: form_double_household, pick: trip_km}
+      - {line: "17", kz: "515", label: "Heimfahrten: Anzahl", keys: [src.dhh_family_trips], node: form_double_household, pick: trips}
+      - {line: "18", kz: "516", label: "Heimfahrten: Tickets für Bus und Bahn", keys: [src.second_home_tickets], node: form_double_household, pick: tickets, round: up}
+      - {line: "19", kz: "524", label: "Heimfahrten mit Behinderung: einfache Entfernung in km", keys: [src.second_home_disability_costs, src.dhh_trip_km], node: form_double_household, pick: disability_km}
+      - {line: "19", kz: "517", label: "Heimfahrten mit Behinderung: davon mit dem Auto (km)", keys: [src.second_home_car_km], node: form_double_household, pick: disability_car_km}
+      - {line: "19", kz: "518", label: "Heimfahrten mit Behinderung: Anzahl", keys: [src.second_home_disability_costs, src.dhh_family_trips], node: form_double_household, pick: disability_trips}
+      - {line: "20", kz: "519", label: "Heimfahrten mit Behinderung: eigener Betrag je Kilometer", keys: [src.second_home_car_rate], node: form_double_household, pick: disability_rate, round: cents, note: "Füge die Berechnung bei."}
+      - {line: "21", kz: "520", label: "Heimfahrten mit Behinderung: Tickets für Bus und Bahn", keys: [src.second_home_tickets], node: form_double_household, pick: disability_tickets, round: up}
+      - {line: "22", kz: "521", label: "Heimfahrten: Flüge, Fähren und bezahlte Sammelbeförderung", keys: [src.second_home_flight_costs], node: form_double_household, pick: flights, round: up}
+      - {line: "23", kz: "530", label: Kosten der Unterkunft, keys: [src.dhh_rent_monthly, src.dhh_months], node: form_double_household, pick: accommodation, round: up, note: "In Deutschland zählt höchstens der gesetzliche Monatsbetrag, darauf ist die Summe schon gekürzt."}
+      - {line: "25", kz: "541", label: "Verpflegung: An- und Abreisetage", keys: [src.dhh_meal_days_14], node: form_double_household, pick: partial_days}
+      - {line: "26", kz: "542", label: "Verpflegung: Tage mit 24 Stunden", keys: [src.dhh_meal_days_28], node: form_double_household, pick: full_days}
+      - {line: "31", kz: "543", label: "Verpflegung im Ausland: Summe", keys: [src.dhh_meal_days_14, src.dhh_meal_days_28], node: form_double_household, pick: meals_abroad, round: up}
+      - {line: "34", kz: "590", label: Steuerfreier Ersatz des Arbeitgebers, keys: [src.dhh_reimbursement], round: down, edata: true}
+
+  - id: wages_abroad
+    name: Anlage N-AUS
+    print: 2023AnlN-AUS261 bis 2023AnlN-AUS263
+    source: forms
+    per: person
+    count: tp.abroad_items
+    when: {"tp.abroad_{n}_type": [wages], "tp.abroad_{n}_method": [exempt]}
+    lines:
+      - {line: "4", field: Staat, label: Staat der Tätigkeit, keys: ["tp.abroad_{n}_state"]}
+      - {line: "5", field: Grund, label: "Steuerfrei nach: 1 = Doppelbesteuerungsabkommen", keys: ["tp.abroad_{n}_method"], codes: {exempt: "1"}, note: "2 steht für den Auslandstätigkeitserlass, 3 für ein anderes Übereinkommen."}
+      - {line: "47", field: EUR, label: Steuerfreier Arbeitslohn, keys: ["tp.abroad_{n}_income"], round: down, note: "Die Zeilen 32 bis 46 zeigen den Weg dorthin. Dafür brauchst du deine Arbeitstage im In- und Ausland."}
+      - {line: "59", field: EUR, label: Werbungskosten zum steuerfreien Arbeitslohn, keys: ["tp.abroad_{n}_costs"], round: up}
+
+  - id: mobility
+    name: Anlage Mobilitätsprämie
+    print: 2023Anl-Mob451, 2023Anl-Mob452
+    source: forms
+    per: household
+    when: {hh.mobility_premium_request: ["true"]}
+    lines:
+      - {line: "4", kz: "240", label: Mobilitätsprämie beantragen, keys: [hh.mobility_premium_request]}
+      - {line: "5/13", field: Arbeitnehmer, label: "Antrag für Einkünfte als Arbeitnehmer", node: form_mobility, pick: employee, as: check}
+      - {line: "6/14", kz: "241/242", label: "Antrag für andere Einkünfte", node: form_mobility, pick: others, as: check, note: "Dann gehören Betrieb, Tage und Entfernung in die folgenden Zeilen."}
+
+  - id: child
+    name: Anlage Kind
+    print: 2023AnlKind021 bis 2023AnlKind024
+    source: forms
+    per: child
+    lines:
+      - {line: "6", kz: "16", label: Geburtsdatum, keys: [child.birth_date]}
+      - {line: "6", kz: "15", label: Anspruch auf Kindergeld, keys: [child.child_benefit_months], node: child_benefit_credit, round: down, note: "Der Anspruch zählt, auch wenn das Geld an die andere Person ging. Bekommst du nur den halben Freibetrag, ist es die Hälfte."}
+      - {line: "9", kz: "14", label: Wohnsitz im Ausland in diesem Staat, keys: [child.residence_state], note: "Der Zeitraum gehört in Kennzahl 07 derselben Zeile. Bei einem Wohnsitz im Inland gilt Zeile 8."}
+      - {line: "10", kz: "02", label: "Kindschaft zu Person A: 1 = leibliches Kind, 2 = Pflegekind, 3 = Enkel oder Stiefkind", node: form_child, pick: relation_a, note: "Den Namen und die Adresse des anderen Elternteils fragen die Zeilen 11 bis 13 ab."}
+      - {line: "10", kz: "03", label: "Kindschaft zu Person B: 1 = leibliches Kind, 2 = Pflegekind, 3 = Enkel oder Stiefkind", node: form_child, pick: relation_b}
+      - {line: "16", kz: "80", label: "1. Zeitraum in Ausbildung oder Freiwilligendienst", keys: [child.training_all_year, child.training_from, child.training_to], node: form_adult_child, pick: training, note: "In Zeile 17 gehört, was das Kind in dieser Zeit gemacht hat. Eine kurze Pause zwischen zwei Abschnitten gehört dazu."}
+      - {line: "18", kz: "81", label: "2. Zeitraum in Ausbildung oder Freiwilligendienst", keys: [child.training_2_from, child.training_2_to], node: form_adult_child, pick: training_2}
+      - {line: "20", kz: "82", label: "Arbeitsuchend gemeldet", keys: [child.job_seeking_from, child.job_seeking_to], node: form_adult_child, pick: seeking}
+      - {line: "21", kz: "83", label: Behinderung vor dem 25. Geburtstag, keys: [child.disability_before_25, child.disabled_over_25], as: info, note: "Die Zeile fragt nach dem Zeitraum."}
+      - {line: "22", kz: "84", label: "Erste Berufsausbildung oder erstes Studium abgeschlossen", keys: [child.first_training_done], codes: {"true": "1", "false": "2"}}
+      - {line: "23", label: "Kind war erwerbstätig", keys: [child.work_over_20], codes: {"true": "1"}, note: "Hat das Kind höchstens 20 Stunden in der Woche oder im Minijob gearbeitet, gehört hier auch eine 1 hin und in Zeile 24 oder 25 die Zeit mit den Stunden."}
+      - {line: "25", field: Erwerbszeitraum, label: "Zeitraum mit mehr als 20 Stunden Arbeit in der Woche", keys: [child.work_from, child.work_to], node: form_adult_child, pick: work, note: "Daneben gehört die Zahl der Stunden in der Woche."}
+      - {line: "25", field: weiterer Zeitraum, label: "Zweiter Zeitraum mit mehr als 20 Stunden Arbeit", keys: [child.work_2_from, child.work_2_to], node: form_adult_child, pick: work_2}
+      - {line: "26", kz: "66", label: "Krankenversicherung des Kindes in deinem Vertrag", keys: [child.insurance_health], node: form_child_insurance, pick: health, round: up}
+      - {line: "27", kz: "67", label: "Pflegeversicherung des Kindes in deinem Vertrag", keys: [child.insurance_care], node: form_child_insurance, pick: care, round: up}
+      - {line: "28", kz: "68", label: "Erstattete Beiträge zu den Zeilen 27 und 28", keys: [child.insurance_refunds], node: form_child_insurance, pick: refunds, round: down}
+      - {line: "29", kz: "69", label: "Zusatztarife des Kindes", keys: [child.insurance_extra], node: form_child_insurance, pick: extra, round: up}
+      - {line: "30", kz: "70", label: "Eigene Krankenversicherung des Kindes, von dir getragen", keys: [child.own_insurance_health], node: form_child_insurance, pick: own_health, round: up}
+      - {line: "31", kz: "71", label: "Davon mit Anspruch auf Krankengeld", keys: [child.own_insurance_sick_pay], node: form_child_insurance, pick: own_sick_pay, round: up}
+      - {line: "32", kz: "72", label: "Eigene Pflegeversicherung des Kindes, von dir getragen", keys: [child.own_insurance_care], node: form_child_insurance, pick: own_care, round: up}
+      - {line: "33", kz: "73", label: "Erstattete Beiträge zu den Zeilen 31 und 33", keys: [child.own_insurance_refunds], node: form_child_insurance, pick: own_refunds, round: down}
+      - {line: "34", kz: "74", label: "Davon mit Anspruch auf Krankengeld", keys: [child.own_insurance_refunds_sick_pay], node: form_child_insurance, pick: own_refunds_sick_pay, round: down}
+      - {line: "35", kz: "75", label: "Zuschuss zu den eigenen Beiträgen des Kindes", keys: [child.own_insurance_subsidy], node: form_child_insurance, pick: own_subsidy, round: down}
+      - {line: "36", kz: "89", label: "Krankenversicherung des Kindes im Ausland", keys: [child.foreign_insurance_health], node: form_child_insurance, pick: foreign_health, round: up}
+      - {line: "37", kz: "90", label: "Davon mit Anspruch auf Krankengeld", keys: [child.foreign_insurance_sick_pay], node: form_child_insurance, pick: foreign_sick_pay, round: up}
+      - {line: "38", kz: "36", label: Voller Kinderfreibetrag beantragt, keys: [link.allowance_transfer, link.other_parent_maintenance_not_met, link.maintenance_fulfilled_by_me], node: form_child, pick: full_child_allowance, as: check}
+      - {line: "39", kz: "38", label: "Unterhaltsvorschuss: Monate", keys: [link.advance_maintenance_months], as: info, note: "Die Zeile fragt nach Beginn und Ende der Zahlungen."}
+      - {line: "40", kz: "39", label: Voller Betreuungsfreibetrag beantragt, keys: [link.allowance_transfer], node: form_child, pick: full_care_allowance, as: check, note: "Daneben gehört der Zeitraum, in dem das Kind nicht beim anderen Elternteil gemeldet war (Kennzahl 43)."}
+      - {line: "41", kz: "76", label: Freibeträge als Stief- oder Großeltern beantragt, keys: [link.transfer_agreed, link.child_in_household, link.maintenance_obligation], node: form_child, pick: step_request, as: check, note: "Daneben gehört der Zeitraum (Kennzahl 77)."}
+      - {line: "42", kz: "41", label: Zustimmungen der Eltern (1 oder 2), keys: [link.transfer_from_parents], node: form_child, pick: step_consents}
+      - {line: "43", kz: "40", label: Übertragung auf Stief- oder Großeltern zugestimmt, keys: [link.allowance_transfer], node: form_child, pick: agreed_to_relative, as: check}
+      - {line: "51", kz: "85", label: "Auswärtige Unterbringung in der Ausbildung: Monate", keys: [child.education_away_months], as: info, note: "Die Zeile fragt nach Beginn und Ende."}
+      - {line: "54", kz: "88", label: "Dein Anteil am Freibetrag bei auswärtiger Unterbringung", keys: [link.education_share_percent], as: percent, note: "Nur mit gemeinsamem Antrag beider Eltern. Ohne Antrag gilt die Hälfte."}
+      - {line: "55", kz: "24", label: Schulgeld beider Eltern, keys: [child.school_fees], node: form_child, pick: school_all, round: up, note: "Du hast nur deinen Teil angegeben. Hier gehört auch der Teil des anderen Elternteils dazu."}
+      - {line: "56", kz: "56", label: Dein Teil des Schulgelds, keys: [child.school_fees], node: form_child, pick: school_own, round: up}
+      - {line: "57", kz: "57", label: "Dein Anteil am Höchstbetrag für das Schulgeld", keys: [link.school_share_percent], as: percent, note: "Nur mit gemeinsamem Antrag beider Eltern. Ohne Antrag gilt die Hälfte."}
+      - {line: "58", kz: "25", label: Grad der Behinderung, keys: [child.disability_degree, link.disability_allowance_transfer], node: form_child_disability, pick: degree}
+      - {line: "59", field: Merkzeichen, label: Merkzeichen G oder aG, keys: [child.disability_mark_g, child.disability_mark_ag], node: form_child_disability, pick: walking, as: check}
+      - {line: "60", kz: "55", label: "Merkzeichen Bl, TBl oder H", keys: [child.disability_helpless_or_blind], node: form_child_disability, pick: helpless, as: check}
+      - {line: "61", kz: "26", label: "Hinterbliebenen-Pauschbetrag übertragen", keys: [link.survivors_allowance_transfer]}
+      - {line: "62", kz: "28", label: "Dein Anteil an den Pauschbeträgen", keys: [link.disability_share_percent], as: percent, note: "Nur mit gemeinsamem Antrag beider Eltern. Ohne Antrag gilt die Hälfte."}
+      - {line: "63", kz: "91", label: Fahrtkostenpauschale ab Grad 80 oder ab 70 mit Merkzeichen G, keys: [child.disability_degree], node: form_child_disability, pick: travel_small, as: check}
+      - {line: "64", kz: "92", label: "Fahrtkostenpauschale bei Merkzeichen aG, Bl, TBl oder H", keys: [child.disability_helpless_or_blind, child.disability_mark_ag], node: form_child_disability, pick: travel_large, as: check}
+      - {line: "65", kz: "45", label: "Dein Anteil an der Fahrtkostenpauschale", keys: [link.travel_share_percent], as: percent, note: "Nur mit gemeinsamem Antrag beider Eltern. Ohne Antrag gilt die Hälfte."}
+      - {line: "66", kz: "51", label: Kosten der Kinderbetreuung beider Eltern, keys: [child.childcare_costs, link.costs_borne_by_both], node: form_child, pick: care_all, round: up, note: "Du hast nur deinen Teil angegeben. Hier gehört auch der Teil des anderen Elternteils dazu."}
+      - {line: "67", kz: "79", label: "Zuschüsse und Erstattungen dazu", keys: [child.childcare_refund], node: form_child, pick: care_refund, round: down, note: "Hier gehören auch die Erstattungen des anderen Elternteils dazu."}
+      - {line: "71", field: EUR, label: Dein Teil der Betreuungskosten, keys: [child.childcare_costs], node: form_child, pick: care_own, round: up}
+      - {line: "72", label: "Dein Anteil am Höchstbetrag für die Betreuung", keys: [link.childcare_share_percent], as: percent, note: "Nur mit gemeinsamem Antrag beider Eltern. Ohne Antrag gilt die Hälfte."}
+
+  - id: single_parent
+    name: "Anlage Kind, Alleinerziehende"
+    print: 2023AnlKind023
+    source: forms
+    per: person
+    when: {tp.single_parent_months: [">0"]}
+    lines:
+      - {line: "44, 45", kz: "42, 44", label: Monate allein mit dem Kind, keys: [tp.single_parent_months], as: info, note: "Die Zeilen fragen nach dem Zeitraum, in dem das Kind bei dir gemeldet war und du Kindergeld bekommen hast. Trage sie in der Anlage Kind jedes Kindes ein und beantworte die Zeilen 46 und 47."}
+
+  - id: capital
+    name: Anlage KAP
+    print: 2023AnlKAP051 bis 2023AnlKAP053
+    source: forms
+    per: person
+    lines:
+      - {line: "4", kz: "201/401", label: Günstigerprüfung beantragen, node: form_claims, pick: tariff_check, as: check}
+      - {line: "7", kz: "210/410", label: Kapitalerträge mit deutschem Steuerabzug, keys: [tp.cap_other, tp.cap_shares, tp.cap_fund_equity, tp.cap_fund_mixed, tp.cap_fund_real_estate, tp.cap_fund_foreign_real_estate, tp.cap_fund_other, "tp.insurance_{n}_old_interest", "tp.insurance_{n}_fund_part"], node: form_capital, pick: income, round: down, note: "Summe deiner Steuerbescheinigungen nach der Teilfreistellung der Fonds. Erträge ohne deutschen Steuerabzug gehören in die Zeilen 18 bis 23 und in die Anlage KAP-INV, die Aufteilung steht in deinen Unterlagen."}
+      - {line: "8", kz: "212/412", label: Davon Gewinne aus Aktienverkäufen, keys: [tp.cap_shares], node: form_capital, pick: shares_gain, round: down}
+      - {line: "10", kz: "219/419", label: Gewinne aus alten Fondsanteilen, keys: [tp.old_fund_gains], round: up}
+      - {line: "12", kz: "215/415", label: Verluste ohne Aktien, keys: [tp.cap_other], node: form_capital, pick: loss, round: up, note: "Nur mit der Verlustbescheinigung der Bank."}
+      - {line: "13", kz: "216/416", label: Verluste aus Aktienverkäufen, keys: [tp.cap_shares], node: form_capital, pick: shares_loss, round: up, note: "Nur mit der Verlustbescheinigung der Bank."}
+      - {line: "16, 17", kz: "217, 218 / 417, 418", label: Genutzter Sparerpauschbetrag, keys: [tp.capital_tax_withheld], as: unknown, note: "Den genutzten Betrag fragt opensteuer nicht ab. Er steht in der Steuerbescheinigung der Bank."}
+      - {line: "26a", kz: "237/437", label: Prozess- und Verzugszinsen, keys: [tp.cap_late_interest], round: down}
+      - {line: "28 oder 29", kz: "270, 271 / 470, 471", label: Erträge zum persönlichen Steuersatz, keys: [tp.cap_tariff_taxed], round: down, note: "Laufende Erträge gehören in Zeile 28, Gewinne in Zeile 29."}
+      - {line: "30", kz: "268/468", label: Lebensversicherung mit halber Besteuerung, keys: ["tp.insurance_{n}_payout", "tp.insurance_{n}_premiums", "tp.insurance_{n}_contract_date", "tp.insurance_{n}_payment_date", "tp.insurance_{n}_low_death_cover"], node: form_capital, pick: insurance_half, round: down, note: "Der ganze Unterschied aus Auszahlung und Beiträgen. Die Hälfte zieht das Finanzamt selbst ab."}
+      - {line: "31", field: Antrag, label: Beteiligung mit dem persönlichen Steuersatz versteuern, keys: [tp.cap_option_request], note: "Nenne in den Zeilen 31 bis 32a die Gesellschaft."}
+      - {line: "32b", kz: "272/472", label: Erträge aus dieser Beteiligung, keys: [tp.cap_option_dividends], node: form_capital, pick: option_dividends, round: down}
+      - {label: Kosten der Beteiligung, keys: [tp.cap_option_expenses], round: up, note: "Für diese Kosten haben wir im Vordruck keine eigene Zeile gefunden. Gib sie in einer eigenen Aufstellung an."}
+      - {line: "37", kz: "280/480", label: Kapitalertragsteuer, keys: [tp.capital_tax_withheld], round: cents}
+      - {line: "38", kz: "281/481", label: Solidaritätszuschlag, keys: [tp.capital_soli_withheld], round: cents}
+      - {line: "39", kz: "282/482", label: Kirchensteuer zur Kapitalertragsteuer, keys: [tp.capital_church_tax_withheld], round: cents}
+      - {line: "41", kz: "284/484", label: Noch nicht angerechnete ausländische Steuer, keys: [tp.cap_foreign_tax, "tp.foreign_tax_{n}_paid"], node: form_capital, pick: foreign_tax, round: cents}
+      - {line: "42", kz: "285/485", label: Fiktive ausländische Quellensteuer, keys: ["tp.foreign_tax_{n}_notional"], round: cents}
+      - {line: "43", kz: "286/486", label: Kapitalertragsteuer auf Erträge zum persönlichen Steuersatz, keys: [tp.capital_tariff_tax_withheld], round: cents}
+      - {line: "44", kz: "287/487", label: Solidaritätszuschlag darauf, keys: [tp.capital_tariff_soli_withheld], round: cents}
+      - {line: "45", kz: "288/488", label: Kirchensteuer darauf, keys: [tp.capital_tariff_church_withheld], round: cents}
+      - {line: "19", kz: "234/434", label: Ausländische Erträge zu dieser Steuer, keys: ["tp.foreign_tax_{n}_income"], as: info, round: down, note: "Hat eine deutsche Bank die Steuer einbehalten, steht der Ertrag schon in Zeile 7. Sonst gehört er in Zeile 19."}
+
+  - id: capital_community
+    name: Anlage KAP-BET
+    print: 2023AnlKAP-BET351, 2023AnlKAP-BET352
+    source: forms
+    per: person
+    lines:
+      - {line: "8", kz: "240/440", label: Kapitalerträge aus einer Gemeinschaft, keys: [tp.cap_community_other, tp.cap_community_shares], node: form_capital, pick: community_income, round: down, note: "Ohne Steuerabzug gilt Zeile 16. Steuerbeträge aus der Mitteilung gehören in die Zeilen 36 bis 44."}
+      - {line: "9", kz: "242/442", label: Davon Gewinne aus Aktienverkäufen, keys: [tp.cap_community_shares], node: form_capital, pick: community_shares_gain, round: down}
+      - {line: "12", kz: "245/445", label: Verluste ohne Aktien, keys: [tp.cap_community_other], node: form_capital, pick: community_loss, round: up}
+      - {line: "13", kz: "246/446", label: Verluste aus Aktienverkäufen, keys: [tp.cap_community_shares], node: form_capital, pick: community_shares_loss, round: up}
+
+  - id: pension
+    name: Anlage R
+    print: 2023AnlR121, 2023AnlR122
+    source: forms
+    per: person
+    kinds: [pension]
+    slots: 2
+    when: {src.pension_kind: [statutory, annuity, temporary]}
+    when_not: {src.pension_abroad: ["true"]}
+    lines:
+      - {line: "4", kz: ["101", "151"], label: Rente (Jahresbetrag), keys: [src.pension_annual], when: {src.pension_kind: [statutory]}, round: down, edata: true}
+      - {line: "5", kz: ["102", "152"], label: Rentenanpassungsbetrag, keys: [src.pension_exempt_amount, src.pension_reference_annual, src.pension_changed_annual], when: {src.pension_kind: [statutory]}, as: unknown, edata: true, note: "Den Betrag fragt opensteuer nicht ab. Er steht in deiner Rentenbezugsmitteilung und liegt dem Finanzamt meist vor."}
+      - {line: "6", kz: ["103", "153"], label: Beginn der Rente (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [statutory]}, as: info, edata: true, note: "Die Zeile fragt nach dem genauen Tag. Er steht im Rentenbescheid."}
+      - {line: "7, 8", kz: ["105, 106", "155, 156"], label: "Frühere Rente: Laufzeit in Jahren", keys: [src.pension_previous_years], when: {src.pension_kind: [statutory]}, as: info, edata: true, note: "Die Zeilen fragen nach Beginn und Ende der früheren Rente."}
+      - {line: "10", kz: ["112", "162"], label: "Öffnungsklausel: Prozentsatz", keys: [src.pension_opening_share], when: {src.pension_opening_clause: ["true"]}, as: percent}
+      - {line: "11", kz: ["113", "163"], label: "Öffnungsklausel: Laufzeit in Jahren", keys: [src.pension_opening_term_years], when: {src.pension_opening_clause: ["true"]}, as: info, note: "Die Zeile fragt nach dem Tag, an dem die Rente endet."}
+      - {line: "12", kz: ["114", "164"], label: "Öffnungsklausel: Einmalzahlung", keys: [src.pension_one_off], when: {src.pension_opening_clause: ["true"]}, round: down}
+      - {line: "13", kz: ["131", "181"], label: Private Rente (Jahresbetrag), keys: [src.pension_annual], when: {src.pension_kind: [annuity, temporary]}, round: down, edata: true}
+      - {line: "14", kz: ["132", "182"], label: Beginn der privaten Rente (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [annuity, temporary]}, as: info, edata: true, note: "Die Zeile fragt nach dem genauen Tag."}
+      - {line: "17", kz: ["133", "183"], label: "Befristete Rente: Laufzeit in Jahren", keys: [src.pension_term_years], when: {src.pension_kind: [temporary]}, as: info, edata: true, note: "Die Zeile fragt nach dem Tag, an dem die Rente endet."}
+      - {line: "25", kz: "800", label: Kosten für die Renten, keys: [src.pension_costs], round: up, note: "Nur in der ersten Anlage R. Kosten für Nachzahlungen gehören in Zeile 26."}
+
+  - id: pension_abroad
+    name: Anlage R-AUS
+    print: 2023AnlR-AUS331, 2023AnlR-AUS332
+    source: forms
+    per: person
+    kinds: [pension]
+    slots: 2
+    when: {src.pension_abroad: ["true"]}
+    lines:
+      - {line: "4", field: ["1. Rente", "2. Rente"], label: Staat, keys: [src.pension_abroad_state], when: {src.pension_kind: [statutory]}}
+      - {line: "5", kz: ["351", "401"], label: Rente (Jahresbetrag), keys: [src.pension_annual], when: {src.pension_kind: [statutory]}, round: down}
+      - {line: "6", kz: ["352", "402"], label: Rentenanpassungsbetrag, keys: [src.pension_adjustment], when: {src.pension_foreign_currency: ["true"], src.pension_kind: [statutory]}, round: down}
+      - {line: "6", field: ["1. Rente", "2. Rente"], label: Rentenanpassungsbetrag, keys: [src.pension_exempt_amount, src.pension_reference_annual, src.pension_changed_annual], when: {src.pension_foreign_currency: ["false"], src.pension_kind: [statutory]}, as: unknown, note: "Den Betrag fragt opensteuer bei Renten in Euro nicht ab. Es sind die Erhöhungen seit dem Jahr nach dem Rentenbeginn."}
+      - {line: "7", kz: ["353", "403"], label: Beginn der Rente (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [statutory]}, as: info, note: "Die Zeile fragt nach dem genauen Tag. Er steht im Rentenbescheid."}
+      - {line: "8, 9", kz: ["355, 356", "405, 406"], label: "Frühere Rente: Laufzeit in Jahren", keys: [src.pension_previous_years], when: {src.pension_kind: [statutory]}, as: info, note: "Die Zeilen fragen nach Beginn und Ende der früheren Rente."}
+      - {line: "11", kz: ["362", "412"], label: "Öffnungsklausel: Prozentsatz", keys: [src.pension_opening_share], when: {src.pension_opening_clause: ["true"]}, as: percent}
+      - {line: "12", kz: ["363", "413"], label: "Öffnungsklausel: Laufzeit in Jahren", keys: [src.pension_opening_term_years], when: {src.pension_opening_clause: ["true"]}, as: info, note: "Die Zeile fragt nach dem Tag, an dem die Rente endet."}
+      - {line: "13", kz: ["364", "414"], label: "Öffnungsklausel: Einmalzahlung", keys: [src.pension_one_off], when: {src.pension_opening_clause: ["true"]}, round: down}
+      - {line: "14", field: ["1. Rente", "2. Rente"], label: Staat der privaten Rente, keys: [src.pension_abroad_state], when: {src.pension_kind: [annuity, temporary]}}
+      - {line: "15", kz: ["381", "431"], label: Private Rente (Jahresbetrag), keys: [src.pension_annual], when: {src.pension_kind: [annuity, temporary]}, round: down}
+      - {line: "16", kz: ["382", "432"], label: Alter bei Beginn der privaten Rente, keys: [src.pension_start_age], when: {src.pension_kind: [annuity, temporary]}, as: info, note: "Die Zeile fragt nach dem genauen Tag des Beginns."}
+      - {line: "19", kz: ["383", "433"], label: "Befristete Rente: Laufzeit in Jahren", keys: [src.pension_term_years], when: {src.pension_kind: [temporary]}, as: info, note: "Die Zeile fragt nach dem Tag, an dem die Rente endet."}
+      - {line: "21", field: ["1. Rente", "2. Rente"], label: Staat der Betriebsrente, keys: [src.pension_abroad_state], when: {src.pension_kind: [payout]}}
+      - {line: "22", kz: ["721", "741"], label: Betriebsrente aus geförderten Beiträgen, keys: [src.pension_payout_full], when: {src.pension_kind: [payout]}, round: down}
+      - {line: "23", kz: ["722", "742"], label: Lebenslange Betriebsrente ohne Förderung, keys: [src.pension_payout_life_annuity], when: {src.pension_kind: [payout]}, round: down}
+      - {line: "24", kz: ["723", "743"], label: Alter bei Beginn der Betriebsrente, keys: [src.pension_start_age], when: {src.pension_kind: [payout]}, as: info, note: "Die Zeile fragt nach dem genauen Tag des Beginns."}
+      - {line: "29", kz: ["728", "748"], label: Einmalleistungen ohne Förderung, keys: [src.pension_payout_difference], when: {src.pension_kind: [payout]}, as: info, round: down, note: "opensteuer kennt nur den steuerpflichtigen Unterschied zu den Beiträgen. Füge eine Aufstellung bei."}
+      - {line: "32", kz: "812", label: Kosten für diese Renten, keys: [src.pension_costs], when: {src.pension_kind: [statutory, annuity, temporary]}, round: up, note: "Nur in der ersten Anlage R-AUS. Kosten für Nachzahlungen gehören in Zeile 33."}
+      - {line: "34", kz: "814", label: Kosten für die Betriebsrenten, keys: [src.pension_costs], when: {src.pension_kind: [payout]}, round: up, note: "Kosten für eine Rente aus Zeile 23 gehören in Zeile 35."}
+
+  - id: pension_payout
+    name: Anlage R-AV/bAV
+    print: 2023AnlR-AVbAV341, 2023AnlR-AVbAV342
+    source: forms
+    per: person
+    kinds: [pension]
+    slots: 2
+    when: {src.pension_kind: [payout, payout_share, payout_fund]}
+    when_not: {src.pension_abroad: ["true"]}
+    lines:
+      - {line: "4", kz: ["500", "550"], label: Leistungen in voller Höhe, keys: [src.pension_payout_full], when: {src.pension_kind: [payout]}, round: down, edata: true, note: "Die Leistungsmitteilung nennt die Zeile. Nr. 1 gehört in Zeile 4, Nr. 2 in Zeile 5."}
+      - {line: "5", kz: ["501", "551"], label: Leistungen eines Pensionsfonds (Nr. 2), keys: [src.pension_annual], when: {src.pension_kind: [payout_fund]}, round: down, edata: true}
+      - {line: "6", kz: ["502", "552"], label: Bemessungsgrundlage für den Versorgungsfreibetrag, keys: [src.pension_fund_base], when: {src.pension_kind: [payout_fund]}, round: down, edata: true}
+      - {line: "7", kz: ["524", "574"], label: Beginn des Versorgungsbezugs (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [payout_fund]}, as: text, edata: true}
+      - {line: "8", kz: ["522, 523", "572, 573"], label: Monate ohne Zahlung, keys: [src.pension_fund_gap_months], when: {src.pension_kind: [payout_fund]}, as: info, edata: true, note: "Die Zeile fragt nach dem ersten und letzten Monat mit Zahlung."}
+      - {line: "10", kz: ["505", "555"], label: Leistungen nach Nr. 4, keys: [src.pension_annual], when: {src.pension_kind: [payout_share]}, round: down, edata: true}
+      - {line: "11", kz: ["526", "576"], label: Anpassungsbetrag, keys: [src.pension_exempt_amount, src.pension_reference_annual, src.pension_changed_annual], when: {src.pension_kind: [payout_share]}, as: unknown, edata: true, note: "Den Betrag fragt opensteuer nicht ab. Er steht in deiner Leistungsmitteilung."}
+      - {line: "12", kz: ["506", "556"], label: Beginn der Leistung nach Nr. 4 (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [payout_share]}, as: info, edata: true, note: "Die Zeile fragt nach dem genauen Tag."}
+      - {line: "13, 14", kz: ["518, 519", "568, 569"], label: "Frühere Rente: Laufzeit in Jahren", keys: [src.pension_previous_years], when: {src.pension_kind: [payout_share]}, as: info, edata: true, note: "Die Zeilen fragen nach Beginn und Ende der früheren Rente."}
+      - {line: "15", kz: ["507", "557"], label: Lebenslange Rente (Nr. 5), keys: [src.pension_payout_life_annuity], when: {src.pension_kind: [payout]}, round: down, edata: true}
+      - {line: "16", kz: ["508", "558"], label: Beginn der Leistung (Jahr), keys: [src.pension_start_year], when: {src.pension_kind: [payout]}, as: info, edata: true, note: "Die Zeile fragt nach dem genauen Tag."}
+      - {line: "21", kz: ["512", "562"], label: "Andere Leistungen (Nr. 7, 8 und 10)", keys: [src.pension_payout_difference], when: {src.pension_kind: [payout]}, round: down, edata: true}
+      - {line: "27", kz: "802", label: Kosten für diese Leistungen, keys: [src.pension_costs], when: {src.pension_kind: [payout]}, round: up, note: "Kosten für eine Rente aus Zeile 15 gehören in Zeile 29."}
+      - {line: "28", kz: "803", label: Kosten für den Pensionsfonds, keys: [src.pension_costs], when: {src.pension_kind: [payout_fund]}, round: up}
+      - {line: "29", kz: "806", label: Kosten für Leistungen nach Nr. 4, keys: [src.pension_costs], when: {src.pension_kind: [payout_share]}, round: up}
+
+  - id: sales
+    name: Anlage SO
+    print: 2023AnlSO131 bis 2023AnlSO133
+    source: forms
+    per: household
+    lines:
+      - {line: "4", kz: "158/159", label: Wiederkehrende Bezüge und Versorgungsleistungen, keys: [tp.recurring_income, tp.transfer_support_received], when: {tp.recurring_receives: ["true"]}, round: down}
+      - {line: "6", kz: "146/147", label: Unterhalt vom Ex-Partner, keys: [tp.maintenance_received], when: {tp.maintenance_receives: ["true"]}, round: down}
+      - {line: "5", kz: "144/145", label: Zahlungen statt Versorgungsausgleich, keys: [tp.equalisation_avoidance_received], when: {tp.maintenance_receives: ["true"]}, round: down}
+      - {line: "6", kz: "142/143", label: Ausgleichszahlungen aus dem Versorgungsausgleich, keys: [tp.equalisation_received], when: {tp.maintenance_receives: ["true"]}, round: down}
+      - {line: "7", kz: "160/161", label: Kosten für diese Zahlungen, keys: [tp.maintenance_received_costs, tp.recurring_costs], node: form_recurring_costs, round: up}
+      - {line: "10", kz: "162/163", label: Leistungen mit Kryptowerten, keys: [tp.crypto_services_income], as: check}
+      - {line: "11", field: Einnahmen, label: "Staking, Lending, Airdrops", keys: [tp.crypto_services_income], round: down}
+      - {line: "14", kz: "164/165", label: Summe der Einnahmen aus Leistungen, keys: [tp.services_22_3, tp.crypto_services_income], round: down, note: "Beschreibe andere Leistungen in den Zeilen 12 und 13. Kosten gehören in Zeile 15."}
+      - {line: "15", kz: "176/177", label: Kosten für Staking und Lending, keys: [tp.crypto_services_costs], round: up}
+      - {line: "39", kz: "110/111", label: Gewinn aus dem Verkauf von Immobilien, keys: [src.rental_sold], node: form_land_sales, round: down, note: "Ein Verlust steht mit Minus. Die Rechnung dazu steht unter Verkauf einer Immobilie."}
+      - {line: "54", kz: "114/115", label: Ergebnis anderer privater Verkäufe, keys: [tp.private_sales_gains, tp.private_sales_losses], node: form_private_sales, round: down, note: "Gewinne aus Kryptowerten gehören in die Zeilen 41 bis 47. Beschreibe die Verkäufe in den Zeilen 48 bis 53."}
+
+  - id: property_sale
+    name: "Anlage SO, Verkauf einer Immobilie"
+    print: 2023AnlSO132
+    source: forms
+    per: source
+    kinds: [rental]
+    when: {src.rental_sold: ["true"]}
+    lines:
+      - {line: "31", field: Kauf, label: Datum des Kaufvertrags, keys: [src.rental_purchase_contract_date]}
+      - {line: "31", field: Verkauf, label: Datum des Verkaufsvertrags, keys: [src.rental_sale_contract_date]}
+      - {line: "34", field: EUR, label: Verkaufspreis, keys: [src.rental_sale_price], node: form_property_sale, pick: price, round: down}
+      - {line: "35", field: EUR, label: Anschaffungs- und Herstellungskosten, keys: [src.rental_cost_total], node: form_property_sale, pick: cost, round: up}
+      - {line: "36", field: EUR, label: Bisherige Abschreibung, keys: [src.rental_depreciation_before], node: form_property_sale, pick: depreciation, round: down}
+      - {line: "37", field: EUR, label: Kosten des Verkaufs, keys: [src.rental_sale_costs], node: form_property_sale, pick: sale_costs, round: up}
+      - {line: "38", field: EUR, label: Gewinn oder Verlust, keys: [src.rental_sale_price], node: form_property_sale, pick: whole, round: down}
+
+  - id: home_monuments
+    name: Anlage FW
+    print: 2023AnlFW111
+    source: forms
+    per: household
+    lines:
+      - {line: "13", kz: "69", label: Kosten am selbst bewohnten Denkmal (§ 10f), keys: ["hh.monument_{n}_cost"], node: form_own_monuments, pick: home, round: up, note: "Der Teil der bescheinigten Kosten, der in diesem Jahr zählt. Lage und Größe gehören in die Zeilen 4 bis 10."}
+
+  - id: riester
+    name: Anlage AV
+    print: 2023AnlAV041, 2023AnlAV042
+    source: forms
+    per: household
+    lines:
+      - {line: "5", kz: "106/306", label: Unmittelbar begünstigt, keys: [tp.riester_status], codes: {direct: "1"}}
+      - {line: "6", kz: "100/300", label: Rentenversicherungspflichtige Einnahmen 2022, keys: [tp.riester_prior_year_income], round: down, note: "Für Besoldung gilt Zeile 7, für andere Einnahmen gelten die Zeilen 8 bis 13."}
+      - {line: "15", kz: "106/306", label: Mittelbar begünstigt, keys: [tp.riester_status], codes: {indirect: "2"}}
+      - {line: "16 bis 20", field: Anzahl, label: Kinder mit Kinderzulage, keys: [link.riester_child_allowance], as: info, note: "Trage die Zahl der Kinder ein. Ehepaare nehmen die Zeilen 16 bis 18, alle anderen 19 und 20."}
+
+  - id: residence
+    name: Anlage WA-ESt
+    print: 2023AnlWA-ESt291, 2023AnlWA-ESt292
+    source: forms
+    per: household
+    when_not: {tp.limited_liability: ["true"]}
+    lines:
+      - {line: "4/5", kz: "140/141", label: Wohnung in Deutschland ab, keys: [tp.residence_from], when: {tp.part_year_residence: ["true"]}}
+      - {line: "4/5", kz: "142/143", label: Wohnung in Deutschland bis, keys: [tp.residence_until], when: {tp.part_year_residence: ["true"]}}
+      - {line: "6", kz: "122", label: Ausländische Einkünfte aus der Zeit ohne Wohnsitz in Deutschland, keys: ["tp.abroad_{n}_income"], node: form_foreign_income, pick: outside_part_year, joint: true, round: down}
+      - {line: "7", kz: "177", label: Davon außerordentliche Einkünfte, keys: ["tp.abroad_{n}_extraordinary"], node: form_foreign_income, pick: outside_part_year_special, joint: true, round: down}
+      - {line: "11", field: Antrag, label: Als unbeschränkt steuerpflichtig behandeln (§ 1 Abs. 3), keys: [tp.lives_abroad], note: "Dazu gehört die Bescheinigung EU/EWR oder die für Staaten außerhalb."}
+      - {line: "12", kz: "124/129", label: In Deutschland nicht steuerpflichtige Einkünfte, keys: ["tp.abroad_{n}_income", tp.capital_abroad_income], node: form_foreign_income, pick: outside_all_year, round: down}
+      - {line: "13", kz: "131/133", label: "Davon Zinsen, Dividenden und Gewinne aus Aktien und Fonds", keys: [tp.capital_abroad_income], node: form_foreign_income, pick: capital_all_year, round: down}
+      - {line: "15", kz: "177", label: Davon außerordentliche Einkünfte, keys: ["tp.abroad_{n}_extraordinary"], node: form_foreign_income, pick: outside_all_year_special, joint: true, round: down}
+      - {line: "18", kz: "149/146", label: Einbehaltene Einkommensteuer (§ 50a), keys: [tp.abroad_tax_withheld], round: cents, note: "Hat das Finanzamt den Abzug angeordnet (§ 50a Abs. 7), gehört der Betrag in Zeile 20."}
+      - {line: "19", kz: "148/145", label: Einbehaltener Solidaritätszuschlag (§ 50a), keys: [tp.abroad_solidarity_withheld], round: cents, note: "Bei einem angeordneten Abzug in Zeile 21."}
+      - {line: "22/23", field: Staat, label: Staat des Wohnsitzes im Ausland, keys: [tp.residence_state], note: "Trage daneben die Anschrift und den Zeitraum ein."}
+
+  - id: rental
+    name: Anlage V
+    print: 2023AnlV101 bis 2023AnlV104
+    source: forms
+    per: source
+    kinds: [rental]
+    when: {src.rental_property_type: [building]}
+    lines:
+      - {line: "7", field: Angeschafft, label: Eigentum übergegangen am, keys: [src.rental_acquired_date], note: "Lage und Aktenzeichen des Objekts gehören in die Zeilen 4 bis 6."}
+      - {line: "7", field: fertig, label: Fertiggestellt am, keys: [src.rental_completion_date]}
+      - {line: "7", kz: "53", field: verkauft, label: Verkauft am, keys: [src.rental_sale_contract_date]}
+      - {line: "8", kz: "61", label: Ferienwohnung, keys: [src.rental_holiday_flat], codes: {"true": "1", "false": "2"}}
+      - {line: "8", kz: "62", label: Billiger an Angehörige vermietet, keys: [src.rental_reduced_rent], as: info, note: "Trage 1 ein, wenn du an Angehörige vermietest, sonst 2."}
+      - {line: "9", kz: "54", label: Wohnfläche in Quadratmetern, keys: [src.rental_area_total]}
+      - {line: "11", kz: "55", label: Davon selbst genutzt oder kostenlos überlassen, keys: [src.rental_area_total, src.rental_area_rented], node: form_rental, pick: other_area}
+      - {line: "15", kz: "01", label: Mieteinnahmen für Wohnungen, keys: [src.rental_rent, src.rental_december_paid_in_january, src.rental_previous_december_paid_in_january, src.rental_january_paid_in_december], node: form_rental, pick: rent, round: down, note: "Miete für andere Räume gehört in die Zeilen 16 bis 18, Miete von Angehörigen in Zeile 19."}
+      - {line: "20", kz: "04", label: Vorauszahlungen der Nebenkosten, keys: [src.rental_service_charges], round: down}
+      - {line: "21", kz: "11", label: Nachzahlungen der Nebenkosten, keys: [src.rental_back_payments], round: down}
+      - {line: "25", kz: "06", label: Einbehaltene Kautionen, keys: [src.rental_deposits_kept], round: down}
+      - {line: "26", kz: "07", label: "Garagen, Werbeflächen", keys: [src.rental_garages], round: down}
+      - {line: "27", kz: "09", label: Umsatzsteuer von Mietern, keys: [src.rental_vat_collected], when: {src.rental_vat: ["true"]}, round: down}
+      - {line: "28", kz: "10", label: Umsatzsteuer vom Finanzamt erstattet, keys: [src.rental_vat_refunded], when: {src.rental_vat: ["true"]}, round: down}
+      - {line: "31", kz: "08", label: Zuschüsse, keys: [src.rental_subsidies], round: down}
+      - {line: "32", field: EUR, label: Summe der Einnahmen, keys: [src.rental_rent], node: form_rental, pick: receipts, round: down}
+      - {line: "33", field: EUR, label: "Abschreibung des Gebäudes, ganz vermietet", keys: [src.rental_cost_total, src.rental_land_cost, src.rental_useful_life_years, src.rental_free_of_charge, src.rental_own_since, src.rental_depreciation_before, src.rental_declining, src.rental_declining_switched, src.rental_modernisation_net_3y, src.rental_modernisation_gross_3y], node: form_rental, pick: depreciation_direct, round: up, note: "Trage daneben 1 für gleichmäßig oder 2 für fallend und den Prozentsatz ein."}
+      - {line: "34", field: Gesamtbetrag, label: "Abschreibung des Gebäudes, Gesamtbetrag", keys: [src.rental_cost_total], node: form_rental, pick: depreciation_whole, round: up, note: "Trage daneben 1 für gleichmäßig oder 2 für fallend und den Prozentsatz ein."}
+      - {line: "34", field: Anteil, label: "Abschreibung des Gebäudes, vermieteter Anteil in Prozent", keys: [src.rental_area_rented, src.rental_days_rented, src.rental_days_own_use, src.rental_days_vacant], node: form_rental, pick: depreciation_percent}
+      - {line: "35", kz: "30", label: "Abschreibung des Gebäudes, abziehbar", keys: [src.rental_cost_total], node: form_rental, pick: depreciation, round: up}
+      - {line: "38", kz: "70", label: Sonderabschreibung für neue Mietwohnungen (§ 7b), keys: [src.rental_special, src.rental_special_living_area], node: form_rental, pick: special, round: up}
+      - {line: "41", kz: "31", label: "Abschreibung für Denkmal oder Sanierungsgebiet (§§ 7h, 7i)", keys: ["src.rental_monument_{n}_cost", "src.rental_monument_{n}_completion_year"], node: form_rental, pick: monument, round: up}
+      - {line: "44", kz: "60", label: Abschreibung von Möbeln und Einbauküchen, keys: ["src.rental_furniture_{n}_cost", "src.rental_furniture_{n}_years", "src.rental_furniture_{n}_date"], node: form_rental, pick: furniture, round: up}
+      - {line: "45", field: EUR, label: "Schuldzinsen, ganz vermietet", keys: [src.rental_loan_interest], node: form_rental, pick: interest_direct, round: up}
+      - {line: "46", field: Gesamtbetrag, label: "Schuldzinsen, Gesamtbetrag", keys: [src.rental_loan_interest], node: form_rental, pick: interest_whole, round: up}
+      - {line: "46", field: Anteil, label: "Schuldzinsen, vermieteter Anteil in Prozent", keys: [src.rental_loan_interest], node: form_rental, pick: interest_percent}
+      - {line: "47", kz: "33", label: "Schuldzinsen, abziehbar", keys: [src.rental_loan_interest], node: form_rental, pick: interest, round: up}
+      - {line: "50", kz: "34", label: Andere Kosten der Finanzierung, keys: [src.rental_financing_costs], node: form_rental, pick: financing, round: up}
+      - {line: "54", kz: "36", label: "Reparaturen, ganz vermietet", keys: [src.rental_repairs, src.rental_modernisation_gross_year], node: form_rental, pick: repairs_direct, round: up}
+      - {line: "55", kz: "37", label: "Reparaturen, vermieteter Anteil", keys: [src.rental_repairs, src.rental_modernisation_gross_year], node: form_rental, pick: repairs_part, round: up, note: "Trage daneben den Gesamtbetrag und den Prozentsatz ein."}
+      - {line: "59", kz: "38", label: "Verteilte Reparaturen aus 2023, Teil dieses Jahres", keys: ["src.rental_spread_{n}_amount", "src.rental_spread_{n}_years", "src.rental_spread_{n}_year"], node: form_rental, pick: spread_0, round: up, note: "Der ganze Betrag gehört in Zeile 56."}
+      - {line: "62", kz: "39", label: Verteilte Reparaturen aus 2019, keys: ["src.rental_spread_{n}_amount"], node: form_rental, pick: spread_4, round: up}
+      - {line: "65", kz: "40", label: Verteilte Reparaturen aus 2020, keys: ["src.rental_spread_{n}_amount"], node: form_rental, pick: spread_3, round: up}
+      - {line: "68", kz: "41", label: Verteilte Reparaturen aus 2021, keys: ["src.rental_spread_{n}_amount"], node: form_rental, pick: spread_2, round: up}
+      - {line: "71", kz: "42", label: Verteilte Reparaturen aus 2022, keys: ["src.rental_spread_{n}_amount"], node: form_rental, pick: spread_1, round: up}
+      - {line: "74", kz: "52", label: "Kosten, die Mieter tragen (Grundsteuer, Versicherungen)", keys: [src.rental_property_tax, src.rental_insurance], node: form_rental, pick: charged, round: up, note: "Trägst du sie selbst, gehören sie in Zeile 77."}
+      - {line: "77", kz: "48", label: "Kosten, die Mieter nicht tragen (Verwaltung)", keys: [src.rental_management], node: form_rental, pick: management, round: up}
+      - {line: "78", kz: "58", label: Umsatzsteuer an das Finanzamt gezahlt, keys: [src.rental_vat_paid], when: {src.rental_vat: ["true"]}, round: up}
+      - {line: "81", kz: "49", label: Sonstige Kosten, keys: [src.rental_travel, src.rental_other_costs, src.rental_direct_costs], node: form_rental, pick: other, round: up, note: "Kosten, die nur den vermieteten Teil betreffen, gehören in Zeile 79, die übrigen in Zeile 80."}
+      - {line: "83", kz: "59", label: Umsatzsteuer in den Kosten, keys: [src.rental_vat_input], when: {src.rental_vat: ["true"]}, round: up, note: "Sie steckt schon in den sonstigen Kosten. Setz den Betrag nicht zusätzlich ab."}
+      - {line: "82", field: EUR, label: Summe der Werbungskosten, keys: [src.rental_rent], node: form_rental, pick: costs, round: up}
+      - {line: "84", field: EUR, label: Überschuss oder Verlust, keys: [src.rental_rent], node: form_rental, pick: surplus, round: down}
+      - {line: "85", kz: "20/21", label: Dein Teil am Ergebnis, keys: [src.rental_rent, src.rental_ownership_percent], node: form_rental, pick: own_surplus, round: down}
+      - {line: "86", kz: "50", label: Kürzung wegen billiger Vermietung in Prozent, keys: [src.rental_rent_monthly, src.rental_local_rent_monthly, src.rental_surplus_forecast], node: form_rental, pick: cheap_rent_cut, note: "Das Finanzamt kürzt selbst. Trage oben die vollen Kosten ein."}
+
+  - id: holiday_flat
+    name: Anlage V-FeWo
+    print: 2023AnlV-FeWo491, 2023AnlV-FeWo492
+    source: forms
+    per: source
+    kinds: [rental]
+    when: {src.rental_holiday_flat: ["true"]}
+    lines:
+      - {line: "6", field: Wohnfläche, label: Wohnfläche in Quadratmetern, keys: [src.rental_area_total], note: "Lage und Nummer der Anlage V gehören in die Zeilen 4 und 5."}
+      - {line: "8", field: Selbstnutzung, label: Tage der eigenen Nutzung, keys: [src.rental_days_own_use]}
+      - {line: "8", field: Vermietung, label: Tage der Vermietung, keys: [src.rental_days_rented]}
+      - {line: "8", field: Leerstand, label: Tage ohne Nutzung, keys: [src.rental_days_vacant]}
+
+  - id: rental_other
+    name: Anlage V-Sonstige
+    print: 2023AnlV-Sonstige501, 2023AnlV-Sonstige502
+    source: forms
+    per: household
+    lines:
+      - {line: "4/13", kz: "856/857", label: Anteil laut Feststellungsbescheid, keys: [src.rental_notice_share], round: down, note: "Die Zeile gilt für eine Grundstücksgemeinschaft und nennt auch deren Finanzamt und Steuernummer. Für einen Fonds gelten die Zeilen 8 und 17."}
+      - {line: "24", kz: "852/853", label: Ergebnis aus unbebauten Grundstücken, keys: [src.rental_property_type], node: form_land_letting, round: down, note: "Die Zeile fragt auch nach der Lage. Gib Einnahmen und Kosten in einer eigenen Aufstellung an."}
+
+  - id: support
+    name: Anlage Unterhalt
+    print: 2023AnlUnterhalt191, 2023AnlUnterhalt192
+    source: forms
+    per: household
+    count: hh.support_persons
+    lines:
+      - {line: "5", field: Staat, label: Wohnsitzstaat der unterstützten Person, keys: ["hh.support_{n}_state"], note: "Anschrift und Zahl der Personen im Haushalt gehören in die Zeilen 4 und 6."}
+      - {line: "7", field: Zeitraum, label: Monate der Unterstützung, keys: ["hh.support_{n}_months"], as: info, note: "Die Zeile fragt nach Beginn und Ende. Name und Geburtsdatum der Person gehören in die Zeilen 21 bis 24."}
+      - {line: "9", field: EUR, label: Gezahlter Unterhalt mit Versicherungsbeiträgen, keys: ["hh.support_{n}_paid", "hh.support_{n}_insurance"], round: up}
+      - {line: "25 bis 30", field: 1 = Ja / 2 = Nein, label: Verhältnis zur unterstützten Person, keys: ["hh.support_{n}_relation"], as: info, note: "Beantworte jede der Zeilen. Zeile 25 fragt nach dem gemeinsamen Haushalt, 25 und 26 nach dem Ehepartner, 28 nach dem Partner ohne Trauschein."}
+      - {line: "33", field: Einkünfte, label: Die Person hatte eigene Einkünfte oder Bezüge, keys: ["hh.support_{n}_own_income", "hh.support_{n}_training_aid"], as: check}
+      - {line: "40, 41", field: EUR, label: Einkünfte und Bezüge der Person, keys: ["hh.support_{n}_own_income"], as: info, round: down, note: "opensteuer fragt nur die Summe ab. Lohn, Rente und Kapitalerträge haben in den Zeilen 34 bis 39 eigene Felder."}
+      - {line: "41", field: Ausbildungshilfe, label: Zuschüsse zur Ausbildung, keys: ["hh.support_{n}_training_aid"], round: down}
+      - {line: "43", field: EUR, label: Kranken- und Pflegeversicherung der Person, keys: ["hh.support_{n}_insurance"], round: up}
+      - {line: "47", field: Andere, label: Andere haben auch gezahlt, keys: ["hh.support_{n}_paid_by_others"], as: check}
+      - {line: "49", field: EUR, label: Unterhalt von anderen, keys: ["hh.support_{n}_paid_by_others"], round: down, note: "Name und Zeitraum der anderen Person gehören in Zeile 48."}
+
+  - id: foreign
+    name: Anlage AUS
+    print: 2023AnlAUS141
+    source: forms
+    per: person
+    count: tp.abroad_items
+    slots: 3
+    when: {"tp.abroad_{n}_method": [credit, unknown]}
+    when_not: {"tp.abroad_{n}_border_commuter": ["true"]}
+    lines:
+      - {line: "4", field: ["Staat 1", "Staat 2", "Staat 3"], label: Staat, keys: ["tp.abroad_{n}_state"]}
+      - {line: "5", field: ["Quelle 1", "Quelle 2", "Quelle 3"], label: Art der Einkünfte, keys: ["tp.abroad_{n}_type"], as: text, note: "Nenne in Zeile 6 die Anlage, in der die Einkünfte auch stehen."}
+      - {line: "7", kz: ["107", "127", "147"], label: Einkünfte, keys: ["tp.abroad_{n}_income", "tp.abroad_{n}_costs"], node: form_abroad_net, pick: "{n}", round: down}
+      - {line: "10", kz: ["113", "133", "153"], label: Ausländische Steuer zum Abzug, keys: ["tp.abroad_{n}_tax_paid"], when: {"tp.abroad_{n}_deduct_tax": ["true"]}, round: down}
+      - {line: "12", kz: ["109", "129", "149"], label: Ausländische Steuer zur Anrechnung, keys: ["tp.abroad_{n}_tax_paid"], when_not: {"tp.abroad_{n}_deduct_tax": ["true"]}, round: up}
+
+  - id: foreign_rent
+    name: "Anlage AUS, Vermietung"
+    print: 2023AnlAUS141
+    source: forms
+    per: person
+    kinds: [rental]
+    slots: 3
+    when: {src.rental_abroad: ["true"]}
+    lines:
+      - {line: "4", field: ["Staat 1", "Staat 2", "Staat 3"], label: Staat, keys: [src.rental_abroad_state], note: "Hast du noch andere Einkünfte aus demselben Staat, gehören sie in dieselbe Spalte."}
+      - {line: "7", kz: ["107", "127", "147"], label: Einkünfte, node: rental_property_income, round: down, note: "Nenne in Zeile 5 die Vermietung und in Zeile 6 die Anlage V."}
+      - {line: "12", kz: ["109", "129", "149"], label: Ausländische Steuer zur Anrechnung, keys: [src.rental_abroad_tax], round: up}
+
+  - id: border_commuters
+    name: Anlage N-Gre
+    print: 2023AnlNGre161NET
+    source: forms
+    per: person
+    count: tp.abroad_items
+    slots: 1
+    when: {"tp.abroad_{n}_border_commuter": ["true"]}
+    lines:
+      - {line: "4", kz: "117", label: Grenzgänger nach, keys: ["tp.abroad_{n}_state"], codes: {frankreich: "2", schweiz: "0", oesterreich: "4"}, note: "Die Anlage gibt es nur in Baden-Württemberg. In den anderen Bundesländern nimmst du Zeile 29 der Anlage N. Zahlt der Arbeitgeber in der Schweiz in Franken, trägst du 3 statt 0 ein."}
+      - {line: "5", field: EUR, label: Bruttolohn laut Lohnausweis, keys: ["tp.abroad_{n}_border_gross"], round: down}
+      - {line: "22", kz: "116", label: Steuerpflichtiger Arbeitslohn, keys: ["tp.abroad_{n}_income"], round: down, note: "Diesen Lohn trägst du nicht noch einmal in die Anlage N ein."}
+      - {line: "24", kz: "135", label: In der Schweiz gezahlte Steuer, keys: ["tp.abroad_{n}_tax_paid"], node: form_border_tax, pick: "{n}", when: {"tp.abroad_{n}_state": [schweiz]}, round: cents, note: "Höchstens der Teil, den die Schweiz nehmen darf."}
+
+  - id: foreign_exempt
+    name: "Anlage AUS, steuerfreie Einkünfte"
+    print: 2023AnlAUS142
+    source: forms
+    per: person
+    count: tp.abroad_items
+    slots: 5
+    when: {"tp.abroad_{n}_method": [exempt], "tp.abroad_{n}_type": [business, agriculture, self_employed, rental, pension, other]}
+    lines:
+      - {line: ["36", "37", "38", "39", "40"], field: Staat, label: Staat, keys: ["tp.abroad_{n}_state"]}
+      - {line: ["36", "37", "38", "39", "40"], field: Einkunftsart, label: Art der Einkünfte, keys: ["tp.abroad_{n}_type"], as: text}
+      - {line: ["36", "37", "38", "39", "40"], kz: ["810", "811", "812", "813", "814"], label: Einkünfte, keys: ["tp.abroad_{n}_income"], round: down, note: "Sie erhöhen nur den Steuersatz."}
+      - {line: "43", kz: "816", label: Davon außerordentliche Einkünfte, keys: ["tp.abroad_{n}_extraordinary"], round: down}
+
+  - id: foreign_pension_tax
+    name: "Anlage AUS, Renten"
+    print: 2023AnlAUS141
+    source: forms
+    per: person
+    kinds: [pension]
+    slots: 3
+    when: {src.pension_abroad: ["true"], src.pension_abroad_method: [credit]}
+    lines:
+      - {line: "4", field: ["Staat 1", "Staat 2", "Staat 3"], label: Staat, keys: [src.pension_abroad_state], note: "Hast du noch andere Einkünfte aus demselben Staat, gehören sie in dieselbe Spalte."}
+      - {line: "7", kz: ["107", "127", "147"], label: Einkünfte, keys: [src.pension_annual], node: form_foreign_pension, round: down, note: "Nenne in Zeile 5 die Rente und in Zeile 6 die Anlage R-AUS."}
+      - {line: "12", kz: ["109", "129", "149"], label: Ausländische Steuer zur Anrechnung, keys: [src.pension_abroad_tax_paid], round: up}
+
+  - id: foreign_pension_exempt
+    name: "Anlage AUS, steuerfreie Renten"
+    print: 2023AnlAUS142
+    source: forms
+    per: person
+    kinds: [pension]
+    slots: 5
+    when: {src.pension_abroad: ["true"], src.pension_abroad_method: [exempt]}
+    lines:
+      - {line: ["36", "37", "38", "39", "40"], field: Staat, label: Staat, keys: [src.pension_abroad_state], note: "Einkunftsart sind sonstige Einkünfte."}
+      - {line: ["36", "37", "38", "39", "40"], kz: ["810", "811", "812", "813", "814"], label: Einkünfte, keys: [src.pension_annual], node: form_foreign_pension, round: down, note: "Sie erhöhen nur den Steuersatz."}
+
+  - id: foreign_tax_other
+    name: "Anlage AUS, Steuer ohne Zuordnung"
+    print: 2023AnlAUS141
+    source: forms
+    per: household
+    lines:
+      - {line: "12", field: EUR, label: Ausländische Steuer zur Anrechnung, keys: [hh.foreign_tax_paid], as: info, round: up, note: "Die Anlage AUS trennt nach Person und Staat. Verteile den Betrag auf die passenden Spalten."}
+
+  - id: business
+    name: Anlage G
+    print: 2023AnlG231 bis 2023AnlG234
+    source: forms
+    per: person
+    kinds: [business]
+    slots: 3
+    overflow: last
+    lines:
+      - {line: ["4", "5", "6"], kz: ["10/11", "62/63", "12/13"], label: "Gewinn (1. Betrieb, 2. Betrieb, weitere Betriebe)", keys: [src.profit, src.cash_accounting], node: form_business_profit, pick: profit, round: down, note: "Ohne Gewinn aus dem Verkauf des Betriebs. Dazu gehört die Art des Betriebs. Corona-Hilfen aus 2023, auch zurückgezahlte, gibst du zusätzlich in der Anlage Corona-Hilfen an."}
+      - {line: "31", kz: "24/25", label: Steuerfreier Teil im Teileinkünfteverfahren, keys: [src.partial_income_exempt, src.partial_income_nondeductible], node: form_business_profit, pick: exempt, round: up}
+      - {line: ["35", "37", "39"], kz: ["64/65", "68/69", "85/86"], label: Gewerbesteuer-Messbetrag, keys: [src.trade_tax_base_amount], round: up}
+      - {line: ["36", "38", "40"], kz: ["66/67", "70/71", "81/82"], label: Tatsächlich zu zahlende Gewerbesteuer, keys: [src.trade_tax_payable], round: up}
+      - {line: "42", kz: "24/25", field: Freibetrag, label: Verkaufsgewinn mit Freibetrag (vor Abzug), keys: [src.disposal_price, src.disposal_allowance_request], node: form_business_profit, pick: gain_with_allowance, round: down, note: "Den Freibetrag zieht das Finanzamt ab. Wann du verkauft hast, gehört in die Zeilen davor."}
+      - {line: "46", kz: "34/35", label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_business_profit, pick: reduced_with_allowance, round: down}
+      - {line: "47", kz: "30/31", label: Verkaufsgewinn ohne Freibetrag, keys: [src.disposal_price, src.disposal_costs, src.disposal_assets_value], node: form_business_profit, pick: gain_without_allowance, round: down}
+      - {line: "51", kz: "38/39", label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_business_profit, pick: reduced_without_allowance, round: down}
+      - {line: "53", kz: "22/23", label: Verlust aus dem Verkauf, keys: [src.disposal_price, src.disposal_assets_value], node: form_business_profit, pick: loss, round: up}
+      - {line: "59", kz: "55/56", label: Außerordentlicher Teil des Gewinns, keys: [src.profit_extraordinary], round: up}
+
+  - id: self_employed
+    name: Anlage S
+    print: 2023AnlS221 bis 2023AnlS222
+    source: forms
+    per: person
+    kinds: [self_employed]
+    slots: 2
+    overflow: last
+    lines:
+      - {line: ["4", "5"], kz: ["100/300", "101/301"], label: "Gewinn (1. Tätigkeit, weitere Tätigkeiten)", keys: [src.profit, src.cash_accounting], node: form_business_profit, pick: profit, round: down, note: "Für freie Berufe. Andere selbständige Arbeit, zum Beispiel als Testamentsvollstrecker, gehört in Zeile 12. Corona-Hilfen aus 2023, auch zurückgezahlte, gibst du zusätzlich in der Anlage Corona-Hilfen an."}
+      - {line: "14", kz: "160/360", label: Steuerfreier Teil im Teileinkünfteverfahren, keys: [src.partial_income_exempt, src.partial_income_nondeductible], node: form_business_profit, pick: exempt, round: up}
+      - {line: "22", kz: "200/400", label: Verkaufsgewinn mit Freibetrag (vor Abzug), keys: [src.disposal_price, src.disposal_allowance_request], node: form_business_profit, pick: gain_with_allowance, round: down}
+      - {line: "26", kz: "220/420", label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_business_profit, pick: reduced_with_allowance, round: down}
+      - {line: "27", kz: "230/430", label: Verkaufsgewinn ohne Freibetrag, keys: [src.disposal_price, src.disposal_costs, src.disposal_assets_value], node: form_business_profit, pick: gain_without_allowance, round: down}
+      - {line: "31", kz: "250/450", label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_business_profit, pick: reduced_without_allowance, round: down}
+      - {line: "33", kz: "270/470", label: Verlust aus dem Verkauf, keys: [src.disposal_price, src.disposal_assets_value], node: form_business_profit, pick: loss, round: up}
+      - {line: "37", kz: "190/390", label: Außerordentlicher Teil des Gewinns, keys: [src.profit_extraordinary], round: up}
+
+  - id: participation_business
+    name: "Anlage G, Beteiligungen"
+    print: 2023AnlG231 bis 2023AnlG234
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 10
+    overflow: last
+    when: {"tp.participation_{n}_kind": [business], "tp.participation_{n}_type": [partnership]}
+    lines:
+      - {line: ["10", "12", "14", "16", "18", "20", "22", "24", "26", "27"], kz: ["14/15", "16/17", "18/19", "20/21", "22/23", "28/29", "30/31", "32/33", "34/35", "36/37"], label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Trage daneben das Finanzamt und die Steuernummer ein."}
+      - {line: "31", kz: "24/25", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: ["35", "37", "39"], kz: ["64/65", "68/69", "85/86"], label: "Anteil am Gewerbesteuer-Messbetrag", keys: ["tp.participation_{n}_trade_tax_base"], round: up, note: "Steht in dieser Zeile schon dein eigener Betrieb, nimm die nächste freie Zeile."}
+      - {line: ["36", "38", "40"], kz: ["66/67", "70/71", "81/82"], label: "Anteil an der gezahlten Gewerbesteuer", keys: ["tp.participation_{n}_trade_tax_payable"], round: up}
+      - {line: "41", kz: "74/75", label: "Höchstbeträge aus Untergesellschaften", keys: ["tp.participation_{n}_trade_tax_indirect"], round: up}
+      - {line: "42", kz: "24/25", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "46", kz: "34/35", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "47", kz: "30/31", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "51", kz: "38/39", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "53", kz: "22/23", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "59", kz: "55/56", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: own_business_notice
+    name: "Anlage G, Betrieb mit Bescheid"
+    print: 2023AnlG231 bis 2023AnlG234
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_kind": [business], "tp.participation_{n}_type": [own_business]}
+    lines:
+      - {line: "8", kz: "58/59", label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Trage daneben das Finanzamt und die Steuernummer ein."}
+      - {line: "31", kz: "24/25", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: ["35", "37", "39"], kz: ["64/65", "68/69", "85/86"], label: "Anteil am Gewerbesteuer-Messbetrag", keys: ["tp.participation_{n}_trade_tax_base"], round: up, note: "Steht in dieser Zeile schon dein eigener Betrieb, nimm die nächste freie Zeile."}
+      - {line: ["36", "38", "40"], kz: ["66/67", "70/71", "81/82"], label: "Anteil an der gezahlten Gewerbesteuer", keys: ["tp.participation_{n}_trade_tax_payable"], round: up}
+      - {line: "41", kz: "74/75", label: "Höchstbeträge aus Untergesellschaften", keys: ["tp.participation_{n}_trade_tax_indirect"], round: up}
+      - {line: "42", kz: "24/25", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "46", kz: "34/35", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "47", kz: "30/31", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "51", kz: "38/39", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "53", kz: "22/23", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "59", kz: "55/56", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: minor_business
+    name: "Anlage G, einfache Fälle ohne Bescheid"
+    print: 2023AnlG231 bis 2023AnlG234
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_kind": [business], "tp.participation_{n}_type": [minor]}
+    lines:
+      - {line: "29", kz: "38/39", label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Trage daneben das Finanzamt und die Steuernummer ein."}
+      - {line: "31", kz: "24/25", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: ["35", "37", "39"], kz: ["64/65", "68/69", "85/86"], label: "Anteil am Gewerbesteuer-Messbetrag", keys: ["tp.participation_{n}_trade_tax_base"], round: up, note: "Steht in dieser Zeile schon dein eigener Betrieb, nimm die nächste freie Zeile."}
+      - {line: ["36", "38", "40"], kz: ["66/67", "70/71", "81/82"], label: "Anteil an der gezahlten Gewerbesteuer", keys: ["tp.participation_{n}_trade_tax_payable"], round: up}
+      - {line: "41", kz: "74/75", label: "Höchstbeträge aus Untergesellschaften", keys: ["tp.participation_{n}_trade_tax_indirect"], round: up}
+      - {line: "42", kz: "24/25", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "46", kz: "34/35", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "47", kz: "30/31", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "51", kz: "38/39", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "53", kz: "22/23", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "59", kz: "55/56", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: participation_self_employed
+    name: "Anlage S, Beteiligungen"
+    print: 2023AnlS221 bis 2023AnlS222
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 2
+    overflow: last
+    when: {"tp.participation_{n}_kind": [self_employed], "tp.participation_{n}_type": [partnership, minor]}
+    lines:
+      - {line: ["9", "10"], kz: ["120/320", "130/330"], label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Trage daneben das Finanzamt und die Steuernummer ein."}
+      - {line: "14", kz: "160/360", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: "22", kz: "200/400", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "26", kz: "220/420", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "27", kz: "230/430", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "31", kz: "250/450", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "33", kz: "270/470", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "37", kz: "190/390", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: own_practice_notice
+    name: "Anlage S, Praxis mit Bescheid"
+    print: 2023AnlS221 bis 2023AnlS222
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_kind": [self_employed], "tp.participation_{n}_type": [own_business]}
+    lines:
+      - {line: "7", kz: "110/310", label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Trage daneben das Finanzamt und die Steuernummer ein."}
+      - {line: "14", kz: "160/360", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: "22", kz: "200/400", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "26", kz: "220/420", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "27", kz: "230/430", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "31", kz: "250/450", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "33", kz: "270/470", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "37", kz: "190/390", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: carried_interest
+    name: "Anlage S, Wagniskapitalfonds"
+    print: 2023AnlS221
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_type": [carried_interest]}
+    lines:
+      - {line: "19", kz: "180/380", label: "Steuerpflichtiger Teil der Vergütung", keys: ["tp.participation_{n}_share"], node: form_participations, pick: "{n}_profit", round: down, note: "Wurde die Gesellschaft vor 2009 gegründet, gehört der Betrag in Zeile 17, Kennzahl 170 (Person B: 370)."}
+
+  - id: participation_farm
+    name: "Anlage L, Beteiligungen"
+    print: 2023AnlL071 bis 2023AnlL076
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_kind": [agriculture], "tp.participation_{n}_type": [partnership, minor]}
+    lines:
+      - {line: "19/24", kz: "38/39", label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Rechnet die Gesellschaft mit Durchschnittssätzen, gehört der Betrag in Zeile 21 (Person B: 35)."}
+      - {line: "28", kz: "14/15", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: "34", kz: "18/19", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "38", kz: "70/71", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "39", kz: "60/61", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "43", kz: "38/39", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "45", kz: "42/43", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "32", kz: "26/27", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: own_farm_notice
+    name: "Anlage L, Hof mit Bescheid"
+    print: 2023AnlL071 bis 2023AnlL076
+    source: forms
+    per: person
+    count: tp.participations
+    slots: 1
+    overflow: last
+    when: {"tp.participation_{n}_kind": [agriculture], "tp.participation_{n}_type": [own_business]}
+    lines:
+      - {line: "11/15", kz: "32/33", label: "Dein Anteil am Gewinn oder Verlust", keys: ["tp.participation_{n}_share", "tp.participation_{n}_special_result", "tp.participation_{n}_loss_not_deductible", "tp.participation_{n}_loss_offset"], node: form_participations, pick: "{n}_profit", round: down, note: "Rechnest du mit Durchschnittssätzen, gehört der Betrag in Zeile 13 (Person B: 17)."}
+      - {line: "28", kz: "14/15", label: "Steuerfreier Teil im Teileinkünfteverfahren", keys: ["tp.participation_{n}_partial_income", "tp.participation_{n}_partial_income_included"], node: form_participations, pick: "{n}_exempt", round: up, note: "Hast du auch einen eigenen Betrieb mit einem Betrag in dieser Zeile, zähle beide zusammen."}
+      - {line: "34", kz: "18/19", field: Freibetrag, label: "Verkaufsgewinn mit Freibetrag (vor Abzug)", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_with_allowance", round: down}
+      - {line: "38", kz: "70/71", field: ermäßigt, label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_with_allowance", round: down}
+      - {line: "39", kz: "60/61", label: "Verkaufsgewinn ohne Freibetrag", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_gain_without_allowance", round: down}
+      - {line: "43", kz: "38/39", label: "Davon mit ermäßigtem Steuersatz", keys: ["tp.participation_{n}_disposal_reduced_rate"], node: form_participations, pick: "{n}_reduced_without_allowance", round: down}
+      - {line: "45", kz: "42/43", label: "Verlust aus dem Verkauf", keys: ["tp.participation_{n}_disposal_gain", "tp.participation_{n}_disposal_allowance_request"], node: form_participations, pick: "{n}_loss", round: up}
+      - {line: "32", kz: "26/27", label: "Außerordentlicher Teil des Gewinns", keys: ["tp.participation_{n}_extraordinary"], node: form_participations, pick: "{n}_extraordinary", round: up}
+
+  - id: share_sales
+    name: "Anlage G, Verkauf von Anteilen"
+    print: 2023AnlG234
+    source: forms
+    per: person
+    count: tp.share_sales
+    slots: 1
+    overflow: annex
+    lines:
+      - {line: "55", kz: "28/29", label: "Gewinn aus dem Verkauf von Anteilen, steuerpflichtiger Teil", keys: ["tp.share_sale_{n}_event", "tp.share_sale_{n}_holding_percent", "tp.share_sale_{n}_sold_percent", "tp.share_sale_{n}_price", "tp.share_sale_{n}_costs", "tp.share_sale_{n}_acquisition_cost", "tp.share_sale_{n}_extra_costs", "tp.share_sale_{n}_later_costs", "tp.share_sale_{n}_loss_shares"], node: form_share_sales, pick: "{n}_taxed_gain", round: down, note: "Das sind 60 Prozent vom Gewinn. Lege eine eigene Aufstellung mit Preis und Kosten jedes Verkaufs bei."}
+      - {line: "56", kz: "26/27", label: "Verlust aus dem Verkauf von Anteilen, steuerlicher Teil", keys: ["tp.share_sale_{n}_price"], node: form_share_sales, pick: "{n}_taxed_loss", round: up}
+
+  - id: volunteer
+    name: "Anlage S, Ehrenamt und Übungsleiter"
+    print: 2023AnlS222
+    source: forms
+    per: person
+    lines:
+      - {line: "38", kz: "191/391", label: "Übungsleiter oder Betreuung: Einnahmen", keys: [tp.volunteer_instructor_income, tp.volunteer_guardian_income], round: down}
+      - {line: "38", kz: "192/392", label: "Übungsleiter oder Betreuung: davon steuerfrei", keys: [tp.volunteer_instructor_paid_tax_free, tp.volunteer_instructor_income, tp.volunteer_guardian_income], as: unknown, note: "Trage den Teil bis zum Freibetrag ein. Übungsleiter und Betreuung teilen sich einen Freibetrag."}
+      - {line: "39", kz: "193/393", label: "Anderes Ehrenamt: Einnahmen", keys: [tp.volunteer_honorary_income], round: down}
+      - {line: "39", kz: "194/394", label: "Anderes Ehrenamt: davon steuerfrei", keys: [tp.volunteer_honorary_paid_tax_free, tp.volunteer_honorary_income], as: unknown, note: "Trage den Teil bis zum Freibetrag für das Ehrenamt ein."}
+      - {label: Ausgaben für das Ehrenamt, keys: [tp.volunteer_instructor_expenses, tp.volunteer_honorary_expenses], round: up, note: "Der Vordruck hat dafür keine eigene Zeile. Gib sie in deiner Aufstellung an."}
+
+  - id: farm
+    name: Anlage L
+    print: 2023AnlL071 bis 2023AnlL076
+    source: forms
+    per: source
+    kinds: [agriculture]
+    lines:
+      - {line: "4", kz: "70", label: "Gewinnermittlung: 3 = Einnahmen und Ausgaben, 6 = Durchschnittssätze", keys: [src.farm_average_rate, src.cash_accounting, src.farm_financial_year], node: form_farm, pick: method, note: "Für einen Gewinn aus der Buchführung trage 1 ein, für eine Einnahmenüberschussrechnung 3. Corona-Hilfen aus 2023, auch zurückgezahlte, gibst du zusätzlich in der Anlage Corona-Hilfen an."}
+      - {line: "6", field: ganzes Jahr, label: Gewinn des ersten Wirtschaftsjahrs, keys: ["src.farm_year_{n}_profit", src.cash_accounting], node: form_farm, pick: usual_1_whole, round: down, note: "Anfang und Ende des Wirtschaftsjahrs gehören in Zeile 5."}
+      - {line: "6", kz: "10/11", label: "Gewinn des ersten Wirtschaftsjahrs, Teil dieses Jahres", keys: ["src.farm_year_{n}_profit", "src.farm_year_{n}_months", "src.farm_year_{n}_months_in_year", src.cash_accounting], node: form_farm, pick: usual_1_part, round: down}
+      - {line: "7", field: ganzes Jahr, label: Gewinn des zweiten Wirtschaftsjahrs, keys: ["src.farm_year_{n}_profit", src.cash_accounting], node: form_farm, pick: usual_2_whole, round: down}
+      - {line: "7", kz: "12/13", label: "Gewinn des zweiten Wirtschaftsjahrs, Teil dieses Jahres", keys: ["src.farm_year_{n}_profit", src.cash_accounting], node: form_farm, pick: usual_2_part, round: down}
+      - {line: "8", field: ganzes Jahr, label: "Durchschnittssätze: Gewinn des ersten Wirtschaftsjahrs", keys: ["src.farm_year_{n}_area"], node: form_farm, pick: average_1_whole, round: down}
+      - {line: "8", kz: "73/74", label: "Durchschnittssätze: erstes Wirtschaftsjahr, Teil dieses Jahres", keys: ["src.farm_year_{n}_area"], node: form_farm, pick: average_1_part, round: down}
+      - {line: "9", field: ganzes Jahr, label: "Durchschnittssätze: Gewinn des zweiten Wirtschaftsjahrs", keys: ["src.farm_year_{n}_area"], node: form_farm, pick: average_2_whole, round: down}
+      - {line: "9", kz: "75/76", label: "Durchschnittssätze: zweites Wirtschaftsjahr, Teil dieses Jahres", keys: ["src.farm_year_{n}_area"], node: form_farm, pick: average_2_part, round: down}
+      - {label: "Drittes Wirtschaftsjahr, Teil dieses Jahres", keys: ["src.farm_year_{n}_profit", "src.farm_year_{n}_area", src.cash_accounting], node: form_farm, pick: third_part, round: down, note: "Die Anlage L hat Zeilen für zwei Wirtschaftsjahre. Gib das dritte in einer eigenen Aufstellung an."}
+      - {line: "28", kz: "14/15", label: Steuerfreier Teil im Teileinkünfteverfahren, keys: [src.partial_income_exempt, src.partial_income_nondeductible], node: form_farm_disposal, pick: exempt, round: up}
+      - {line: "32", kz: "26/27", label: Außerordentlicher Teil des Gewinns, keys: [src.profit_extraordinary], round: up}
+      - {line: "34", kz: "18/19", label: Verkaufsgewinn mit Freibetrag (vor Abzug), keys: [src.disposal_price, src.disposal_allowance_request], node: form_farm_disposal, pick: gain_with_allowance, round: down}
+      - {line: "38", kz: "70/71", field: ermäßigt, label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_farm_disposal, pick: reduced_with_allowance, round: down}
+      - {line: "39", kz: "60/61", label: Verkaufsgewinn ohne Freibetrag, keys: [src.disposal_price], node: form_farm_disposal, pick: gain_without_allowance, round: down}
+      - {line: "43", kz: "38/39", label: Davon mit ermäßigtem Steuersatz, keys: [src.disposal_reduced_rate], node: form_farm_disposal, pick: reduced_without_allowance, round: down}
+      - {line: "45", kz: "42/43", label: Verlust aus dem Verkauf, keys: [src.disposal_price], node: form_farm_disposal, pick: loss, round: up}
+
+  - id: farm_average
+    name: Anlage 13a
+    print: nicht gelesen
+    source: forms
+    per: source
+    kinds: [agriculture]
+    count: src.farm_years
+    when: {src.farm_average_rate: ["true"]}
+    lines:
+      - {label: Selbst bewirtschaftete Fläche in Hektar, keys: ["src.farm_year_{n}_area"], note: "Den Vordruck dieses Jahres haben wir nicht gelesen. Die Zeilen fehlen deshalb."}
+      - {label: Vieheinheiten, keys: ["src.farm_year_{n}_animal_units"]}
+      - {label: Forstfläche in Hektar, keys: ["src.farm_year_{n}_forest_area"]}
+      - {label: Einnahmen aus Holz auf dem Stamm, keys: ["src.farm_year_{n}_wood_standing"], round: cents}
+      - {label: Einnahmen aus geschlagenem Holz, keys: ["src.farm_year_{n}_wood_felled"], round: cents}
+      - {label: Kosten der Wiederaufforstung, keys: ["src.farm_year_{n}_wood_costs"], round: cents}
+      - {label: Übriges Ergebnis aus dem Wald, keys: ["src.farm_year_{n}_forest_other"], as: info, round: cents}
+      - {label: Weinbau (Hektar), keys: ["src.farm_year_{n}_use_vineyard"]}
+      - {label: Obstbau (Hektar), keys: ["src.farm_year_{n}_use_fruit"]}
+      - {label: Gemüse im Freiland (Hektar), keys: ["src.farm_year_{n}_use_vegetables_outdoor"]}
+      - {label: Gemüse unter Glas (Hektar), keys: ["src.farm_year_{n}_use_vegetables_glass"]}
+      - {label: Zierpflanzen im Freiland (Hektar), keys: ["src.farm_year_{n}_use_flowers_outdoor"]}
+      - {label: Zierpflanzen unter Glas (Hektar), keys: ["src.farm_year_{n}_use_flowers_glass"]}
+      - {label: Baumschule (Hektar), keys: ["src.farm_year_{n}_use_nursery"]}
+      - {label: Hopfen (Hektar), keys: ["src.farm_year_{n}_use_hops"]}
+      - {label: Teichwirtschaft (Hektar), keys: ["src.farm_year_{n}_use_ponds"]}
+      - {label: Spargel (Hektar), keys: ["src.farm_year_{n}_use_asparagus"]}
+      - {label: Fischzucht (Hektar), keys: ["src.farm_year_{n}_use_fish_farming"]}
+      - {label: Weihnachtsbäume (Hektar), keys: ["src.farm_year_{n}_use_christmas_trees"]}
+      - {label: Binnenfischerei (Kilogramm), keys: ["src.farm_year_{n}_use_inland_fishery"]}
+      - {label: Imkerei (Völker), keys: ["src.farm_year_{n}_use_bees"]}
+      - {label: Wanderschäferei (Tiere), keys: ["src.farm_year_{n}_use_migratory_sheep"]}
+      - {label: Gewinn aus anderen Sonderkulturen, keys: ["src.farm_year_{n}_other_use_profit"], as: info, round: cents, note: "Trage jede Kultur einzeln ein."}
+      - {label: Sondergewinne, keys: ["src.farm_year_{n}_special_gains"], as: info, round: cents}
+      - {label: Einnahmen aus gewerblichen Nebentätigkeiten, keys: ["src.farm_year_{n}_commercial_receipts"], as: info, round: cents, note: "Trage die Einnahmen und die Kürzung getrennt ein."}
+      - {label: Einnahmen aus Miete und Pacht, keys: ["src.farm_year_{n}_rent_receipts"], round: cents}
+      - {label: Kapitalerträge des Betriebs, keys: ["src.farm_year_{n}_capital_receipts"], round: cents}
+
+  - id: forestry
+    name: Anlage 34b
+    print: 2023Anl34b421 bis 2023Anl34b423
+    source: forms
+    per: source
+    kinds: [agriculture]
+    when: {src.wood_reduced_rate: ["true"]}
+    lines:
+      - {line: "5", field: Nutzungssatz, label: Festgesetzter Nutzungssatz (Festmeter), keys: [src.wood_yield_rate]}
+      - {line: "6", field: ha, label: Forstfläche in Hektar, keys: [src.wood_forest_area], note: "Nur wenn kein Nutzungssatz festgesetzt ist."}
+      - {line: "26", field: Einkünfte, label: Ergebnis aus allem Holz, keys: ["src.farm_year_{n}_wood_income"], as: info, round: down, note: "Die Anlage trennt nach Wirtschaftsjahren und nach Einnahmen und Ausgaben."}
+      - {line: "12", field: Festmeter, label: Verwertetes Schadholz (Festmeter), keys: ["src.farm_year_{n}_wood_volume_damage"], as: info, note: "Die Anlage trennt nach dem Jahr, in dem du den Schaden nachgewiesen hast."}
+      - {line: "31–33", field: Festmeter, label: Verwertetes Holz insgesamt (Festmeter), keys: ["src.farm_year_{n}_wood_volume"], as: info, note: "Die Menge steht in der ersten Spalte der Aufteilung."}
+      - {line: "39", field: Spalte 3, label: Begünstigte Einkünfte laut Bescheid bis zum Nutzungssatz, keys: [src.wood_notice_within], round: up}
+      - {line: "39", field: Spalte 4, label: Begünstigte Einkünfte laut Bescheid über dem Nutzungssatz, keys: [src.wood_notice_above], round: up}
+
+  - id: cash
+    name: Anlage EÜR
+    print: 2023AnlEÜR801 bis 2023AnlEÜR804
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"]}
+    lines:
+      - {line: "7", kz: "103", field: Einkunftsart, label: "Einkunftsart: 1 = Landwirtschaft, 2 = Gewerbe, 3 = selbständige Arbeit", node: form_cash_kind, pick: kind, note: "Die Zeilen davor fragen nach Art und Steuernummer des Betriebs."}
+      - {line: "8", kz: "104", field: Inhaber, label: "Inhaber: 1 = Person A, 2 = Person B, 3 = beide", node: form_cash_kind, pick: owner}
+      - {line: "9", kz: "111", field: beendet, label: Betrieb verkauft oder aufgegeben, keys: [src.disposal]}
+      - {line: "11", kz: "111", field: EUR, label: Einnahmen als Kleinunternehmer, keys: [src.eur_revenue, src.eur_small_business], node: form_cash_receipts, pick: small, round: cents}
+      - {line: "12", kz: "119", label: Davon nicht steuerbar oder steuerfrei, keys: [src.eur_revenue_tax_free, src.eur_other_income], node: form_cash_receipts, pick: small_exempt, round: cents}
+      - {line: "14", kz: "112", label: Einnahmen mit Umsatzsteuer (netto), keys: [src.eur_revenue], node: form_cash_receipts, pick: taxed, round: cents}
+      - {line: "15", kz: "103", field: EUR, label: Einnahmen ohne Umsatzsteuer, keys: [src.eur_revenue_tax_free, src.eur_other_income], node: form_cash_receipts, pick: exempt, round: cents}
+      - {line: "16", kz: "140", label: Vereinnahmte Umsatzsteuer, keys: [src.eur_vat_collected, "src.eur_asset_{n}_sale_vat", "src.eur_car_{n}_list_price"], node: form_cash_receipts, pick: vat, round: cents}
+      - {line: "17", kz: "141", label: Vom Finanzamt erstattete Umsatzsteuer, keys: [src.eur_vat_refunded], round: cents}
+      - {line: "18", kz: "102", label: Verkauf von Anlagegütern, keys: ["src.eur_asset_{n}_sale_price", "src.eur_asset_{n}_disposal_month"], node: form_cash_receipts, pick: sales, round: cents}
+      - {line: "19", kz: "106", label: Private Nutzung des Firmenwagens, keys: ["src.eur_car_{n}_asset", "src.eur_car_{n}_list_price", "src.eur_car_{n}_fuel", "src.eur_car_{n}_acquired", "src.eur_car_{n}_electric_range", "src.eur_car_{n}_co2", "src.eur_car_{n}_battery_kwh", "src.eur_car_{n}_registration_year", "src.eur_car_{n}_mostly_business", "src.eur_car_{n}_method", "src.eur_car_{n}_private_months", "src.eur_car_{n}_running_costs", "src.eur_car_{n}_lease_costs", "src.eur_car_{n}_interest", "src.eur_car_{n}_total_km", "src.eur_car_{n}_private_km", "src.eur_car_{n}_costs_with_vat"], node: business_car_private_use, round: cents}
+      - {line: "20", kz: "108", label: Andere Entnahmen von Sachen und Leistungen, keys: [src.eur_private_use], round: cents}
+      - {line: "22", kz: "159", label: Summe der Betriebseinnahmen, keys: [src.eur_revenue], node: form_cash_receipts, pick: sum, round: cents}
+      - {line: "23", kz: "195", label: Pauschale für Betriebsausgaben, keys: [src.eur_flat_activity, src.eur_flat_use, "src.eur_care_child_{n}_hours", "src.eur_care_child_{n}_months", "src.eur_care_child_{n}_days", src.eur_care_free_months, src.eur_care_free_occupied_days], node: flat_expenses, when: {src.eur_flat_use: ["true"]}, round: cents, note: "Mit der Pauschale bleiben die Zeilen für einzelne Ausgaben leer."}
+      - {line: "26", kz: "100", field: EUR, label: Waren und Material, keys: [src.eur_goods], unless: src.eur_flat_use, round: cents}
+      - {line: "27", kz: "110", label: Fremde Leistungen, keys: [src.eur_services], unless: src.eur_flat_use, round: cents}
+      - {line: "28", kz: "120", field: EUR, label: Personal, keys: [src.eur_staff], unless: src.eur_flat_use, round: cents}
+      - {line: "30", kz: "136", label: Abschreibung von Gebäuden, keys: ["src.eur_asset_{n}_building_class"], node: form_cash_assets, pick: building, unless: src.eur_flat_use, round: cents}
+      - {line: "31", kz: "131", label: "Abschreibung von Software, Rechten und Lizenzen", keys: ["src.eur_asset_{n}_kind"], node: form_cash_assets, pick: intangible, unless: src.eur_flat_use, round: cents}
+      - {line: "32", kz: "130", label: Abschreibung beweglicher Anlagegüter, keys: ["src.eur_asset_{n}_kind", "src.eur_asset_{n}_method", "src.eur_asset_{n}_net_price", "src.eur_asset_{n}_month", "src.eur_asset_{n}_life_years", "src.eur_asset_{n}_private_share"], node: form_cash_assets, pick: movable, unless: src.eur_flat_use, round: cents}
+      - {line: "33", kz: "134", label: Sonderabschreibung (§ 7g), keys: ["src.eur_asset_{n}_special"], node: form_cash_assets, pick: special, unless: src.eur_flat_use, round: cents}
+      - {line: "34", kz: "138", label: Gekürzte Anschaffungskosten nach einem Abzugsbetrag, keys: ["src.eur_asset_{n}_iab_reduction"], node: form_cash_assets, pick: reduction, round: cents}
+      - {line: "35", kz: "132", label: Geringwertige Wirtschaftsgüter, keys: ["src.eur_asset_{n}_method"], node: form_cash_assets, pick: low_value, unless: src.eur_flat_use, round: cents}
+      - {line: "36", kz: "137", label: Auflösung der Sammelposten, keys: ["src.eur_asset_{n}_method"], node: form_cash_assets, pick: pool, unless: src.eur_flat_use, round: cents}
+      - {line: "37", kz: "135", label: Restbuchwerte verkaufter Anlagegüter, keys: ["src.eur_asset_{n}_disposal_month"], node: form_cash_assets, pick: remaining, round: cents}
+      - {line: "38", kz: "150", label: Miete für Geschäftsräume, keys: [src.eur_rent], unless: src.eur_flat_use, round: cents}
+      - {line: "39", kz: "152", label: Zweitwohnung am Betriebsort, keys: [src.dhh_rent_monthly], node: form_cash_expenses, pick: second_home, round: cents}
+      - {line: "41", kz: "280", label: Telefon und Internet, keys: [src.eur_phone_costs, src.eur_phone_business_percent], node: form_cash_expenses, pick: phone, round: cents}
+      - {line: "42", kz: "221", label: Übernachtung auf Geschäftsreisen, keys: [src.travel_accommodation], node: form_cash_expenses, pick: lodging, round: cents}
+      - {line: "43", kz: "281", label: Fortbildung und Fachliteratur, keys: [src.eur_training], unless: src.eur_flat_use, round: cents}
+      - {line: "44", kz: "194", label: Beratung und Buchführung, keys: [src.eur_consulting], unless: src.eur_flat_use, round: cents}
+      - {line: "46", kz: "225", label: Reparaturen und Wartung, keys: [src.eur_repairs], unless: src.eur_flat_use, round: cents}
+      - {line: "47", kz: "223", label: Versicherungen und Beiträge, keys: [src.eur_insurance], unless: src.eur_flat_use, round: cents, note: "Ohne Versicherungen für Gebäude und Autos."}
+      - {line: "49", kz: "229", label: "Büromaterial, Porto und Software", keys: [src.eur_office], unless: src.eur_flat_use, round: cents, note: "Laufende Kosten für Computer und Programme gehören in Zeile 48."}
+      - {line: "52", kz: "224", label: Werbung, keys: [src.eur_advertising], unless: src.eur_flat_use, round: cents}
+      - {line: "53", kz: "232", label: Zinsen für Darlehen zum Kauf von Anlagegütern, keys: [src.eur_interest_investment], unless: src.eur_flat_use, round: cents}
+      - {line: "54", kz: "234", label: Übrige Schuldzinsen, keys: [src.eur_interest_other], unless: src.eur_flat_use, round: cents}
+      - {line: "55", kz: "185", label: Gezahlte Vorsteuer, keys: [src.eur_input_vat, "src.eur_asset_{n}_vat"], node: form_cash_assets, pick: input_vat, unless: src.eur_flat_use, round: cents}
+      - {line: "56", kz: "186", label: An das Finanzamt gezahlte Umsatzsteuer, keys: [src.eur_vat_paid], unless: src.eur_flat_use, round: cents}
+      - {line: "58", kz: "183", label: Übrige Betriebsausgaben, keys: [src.eur_other_costs], unless: src.eur_flat_use, round: cents}
+      - {line: "60", kz: "164", label: "Geschenke, nicht abziehbar", keys: ["src.eur_gift_{n}_amount"], node: form_cash_expenses, pick: gifts_not, round: cents}
+      - {line: "60", kz: "174", label: "Geschenke, abziehbar", keys: ["src.eur_gift_{n}_amount"], node: form_cash_expenses, pick: gifts, round: cents}
+      - {line: "61", kz: "165", label: "Bewirtung, nicht abziehbar", keys: [src.eur_meals], node: form_cash_expenses, pick: hospitality_not, round: cents}
+      - {line: "61", kz: "175", label: "Bewirtung, abziehbar", keys: [src.eur_meals], node: form_cash_expenses, pick: hospitality, round: cents}
+      - {line: "62", kz: "171", label: Verpflegung auf Reisen, keys: [src.travel_days_full, src.travel_days_partial, src.dhh_meal_days_14, src.dhh_meal_days_28], node: form_cash_expenses, pick: meals, round: cents}
+      - {line: "63", kz: "172", label: "Arbeiten zu Hause, abziehbar", keys: [src.home_office_room_months, src.home_office_room_costs, src.home_office_days], node: form_cash_expenses, pick: home_work, round: cents, note: "Hier stehen Arbeitszimmer und Tagespauschale zusammen."}
+      - {line: "67", kz: "146", label: "Fahrtkosten: Firmenwagen, Bahn, Flug und Taxi", keys: [src.eur_vehicle_costs, src.travel_other_costs], node: form_cash_expenses, pick: car_and_fares, round: cents, note: "Leasing gehört in Zeile 65, Steuer, Versicherung und Maut in Zeile 66. opensteuer fragt die Kosten des Wagens in einer Summe ab."}
+      - {line: "68", kz: "147", label: Geschäftsfahrten mit dem privaten Auto, keys: [src.eur_vehicle_km, src.eur_vehicle, src.dhh_first_last_trips], node: form_cash_expenses, pick: private_car, round: cents}
+      - {line: "69", kz: "142", label: "Kürzung für Fahrten zum Betrieb mit dem Firmenwagen (Minusbetrag)", keys: ["src.eur_car_{n}_commute_months", "src.eur_car_{n}_family_trips", "src.eur_car_{n}_commute_driven_km", "src.eur_car_{n}_family_driven_km", src.eur_commute_business_car, src.eur_family_business_car], node: form_cash_expenses, pick: commuting_cut, round: cents}
+      - {line: "70", kz: "176", label: Entfernungspauschale für Fahrten zum Betrieb und nach Hause, keys: [src.eur_commute_km, src.eur_commute_days, src.eur_commute_own_car, src.eur_commute_public_costs, src.dhh_family_trips], node: form_cash_expenses, pick: commuting, round: cents}
+      - {line: "72", kz: "199", label: Summe der Betriebsausgaben, keys: [src.eur_revenue], node: form_cash_receipts, pick: expenses, round: cents}
+      - {line: "81–86", kz: "277 bis 279, 180 bis 182", label: Hinzurechnung früherer Abzugsbeträge, keys: ["src.eur_asset_{n}_iab_addition"], node: form_cash_assets, pick: addition, round: cents, as: info, note: "Trage den Betrag bei dem Jahr ein, aus dem er stammt: Zeile 81 für 2017 und dann der Reihe nach bis Zeile 86 für 2022."}
+      - {line: "88", kz: "187", label: Investitionsabzugsbetrag, keys: [src.eur_iab_deduction], node: investment_deduction, round: cents}
+      - {line: "89", kz: "250", label: Ergebnis aus dem Wechsel zur Schlussbilanz, keys: [src.disposal_transition_result], round: cents}
+      - {line: "96", kz: "271", label: Nicht abziehbare Schuldzinsen, keys: [src.eur_interest_other], node: interest_add_back, round: cents}
+      - {line: "97", kz: "219", label: Gewinn oder Verlust, keys: [src.eur_revenue], node: form_cash_receipts, pick: profit, round: cents}
+      - {line: "106", kz: "122", label: Entnahmen des Jahres, keys: [src.eur_withdrawals], node: form_withdrawals, pick: withdrawals, round: cents}
+      - {line: "107", kz: "123", label: Einlagen des Jahres, keys: [src.eur_contributions], node: form_withdrawals, pick: contributions, round: cents}
+
+  - id: assets
+    name: Anlage AVEÜR
+    print: 2023AnlAVEÜR811 bis 2023AnlAVEÜR814
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"], src.eur_assets: [">0"]}
+    lines:
+      - {line: "3", kz: "100", label: "Nicht abnutzbar: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_cost, round: cents, note: "Die Zeilen 3 bis 7 gelten für Grund und Boden. Beteiligungen und Wertpapiere stehen in den Zeilen 81 bis 90."}
+      - {line: "4", kz: "101", label: "Nicht abnutzbar: Wert am 1. Januar", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_opening, round: cents}
+      - {line: "5", kz: "102", label: "Nicht abnutzbar: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_added, round: cents}
+      - {line: "6", kz: "105", label: "Nicht abnutzbar: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_left, round: cents}
+      - {line: "7", kz: "106", label: "Nicht abnutzbar: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_closing, round: cents}
+      - {line: "8", kz: "110", label: "Gebäude: Anschaffungskosten", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_cost, round: cents}
+      - {line: "9", kz: "111", label: "Gebäude: Wert am 1. Januar", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_opening, round: cents}
+      - {line: "10", kz: "112", label: "Gebäude: Zugänge", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_added, round: cents}
+      - {line: "12", kz: "114", label: "Gebäude: Abschreibung", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_depreciation, round: cents}
+      - {line: "13", kz: "115", label: "Gebäude: Abgänge", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_left, round: cents}
+      - {line: "14", kz: "116", label: "Gebäude: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_closing, round: cents}
+      - {line: "33", kz: "320", label: "Software und Rechte: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_cost, round: cents}
+      - {line: "34", kz: "321", label: "Software und Rechte: Wert am 1. Januar", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_opening, round: cents}
+      - {line: "35", kz: "322", label: "Software und Rechte: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_added, round: cents}
+      - {line: "36", kz: "324", label: "Software und Rechte: Abschreibung", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_depreciation, round: cents}
+      - {line: "37", kz: "325", label: "Software und Rechte: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_left, round: cents}
+      - {line: "38", kz: "326", label: "Software und Rechte: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_closing, round: cents}
+      - {line: "39", kz: "400", label: "Fahrzeuge: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_cost, round: cents}
+      - {line: "40", kz: "401", label: "Fahrzeuge: Wert am 1. Januar", keys: ["src.eur_asset_{n}_book_value"], node: form_asset_register, pick: vehicle_opening, round: cents}
+      - {line: "41", kz: "402", label: "Fahrzeuge: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_added, round: cents}
+      - {line: "42", kz: "403", label: "Fahrzeuge: Sonderabschreibung", keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: vehicle_special, round: cents}
+      - {line: "43", kz: "404", label: "Fahrzeuge: Abschreibung", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_depreciation, round: cents}
+      - {line: "44", kz: "405", label: "Fahrzeuge: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_left, round: cents}
+      - {line: "45", kz: "406", label: "Fahrzeuge: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_closing, round: cents}
+      - {line: "53", kz: "420", label: "Andere bewegliche Güter: Anschaffungskosten", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_cost, round: cents, note: "Büroeinrichtung gehört in die Zeilen 46 bis 52. opensteuer fragt nicht, was davon Büroeinrichtung ist."}
+      - {line: "54", kz: "421", label: "Andere bewegliche Güter: Wert am 1. Januar", keys: ["src.eur_asset_{n}_book_value"], node: form_asset_register, pick: movable_opening, round: cents}
+      - {line: "55", kz: "422", label: "Andere bewegliche Güter: Zugänge", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_added, round: cents}
+      - {line: "56", kz: "423", label: "Andere bewegliche Güter: Sonderabschreibung", keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: movable_special, round: cents}
+      - {line: "57", kz: "424", label: "Andere bewegliche Güter: Abschreibung", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_depreciation, round: cents}
+      - {line: "58", kz: "425", label: "Andere bewegliche Güter: Abgänge", keys: ["src.eur_asset_{n}_disposal_month"], node: form_asset_register, pick: movable_left, round: cents}
+      - {line: "59", kz: "426", label: "Andere bewegliche Güter: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_closing, round: cents}
+      - {line: "60", kz: "480", label: Summe der Sonderabschreibungen, keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: special, round: cents}
+      - {line: "61", kz: "490", label: Summe der Abschreibungen, keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: depreciation, round: cents}
+      - {line: "62", kz: "432", label: "Sammelposten 2023: Bildung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_cost, round: cents}
+      - {line: "63", kz: "434", label: "Sammelposten 2023: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_part, round: cents}
+      - {line: "64", kz: "436", label: "Sammelposten 2023: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_closing, round: cents}
+      - {line: "65", kz: "440", label: "Sammelposten 2022: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_cost, round: cents}
+      - {line: "66", kz: "441", label: "Sammelposten 2022: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_opening, round: cents}
+      - {line: "67", kz: "444", label: "Sammelposten 2022: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_part, round: cents}
+      - {line: "68", kz: "446", label: "Sammelposten 2022: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_closing, round: cents}
+      - {line: "69", kz: "450", label: "Sammelposten 2021: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_cost, round: cents}
+      - {line: "70", kz: "451", label: "Sammelposten 2021: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_opening, round: cents}
+      - {line: "71", kz: "454", label: "Sammelposten 2021: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_part, round: cents}
+      - {line: "72", kz: "456", label: "Sammelposten 2021: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_closing, round: cents}
+      - {line: "73", kz: "460", label: "Sammelposten 2020: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_cost, round: cents}
+      - {line: "74", kz: "461", label: "Sammelposten 2020: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_opening, round: cents}
+      - {line: "75", kz: "464", label: "Sammelposten 2020: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_part, round: cents}
+      - {line: "76", kz: "466", label: "Sammelposten 2020: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_closing, round: cents}
+      - {line: "77", kz: "470", label: "Sammelposten 2019: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_cost, round: cents}
+      - {line: "78", kz: "471", label: "Sammelposten 2019: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_opening, round: cents}
+      - {line: "79", kz: "474", label: "Sammelposten 2019: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_part, round: cents}
+      - {line: "80", kz: "499", label: Summe der Auflösungen, keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool, round: cents}
+
+  - id: withdrawals
+    name: Anlage SZ
+    print: 2023AnlSZ821, 2023AnlSZ822
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"]}
+    lines:
+      - {line: "7", kz: "152", label: Nicht abziehbare Betriebsausgaben, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: nondeductible, round: cents, note: "Übernimm in Zeile 4 die Summe der Einnahmen und in Zeile 5 die Summe der Ausgaben aus der Anlage EÜR."}
+      - {line: "9", kz: "154", label: Ergebnis aus dem Verkauf des Betriebs, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: sale, round: cents}
+      - {line: "10", field: EUR, label: Maßgeblicher Gewinn oder Verlust, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: profit, round: cents}
+      - {line: "11", kz: "100", label: Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: withdrawals, round: cents}
+      - {line: "13", kz: "210", label: Einlagen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: contributions, round: cents}
+      - {line: "14", field: EUR, label: Über- oder Unterentnahme des Jahres, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: year, round: cents}
+      - {line: "15", kz: "315", label: Über- oder Unterentnahmen der Vorjahre, keys: [src.eur_over_withdrawals_prior], round: cents}
+      - {line: "16", field: EUR, label: Alle Über- oder Unterentnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_years, round: cents}
+      - {line: "18", kz: "325", label: Entnahmen der Vorjahre, keys: [src.eur_withdrawals_prior], round: cents}
+      - {line: "19", field: EUR, label: Alle Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_withdrawals, round: cents}
+      - {line: "21", kz: "335", label: Einlagen der Vorjahre, keys: [src.eur_contributions_prior], round: cents}
+      - {line: "22", field: EUR, label: Alle Einlagen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_contributions, round: cents}
+      - {line: "23", field: EUR, label: Überschuss der Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: surplus, round: cents}
+      - {line: "24", field: EUR, label: Pauschale Zinsen auf den niedrigeren Betrag, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: six_percent, round: cents}
+      - {line: "25", field: EUR, label: Übrige Schuldzinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: interest, round: cents}
+      - {line: "28", field: EUR, label: Höchstbetrag der nicht abziehbaren Zinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: limit, round: cents}
+      - {line: "29", field: EUR, label: Nicht abziehbare Zinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: added, round: cents}
+
+  - id: smoothing
+    name: Anlage 32c
+    print: nicht gelesen
+    source: forms
+    per: household
+    lines:
+      - {label: Tarifermäßigung für schwankende Gewinne aus der Landwirtschaft, keys: [hh.tariff_smoothing], note: "Diese Anlage lag uns nicht vor. opensteuer rechnet die Ermäßigung nicht."}
+
+not_entered:
+  - reason: Only needed to correct the taxed benefit of the company car; the statement with the days and the amounts goes along as an attachment.
+    keys: [src.company_car, src.company_car_payslips, src.company_car_contract, src.company_car_special, src.company_car_periods, "src.company_car_{n}_from", "src.company_car_{n}_to", "src.company_car_{n}_private", "src.company_car_{n}_commute", "src.company_car_{n}_deducted"]
+  - reason: Switch, or needed to check the conditions of a treaty and to split church tax or lump sums; the forms have no line for it.
+    keys: [tp.part_year_residence, tp.limited_liability, "tp.abroad_{n}_border_commuter", src.rental_abroad, src.rental_abroad_method, src.rental_abroad_eu_eea, tp.capital_income_while_abroad, tp.income_here_while_abroad, tp.limited_wage_months, tp.limited_wage_days, "tp.abroad_{n}_border_days_away", "tp.abroad_{n}_border_full_time", "tp.abroad_{n}_border_work_days", "tp.abroad_{n}_border_obstacles"]
+  - reason: E3r, only needed for the sacrifice limit; the tax office takes it from its own data.
+    keys: ["hh.support_{n}_net_income", hh.support_former_spouse, hh.support_child_benefit, hh.support_profit_previous_1, hh.support_profit_previous_2, child.support_household]
+  - reason: E3p, a switch or a rule question about pensions and payments received; the amounts have lines.
+    keys: [src.pension_opening_clause, src.pension_abroad, src.pension_abroad_method, src.pension_abroad_insurance, src.pension_abroad_lump_sum, src.pension_foreign_currency, tp.maintenance_receives, tp.recurring_receives, tp.maintenance_received_two_payers, tp.parliament_member, tp.recurring_from_corporations]
+  - reason: E3m, a switch or a check of the law on insurance; the amounts have lines of their own.
+    keys: [src.employer_subsidy, tp.insurance_prepaid, tp.old_life_insurance, tp.maintenance_second_recipient, tp.foreign_insurer, tp.foreign_insurance_tax_free, tp.pension_exempt_wages, child.insurance_policy]
+  - reason: Prepaid insurance; the insurer reports the contributions of the year, the tax office applies the limit.
+    keys: [tp.insurance_prepaid_health, tp.insurance_prepaid_care, tp.insurance_annual_health, tp.insurance_annual_care]
+  - reason: Number of entries or a switch that opens further questions; the entries themselves have lines.
+    keys: [tp.participations, "tp.participation_{n}_more", "tp.participation_{n}_disposal", tp.share_sales, src.rental_vat, src.commuting_special, src.second_home_trip_details, src.service_pension_one_off, src.travel_driver, tp.volunteer_as_employee, hh.energy_objects, hh.monuments, "hh.energy_{n}_co_owned", hh.support_persons, hh.burden_services, hh.household_split_agreed, src.business_travel, src.double_household, src.equipment_items, src.eur_assets, src.eur_care_children, src.eur_cars, src.eur_gift_items, src.farm_years, src.home_office_room, src.moving, src.moving_tuition_children, src.pension_kind, src.rental_furniture_count, src.rental_monument_works, src.rental_spread_count, src.travel_abroad, src.trip_abroad_items, src.wood_reduced_rate, src.wood_from_notice, tp.abroad_items, tp.foreign_tax_items, tp.insurance_items, src.eur_vehicle_private_use]
+  - reason: Decides which line or which column an amount belongs to.
+    keys: ["tp.participation_{n}_type", "tp.participation_{n}_kind", tp.side_job_on_certificate, "hh.energy_{n}_completion_year", "hh.monument_{n}_kind", "tp.abroad_{n}_deduct_tax", tp.cap_without_withholding]
+  - reason: Condition of the law that opensteuer checks; the form has no field for the answer.
+    keys: ["tp.participation_{n}_extraordinary_concentrated", "tp.participation_{n}_disposal_date", "tp.participation_{n}_disposal_allowance_used_before", "tp.participation_{n}_disposal_incapable", "tp.participation_{n}_disposal_reduced_rate_used_before", "tp.share_sale_{n}_loss_predecessor", hh.donations_eu_conditions_met, hh.foundation_eu_conditions_met, child.first_training_date, src.commuting_disability_all_year, src.second_home_disability_all_year, src.service_pension_concentrated, "hh.energy_{n}_certificate", "hh.energy_{n}_conditions_met", "hh.monument_{n}_obstacles", "hh.monument_{n}_income_use", "hh.support_{n}_conditions_met", "hh.support_{n}_abroad_conditions_met", src.dhh_rent_necessary, src.disposal_allowance_used_before, src.disposal_incapable, src.disposal_reduced_rate_used_before, src.eur_flat_conditions_met, src.eur_iab_conditions_met, src.eur_iab_planned_costs, src.extraordinary_concentrated, src.farm_average_rate_allowed, src.profit_extraordinary_concentrated, src.rental_holiday_surplus_forecast, src.rental_intention_to_let, src.rental_mainly_residential, src.rental_monument_conditions_met, src.rental_special_conditions_met, src.rental_spread_certified, src.travel_three_month_limit_ok, src.wood_conditions_met, "tp.abroad_{n}_german_rules", "tp.abroad_{n}_in_german_income", "tp.abroad_{n}_proof", "tp.abroad_{n}_eu_eea", "tp.abroad_{n}_active_business", "tp.insurance_{n}_old_tax_free", tp.volunteer_conditions_met, tp.volunteer_profit_intent, tp.residence_certificate, tp.eu_eea_national, tp.residence_eu_eea, child.residence_eu_eea, tp.riester_youth_bonus_open, tp.concurrent_employment, link.care_transfer_objected, src.allowance_on_card]
+  - reason: Only needed to compute an amount that has a line of its own.
+    keys: [tp.care_own_household_given_up, tp.disability_single_costs, hh.care_others_choice, hh.shared_household, tp.own_household_minijob, tp.own_household_services, tp.own_household_craftsmen, hh.foundation_used_nine_years, "hh.monument_{n}_completion_year", "src.eur_asset_{n}_from_private", "src.eur_asset_{n}_original_cost", "src.eur_asset_{n}_prior_depreciation", "src.eur_asset_{n}_prior_profit", "src.eur_asset_{n}_special_prior", "src.eur_asset_{n}_used_for_income", "src.eur_asset_{n}_within_three_years", "src.eur_asset_{n}_year", src.eur_iab_open_prior, src.eur_iab_expiring, src.farm_whole_months, src.moving_again_within_five_years, src.moving_double_household, src.moving_other_persons, src.pension_follow_up, src.rental_end_date, src.disposal_date, "src.rental_spread_{n}_near_acquisition", src.rental_pv, src.rental_pv_kwp, src.rental_pv_units, src.rental_pv_single_family, hh.support_paid, "hh.support_{n}_abroad", child.abroad, hh.inheritance_death_date]
+  - reason: The state follows from the address, the church tax from the religion on 31 December.
+    keys: [tp.state, tp.church_months, tp.church_months_previous_state, tp.church_previous_state]
+  - reason: Marital status of the year of a death or divorce; the form only asks for the dates and the kind of assessment.
+    keys: [tp.marriage_conditions_in_year, tp.joint_conditions_at_death, tp.joint_conditions_before_dissolution, tp.former_spouse_remarried, tp.former_spouse_new_marriage_qualifies, tp.married_again]
+  - reason: The tax office knows the prepayments it received and credits them itself.
+    keys: [hh.prepaid_income_tax, hh.prepaid_solidarity, hh.prepaid_church_tax]
+  - reason: The provider or the employer sends the amount, or the tax office computes it.
+    keys: [tp.riester_contributions]
+  - reason: Anlage Kind asks why the other parent has no allowance (lines 11 to 15); opensteuer only asks whether.
+    keys: [link.other_parent_full_share]
+  - reason: The form only knows the waiver of a loss carryback (Anlage Sonstiges, line 18), not an amount.
+    keys: [tp.loss_carried_back, hh.loss_carryback_received]
+  - reason: Case opensteuer refuses, so there is no value for a line.
+    keys: ["tp.participation_{n}_rare_cases", "tp.participation_{n}_disposal_partial_income", tp.exit_tax_shares, tp.limited_extended, tp.abroad_rare_cases, child.foreign_child_benefit, child.moved_abroad, hh.church_fee_special_case, "hh.energy_{n}_ownership_changed", hh.eu_spouse_or_unlimited_by_application, hh.inheritance_prior_gifts, src.dhh_employer_meals, src.disposal_special, src.eur_special_items, src.moving_abroad, src.wood_special_order, "tp.abroad_{n}_untaxed_reasons", "tp.insurance_{n}_bought_or_managed", tp.church_area_special, tp.savings_several_contracts, tp.treaty_limited_income]
+  - reason: The forms of 2023 have no field for it; opensteuer needs it for the calculation.
+    keys: [src.rental_special_application_date, src.rental_declining_start_date, tp.maintenance_received_insurance, tp.maintenance_received_insurance_sick_pay, hh.support_own_training_aid, hh.support_own_social_benefits, hh.support_own_other_receipts, hh.support_tax_paid, hh.support_tax_refunds, hh.support_own_other_tax_free]
+  - reason: The pension insurance reports it to the tax office; the guide to Anlage R 2023 says not to enter it.
+    keys: [src.pension_energy_payment]

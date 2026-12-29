@@ -1,0 +1,128 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: capital
+parameters:
+  flat_rate:
+    value: "25"
+    unit: percent
+    citation: "§ 32d Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32d/inhalt.html"
+    checked: true
+    note: "Special tax rate on capital income. The church tax reduction formula (e - 4q) / (4 + k) of Satz 4 is evaluated as rate x e / (1 + rate x k), which is the same for 25 %; q (foreign tax) is not supported. Read 22.12.2026 in the EStH 2023, § 32d EStG in the version for 2023."
+  saver_allowance:
+    value: "1000"
+    unit: EUR
+    citation: "§ 20 Abs. 9 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Sparer-Pauschbetrag per person; doubled for spouses assessed jointly (Satz 2); not above the positive capital income. Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  saver_allowance_joint:
+    value: "2000"
+    unit: EUR
+    citation: "§ 20 Abs. 9 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  fund_exemption:
+    value:
+      equity: "30"
+      mixed: "15"
+      real_estate: "60"
+      foreign_real_estate: "80"
+      other: "0"
+    unit: table
+    citation: "§ 20 Abs. 1 bis 3 InvStG"
+    source: "https://www.buzer.de/20_InvStG.htm"
+    checked: true
+    note: "Teilfreistellung in percent by fund type for private investors. Read 22.12.2026: the amendments of § 20 InvStG since 2022 leave the percentages unchanged."
+  partial_income_exempt_share:
+    value: "40"
+    unit: percent
+    citation: "§ 3 Nr. 40 Satz 1 Buchst. d EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/2-Steuerfreie-Einnahmen/Paragraf-3/inhalt.html"
+    checked: true
+    note: "Share of dividends that is tax free in the partial income method. Read 22.12.2026 in the EStH 2023, § 3 EStG in the version for 2023."
+  partial_income_deductible_share:
+    value: "60"
+    unit: percent
+    citation: "§ 3c Abs. 2 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/2-Steuerfreie-Einnahmen/Paragraf-3c/inhalt.html"
+    checked: true
+    note: "Share of related expenses that stays deductible. Read 22.12.2026 in the EStH 2023, § 3c EStG in the version for 2023."
+  foreign_tax_credit_cap:
+    value: "25"
+    unit: percent
+    citation: "§ 32d Abs. 5 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32d/inhalt.html"
+    checked: true
+    note: "Maximum foreign tax credited per capital income item. Read 22.12.2026 in the EStH 2023, § 32d EStG in the version for 2023."
+  advance_lump_sum_rate_share:
+    value: "70"
+    unit: percent
+    citation: "§ 18 Abs. 1 Satz 2 InvStG"
+    source: "https://www.buzer.de/18_InvStG.htm"
+    checked: true
+    note: "Basisertrag = redemption price at the start of the year x 70 % of the base rate. Read 22.12.2026: no amendment of this share."
+  advance_lump_sum_base_rate_previous_year:
+    value: "-0.05"
+    unit: percent
+    citation: "§ 18 Abs. 3, 4 InvStG; BMF 07.01.2022, IV C 1 - S 1980-1/19/10038 :005, BStBl I 2022 S. 122"
+    source: "https://bepartners.pro/media/public/files/2022/01/2022-01-07_bmf_basiszins_2022.pdf"
+    checked: true
+    note: "Base rate of 3 January 2022: negative, so there is no advance lump sum for 2022, which would count as received on 2 January 2023. Copy of the letter read 22.12.2026."
+  insurance_new_law_contract_year:
+    value: "2005"
+    unit: count
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 1, § 52 Abs. 28 Satz 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "First year of contracts under the current law (concluded after 31.12.2004). Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  insurance_min_years:
+    value: "12"
+    unit: years
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Years since the contract before half of the difference counts. Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  insurance_age:
+    value: "60"
+    unit: years
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Completed age at the payout. Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  insurance_age_later:
+    value: "62"
+    unit: years
+    citation: "§ 52 Abs. 28 Satz 7 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IX-Sonstige-Vorschriften-Bussgeld-Ermaechtigungs-und-Schlussvorschriften/Paragraf-52/inhalt.html"
+    checked: true
+    note: "Completed age at the payout for contracts after 31.12.2011. Read 22.12.2026 in the EStH 2023, § 52 EStG in the version for 2023."
+  insurance_age_later_contract_year:
+    value: "2012"
+    unit: count
+    citation: "§ 52 Abs. 28 Satz 7 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IX-Sonstige-Vorschriften-Bussgeld-Ermaechtigungs-und-Schlussvorschriften/Paragraf-52/inhalt.html"
+    checked: true
+    note: "First year of contracts with the higher age. Read 22.12.2026 in the EStH 2023, § 52 EStG in the version for 2023."
+  insurance_half_share:
+    value: "50"
+    unit: percent
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  insurance_fund_exemption:
+    value: "15"
+    unit: percent
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 9 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/e-Kapitalvermoegen/Paragraf-20/inhalt.html"
+    checked: true
+    note: "Exempt share of the investment income of a unit-linked policy. Read 22.12.2026 in the EStH 2023, § 20 EStG in the version for 2023."
+  old_fund_allowance:
+    value: "100000"
+    unit: EUR
+    citation: "§ 56 Abs. 6 Satz 1 Nr. 2 InvStG"
+    source: "https://www.buzer.de/56_InvStG.htm"
+    checked: true
+    note: "Per person, once for all years. Read 22.12.2026: no amendment of this amount."

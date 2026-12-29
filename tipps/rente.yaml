@@ -1,0 +1,928 @@
+tipps:
+  - id: re-besteuerungsanteil-rentenbeginn
+    titel: "Wie viel deiner Rente steuerpflichtig ist (Besteuerungsanteil nach Rentenbeginn)"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Wie viel Prozent deiner gesetzlichen Rente das Finanzamt besteuert, hängt nur vom Jahr deines Rentenbeginns ab. Der Rest bleibt für immer steuerfrei. Kontrolliere, ob in der Steuererklärung der richtige Prozentsatz angesetzt wurde.
+    wann: >
+      Immer bei gesetzlicher Rente, Rente aus berufsständischem Versorgungswerk, landwirtschaftlicher Alterskasse und Basisrente (Rürup). Maßgeblich ist das Jahr des Rentenbeginns, nicht das Jahr des Antrags.
+    wirkung: >
+      Besteuerungsanteil Rentenbeginn 2023 = 82,5 %, 2024 = 83 %, 2025 = 83,5 %, 2026 = 84 %, 2027 = 84,5 %; ab 2023 steigt er jährlich um 0,5 Prozentpunkte, 100 % ab Rentenbeginn 2058. Der Prozentsatz bleibt für die gesamte Laufzeit der Rente gleich.
+    werte:
+      - {jahr: 2025, name: besteuerungsanteil_rentenbeginn_2025, wert: "83.5", einheit: Prozent}
+      - {jahr: 2026, name: besteuerungsanteil_rentenbeginn_2026, wert: "84", einheit: Prozent}
+      - {jahr: 2026, name: besteuerungsanteil_rentenbeginn_2027, wert: "84.5", einheit: Prozent}
+    belege: ["Rentenbezugsmitteilung / Rentenanpassungsmitteilung mit Rentenbeginn", "Rentenbescheid"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "rentenbescheid", "frage:rentenbeginn"]
+      skizze: "anlage_r.zeile_rentenbeginn_jahr != null and anlage_r.besteuerungsanteil != tabelle_22_nr1(rentenbeginn_jahr)"
+    fallen:
+      - "Beim Rentenbeginn zählt das Jahr des ersten Rentenanspruchs, nicht das Jahr der ersten Zahlung. Bei Folgerenten (z. B. Erwerbsminderungsrente, dann Altersrente) gilt der Beginn der Vorgängerrente: Der Prozentsatz darf nicht niedriger sein als für 2005 (50 %)."
+      - "Ältere Quellen nennen noch die Zeit vor dem Wachstumschancengesetz: Seit dem Wachstumschancengesetz steigt der Anteil ab 2023 nur noch um 0,5 Punkte pro Jahr (vorher 1 Punkt)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa EStG"
+    quellen:
+      - {titel: "§ 22 EStG - Sonstige Einkünfte (Tabelle Besteuerungsanteil)", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Steueranteil für Neu-Rentner liegt 2026 bei 84 Prozent", url: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/20260216-steueranteil-neurentner.html", herausgeber: "Deutsche Rentenversicherung", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: re-rentenfreibetrag-festschreibung
+    titel: "Rentenfreibetrag: der steuerfreie Betrag wird im Jahr nach Rentenbeginn festgeschrieben"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Der steuerfreie Teil deiner Rente wird einmal berechnet und dann als fester Euro-Betrag eingefroren. Prüfe, ob das Finanzamt diesen Betrag richtig übernommen hat.
+    wann: >
+      Bei jeder Rente mit Besteuerungsanteil. Der Freibetrag ergibt sich aus der Jahresrente des Jahres nach dem Rentenbeginn (bei Rentenbeginn 2025 also aus der Rente 2026), multipliziert mit (100 % minus Besteuerungsanteil).
+    wirkung: >
+      Beispiel: Rente 20.000 € im Folgejahr, Rentenbeginn 2025 (83,5 % steuerpflichtig): Rentenfreibetrag 3.300 € dauerhaft. Gleicht sich bei späteren Anpassungen nur durch Änderungen der Rente aus (z. B. Kürzung durch Versorgungsausgleich), nicht durch normale Rentenerhöhungen.
+    werte:
+      - {jahr: 2026, name: freibetrag_anteil_rentenbeginn_2025, wert: "16.5", einheit: Prozent}
+      - {jahr: 2026, name: freibetrag_anteil_rentenbeginn_2026, wert: "16", einheit: Prozent}
+    belege: ["Rentenanpassungsmitteilungen des ersten und zweiten Rentenjahres", "Vorjahres-Steuerbescheid mit Rentenfreibetrag"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "vorjahresbescheid", "frage:rentenbeginn"]
+      skizze: "rentenfreibetrag_im_bescheid != jahresrente_folgejahr * (1 - besteuerungsanteil)"
+    fallen:
+      - "Normale Rentenanpassungen erhöhen den steuerpflichtigen Teil voll: der Freibetrag bleibt gleich, jede Rentenerhöhung ist also zu 100 % steuerpflichtig."
+      - "Änderung der Rentenhöhe aus anderen Gründen (z. B. Anrechnung, Versorgungsausgleich, Abschläge) führt zu einer Neuberechnung des Freibetrags."
+      - "Das Finanzamt rechnet ein Folgejahr nach, wenn die Rente erst im Folgejahr voll gezahlt wird (Teiljahr im Beginnjahr)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa Sätze 4 bis 7 EStG"
+    quellen:
+      - {titel: "§ 22 EStG - Sonstige Einkünfte", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-rentenerhoehung-steuerpflicht
+    titel: "Rentenerhöhungen sind voll steuerpflichtig: Abgabepflicht kann erst später entstehen"
+    bereich: rente
+    vordruck: [R, Mantelbogen]
+    zielgruppe: [rentner]
+    laientext: >
+      Jede Rentenerhöhung wird zu 100 % besteuert. Auch wenn du bisher keine Steuererklärung machen musstest, kannst du durch Erhöhungen irgendwann über die Grenze rutschen.
+    wann: >
+      Bei Rentnern, die bisher knapp unter dem Grundfreibetrag lagen. Die Rentenerhöhung zum 1. Juli erhöht den steuerpflichtigen Teil der Jahresrente vollständig, weil der Freibetrag festgeschrieben ist.
+    wirkung: >
+      Grundfreibetrag 2025 = 12.096 €, 2026 = 12.348 € (Ehepaare das Doppelte). Jahresrente über diesen Grenzen plus Freibetrags-Anteil führt zu steuerpflichtigen Einkünften; erst dann entsteht Steuer.
+    werte:
+      - {jahr: 2025, name: grundfreibetrag, wert: "12096", einheit: EUR}
+      - {jahr: 2026, name: grundfreibetrag, wert: "12348", einheit: EUR}
+    belege: ["Rentenanpassungsmitteilung", "Rentenbezugsmitteilung"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "vorjahresbescheid"]
+      skizze: "rente_steuerpflichtig_ohne_abzuege > grundfreibetrag and keine_erklaerung_im_vorjahr"
+    fallen:
+      - "Die Pflicht zur Abgabe entsteht nach § 56 EStDV nach dem Gesamtbetrag der Einkünfte, nicht nach dem Brutto der Rente."
+      - "Wer nur knapp darüber liegt, kann durch Abzüge (Kranken-/Pflegebeiträge, Pauschbeträge) trotzdem steuerfrei bleiben; die Abgabepflicht besteht dennoch, sobald die Grenze überschritten ist."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa EStG; § 56 EStDV"
+    quellen:
+      - {titel: "§ 56 EStDV - Steuererklärungspflicht", url: "https://www.gesetze-im-internet.de/estdv_1955/__56.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Steuererklärung für Rentner: Weniger Steuern zahlen im Ruhestand", url: "https://www.test.de/Steuererklaerung-fuer-Rentner-Weniger-zahlen-im-Ruhestand-5746809-0/", herausgeber: "Stiftung Warentest", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-altersentlastungsbetrag
+    titel: "Altersentlastungsbetrag: Extra-Freibetrag bei Nebeneinkünften ab 64"
+    bereich: rente
+    vordruck: [Hauptvordruck, N, V, KAP, SO]
+    zielgruppe: [rentner, arbeitnehmer, vermieter, anleger]
+    laientext: >
+      Wer im Vorjahr schon 64 war oder älter, bekommt einen Freibetrag auf Arbeitslohn und Nebeneinkünfte wie Vermietung. Das Finanzamt zieht ihn automatisch ab, wenn die Steuererklärung stimmt. Auf die Rente selbst gibt es ihn nicht.
+    wann: >
+      Du hast vor Beginn des Veranlagungsjahres das 64. Lebensjahr vollendet (für 2025: geboren bis 1.1.1961, für 2026: bis 1.1.1962) und hast Einkünfte aus Arbeitslohn, Vermietung, Kapital, Gewerbe oder Freiberuf. Renten (§ 22 Nr. 1), Versorgungsbezüge und Leibrenten zählen nicht mit.
+    wirkung: >
+      Prozentsatz und Höchstbetrag richten sich nach dem Jahr, das auf die Vollendung des 64. Lebensjahres folgt, und bleiben danach festgeschrieben. Beispiele: erster Anspruch 2024 = 13,6 %, max. 646 €; 2025 (Jahrgang 1960) = 13,2 %, max. 627 €; 2026 (Jahrgang 1961) = 12,8 %, max. 608 €; 2027 (Jahrgang 1962) = 12,4 %, max. 589 €. Sinkt für spätere Jahrgänge bis 0 ab 2058.
+    werte:
+      - {jahr: 2025, name: prozentsatz_erstjahr_2025, wert: "13.2", einheit: Prozent}
+      - {jahr: 2025, name: hoechstbetrag_erstjahr_2025, wert: "627", einheit: EUR}
+      - {jahr: 2026, name: prozentsatz_erstjahr_2026, wert: "12.8", einheit: Prozent}
+      - {jahr: 2026, name: hoechstbetrag_erstjahr_2026, wert: "608", einheit: EUR}
+    belege: ["Geburtsdatum", "Nachweise der berücksichtigten Einkünfte (Anlage N, V, KAP)"]
+    erkennung:
+      daten: ["geburtsdatum", "anlage_n", "anlage_v", "anlage_kap"]
+      skizze: "alter_zum_beginn_veranlagungsjahr >= 64 and (arbeitslohn + nebeneinkuenfte) > 0"
+    fallen:
+      - "Renten, Betriebsrenten als Versorgungsbezüge und Beamtenpensionen zählen nicht zur Bemessungsgrundlage; bei reinen Rentnern ohne Nebeneinkünfte entfällt der Betrag."
+      - "Aktivrente-Einnahmen sind steuerfrei und deshalb nicht Bemessungsgrundlage (Unklar: exakte Abgrenzung wegen steuerfreier Einnahmen in § 24a)."
+      - "Bei Zusammenveranlagung wird je Ehepartner einzeln geprüft."
+      - "Unklar: Wert 2024 (13,6 %, 646 €) stammt nicht aus der abgerufenen Teiltabelle; Werte 2026/2027 stammen aus Sekundärquellen (smart-rechner, Finanztip)."
+    rechtsgrundlage: "§ 24a EStG"
+    quellen:
+      - {titel: "§ 24a EStG - Altersentlastungsbetrag", url: "https://www.gesetze-im-internet.de/estg/__24a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Altersentlastungsbetrag: Weniger Steuern mit dem Altersentlastungsbetrag", url: "https://finanztip.de/rentenbesteuerung/altersentlastungsbetrag/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1975
+    gueltig_bis: 2057
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-abgabepflicht-rentner
+    titel: "Musst du als Rentner eine Steuererklärung abgeben?"
+    bereich: rente
+    vordruck: [Hauptvordruck, R]
+    zielgruppe: [rentner]
+    laientext: >
+      Du musst abgeben, wenn dein zu versteuerndes Einkommen über dem Grundfreibetrag liegt oder das Finanzamt dich auffordert. Auch wenn du nicht musst, lohnt es sich oft: Abzüge wie Kranken- und Pflegebeiträge bringen Geld zurück.
+    wann: >
+      Pflichtveranlagung bei Rentnern ohne Lohnsteuer: Gesamtbetrag der Einkünfte über Grundfreibetrag (Ehepaare Doppelte). Bei zusätzlichem Lohn gelten die Regeln des § 46 EStG (u. a. Nebeneinkünfte über 410 €). Immer, wenn das Finanzamt dazu auffordert.
+    wirkung: >
+      Grundfreibetrag 2025: 12.096 €, 2026: 12.348 €. Für VZ 2025 gilt ohne Berater Abgabefrist 31.07.2026 (abgelaufen), mit Berater 01.03.2027 (siehe vf-Tipps). Freiwillige Abgabe: bis 31.12.2029.
+    werte:
+      - {jahr: 2025, name: grundfreibetrag, wert: "12096", einheit: EUR}
+      - {jahr: 2026, name: grundfreibetrag, wert: "12348", einheit: EUR}
+    belege: ["Rentenbezugsmitteilung", "Nachweise über weitere Einkünfte", "Aufforderung des Finanzamts"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "frage:weitere_einkuenfte", "aufforderung_finanzamt"]
+      skizze: "gesamtbetrag_einkuenfte > grundfreibetrag_x_personen or aufforderung_finanzamt or nebeneinkuenfte_ueber_410_bei_lohn"
+    fallen:
+      - "Das Finanzamt kennt deine Rente über die Rentenbezugsmitteilung der Rentenversicherung; Nichtabgabe fällt auf."
+      - "Bei bestehender Pflicht läuft die Verjährung erst drei Jahre später an (Anlaufhemmung), Nichtabgabe kann zu Verspätungszuschlag und Schätzung führen (siehe vf-Tipps)."
+      - "Als Rentner kann sich eine freiwillige Abgabe (Antragsveranlagung) lohnen, wenn Kranken-/Pflegebeiträge, Handwerkerleistungen oder Spenden Erstattung bringen."
+    rechtsgrundlage: "§ 56 EStDV; § 25 EStG; § 46 Abs. 2 EStG; § 149 AO"
+    quellen:
+      - {titel: "§ 56 EStDV", url: "https://www.gesetze-im-internet.de/estdv_1955/__56.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Steuererklärung für Rentner", url: "https://www.test.de/thema/steuern-fuer-rentner/", herausgeber: "Stiftung Warentest", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: re-werbungskosten-pauschbetrag-rente
+    titel: "Werbungskosten bei Renten: 102 € Pauschbetrag, mehr nur mit Nachweis"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Auf deine Rente rechnet das Finanzamt automatisch 102 € Kosten ab. Hast du nachweislich mehr gehabt (z. B. Gewerkschaftsbeitrag, Rentenberatung, Kontoführung für Rentenzahlungen), kannst du das einzeln ansetzen.
+    wann: >
+      Bei Renten, Riester-/Rürup-Leistungen und Leistungen nach § 22 Nr. 1, 1a und 5 EStG. Sonderfall Versorgungsbezüge (Beamtenpension, Werkspension): eigener 102-€-Pauschbetrag (§ 9a Satz 1 Nr. 1 Buchst. b).
+    wirkung: >
+      102 € pauschal, für alle Renteneinkünfte zusammen (Ehepaare je 102 €). Höher nur mit Einzelnachweis, z. B. Beiträge zu Rentnerverbänden, Steuerberatungskosten für die Rentenanlage, Prozesskosten.
+    werte:
+      - {jahr: 2025, name: pauschbetrag_renten, wert: "102", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_renten, wert: "102", einheit: EUR}
+    belege: ["Rechnungen und Beitragsbescheinigungen für Rentner-bezogene Kosten"]
+    erkennung:
+      daten: ["anlage_r", "belege_rentenbezogene_kosten"]
+      skizze: "summe_rentenbezogene_kosten > 102"
+    fallen:
+      - "Steuerberaterkosten und Software gelten nicht als Sonderausgabe; sie sind nur Werbungskosten, soweit sie auf die Einkunftsart Rente entfallen (Aufteilung)."
+      - "Der Pauschbetrag wird nicht doppelt gewährt, wenn Rente und Versorgungsbezüge zusammen laufen: je Gruppe 102 € (siehe § 9a)."
+    rechtsgrundlage: "§ 9a Satz 1 Nr. 1 Buchst. b, Nr. 3 EStG"
+    quellen:
+      - {titel: "§ 9a EStG - Pauschbeträge für Werbungskosten", url: "https://www.gesetze-im-internet.de/estg/__9a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: re-aktivrente-grundregel
+    titel: "Aktivrente: 2.000 € im Monat arbeiten, steuerfrei, ab Regelaltersgrenze"
+    bereich: rente
+    vordruck: [N, Hauptvordruck]
+    zielgruppe: [rentner, arbeitnehmer]
+    laientext: >
+      Wenn du die Regelaltersgrenze erreicht hast und weiterarbeitest, bleibt dein Arbeitslohn bis 2.000 € im Monat (24.000 € im Jahr) steuerfrei. Ob du schon Rente beziehst oder nicht, spielt keine Rolle.
+    wann: >
+      Ab 1.1.2026. Du bist Arbeitnehmer, hast die Regelaltersgrenze erreicht (Steuerfreiheit ab dem Folgemonat) und dein Arbeitgeber zahlt für dich Beiträge zur gesetzlichen Rentenversicherung. Nicht für Selbständige, Freiberufler, Gewerbetreibende; ein Minijob bringt die Steuerfreiheit nach Auskunft der Rentenversicherung nicht (aber ein zusätzlicher versicherungspflichtiger Job schon).
+    wirkung: >
+      Steuerfrei bis 24.000 € pro Jahr aus nichtselbständiger Arbeit (§ 3 Nr. 21 EStG). Bei Steuersatz 30 % rund 7.200 € Ersparnis pro Jahr. Der Arbeitgeber berücksichtigt den Freibetrag direkt beim Lohnsteuerabzug.
+    werte:
+      - {jahr: 2026, name: freibetrag_jahr, wert: "24000", einheit: EUR}
+      - {jahr: 2026, name: freibetrag_monat, wert: "2000", einheit: EUR}
+    belege: ["Lohnabrechnungen", "Lohnsteuerbescheinigung 2026 mit steuerfreiem Betrag", "Nachweis Erreichen der Regelaltersgrenze"]
+    erkennung:
+      daten: ["geburtsdatum", "lohnsteuerbescheinigung", "frage:regelaltersgrenze_erreicht"]
+      skizze: "alter >= regelaltersgrenze and anlage_n.arbeitslohn > 0 and arbeitgeber_zahlt_rv_beitrag"
+    fallen:
+      - "Keine Doppelbegünstigung: Was nach anderen Vorschriften steuerfrei ist (z. B. Übungsleiterpauschale), zählt nicht noch einmal in die Aktivrente."
+      - "Die Steuerfreiheit wird um 1/12 gekürzt für jeden Monat, in dem die Voraussetzungen nicht vorlagen (z. B. Monat vor Erreichen der Regelaltersgrenze); die Veranlagung berücksichtigt den Betrag zeitanteilig."
+      - "In Steuerklasse VI muss der Arbeitnehmer dem Arbeitgeber bestätigen, dass der Freibetrag nicht anderweitig berücksichtigt wird."
+      - "Beamte: Der Wortlaut verlangt Rentenversicherungsbeiträge des Arbeitgebers, Beamte zahlen dort keine. Beamte fallen deshalb praktisch heraus. Unklar: genaue Behandlung von Minijobbern, die den Pauschalbeitrag zur RV zahlen."
+    rechtsgrundlage: "§ 3 Nr. 21 EStG (Aktivrentengesetz)"
+    quellen:
+      - {titel: "§ 3 EStG - Steuerfreie Einnahmen (Nr. 21)", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Aktivrente: Keine Leistung der Rentenversicherung, sondern Steuerbonus", url: "https://www.deutsche-rentenversicherung.de/SharedDocs/FAQ/aktivrente/aktivrente_liste.html", herausgeber: "Deutsche Rentenversicherung", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: re-aktivrente-mehrere-arbeitgeber-klasse-vi
+    titel: "Aktivrente bei mehreren Arbeitgebern oder Steuerklasse VI richtig nutzen"
+    bereich: rente
+    vordruck: [N, Hauptvordruck]
+    zielgruppe: [rentner, arbeitnehmer]
+    laientext: >
+      Die 2.000 € Freibetrag gelten pro Person, nicht pro Job. Hast du mehrere Arbeitgeber, sag dem zweiten, dass der Freibetrag schon anderswo genutzt wird. Sonst fordert das Finanzamt zu viel steuerfreien Lohn zurück.
+    wann: >
+      Arbeitnehmer mit Aktivrente und zwei oder mehr Dienstverhältnissen, oder mit einem Job in Steuerklasse VI.
+    wirkung: >
+      Der Gesamtfreibetrag beträgt 24.000 € pro Jahr. Wird er in zwei Jobs doppelt genutzt, holt das Finanzamt in der Veranlagung zu viel steuerfreien Lohn nach.
+    werte:
+      - {jahr: 2026, name: freibetrag_jahr_gesamt, wert: "24000", einheit: EUR}
+    belege: ["Lohnsteuerbescheinigungen aller Arbeitgeber", "Bestätigung an Arbeitgeber zu Steuerklasse VI"]
+    erkennung:
+      daten: ["lohnsteuerbescheinigung", "anzahl_arbeitgeber"]
+      skizze: "summe_steuerfreier_betrag_aktivrente_alle_ag > 24000 or steuerklasse_vi_job_mit_aktivrente"
+    fallen:
+      - "Das Dienstverhältnis, bei dem Rentenversicherungsbeiträge zu zahlen sind und das den Freibetrag erhalten soll, sollte vorher festgelegt werden."
+      - "Kürzung 1/12 pro Monat ohne Voraussetzungen; Veranlagung ist zeitanteilig."
+    rechtsgrundlage: "§ 3 Nr. 21 Sätze 3 bis 6 EStG"
+    quellen:
+      - {titel: "§ 3 EStG - Steuerfreie Einnahmen", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-aktivrente-sozialversicherung-progression
+    titel: "Aktivrente: Beiträge zur Sozialversicherung und Wirkung auf andere Berechnungen"
+    bereich: rente
+    vordruck: [N]
+    zielgruppe: [rentner, arbeitnehmer]
+    laientext: >
+      Aktivrente macht nur die Steuer frei. Kranken- und Pflegeversicherung zahlst du weiter. Auch die Rente selbst wird dadurch nicht gekürzt.
+    wann: >
+      Immer, wenn Aktivrente genutzt wird.
+    wirkung: >
+      Kranken- und Pflegebeiträge fallen weiterhin an. Aufgeschobene Rente steigt um 0,5 % je Monat (6 % pro Jahr). Die Aktivrente mindert die gesetzliche Rente nicht.
+    werte:
+      - {jahr: 2026, name: rentenaufschub_zuschlag_pro_monat, wert: "0.5", einheit: Prozent}
+    belege: ["Lohnabrechnung mit Beitragsaufstellung"]
+    erkennung:
+      daten: ["lohnabrechnung", "frage:rente_schon_bezogen"]
+      skizze: "aktivrente_genutzt == true"
+    fallen:
+      - "Unklar: Ob die steuerfreien Einnahmen im Progressionsvorbehalt (§ 32b) berücksichtigt werden. Nach dem Wortlaut des § 3 Nr. 21 ist darüber nichts geregelt; Rechtsstand bitte gegen aktuelle Fassung und BMF-Schreiben prüfen."
+      - "Unklar: Beiträge zur Arbeitslosenversicherung. Die Rentenversicherung nennt für Arbeitnehmer nur Kranken- und Pflegebeiträge; Rentenversicherungsbeitrag des Arbeitnehmers entfällt nach Regelaltersrente. Details bitte bei der Lohnabrechnung prüfen."
+      - "Der steuerfreie Lohn zählt bei steuerfreien Einnahmen nicht zum steuerpflichtigen Einkommen; für Bemessungen, die an das Einkommen anknüpfen (z. B. Familienversicherung), bitte prüfen."
+    rechtsgrundlage: "§ 3 Nr. 21 EStG; SGB VI"
+    quellen:
+      - {titel: "Aktivrente: FAQ", url: "https://www.deutsche-rentenversicherung.de/SharedDocs/FAQ/aktivrente/aktivrente_liste.html", herausgeber: "Deutsche Rentenversicherung", abgerufen: "2026-12-16"}
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2026
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-betriebsrente-nachgelagert
+    titel: "Betriebsrente: Steuerpflicht und was du in Anlage R eintragen musst"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Betriebsrenten sind meist voll steuerpflichtig, weil die Beiträge früher steuerfrei waren. Gib sie in der richtigen Zeile an, denn je nach Durchführungsweg gelten verschiedene Freibeträge.
+    wann: >
+      Rente aus Pensionskasse, Pensionsfonds, Direktversicherung (§ 22 Nr. 5 EStG) oder aus Direktzusage und Unterstützungskasse (Versorgungsbezüge nach § 19 Abs. 2 EStG, mit Versorgungsfreibetrag).
+    wirkung: >
+      Pensionskasse, Pensionsfonds, Direktversicherung: Leistungen aus steuerfrei oder gefördert aufgebauten Beiträgen sind voll steuerpflichtig (abzüglich 102 € Pauschbetrag). Direktzusage und Unterstützungskasse: Versorgungsbezug mit Versorgungsfreibetrag (siehe re-versorgungsfreibetrag).
+    werte:
+      - {jahr: 2025, name: pauschbetrag_22_nr5, wert: "102", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_22_nr5, wert: "102", einheit: EUR}
+    belege: ["Mitteilung des Versorgungsträgers nach § 22 Nr. 5 Satz 7 EStG (Leistungsmitteilung)", "Rentenbezugsmitteilung"]
+    erkennung:
+      daten: ["leistungsmitteilung_betriebsrente", "rentenbezugsmitteilung"]
+      skizze: "betriebsrente_bezug > 0 and durchfuehrungsweg in ['pensionskasse','pensionsfonds','direktversicherung','direktzusage','unterstuetzungskasse']"
+    fallen:
+      - "Zuordnung: Direktzusage/Unterstützungskasse sind Versorgungsbezüge (§ 19), Pensionskasse/Pensionsfonds/Direktversicherung sind sonstige Einkünfte (§ 22 Nr. 5). Das entscheidet über den Freibetrag."
+      - "Unklar: Ob bei Beiträgen aus bereits versteuertem Gehalt nur der Ertragsanteil (§ 22 Nr. 5 Satz 2 Buchst. c) angesetzt wird; Mitteilung des Versorgungsträgers maßgeblich."
+      - "Krankenkassenbeiträge auf Betriebsrenten sind kein Steuerthema, sie sind aber als Basisabsicherung absetzbar (siehe vs-)."
+    rechtsgrundlage: "§ 22 Nr. 5 EStG; § 19 Abs. 2 EStG; § 9a EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: hoch
+    status: ungeprueft
+
+  - id: re-versorgungsfreibetrag
+    titel: "Versorgungsfreibetrag und Zuschlag für Pension und Werkspension"
+    bereich: rente
+    vordruck: [N, R]
+    zielgruppe: [rentner, arbeitnehmer]
+    laientext: >
+      Bekommst du eine Beamtenpension oder Betriebsrente aus Direktzusage, bleibt ein Teil steuerfrei. Der Anteil ist am Beginn der Pension festgelegt und sinkt für jeden späteren Jahrgang.
+    wann: >
+      Versorgungsbezüge nach § 19 Abs. 2 EStG (Beamtenpension, Werkspension über Direktzusage). Bemessung: 12-fache Monatsrente des ersten vollen Monats plus Sonderzahlungen. Altersrenten zählen erst ab dem 63. Lebensjahr (60 bei Schwerbehinderung).
+    wirkung: >
+      Versorgungsbeginn 2025: 13,2 %, max. 990 €, Zuschlag 297 €. Versorgungsbeginn 2026: 12,8 %, max. 960 €, Zuschlag 288 €. 2027: 12,4 %, max. 930 €, Zuschlag 279 €. Dazu Werbungskosten-Pauschbetrag 102 €.
+    werte:
+      - {jahr: 2025, name: prozentsatz_versorgungsbeginn_2025, wert: "13.2", einheit: Prozent}
+      - {jahr: 2025, name: hoechstbetrag_versorgungsbeginn_2025, wert: "990", einheit: EUR}
+      - {jahr: 2025, name: zuschlag_versorgungsbeginn_2025, wert: "297", einheit: EUR}
+      - {jahr: 2026, name: prozentsatz_versorgungsbeginn_2026, wert: "12.8", einheit: Prozent}
+      - {jahr: 2026, name: hoechstbetrag_versorgungsbeginn_2026, wert: "960", einheit: EUR}
+      - {jahr: 2026, name: zuschlag_versorgungsbeginn_2026, wert: "288", einheit: EUR}
+    belege: ["Bezügemitteilung / Versorgungsbescheid", "Lohnsteuerbescheinigung des Versorgungsträgers"]
+    erkennung:
+      daten: ["lohnsteuerbescheinigung_versorgungsbezuege", "frage:versorgungsbeginn"]
+      skizze: "versorgungsbezuege > 0 and freibetrag_im_bescheid != tabelle_19_abs2(versorgungsbeginn_jahr)"
+    fallen:
+      - "Der Prozentsatz richtet sich nach dem Jahr des Versorgungsbeginns, nicht nach der Antragstellung."
+      - "Bei Zusammentreffen mehrerer Bezüge nur ein Höchstbetrag je Bezug, aber insgesamt gedeckelt; bei Hinterbliebenen gilt der Satz des Verstorbenen."
+      - "Beamtenpension: Werbungskosten-Pauschbetrag 102 € zusätzlich (statt 1.230 € Arbeitnehmer-Pauschbetrag)."
+    rechtsgrundlage: "§ 19 Abs. 2 EStG"
+    quellen:
+      - {titel: "§ 19 EStG - Nichtselbständige Arbeit", url: "https://www.gesetze-im-internet.de/estg/__19.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+      - {titel: "Versorgungsfreibetrag", url: "https://www.ihre-vorsorge.de/altersvorsorge-lexikon/v/versorgungsfreibetrag", herausgeber: "Ihre-Vorsorge", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: 2057
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-betriebsrente-einmalauszahlung
+    titel: "Einmalauszahlung von Betriebsrente oder Kapitalabfindung: Fünftelregelung nutzen"
+    bereich: rente
+    vordruck: [R, N, Hauptvordruck]
+    zielgruppe: [rentner]
+    laientext: >
+      Bekommst du eine Betriebsrente oder Pension auf einen Schlag ausgezahlt, wird die Steuer wie auf mehrere Jahre verteilt gerechnet. Das senkt den Steuersatz, du musst es aber in der Steuererklärung ausdrücklich beantragen.
+    wann: >
+      Kapitalauszahlung aus Pensionskasse/Direktversicherung (§ 22 Nr. 5 Satz 1) oder Versorgungsbezüge als Einmalzahlung, die in einem Jahr zusammengeballt zufließen. Die Auszahlung muss zu außerordentlichen Einkünften gehören.
+    wirkung: >
+      Steuer wird für ein Fünftel des Betrags berechnet und der Unterschied verfünffacht. Kann bei Auszahlungen im sechsstelligen Bereich Tausende Euro sparen; bei niedrigem Einkommen gelegentlich nicht vorteilhaft.
+    werte:
+      - {jahr: 2025, name: teilung_fuenftel, wert: "5", einheit: Faktor}
+      - {jahr: 2026, name: teilung_fuenftel, wert: "5", einheit: Faktor}
+    belege: ["Leistungsmitteilung des Versorgungsträgers", "Auszahlungsbescheid mit Zeitraum der Leistung"]
+    erkennung:
+      daten: ["leistungsmitteilung", "frage:einmalauszahlung"]
+      skizze: "einmalauszahlung_betriebsrente > 0 and zusammenballung_in_einem_jahr"
+    fallen:
+      - "Der Arbeitgeber/Versorgungsträger berücksichtigt die Fünftelregelung beim Abzug nicht immer richtig; sie wird erst bei der Veranlagung korrekt angewendet."
+      - "Unklar: Bei Kapitalleistungen aus Direktversicherungen mit Beiträgen aus versteuertem Einkommen ist nur der Ertragsanteil steuerbar; Einzelprüfung nötig."
+      - "Die Fünftelregelung gilt nicht für laufende Renten."
+    rechtsgrundlage: "§ 34 Abs. 1, 2 Nr. 4 EStG; § 22 Nr. 5 EStG"
+    quellen:
+      - {titel: "§ 34 EStG - Außerordentliche Einkünfte", url: "https://www.gesetze-im-internet.de/estg/__34.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 1999
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-riester-leistungen
+    titel: "Riester-Rente: Leistungen in Anlage R, Bescheinigung nach § 92 prüfen"
+    bereich: rente
+    vordruck: [R, AV]
+    zielgruppe: [rentner]
+    laientext: >
+      Riester-Renten sind voll steuerpflichtig, soweit sie auf geförderten Beiträgen und Zulagen beruhen. Prüfe, ob deine Bescheinigung vom Anbieter stimmt und ob keine Kapitalauszahlung als Fehler angesetzt ist.
+    wann: >
+      Du beziehst Leistungen aus einem Altersvorsorgevertrag (Riester) oder hast gekündigt.
+    wirkung: >
+      Geförderte Anteile: voll steuerpflichtig, abzüglich 102 € Pauschbetrag. Schädliche Verwendung: Rückzahlung der Zulagen und Steuervorteile, steuerpflichtig bei Auflösung (bei Auflösung des Wohnförderkontos 70 % als Leistung).
+    werte:
+      - {jahr: 2025, name: pauschbetrag_22_nr5, wert: "102", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_22_nr5, wert: "102", einheit: EUR}
+    belege: ["Leistungsmitteilung nach § 22 Nr. 5 Satz 7 EStG", "Bescheinigung nach § 92 EStG"]
+    erkennung:
+      daten: ["leistungsmitteilung_riester", "rentenbezugsmitteilung"]
+      skizze: "riester_leistung > 0"
+    fallen:
+      - "Bei der Kündigung eines Riester-Vertrags gilt es als schädliche Verwendung mit Rückzahlung der Zulagen. Vorher beim Anbieter prüfen lassen, ob Umwandlung oder Ruhen günstiger ist."
+      - "Die Förderbeträge beim Vertragsstart (vs-Tipps) sind hier nicht behandelt."
+      - "Unklar: Beteiligung am Ertragsanteil bei ungeförderten Beiträgen; im Einzelfall Mitteilung des Anbieters prüfen."
+    rechtsgrundlage: "§ 22 Nr. 5 EStG; § 92a EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2002
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-wohnfoerderkonto
+    titel: "Wohn-Riester: Wohnförderkonto, Einmalbesteuerung oder Raten"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Wer mit Riester ein Haus finanziert hat, muss im Alter Steuern auf die Förderung zahlen. Du kannst wählen: jährlich in Raten oder einmalig mit einem Abschlag.
+    wann: >
+      Du hast Wohn-Riester genutzt, das Wohnförderkonto läuft; Auszahlungsphase beginnt (Beginn der Altersrente) oder du willst früher einmalig besteuern.
+    wirkung: >
+      Einmalbesteuerung: 70 % des Kontostands werden versteuert (30 % Abschlag). Raten: jährlich gleichmäßiger Betrag bis Alter 85. Vorteil Einmal: nur ein Steuerjahr, oft hoher Steuersatz in diesem Jahr; Vorteil Raten: Verteilung auf viele Jahre mit niedrigem Satz.
+    werte:
+      - {jahr: 2025, name: einmalbesteuerung_anteil, wert: "70", einheit: Prozent}
+      - {jahr: 2026, name: einmalbesteuerung_anteil, wert: "70", einheit: Prozent}
+    belege: ["Mitteilung zum Wohnförderkonto vom Anbieter", "Bescheinigung nach § 92a Abs. 2 EStG"]
+    erkennung:
+      daten: ["wohnfoerderkonto", "frage:wohn_riester"]
+      skizze: "wohnfoerderkonto_vorhanden and alter >= beginn_auszahlungsphase_minus_3"
+    fallen:
+      - "Die Wahl der Einmalbesteuerung ist ein Antrag beim Anbieter, nicht in der Steuererklärung, und muss rechtzeitig erfolgen."
+      - "Einmalbesteuerung zusammen mit Fünftelregel ist nicht möglich; die Auflösung wird als normale Leistung angesetzt."
+      - "Bei Verkauf der Immobilie ohne Reinvestition: Auflösung des Kontos mit Steuerpflicht."
+    rechtsgrundlage: "§ 22 Nr. 5 Sätze 5 bis 6 EStG; § 92a EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2008
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-ruerup-rente-besteuerung
+    titel: "Rürup-Rente (Basisrente): wie sie im Alter besteuert wird"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Eine Basisrente (Rürup) wird im Alter wie die gesetzliche Rente besteuert: Der Prozentsatz hängt vom Rentenbeginn ab. Gib sie deshalb in der gleichen Zeile an.
+    wann: >
+      Du beziehst Rente aus einem Basisrentenvertrag (zertifizierter Altersvorsorgevertrag mit lebenslanger Rente).
+    wirkung: >
+      Besteuerung mit Besteuerungsanteil nach Rentenbeginn (Rentenbeginn 2026 = 84 %). Beiträge während der Ansparphase absetzbar (siehe vs-Tipps).
+    werte:
+      - {jahr: 2026, name: besteuerungsanteil_rentenbeginn_2026, wert: "84", einheit: Prozent}
+    belege: ["Rentenbezugsmitteilung des Anbieters"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "frage:basisrente"]
+      skizze: "basisrente_bezug > 0"
+    fallen:
+      - "Kapitalwahlrecht gibt es bei Rürup nicht; Einmalauszahlung nur in Ausnahmen (Kleinbetragsrente)."
+      - "Ein Ertragsanteil statt Besteuerungsanteil nur bei Verträgen vor 2005 mit hohen Beiträgen (Antrag nach § 22 Nr. 1 Satz 3 Buchst. a bb)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-kv-pv-beitraege-rentner
+    titel: "Kranken- und Pflegebeiträge der Rentner: Zuschuss und Absetzbarkeit"
+    bereich: rente
+    vordruck: [Vorsorgeaufwand]
+    zielgruppe: [rentner]
+    laientext: >
+      Deine Beiträge zur Kranken- und Pflegeversicherung kannst du als Sonderausgaben absetzen. Der Zuschuss der Rentenversicherung dafür wird abgezogen und ist selbst steuerfrei.
+    wann: >
+      Pflichtversicherte Rentner (KVdR) oder freiwillig/privat Versicherte, die einen Zuschuss zur Krankenversicherung von der Rentenversicherung erhalten.
+    wirkung: >
+      Beiträge zur Basisabsicherung (Kranken- und Pflegeversicherung) sind voll absetzbar, abzüglich des erhaltenen Zuschusses. Die Beitragsangaben stehen in der Rentenbezugsmitteilung. Weitere Details in den vs-Tipps.
+    werte: []
+    belege: ["Rentenbezugsmitteilung mit Beitragsangaben", "Bescheinigung der privaten Krankenversicherung"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "bescheinigung_kv_pv"]
+      skizze: "kv_pv_beitraege > 0 and zuschuss_rv != null"
+    fallen:
+      - "Beiträge zur Krankenversicherung der Rentner: Zuschuss mindert den abziehbaren Betrag; Basisbeiträge laut Meldung."
+      - "Unklar: Behandlung von Wahlleistungen und Zusatzbeiträgen; Verweis auf vs-Tipps."
+    rechtsgrundlage: "§ 10 Abs. 1 Nr. 3, Abs. 2 EStG; § 3 Nr. 14 EStG"
+    quellen:
+      - {titel: "§ 10 EStG - Sonderausgaben", url: "https://www.gesetze-im-internet.de/estg/__10.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2010
+    gueltig_bis: null
+    prioritaet: hoch
+    status: ungeprueft
+
+  - id: re-rentennachzahlung
+    titel: "Rentennachzahlung: Zuflussjahr und mögliche Fünftelregelung"
+    bereich: rente
+    vordruck: [R, Hauptvordruck]
+    zielgruppe: [rentner]
+    laientext: >
+      Zahlt dir die Rentenversicherung für frühere Jahre nach, wird das Geld im Jahr des Zuflusses versteuert. Weil die Zahlung mehrere Jahre betrifft, kannst du die Steuer abfedern lassen.
+    wann: >
+      Die Nachzahlung betrifft mehrere Kalenderjahre (z. B. nach Widerspruch, Erwerbsminderungsrente rückwirkend).
+    wirkung: >
+      Steuerpflichtig im Zuflussjahr (§ 11 EStG), dort ggf. Fünftelregelung (§ 34 Abs. 1 EStG) wegen Zusammenballung. Spart bei hohem Betrag spürbar.
+    werte:
+      - {jahr: 2025, name: teilung_fuenftel, wert: "5", einheit: Faktor}
+      - {jahr: 2026, name: teilung_fuenftel, wert: "5", einheit: Faktor}
+    belege: ["Rentenbescheid mit Nachzahlungszeitraum", "Rentenbezugsmitteilung"]
+    erkennung:
+      daten: ["rentenbescheid", "rentenbezugsmitteilung", "frage:nachzahlung"]
+      skizze: "rentennachzahlung_betrifft_mehrere_vorjahre"
+    fallen:
+      - "Unklar: Ob die Zusammenballung bei jeder Nachzahlung anerkannt wird; Rechtsprechung einzelfallabhängig."
+      - "Die Nachzahlung wird im Zuflussjahr mit dem Besteuerungsanteil des Rentenbeginns besteuert, nicht rückwirkend in den betroffenen Jahren."
+      - "Nachzahlungen, die auf Erstattung an andere Träger gehen (Erstattungsanspruch), sind vom Betrag abzuziehen."
+    rechtsgrundlage: "§ 11 Abs. 1, § 34 Abs. 1 und 2 Nr. 4 EStG"
+    quellen:
+      - {titel: "§ 34 EStG", url: "https://www.gesetze-im-internet.de/estg/__34.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 1999
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-hinterbliebenenrente
+    titel: "Witwen- und Waisenrente: Besteuerungsanteil der Vorgängerrente beachten"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner, paare]
+    laientext: >
+      Für die Witwenrente gilt nicht der Prozentsatz des Todesjahres, sondern der der Rente deines verstorbenen Partners. Prüfe, ob das Finanzamt den richtigen Satz nimmt.
+    wann: >
+      Du erhältst Witwen-, Witwer- oder Waisenrente aus der gesetzlichen Rentenversicherung.
+    wirkung: >
+      Der Besteuerungsanteil der Hinterbliebenenrente richtet sich nach der Laufzeit der Vorgängerrente; er darf nicht unter dem Satz für 2005 (50 %) liegen. Eigene Altersrente daneben wird mit ihrem eigenen Satz besteuert.
+    werte:
+      - {jahr: 2026, name: mindestsatz_folgerente, wert: "50", einheit: Prozent}
+    belege: ["Rentenbescheid der Witwenrente", "Rentenbescheid des Verstorbenen"]
+    erkennung:
+      daten: ["rentenbescheid_witwenrente", "rentenbezugsmitteilung"]
+      skizze: "hinterbliebenenrente_bezug > 0"
+    fallen:
+      - "Waisenrente: gesondert, mit Besteuerungsanteil, für Kinder oft unter dem Grundfreibetrag."
+      - "Splittingtarif im Todesjahr und Folgejahr (Verweis fa-)."
+      - "Unklar: Behandlung der Rentenzahlung für das Sterbevierteljahr; Verweis re-sterbevierteljahr."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa, Satz 8 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-sterbevierteljahr
+    titel: "Sterbevierteljahr: Witwenrente in den ersten drei Monaten und Splittingvorteil"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner, paare]
+    laientext: >
+      In den ersten drei Monaten nach dem Tod wird die Rente des Verstorbenen weiter an den Partner gezahlt, mit höherer Witwenrente. Das erhöht dein Einkommen im Todesjahr, aber du profitierst vom Splittingtarif.
+    wann: >
+      Todesfall des Ehepartners im Veranlagungsjahr oder Folgejahr.
+    wirkung: >
+      Zusammenveranlagung im Todesjahr und im Folgejahr (Witwensplitting) bleibt möglich. Vor- und Nachteile mit Beratung prüfen.
+    werte: []
+    belege: ["Sterbeurkunde", "Rentenbescheid Sterbevierteljahr"]
+    erkennung:
+      daten: ["sterbeurkunde", "rentenbescheid"]
+      skizze: "ehepartner_verstorben_im_jahr_oder_vorjahr"
+    fallen:
+      - "Unklar: Steuerliche Behandlung des Sterbevierteljahrs im Einzelnen; BMF-Schreiben zu Renten prüfen."
+      - "Details zu Splittingtarif und Gnadensplitting in fa-Tipps."
+    rechtsgrundlage: "§ 32a Abs. 6 EStG; § 22 EStG"
+    quellen:
+      - {titel: "§ 32a EStG", url: "https://www.gesetze-im-internet.de/estg/__32a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-erwerbsminderungsrente
+    titel: "Erwerbsminderungsrente: Besteuerungsanteil, nicht Ertragsanteil, auch wenn befristet"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Auch die Erwerbsminderungsrente aus der gesetzlichen Rentenversicherung wird mit dem Besteuerungsanteil nach Rentenbeginn besteuert. Oft bleibt sie wegen des Grundfreibetrags steuerfrei.
+    wann: >
+      Du beziehst volle oder teilweise Erwerbsminderungsrente (auch befristet) aus der gesetzlichen Rentenversicherung.
+    wirkung: >
+      Besteuerungsanteil wie Altersrente (2026: 84 %). Wird die Erwerbsminderungsrente später von der Altersrente abgelöst, gilt der Rentenbeginn der Vorgängerrente: Prozentsatz nicht unter 50 %.
+    werte:
+      - {jahr: 2026, name: besteuerungsanteil_rentenbeginn_2026, wert: "84", einheit: Prozent}
+    belege: ["Rentenbescheid Erwerbsminderungsrente"]
+    erkennung:
+      daten: ["rentenbescheid", "rentenbezugsmitteilung"]
+      skizze: "erwerbsminderungsrente_bezug > 0"
+    fallen:
+      - "Ertragsanteil (Tabelle nach Alter) gilt nur für private Leibrenten und Renten außerhalb der Basisversorgung, nicht für gesetzliche Erwerbsminderungsrente."
+      - "Zusätzlich Behinderten-Pauschbetrag prüfen (Verweis ab-)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa und bb EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-private-leibrente-ertragsanteil
+    titel: "Private Rentenversicherung: nur der Ertragsanteil wird besteuert"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Bei einer privaten Rente (aus versteuertem Geld) wird nur ein kleiner Anteil der Rente besteuert. Er hängt vom Alter bei Rentenbeginn ab und ist bei 65 Jahren recht niedrig.
+    wann: >
+      Private Leibrente (Rentenversicherung gegen laufende Beiträge oder Einmalbeitrag) mit lebenslanger Zahlung, nicht Basisrente.
+    wirkung: >
+      Ertragsanteil nach Alter bei Beginn, z. B. 60-61 Jahre: 22 %; 62: 21 %; 63: 20 %; 64: 19 %; 65-66: 18 %; 67: 17 %; 68: 16 %; 70: 15 %. Für zeitlich befristete Renten gibt es eine eigene Tabelle (§ 55 EStDV).
+    werte:
+      - {jahr: 2026, name: ertragsanteil_alter_65, wert: "18", einheit: Prozent}
+      - {jahr: 2026, name: ertragsanteil_alter_67, wert: "17", einheit: Prozent}
+    belege: ["Rentenmitteilung des Versicherers"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "frage:private_rente"]
+      skizze: "private_leibrente_bezug > 0"
+    fallen:
+      - "Kapitalauszahlung aus Lebensversicherung: nicht Ertragsanteil, sondern Erträge nach § 20 Abs. 1 Nr. 6 (siehe ka-)."
+      - "Befristete Renten: Ertragsanteil nach Laufzeit (§ 55 Abs. 2 EStDV)."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a bb EStG"
+    quellen:
+      - {titel: "§ 22 EStG (Tabelle Ertragsanteil)", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-auslandsrenten
+    titel: "Ausländische Renten: Anlage R-AUS, DBA und Progressionsvorbehalt"
+    bereich: rente
+    vordruck: [R, R-AUS]
+    zielgruppe: [rentner]
+    laientext: >
+      Bekommst du Rente aus dem Ausland, kann sie in Deutschland steuerfrei sein, trotzdem erhöht sie manchmal deinen Steuersatz. Gib sie vollständig an und lege die ausländische Bescheinigung bei.
+    wann: >
+      Rente aus dem EU-Ausland, der Schweiz, Österreich, den USA u. a., Wohnsitz in Deutschland.
+    wirkung: >
+      Je nach Doppelbesteuerungsabkommen steuerfrei (dann Progressionsvorbehalt) oder Besteuerung hier mit Anrechnung der ausländischen Steuer.
+    werte: []
+    belege: ["Rentenbescheid und Zahlungsnachweis des ausländischen Trägers", "Übersetzung bei Bedarf"]
+    erkennung:
+      daten: ["auslaendischer_rentenbescheid"]
+      skizze: "auslandsrente_bezug > 0"
+    fallen:
+      - "Unklar: Konkrete Zuweisung nach DBA je Land; im Einzelfall prüfen."
+      - "Ausländische Sozialversicherungsbeiträge sind teils als Vorsorgeaufwand absetzbar (Verweis vs-)."
+    rechtsgrundlage: "§ 22 Nr. 1 EStG; § 32b EStG; DBA"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-rentner-nebenjob
+    titel: "Rentner mit Nebenjob oder Minijob: Lohnsteuerklasse und Pflichtveranlagung"
+    bereich: rente
+    vordruck: [N, R]
+    zielgruppe: [rentner, arbeitnehmer]
+    laientext: >
+      Verdienst du als Rentner dazu, kann der Lohn mit der Rente zusammen Steuer auslösen. Ein Minijob bleibt meist steuerfrei beim Arbeitnehmer, weil der Arbeitgeber pauschal Steuern zahlt.
+    wann: >
+      Rente plus Arbeitslohn oder Minijob; ab Regelaltersgrenze zusätzlich Aktivrente prüfen.
+    wirkung: >
+      Pflichtveranlagung bei Nebeneinkünften über 410 € (Lohnersatzleistungen/Renten zählen dazu). Im Minijob kein Abzug beim Rentner bei Pauschalbesteuerung (2 %). Arbeitnehmerpauschbetrag 1.230 € zusätzlich zum Rentenpauschbetrag.
+    werte:
+      - {jahr: 2025, name: arbeitnehmer_pauschbetrag, wert: "1230", einheit: EUR}
+      - {jahr: 2026, name: arbeitnehmer_pauschbetrag, wert: "1230", einheit: EUR}
+    belege: ["Lohnsteuerbescheinigung", "Rentenbezugsmitteilung"]
+    erkennung:
+      daten: ["lohnsteuerbescheinigung", "rentenbezugsmitteilung"]
+      skizze: "arbeitslohn > 0 and rente_bezug > 0"
+    fallen:
+      - "Wer Rente und Lohn bezieht, muss in der Regel eine Steuererklärung abgeben, weil die Rente ohne Steuerabzug läuft."
+      - "Verweis re-aktivrente-grundregel für Arbeitnehmer ab Regelaltersgrenze."
+    rechtsgrundlage: "§ 46 Abs. 2 Nr. 1 EStG; § 3 Nr. 21 EStG"
+    quellen:
+      - {titel: "§ 46 EStG", url: "https://www.gesetze-im-internet.de/estg/__46.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-rente-mit-vermietung-kapital
+    titel: "Rente und Vermietung oder Kapital: Einkünfte zusammen, Günstigerprüfung"
+    bereich: rente
+    vordruck: [R, V, KAP]
+    zielgruppe: [rentner, vermieter, anleger]
+    laientext: >
+      Rente, Mieteinnahmen und Zinsen werden zusammengezählt. Prüfe, ob sich Kapitalerträge im Steuersatz besser anders versteuern lassen, wenn dein Satz unter 25 % liegt.
+    wann: >
+      Rentner mit Mieteinnahmen oder Kapitalerträgen, bei denen der persönliche Steuersatz unter 25 % liegt.
+    wirkung: >
+      Günstigerprüfung (Anlage KAP) senkt die Steuer auf Kapitalerträge; Sparer-Pauschbetrag 1.000 € bzw. 2.000 € für Paare. Altersentlastungsbetrag zählt für Mieteinnahmen mit.
+    werte:
+      - {jahr: 2025, name: sparer_pauschbetrag, wert: "1000", einheit: EUR}
+      - {jahr: 2026, name: sparer_pauschbetrag, wert: "1000", einheit: EUR}
+    belege: ["Steuerbescheinigung der Bank", "Mietaufstellung"]
+    erkennung:
+      daten: ["anlage_v", "anlage_kap", "rentenbezugsmitteilung"]
+      skizze: "rente_bezug > 0 and (mieteinnahmen > 0 or kapitalertraege > 0)"
+    fallen:
+      - "Ausführliche Regeln in ka- und vm-Tipps; hier nur Verweis."
+      - "Pflichtveranlagung bei Mieteinnahmen ohne Lohn ergibt sich aus Grundfreibetrag."
+    rechtsgrundlage: "§ 32d Abs. 6 EStG; § 24a EStG"
+    quellen:
+      - {titel: "§ 24a EStG", url: "https://www.gesetze-im-internet.de/estg/__24a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2009
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-rentnerehepaar-zusammenveranlagung
+    titel: "Rentnerehepaar: Zusammenveranlagung mit Splittingtarif prüfen"
+    bereich: rente
+    vordruck: [Hauptvordruck, R]
+    zielgruppe: [rentner, paare]
+    laientext: >
+      Verheiratete Rentner zahlen gemeinsam meist weniger Steuern. Der doppelte Grundfreibetrag und das Splitting greifen. Die getrennte Veranlagung lohnt nur selten.
+    wann: >
+      Ehepaar oder eingetragene Lebenspartner, beide mit Renten oder einer mit höherer Rente.
+    wirkung: >
+      Doppelter Grundfreibetrag (2025: 24.192 €, 2026: 24.696 €) und Splittingtarif. Gemeinsame Abgabepflicht erst über dieser Grenze.
+    werte:
+      - {jahr: 2025, name: grundfreibetrag_paar, wert: "24192", einheit: EUR}
+      - {jahr: 2026, name: grundfreibetrag_paar, wert: "24696", einheit: EUR}
+    belege: ["Rentenbezugsmitteilungen beider Ehepartner"]
+    erkennung:
+      daten: ["familienstand", "rentenbezugsmitteilung"]
+      skizze: "verheiratet and beide_rente"
+    fallen:
+      - "Der Altersentlastungsbetrag gilt je Ehepartner, der Besteuerungsanteil je Rente."
+      - "Verweis fa-zusammenveranlagung für Splitting im Detail."
+    rechtsgrundlage: "§ 26, § 26b, § 32a Abs. 5 EStG"
+    quellen:
+      - {titel: "§ 32a EStG", url: "https://www.gesetze-im-internet.de/estg/__32a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 1958
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-vorauszahlungen-rentner
+    titel: "Vorauszahlungen bei Rentnern: Finanzamt setzt sie nach der ersten Nachzahlung fest"
+    bereich: rente
+    vordruck: [Hauptvordruck]
+    zielgruppe: [rentner]
+    laientext: >
+      Auf deine Rente wird keine Steuer einbehalten. Nach dem ersten Steuerbescheid kann das Finanzamt Vorauszahlungen für das laufende Jahr verlangen. Zu hohe Vorauszahlungen kannst du herabsetzen lassen.
+    wann: >
+      Nach Steuerbescheid mit Nachzahlung; Vorauszahlungen, wenn sie mindestens 400 € im Jahr und 100 € je Fälligkeit betragen.
+    wirkung: >
+      Fällig am 10.03., 10.06., 10.09., 10.12. Herabsetzung auf Antrag bis 15 Monate nach Jahresende. Sparen Nachzahlungszinsen (siehe vf-vorauszahlungen).
+    werte:
+      - {jahr: 2025, name: vorauszahlung_mindestjahr, wert: "400", einheit: EUR}
+      - {jahr: 2026, name: vorauszahlung_mindestjahr, wert: "400", einheit: EUR}
+    belege: ["Vorauszahlungsbescheid", "Berechnung der erwarteten Steuer"]
+    erkennung:
+      daten: ["vorauszahlungsbescheid", "rentenbezugsmitteilung"]
+      skizze: "vorauszahlung_festgesetzt and erwartete_steuer < vorauszahlung"
+    fallen:
+      - "Antrag auf Anpassung formlos beim Finanzamt, am besten mit Berechnung."
+    rechtsgrundlage: "§ 37 EStG"
+    quellen:
+      - {titel: "§ 37 EStG", url: "https://www.gesetze-im-internet.de/estg/__37.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 1958
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: re-rentenbezugsmitteilung-pruefen
+    titel: "Rentenbezugsmitteilung prüfen: Das Finanzamt kennt deine Rente schon"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Die Rentenversicherung meldet deine Rente und die Kranken- und Pflegebeiträge direkt ans Finanzamt. Prüfe die Meldung, vor allem Rentenbeginn und Beiträge, und korrigiere Fehler vor dem Bescheid.
+    wann: >
+      Jedes Jahr; die Mitteilung liegt als Anlage in ELSTER bereit (Belegabruf).
+    wirkung: >
+      Fehler bei Rentenbeginn oder Beiträgen verfälschen Besteuerungsanteil und Sonderausgaben. Nachprüfen kostet nichts.
+    werte: []
+    belege: ["Rentenbezugsmitteilung", "Rentenanpassungsmitteilung"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung"]
+      skizze: "rentenbezugsmitteilung.rentenbeginn != rentenbescheid.rentenbeginn"
+    fallen:
+      - "Bei Abweichung Meldung des Trägers korrigieren lassen, nicht nur in der Erklärung abändern."
+    rechtsgrundlage: "§ 22a EStG"
+    quellen:
+      - {titel: "§ 22a EStG - Rentenbezugsmitteilungsverfahren", url: "https://www.gesetze-im-internet.de/estg/__22a.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: re-grundrente
+    titel: "Grundrentenzuschlag: Teil der Rente und steuerpflichtig"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Der Grundrentenzuschlag wird wie deine normale Rente besteuert. Prüfe, ob er in der Rentenbezugsmitteilung enthalten ist.
+    wann: >
+      Du bekommst einen Zuschlag zur Rente für lange Versicherungszeiten mit geringem Verdienst.
+    wirkung: >
+      Mit dem gleichen Besteuerungsanteil wie die Basisrente. Wegen des meist niedrigen Einkommens bleibt oft die Steuer null.
+    werte: []
+    belege: ["Rentenbescheid mit Zuschlag"]
+    erkennung:
+      daten: ["rentenbescheid"]
+      skizze: "grundrentenzuschlag > 0"
+    fallen:
+      - "Unklar: Wohngeld-Zusammenhang; keine Steuerfolge im Sinne dieses Tipps."
+    rechtsgrundlage: "§ 22 Nr. 1 EStG; § 76g SGB VI"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-doppelbesteuerung-renten
+    titel: "Doppelte Besteuerung von Renten: Stand der Rechtsprechung und Einspruch"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Manche Rentner zahlen auf Beiträge und auf die Rente Steuer. Der Bundesfinanzhof hat 2021 Maßstäbe gesetzt, aber ein Einspruch lohnt nur in Sonderfällen.
+    wann: >
+      Rentner mit hoher Rente und vergleichsweise niedrigen eigenen Beiträgen; Renteneintritt seit 2005.
+    wirkung: >
+      Nach BFH-Urteilen vom 19.5.2021 (X R 33/19, X R 20/19) ist eine doppelte Besteuerung zu vermeiden; das Gericht legt eine Berechnungsmethode fest. Verfassungsbeschwerden dagegen hat das BVerfG am 7.11.2023 nicht zur Entscheidung angenommen (2 BvR 1140/21, 2 BvR 1143/21).
+    werte: []
+    belege: ["Rentenbescheid", "Nachweise über eigene Beiträge (Rentenverlauf)"]
+    erkennung:
+      daten: ["rentenbezugsmitteilung", "rentenverlauf"]
+      skizze: "rentenbeginn >= 2005 and beitraege_aus_versteuertem_einkommen_hoch"
+    fallen:
+      - "Unklar: Aktueller Stand der Vorläufigkeitsvermerke zu Leibrenten; BMF-Schreiben vom 10.3.2025 (BStBl I S. 656) laut Suche mit Aufhebung/Anpassung, genauen Wortlaut prüfen."
+      - "Einzelfall: Berechnung durch Steuerberater empfehlenswert; Beratung nicht ersetzt."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa EStG; Art. 3 GG"
+    quellen:
+      - {titel: "BVerfG Beschluss vom 7. November 2023 (2 BvR 1143/21)", url: "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2023/11/rk20231107_2bvr114321.html", herausgeber: "Bundesverfassungsgericht", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: re-rentenbeginn-gestaltung
+    titel: "Rentenbeginn zum Jahreswechsel: Besteuerungsanteil steigt nur um 0,5 Punkte"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Beginnt deine Rente ein Jahr später, wird 0,5 Prozentpunkte mehr davon besteuert. Das ist klein, aber dauerhaft. Rentenbeginn nur wegen der Steuer zu verschieben lohnt selten.
+    wann: >
+      Du kannst den Rentenbeginn wählen (Antragsrente, Altersrente für langjährig Versicherte).
+    wirkung: >
+      Jahresrente 24.000 € → 0,5 % = 120 € mehr Einkünfte pro Jahr (rund 30–40 € Steuer bei 25–30 % Steuersatz).
+    werte:
+      - {jahr: 2026, name: anstieg_besteuerungsanteil_pro_jahr, wert: "0.5", einheit: Prozentpunkte}
+    belege: ["Renteninformation", "Rentenantrag"]
+    erkennung:
+      daten: ["frage:rentenbeginn", "renteninformation"]
+      skizze: "rentenbeginn_frei_waehlbar"
+    fallen:
+      - "Abschläge und Rentenhöhe wiegen schwerer als die Steuer."
+    rechtsgrundlage: "§ 22 Nr. 1 Satz 3 Buchst. a aa EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2023
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: re-unfallrente-steuerfrei
+    titel: "Unfallrente der Berufsgenossenschaft ist steuerfrei"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Rente aus der gesetzlichen Unfallversicherung (Berufsgenossenschaft) zahlst du ohne Steuer. Trage sie nicht als steuerpflichtige Rente ein.
+    wann: >
+      Du beziehst Verletztenrente oder Hinterbliebenenrente aus der gesetzlichen Unfallversicherung.
+    wirkung: >
+      Steuerfrei nach § 3 Nr. 1 Buchst. a EStG; nicht in Anlage R.
+    werte: []
+    belege: ["Bescheid der Berufsgenossenschaft"]
+    erkennung:
+      daten: ["bescheid_berufsgenossenschaft"]
+      skizze: "unfallrente_bezug > 0"
+    fallen:
+      - "Unklar: Behandlung im Progressionsvorbehalt; Leistungen nach § 3 Nr. 1 Buchst. a unterliegen nach Wortlaut des § 32b keinem Vorbehalt, genaue Auflistung prüfen."
+    rechtsgrundlage: "§ 3 Nr. 1 Buchst. a EStG"
+    quellen:
+      - {titel: "§ 3 EStG", url: "https://www.gesetze-im-internet.de/estg/__3.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 1958
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: re-zusatzversorgung-oeffentlicher-dienst
+    titel: "Zusatzversorgung des öffentlichen Dienstes (VBL, ZVK): richtig einordnen"
+    bereich: rente
+    vordruck: [R]
+    zielgruppe: [rentner]
+    laientext: >
+      Die Zusatzrente aus dem öffentlichen Dienst (VBL und andere) wird nach den Regeln der Betriebsrente besteuert. Ein Teil wurde schon früher versteuert, das kann sich auswirken.
+    wann: >
+      Du bekommst Rente von der VBL oder einer Zusatzversorgungskasse.
+    wirkung: >
+      Leistungen unterliegen § 22 Nr. 5 EStG; der Anteil aus pauschal versteuerten Umlagen kann steuerfrei bleiben.
+    werte: []
+    belege: ["Leistungsmitteilung der VBL/ZVK"]
+    erkennung:
+      daten: ["leistungsmitteilung_zvk"]
+      skizze: "zusatzversorgung_bezug > 0"
+    fallen:
+      - "Unklar: Aufteilung in steuerpflichtigen und steuerfreien Anteil; Mitteilung des Versorgungsträgers maßgeblich."
+    rechtsgrundlage: "§ 22 Nr. 5 EStG"
+    quellen:
+      - {titel: "§ 22 EStG", url: "https://www.gesetze-im-internet.de/estg/__22.html", herausgeber: "Bundesministerium der Justiz", abgerufen: "2026-12-16"}
+    gueltig_ab: 2005
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft

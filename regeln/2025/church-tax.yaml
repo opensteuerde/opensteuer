@@ -1,0 +1,198 @@
+# Year 2025: values taken from knowledge of the 2025 statute versions, NOT read verbatim, so every checked flag is false.
+year: 2025
+topic: church-tax
+parameters:
+  church_tax_rates:
+    value:
+      BW: "8"
+      BY: "8"
+      BE: "9"
+      BB: "9"
+      HB: "9"
+      HH: "9"
+      HE: "9"
+      MV: "9"
+      NI: "9"
+      NW: "9"
+      RP: "9"
+      SL: "9"
+      SN: "9"
+      ST: "9"
+      SH: "9"
+      TH: "9"
+    unit: table
+    citation: "Landeskirchensteuergesetze der Länder; Kirchensteuerbeschlüsse der Kirchen"
+    source: "https://www.ekd.de/ekd_de/ds_doc/kirchensteuer_petersen.pdf"
+    checked: false
+    note: "Percent of income tax. 8 % in BW and BY, 9 % in all other states, per the EKD overview (search excerpt, old document) and several secondary calculator sites; no state law or church resolution was read. Exception reported by secondary sources only: parish Bad Wimpfen (BW) at 9 %. Kappung (cap at a percentage of taxable income, roughly 2.75 to 4 % depending on state and church, applied automatically in e.g. BE, BB, HB, HH, MV, NI, on application in e.g. BW, HE, RP) exists in every state except BY, which has no cap. On 16.12.2026 the EKD and BMF church tax pages were requested; they contained no readable rates (checked stays false). The caps and the special fee follow in the parameters rules_<state> (E3j)."
+  lowest_automatic_cap:
+    value: "3"
+    unit: percent
+    citation: "Kirchensteuerbeschluss EKBO § 2 Satz 2; Kirchensteuerbeschluss Erzbistum Berlin § 2 Abs. 1"
+    source: "https://www.kirchenrecht-ekd.de/pdf/108.pdf"
+    checked: true
+    note: "Percent of the taxable income. Below it no church caps by itself, so the denomination does not matter. Lowest cap of the resolutions read; no lower automatic cap was found."
+  special_fee_table:
+    value:
+      "50000": "96"
+      "57500": "156"
+      "70000": "276"
+      "82500": "396"
+      "95000": "540"
+      "107500": "696"
+      "120000": "840"
+      "145000": "1200"
+      "170000": "1560"
+      "195000": "1860"
+      "220000": "2220"
+      "270000": "2940"
+      "320000": "3600"
+    unit: table
+    citation: "Bekanntmachung der Kirchensteuerbeschlüsse im Freistaat Sachsen 2025, Nr. 3"
+    source: "https://www.steuern.sachsen.de/download/KiStB_2025.pdf"
+    checked: true
+    note: "Joint taxable income (§ 51a EStG) from which the yearly fee in EUR applies, ascending; below 50,000 no fee. The same table stands in every resolution listed in the rules of the states."
+  rules_sn:
+    value:
+      ev: {split: "1", cap: "3.5", fee: "1"}
+      rk: {split: "1", cap: "3.5", fee: "1"}
+    unit: table
+    citation: "§ 8 Abs. 2 SächsKiStG; Bekanntmachung der Kirchensteuerbeschlüsse 2025, Nr. 1 und 3"
+    source: "https://www.steuern.sachsen.de/download/KiStB_2025.pdf"
+    checked: true
+    note: "Split 1: joint tax by the tax of the basic tariff on the sum of income of each spouse; 2: by the sums of income. Cap: percent of the taxable income, applied without application; 0: none, or only on application to the church. Fee 1: the church levies the special fee."
+  rules_bb:
+    value:
+      ev: {split: "1", cap: "3", fee: "1"}
+      rk: {split: "1", cap: "3", fee: "1"}
+    unit: table
+    citation: "§ 5 Abs. 3 BbgKiStG; Kirchensteuerbeschlüsse EKBO und Erzbistum Berlin, §§ 2 und 3"
+    source: "https://bravors.brandenburg.de/fm/76/GVBl_I_01_2025-Anlage.pdf"
+    checked: true
+    note: "Protestant text: GVBl. I 2025 Nr. 5. The parts of EKM and Nordkirche in Brandenburg are asked for with church_area_special."
+  rules_be:
+    value:
+      ev: {split: "1", cap: "3", fee: "1"}
+      rk: {split: "1", cap: "3", fee: "1"}
+    unit: table
+    citation: "Kirchensteuerbeschlüsse EKBO und Erzbistum Berlin, §§ 2 und 3; KiStO ev. § 9"
+    source: "https://www.erzbistumberlin.de/fileadmin/user_mount/PDF-Dateien/Erzbistum/KiStB_kath_2025_ff_ABl_12_2024.pdf"
+    checked: false
+    note: "Cap and fee read in the resolutions; the split rule stands in the Berlin church tax act, which was not read. Taken over from § 5 Abs. 3 BbgKiStG, because the same churches use the same ordinance in both states."
+  rules_st:
+    value:
+      ev: {split: "1", cap: "3.5", fee: "1"}
+    unit: table
+    citation: "§ 4 Abs. 3 KiStG LSA; Landeskirchensteuerbeschluss EKM §§ 1 und 2"
+    source: "https://www.kirchenrecht-ekm.de/pdf/34954.pdf"
+    checked: true
+    note: "No resolution of the Catholic dioceses for Saxony-Anhalt was read, so rk is missing."
+  rules_th:
+    value:
+      ev: {split: "1", cap: "3.5", fee: "1"}
+    unit: table
+    citation: "§ 5 Abs. 2 ThürKiStG; Landeskirchensteuerbeschluss EKM §§ 1 und 2"
+    source: "https://www.kirchenrecht-ekm.de/pdf/34954.pdf"
+    checked: true
+    note: "No resolution of the Catholic dioceses for Thuringia was read, so rk is missing."
+  rules_mv:
+    value:
+      ev: {split: "1", cap: "3", fee: "1"}
+    unit: table
+    citation: "Kirchensteuerordnung Nordkirche §§ 9 und 10; Kirchensteuerbeschluss Nordkirche §§ 1 und 3"
+    source: "https://bravors.brandenburg.de/fm/76/GVBl_I_54_2024-Anlage.pdf"
+    checked: true
+    note: "Ordinance: GVBl. Brandenburg I 2014 Nr. 11; cap (3 percent) in § 1 of the resolution of 25.09.2013. The current resolution of the Archdiocese of Hamburg was not read, so rk is missing."
+  rules_hh:
+    value:
+      ev: {split: "1", cap: "3", fee: "1"}
+    unit: table
+    citation: "Kirchensteuerordnung Nordkirche §§ 9 und 10; Kirchensteuerbeschluss Nordkirche §§ 1 und 3"
+    source: "https://bravors.brandenburg.de/fm/76/GVBl_I_54_2024-Anlage.pdf"
+    checked: true
+    note: "Ordinance: GVBl. Brandenburg I 2014 Nr. 11; cap (3 percent) in § 1 of the resolution of 25.09.2013. The current resolution of the Archdiocese of Hamburg was not read, so rk is missing."
+  rules_sh:
+    value:
+      ev: {split: "1", cap: "3", fee: "1"}
+    unit: table
+    citation: "Kirchensteuerordnung Nordkirche §§ 9 und 10; Kirchensteuerbeschluss Nordkirche §§ 1 und 3"
+    source: "https://bravors.brandenburg.de/fm/76/GVBl_I_54_2024-Anlage.pdf"
+    checked: true
+    note: "Ordinance: GVBl. Brandenburg I 2014 Nr. 11; cap (3 percent) in § 1 of the resolution of 25.09.2013. The current resolution of the Archdiocese of Hamburg was not read, so rk is missing."
+  rules_nw:
+    value:
+      ev: {split: "1", cap: "0", fee: "1"}
+      rk: {split: "1", cap: "0", fee: "0"}
+    unit: table
+    citation: "§ 7 Abs. 2 KiStG NRW; Bekanntmachung vom 17.11.2025, BStBl I 2025 S. 2060"
+    source: "https://datenbank.nwb.de/Dokument/1086351/"
+    checked: false
+    note: "Notice read in a reprint of the BStBl, the act at recht.nrw.de. The notice names no cap (only on application) and no Catholic diocese that levies the fee."
+  rules_ni:
+    value:
+      ev: {split: "1", cap: "3.5", fee: "1"}
+      rk: {split: "1", cap: "3.5", fee: "1"}
+    unit: table
+    citation: "§ 7 Abs. 5 KiStRG; Bekanntmachung vom 30.04.2025, BStBl I 2025 S. 1172"
+    source: "https://datenbank.nwb.de/Dokument/1070543/"
+    checked: false
+    note: "Notice read in a reprint of the BStBl, the act in Landtag printed paper 18/10959. Areas with 3 or 4 percent are asked for with church_area_special."
+  rules_bw:
+    value:
+      ev: {split: "1", cap: "0", fee: "1"}
+      rk: {split: "1", cap: "0", fee: "0"}
+    unit: table
+    citation: "§ 19 Abs. 4 KiStG BW; Kirchensteuerbeschluss Württemberg für 2025 und 2026, § 2"
+    source: "https://kirchenrecht-ekwue.de/pdf/57727.pdf"
+    checked: false
+    note: "Resolution of Württemberg read; that Baden levies the fee too and the Catholic dioceses do not follows from the state notice for 2026. No automatic cap."
+  rules_by:
+    value:
+      ev: {split: "2", cap: "0", fee: "0"}
+      rk: {split: "2", cap: "0", fee: "0"}
+    unit: table
+    citation: "Art. 9 Abs. 2, Art. 22 BayKirchStG"
+    source: "https://www.gesetze-bayern.de/Content/Document/BayKirchStG/true"
+    checked: false
+    note: "The split was read in the act. That no church levies the special fee and none has a cap comes from an overview of a publisher only (Haufe, church tax rates 2025)."
+  rules_he:
+    value:
+      ev: {cap: "0"}
+      rk: {cap: "0"}
+    unit: table
+    citation: "Kirchensteuerbeschlüsse der Kirchen in Hessen: Kappung nur auf Antrag"
+    source: "https://www.lohnsteuer-kompakt.de/fag/2025/3172/tabelle_text-id_107_-_kappungssteuer_2025_handbuch_107_1_png"
+    checked: false
+    note: "Only the statement that a cap needs an application (overview of a publisher; for Kurhessen-Waldeck also the resolution of 2021). Without a source for split and fee, couples with one member stay refused."
+  rules_rp:
+    value:
+      ev: {cap: "0"}
+      rk: {cap: "0"}
+    unit: table
+    citation: "Kirchensteuerbeschlüsse der Kirchen in Rheinland-Pfalz: Kappung nur auf Antrag"
+    source: "https://www.lohnsteuer-kompakt.de/fag/2025/3172/tabelle_text-id_107_-_kappungssteuer_2025_handbuch_107_1_png"
+    checked: false
+    note: "Only the statement that a cap needs an application (overview of a publisher; for Kurhessen-Waldeck also the resolution of 2021). Without a source for split and fee, couples with one member stay refused."
+  rules_sl:
+    value:
+      ev: {cap: "0"}
+      rk: {cap: "0"}
+    unit: table
+    citation: "Kirchensteuerbeschlüsse der Kirchen in Saarland: Kappung nur auf Antrag"
+    source: "https://www.lohnsteuer-kompakt.de/fag/2025/3172/tabelle_text-id_107_-_kappungssteuer_2025_handbuch_107_1_png"
+    checked: false
+    note: "Only the statement that a cap needs an application (overview of a publisher; for Kurhessen-Waldeck also the resolution of 2021). Without a source for split and fee, couples with one member stay refused."
+  move_abroad_rule:
+    value: {"BB": "2", "BE": "2", "BW": "3", "MV": "1", "NI": "1", "NW": "2", "RP": "2", "SL": "1", "SN": "1", "ST": "3"}
+    unit: table
+    citation: "§ 2 Abs. 4 BbgKiStG, § 2 Abs. 5 KiStG Berlin, § 7 Abs. 1 KiStG BW, § 17 Abs. 3 KiStG M-V, § 7a Abs. 1 KiStRG Niedersachsen, § 5 Abs. 2 KiStG NRW, § 10 KiStG RP, § 3 Abs. 4 KiStG Saarland, § 2 Abs. 4 SächsKiStG, § 2 Abs. 3 KiStG LSA"
+    source: "https://recht.nrw.de/lrgv/gesetz/29112019-gesetz-ueber-die-erhebung-von-kirchensteuern-im-land-nordrhein-westfalen/"
+    checked: false
+    note: "Church tax in a year with a move to or from abroad. 1: the full yearly amount, and the act does not say what happens if German income of the time abroad is included; 2: as 1, but twelfths if such income is included; 3: always twelfths. Read 22.12.2026. Official text: NW (recht.nrw.de), BB (bravors.brandenburg.de), SN (revosax.sachsen.de). Reprints only: BE (lexaris.de, version of 31.12.2018), BW (kirchenrecht-ekwue.de), MV, NI, RP, SL, ST (haufe.de). SL: the reprint is cut off in the sentence about included German income, so it has rule 1. Bavaria, Bremen, Hamburg, Hesse, Schleswig-Holstein and Thuringia: no text on file, refused."
+  move_abroad_months:
+    value: {"BB": "1", "BE": "1", "ST": "1"}
+    unit: table
+    citation: "§ 2 Abs. 2 und 3 BbgKiStG, § 2 Abs. 3 und 4 KiStG Berlin, § 2 Abs. 1 und 2 KiStG LSA"
+    source: "https://bravors.brandenburg.de/gesetze/bbgkistg"
+    checked: false
+    note: "States with a split by months (move_abroad_rule 2 or 3) whose act was also read on the months. 1: the liability begins with the month after the move here and ends with the month of the move away. BB: official text. BE: reprint at lexaris.de, version of 31.12.2018. ST: reprint at haufe.de. Read 22.12.2026. Missing on purpose: NW (§ 3 of the act says nothing about the month after a move), BW and RP (not read); there a split is refused."

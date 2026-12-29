@@ -1,0 +1,289 @@
+# German texts of `../advice.yaml`: a short title and at most two short sentences. Amounts only as
+# `{param:file.name}`; whether something applies to a person stays open ("kann", "zählt, wenn").
+commute:
+  title: "Der Weg zur Arbeit"
+  text: "Für jeden Tag, an dem du hinfährst, zählt der einfache Weg. Ob mit Auto, Bus, Rad oder zu Fuß, ist egal."
+home_office:
+  title: "Tage im Homeoffice"
+  text: "Für jeden Tag zu Hause zählen {param:employment.home_office_daily_rate}. Ein eigenes Arbeitszimmer ist dafür nicht nötig."
+work_things:
+  title: "Dinge für die Arbeit"
+  text: "Schreibtisch, Werkzeug, Fachbücher oder Berufskleidung können zählen, das Handy und ein Kurs ebenso."
+union:
+  title: "Beitrag zur Gewerkschaft"
+  text: "Er zählt {year} zusätzlich zum festen Abzug für die Arbeit, also vom ersten Euro an."
+union_with_costs:
+  title: "Beitrag zur Gewerkschaft"
+  text: "Er zählt zusammen mit deinen anderen Kosten für die Arbeit."
+computer:
+  title: "Laptop, Bildschirm oder Drucker"
+  text: "Der volle Preis kann sofort zählen, auch wenn das Gerät teuer war. Es kommt darauf an, wie viel du es für die Arbeit nutzt."
+phone:
+  title: "Privates Handy und Internet"
+  text: "Brauchst du beides auch für die Arbeit, können {param:employment.work_phone_share} der Rechnung zählen. Höchstens sind es {param:employment.work_phone_monthly_cap} im Monat."
+training:
+  title: "Kurse und Fortbildung"
+  text: "Gebühren, Bücher und Fahrten können zählen, wenn der Kurs dir im Beruf hilft."
+applications:
+  title: "Bewerbungen"
+  text: "Fotos, Porto und Fahrten zu Gesprächen können zählen, auch wenn du die Stelle nicht bekommen hast."
+business_trips:
+  title: "Für die Arbeit unterwegs"
+  text: "Warst du mehr als acht Stunden auswärts, zählt ein fester Betrag fürs Essen, ganz ohne Belege. Fahrten und Hotel können dazukommen."
+second_home:
+  title: "Zweite Wohnung am Arbeitsort"
+  text: "Miete und Heimfahrten können zählen, wenn du zu Hause weiter einen eigenen Haushalt hast."
+moving:
+  title: "Umzug wegen der Arbeit"
+  text: "Umzugswagen und doppelte Miete können zählen. Dazu gibt es einen festen Betrag ohne Belege."
+public_transport:
+  title: "Teure Tickets für Bus und Bahn"
+  text: "Kosteten sie im ganzen Jahr mehr als der feste Betrag für den Weg, kann der höhere Betrag zählen."
+disability_commute:
+  title: "Arbeitsweg mit Behinderung"
+  text: "Bei dir können die echten Fahrtkosten für Hin- und Rückweg zählen, nicht nur der einfache Weg."
+severance:
+  title: "Abfindung bekommen"
+  text: "Dafür kann ein günstigerer Steuersatz gelten. Beim Lohn wird er nicht mehr berücksichtigt, nur in der Steuererklärung."
+  depends: "hängt von Lohn und Abfindung ab"
+childcare:
+  title: "Kita, Hort oder Tagesmutter"
+  text: "{param:special-expenses.childcare_share} der Kosten können zählen, bis {param:special-expenses.childcare_cap_per_child} im Jahr je Kind. Das Essen gehört nicht dazu."
+school_fees:
+  title: "Schulgeld"
+  text: "Geht dein Kind auf eine Privatschule, können {param:special-expenses.school_fee_rate} vom Schulgeld zählen."
+child_insurance:
+  title: "Krankenversicherung deines Kindes"
+  text: "Zahlt dein Kind eigene Beiträge oder ist es privat versichert, können die Beiträge bei dir zählen."
+child_away:
+  title: "Dein Kind wohnt auswärts"
+  text: "Lebt es ab 18 für Ausbildung oder Studium nicht mehr bei dir, können bis {param:burdens.training_allowance} im Jahr zählen."
+child_disability:
+  title: "Dein Kind hat eine Behinderung"
+  text: "Schon ab einem Grad von 20 gibt es einen festen Betrag ohne Belege. Braucht dein Kind ihn nicht selbst, kann er bei dir zählen."
+child_share:
+  title: "Der andere Elternteil zahlt nichts"
+  text: "Dann kann dir sein Teil vom Kinderfreibetrag zustehen."
+  depends: "hängt von deinem Einkommen ab"
+support:
+  title: "Geld für Angehörige"
+  text: "Unterstützt du deine Eltern oder ein Kind ohne Kindergeld, kann das zählen. Bar gezahltes Geld zählt nicht."
+ex_support:
+  title: "Unterhalt an deinen Ex-Partner"
+  text: "Stimmt er oder sie zu, kann der Unterhalt bis {param:special-expenses.maintenance_payments_cap} im Jahr zählen. Dein Ex-Partner zahlt dann darauf Steuern."
+first_training:
+  title: "Erste Ausbildung, erstes Studium"
+  text: "Gebühren, Bücher und Laptop können bis {param:special-expenses.vocational_training_cap} im Jahr zählen. Das hilft nur, wenn du im selben Jahr Steuern zahlst."
+service_charges:
+  title: "Deine Nebenkosten-Abrechnung"
+  text: "Darin stecken oft Hausmeister, Treppenreinigung oder Winterdienst. {param:reductions.household_reduction_rate} vom Arbeitslohn gehen direkt von deiner Steuer ab."
+craftsmen:
+  title: "Handwerker zu Hause"
+  text: "{param:reductions.household_reduction_rate} vom Arbeitslohn für Maler oder Schornsteinfeger senken direkt deine Steuer. Es zählt nur, was du überwiesen hast."
+household_help:
+  title: "Putzhilfe, Garten oder Pflegedienst"
+  text: "{param:reductions.household_reduction_rate} der Kosten gehen direkt von deiner Steuer ab, wenn du eine Rechnung hast und überwiesen hast."
+household_minijob:
+  title: "Haushaltshilfe im Minijob"
+  text: "War sie angemeldet, gehen {param:reductions.household_reduction_rate} der Kosten direkt von deiner Steuer ab. Höchstens sind es {param:reductions.household_minijob_cap}."
+energy:
+  title: "Fenster, Dämmung oder neue Heizung"
+  text: "Ist dein eigenes Haus älter als zehn Jahre, kann über drei Jahre ein Teil der Kosten von deiner Steuer abgehen. Der Fachbetrieb stellt dafür eine Bescheinigung aus."
+  depends: "hängt vom Haus und den Kosten ab"
+illness:
+  title: "Zahnersatz, Brille, Medikamente"
+  text: "Was die Kasse nicht bezahlt hat, kann zählen. Einen Teil trägst du immer selbst."
+disability:
+  title: "Grad der Behinderung"
+  text: "Schon ab einem Grad von 20 gibt es einen festen Betrag, ganz ohne Belege."
+disability_travel:
+  title: "Merkzeichen im Ausweis"
+  text: "Mit G, aG oder H kann ein fester Betrag für Fahrten dazukommen."
+care:
+  title: "Angehörige zu Hause gepflegt"
+  text: "Hast du dafür kein Geld bekommen, zählt ab Pflegegrad 2 ein fester Betrag."
+funeral:
+  title: "Eine Beerdigung bezahlt"
+  text: "Das kann zählen, soweit das Erbe und Versicherungen nicht gereicht haben."
+survivors:
+  title: "Rente nach einem tödlichen Arbeitsunfall"
+  text: "Bekommst du sie als Hinterbliebene oder Hinterbliebener von der Unfallversicherung, zählt ein fester Betrag."
+own_health:
+  title: "Krankenversicherung selbst bezahlt"
+  text: "Beiträge, die nicht auf einer Lohnsteuerbescheinigung stehen, können fast ganz zählen."
+other_insurance:
+  title: "Haftpflicht, Unfall, Berufsunfähigkeit"
+  text: "Diese Beiträge können zählen, solange die Krankenversicherung den Höchstbetrag nicht schon ausfüllt."
+donations:
+  title: "Spenden"
+  text: "Spenden an gemeinnützige Vereine können zählen. Oft reicht der Kontoauszug als Beleg."
+party:
+  title: "Spende oder Beitrag an eine Partei"
+  text: "{param:reductions.party_donation_reduction_rate} davon gehen direkt von deiner Steuer ab, höchstens {param:reductions.party_donation_reduction_cap} je Person."
+church:
+  title: "Kirchensteuer nachgezahlt"
+  text: "Hast du {year} Kirchensteuer an das Finanzamt gezahlt, kann sie zählen. Was vom Lohn abging, ist schon dabei."
+riester:
+  title: "Dein Riester-Vertrag"
+  text: "Mit den Beiträgen wird geprüft, ob du mehr zurückbekommst als die Zulage."
+  depends: "hängt von deinem Vertrag ab"
+basic_pension:
+  title: "Selbst in die Rente eingezahlt"
+  text: "Beiträge zur Rürup-Rente und freiwillige Beiträge zur gesetzlichen Rente können ganz zählen."
+savings_bonus:
+  title: "Sparen über den Arbeitgeber"
+  text: "Fließt ein Teil vom Lohn in Fonds oder einen Bausparvertrag, kann der Staat etwas dazulegen. Das hängt von deinem Einkommen ab."
+  depends: "hängt von deinem Einkommen ab"
+pension_costs:
+  title: "Kosten rund um die Rente"
+  text: "Rentenberatung oder Anwalt können zählen, wenn sie zusammen über {param:pensions.pension_lump_sum} liegen."
+  depends: "hängt von der Höhe der Kosten ab"
+bank_tax:
+  title: "Steuern auf Zinsen zurückholen"
+  text: "Hat deine Bank Steuern abgezogen, obwohl du unter {param:capital.saver_allowance} im Jahr lagst, kannst du sie dir zurückholen."
+  depends: "so viel, wie die Bank abgezogen hat"
+foreign_tax:
+  title: "Im Ausland gezahlte Steuern auf Dividenden"
+  text: "Stehen sie noch offen auf deiner Steuerbescheinigung, können sie deine Steuer senken."
+  depends: "hängt vom Land ab"
+volunteer:
+  title: "Geld aus einem Ehrenamt"
+  text: "Als Trainer oder Ausbilder können bis {param:business.volunteer_instructor_allowance} im Jahr steuerfrei sein. Bei anderen Ehrenämtern sind es bis {param:business.volunteer_honorary_allowance}."
+  depends: "hängt vom Ehrenamt ab"
+rental_interest:
+  title: "Zinsen für den Immobilienkredit"
+  text: "Die Zinsen für das, was du vermietest, können ganz zählen. Die Tilgung zählt nicht."
+rental_travel:
+  title: "Fahrten zu deiner Immobilie"
+  text: "Mit dem Auto können {param:employment.business_travel_car_rate} für jeden gefahrenen Kilometer zählen, hin und zurück."
+rental_furniture:
+  title: "Mitvermietete Küche und Möbel"
+  text: "Sie können zusätzlich zum Haus zählen. Kleinere Sachen sofort, teurere über mehrere Jahre."
+rental_new_build:
+  title: "Neu gebaute Wohnung"
+  text: "Bei neuen Wohnungen kann in den ersten Jahren ein größerer Teil vom Kaufpreis zählen."
+  depends: "hängt vom Kaufpreis ab"
+rental_repairs:
+  title: "Große Reparatur"
+  text: "Du kannst die Kosten auf zwei bis fünf Jahre verteilen. Das kann helfen, wenn du in diesem Jahr wenig verdient hast."
+  depends: "hängt von deinen nächsten Jahren ab"
+investment:
+  title: "Bald etwas für die Firma kaufen"
+  text: "Planst du das in den nächsten drei Jahren, können bis zu {param:business.investment_deduction_percent} vom Preis schon jetzt zählen."
+business_things:
+  title: "Geräte und Möbel für die Firma"
+  text: "Was ohne Mehrwertsteuer höchstens {param:employment.low_value_asset_limit_net} gekostet hat, kann sofort ganz zählen. Computer auch, wenn sie teurer waren."
+business_home_office:
+  title: "Zu Hause für die Firma gearbeitet"
+  text: "Für jeden Tag zu Hause können {param:employment.home_office_daily_rate} zählen."
+business_journeys:
+  title: "Reisen für die Firma"
+  text: "Neben Fahrt und Hotel zählt ein fester Betrag fürs Essen, wenn du mehr als acht Stunden weg warst."
+business_ways:
+  title: "Auto, Handy und Wege"
+  text: "Fahrten zur Firma, zu Kunden und der Anteil an deinem Handy können zählen."
+business_meals:
+  title: "Kunden zum Essen eingeladen"
+  text: "{param:business.meals_deductible_percent} der Rechnung können zählen, wenn Anlass und Gäste darauf stehen."
+monthly_allowance:
+  title: "Schon im Monat mehr Geld"
+  text: "Hohe Kosten, etwa für den Arbeitsweg, kannst du beim Finanzamt vorab eintragen lassen. Dann geht jeden Monat weniger vom Lohn ab."
+bundle_work:
+  title: "Größere Ausgaben in ein Jahr legen"
+  text: "Erst über dem festen Abzug für die Arbeit zählt jeder Euro. Laptop und Kurs im selben Jahr können mehr bringen als verteilt."
+parental_tax_class:
+  title: "Wenn ein Kind geplant ist"
+  text: "Das Elterngeld hängt auch von der Steuerklasse ab. Ein Wechsel wirkt nur, wenn er früh genug vor der Geburt kommt."
+tax_class:
+  title: "Eure Steuerklassen"
+  text: "Sie bestimmen, wie viel jeden Monat vom Lohn abgeht. An der Steuer für das ganze Jahr ändern sie nichts."
+earlier_years:
+  title: "Frühere Jahre nachholen"
+  text: "Eine freiwillige Steuererklärung geht vier Jahre lang. Vielleicht wartet dort noch Geld."
+check_notice:
+  title: "Den Steuerbescheid vergleichen"
+  text: "Schau, ob er zu deinem Ergebnis passt. Für einen Einspruch hast du einen Monat Zeit."
+job_ticket:
+  title: "Ticket vom Arbeitgeber"
+  text: "Zahlt er dir Bus und Bahn zusätzlich zum Lohn, ist das steuerfrei. Für den Arbeitsweg zählt dann entsprechend weniger."
+vouchers:
+  title: "Gutscheine vom Arbeitgeber"
+  text: "Kleine Gutscheine können jeden Monat steuerfrei sein, wenn es sie zusätzlich zum Lohn gibt."
+bicycle:
+  title: "Fahrrad vom Arbeitgeber"
+  text: "Bekommst du es zusätzlich zum Lohn, ist auch die private Nutzung steuerfrei."
+health_courses:
+  title: "Gesundheitskurse vom Arbeitgeber"
+  text: "Zahlt er zusätzlich zum Lohn einen anerkannten Kurs, kann das für dich steuerfrei sein."
+company_pension:
+  title: "Betriebsrente über den Lohn"
+  text: "Beiträge aus deinem Lohn können bis zu einer Grenze steuerfrei sein. Dafür zahlst du später auf die Rente Steuern."
+kindergarten:
+  title: "Zuschuss zur Kita"
+  text: "Dein Arbeitgeber kann die Betreuung zusätzlich zum Lohn bezahlen, ohne dass du darauf Steuern zahlst."
+babysitter:
+  title: "Babysitter und Großeltern"
+  text: "Auch ihre Betreuung kann zählen, wenn es eine Rechnung gibt und du das Geld überweist."
+child_benefit:
+  title: "Kindergeld ab 18"
+  text: "Melde Schule, Ausbildung oder Studium früh der Familienkasse. Rückwirkend gibt es nur sechs Monate."
+child_supplement:
+  title: "Kinderzuschlag"
+  text: "Reicht das Einkommen gerade so, kann es zusätzlich zum Kindergeld Geld geben. Zuständig ist die Familienkasse."
+child_account:
+  title: "Sparkonto für dein Kind"
+  text: "Kinder haben für Zinsen einen eigenen Freibetrag. Die Bank braucht dafür einen Freistellungsauftrag."
+cashless:
+  title: "Handwerker und Hilfe immer überweisen"
+  text: "Bar bezahlte Rechnungen zählen nicht, auch nicht mit Quittung."
+landlord_proof:
+  title: "Bescheinigung vom Vermieter"
+  text: "Frag deine Hausverwaltung, wie viel Arbeitslohn in den Nebenkosten steckt. Ein Teil davon kann von deiner Steuer abgehen."
+invoice_split:
+  title: "Arbeitslohn auf der Rechnung"
+  text: "Bitte darum, Lohn und Material getrennt aufzuschreiben. Bei Handwerkern zählt nur der Lohn."
+two_payments:
+  title: "Eine große Handwerkerrechnung"
+  text: "Es zählt das Jahr, in dem du zahlst. Mit einer Zahlung im alten und einer im neuen Jahr kann der Höchstbetrag zweimal gelten."
+prescription:
+  title: "Erst das Rezept, dann kaufen"
+  text: "Brille, Hörgerät oder Krankengymnastik können nur mit Verordnung zählen."
+bundle_health:
+  title: "Arztkosten in ein Jahr legen"
+  text: "Einen Teil trägst du jedes Jahr selbst. Zahlst du Zahnersatz und Brille im selben Jahr, kommst du eher darüber."
+donation_proof:
+  title: "Spenden belegen"
+  text: "Für kleinere Spenden reichen Kontoauszug und Beleg vom Verein. Für größere brauchst du eine Bestätigung."
+bank_order:
+  title: "Freistellungsauftrag prüfen"
+  text: "Zinsen bleiben bis {param:capital.saver_allowance} je Person steuerfrei, wenn die Bank den Auftrag hat. Du kannst ihn auf mehrere Banken aufteilen."
+loss_certificate:
+  title: "Verlust hier, Gewinn dort"
+  text: "Bis 15. Dezember kannst du bei der Bank eine Bescheinigung über Verluste bestellen. Dann lassen sie sich mit Gewinnen bei anderen Banken verrechnen."
+crypto_year:
+  title: "Kryptowährung nach einem Jahr"
+  text: "Liegen zwischen Kauf und Verkauf mehr als zwölf Monate, ist der Gewinn steuerfrei."
+no_bank_tax:
+  title: "Zinsen ohne Abzug"
+  text: "Zahlst du voraussichtlich keine Einkommensteuer, kann das Finanzamt das bescheinigen. Dann zieht die Bank nichts ab."
+prepayments:
+  title: "Steuern im Voraus"
+  text: "Verlangt das Finanzamt Geld im Voraus und dein Einkommen sinkt, kannst du die Raten anpassen lassen."
+work_as_pensioner:
+  title: "Weiterarbeiten im Rentenalter"
+  text: "Nach der Altersgrenze für die Rente können bis {param:employment.active_pension_monthly} Lohn im Monat steuerfrei sein."
+late_basic_pension:
+  title: "Im Dezember noch in die Rente"
+  text: "Zahlst du bis 31. Dezember in eine Rürup-Rente ein, kann es noch in diesem Jahr zählen."
+rental_first_years:
+  title: "Umbau kurz nach dem Kauf"
+  text: "Kosten Arbeiten in den ersten drei Jahren mehr als {param:rental.near_acquisition_percent} vom Gebäudepreis, zählen sie nur über viele Jahre verteilt."
+rental_low_rent:
+  title: "Günstig an Verwandte vermietet"
+  text: "Ab {param:rental.reduced_rent_full_from} der üblichen Miete zählen deine Kosten ganz. Darunter kann es weniger sein."
+rental_sale:
+  title: "Wenn du verkaufen willst"
+  text: "Liegen zwischen Kauf und Verkauf mehr als zehn Jahre, ist der Gewinn meist steuerfrei."
+electric_car:
+  title: "Elektroauto für die Firma"
+  text: "Kaufst du es bis Ende 2027, kann im ersten Jahr ein großer Teil vom Preis zählen."

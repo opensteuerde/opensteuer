@@ -1,0 +1,74 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: children
+parameters:
+  child_allowance_per_parent:
+    value: "3012"
+    unit: EUR
+    citation: "§ 32 Abs. 6 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023."
+  care_education_allowance_per_parent:
+    value: "1464"
+    unit: EUR
+    citation: "§ 32 Abs. 6 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "BEA-Freibetrag per child and parent (2,928 for a couple)."
+  child_benefit_per_month:
+    value: "250"
+    unit: EUR
+    citation: "§ 66 Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/X-Kindergeld/Paragraf-66/inhalt.html"
+    checked: true
+    note: "The same amount for every child from 2023 on. Read 22.12.2026 in the EStH 2023."
+  child_age_limit_general:
+    value: "18"
+    unit: years
+    citation: "§ 32 Abs. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 32 EStG in the version for 2023."
+  child_age_limit_education:
+    value: "25"
+    unit: years
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Also: job-seeking children up to age 21 (Nr. 1); disability arisen before age 25 (Nr. 3). Read 22.12.2026 in the EStH 2023, § 32 EStG in the version for 2023."
+  single_parent_relief:
+    value: "4260"
+    unit: EUR
+    citation: "§ 24b Abs. 2 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/h-Gemeinsame-Vorschriften/Paragraf-24b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 24b EStG in the version for 2023."
+  single_parent_relief_per_additional_child:
+    value: "240"
+    unit: EUR
+    citation: "§ 24b Abs. 2 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/8-Die-einzelnen-Einkunftsarten/h-Gemeinsame-Vorschriften/Paragraf-24b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 24b EStG in the version for 2023."
+  child_age_limit_job_seeking:
+    value: "21"
+    unit: years
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Child without a job and registered as seeking work. Read 22.12.2026 in the EStH 2023, § 32 EStG in the version for 2023."
+  child_transition_max_months:
+    value: "4"
+    unit: months
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 2 Buchst. b EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Full calendar months between two sections of training or service, not counted to the day (R 32.6 EStR, DA-KG A 16, https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32/inhalt.html). Read 22.12.2026 in the EStH 2023, § 32 EStG in the version for 2023."
+  child_max_weekly_hours:
+    value: "20"
+    unit: count
+    citation: "§ 32 Abs. 4 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-32/inhalt.html"
+    checked: true
+    note: "Regular weekly working time that does no harm after a completed first training. The app only names it in the question. Read 22.12.2026 in the EStH 2023, § 32 EStG in the version for 2023."

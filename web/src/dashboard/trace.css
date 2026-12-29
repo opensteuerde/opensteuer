@@ -1,0 +1,273 @@
+.tr {
+  font-size: var(--text-ui);
+  line-height: 1.45;
+}
+.tr-level h3 {
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.tr-amount {
+  font-size: var(--text-question);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.tr-amount--positive {
+  color: var(--accent);
+}
+.tr-text {
+  margin-top: 0.375rem;
+  color: var(--ink-soft);
+}
+.tr-caption {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.tr-parts,
+.tr-rules {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--line);
+}
+.tr-part,
+.tr-rules > div {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr) auto 1rem;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5625rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.tr-rules > div {
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* In line with the amounts above, which leave room for their arrow. */
+  padding-right: 2rem;
+  color: var(--ink-soft);
+}
+.tr-rules dd {
+  color: var(--ink);
+}
+button.tr-part {
+  cursor: pointer;
+  transition: background-color var(--speed);
+}
+button.tr-part:hover {
+  background: var(--surface-strong);
+}
+button.tr-part[aria-current] {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+/* Without a sum there are no signs, and long questions need the room. */
+.tr-parts--plain .tr-part {
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+}
+.tr-parts--plain .tr-sign {
+  display: none;
+}
+.tr-chevron {
+  display: grid;
+  align-self: center;
+  color: var(--ink-soft);
+}
+.tr-chevron .ui-icon {
+  rotate: -90deg;
+}
+button.tr-part[aria-current] :is(.tr-chevron, .tr-sign, .tr-who) {
+  color: inherit;
+}
+.tr-part-label {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.tr-sign {
+  color: var(--ink-soft);
+}
+.tr-who {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.tr-part-value,
+.tr-rules dd {
+  white-space: nowrap;
+}
+.tr-total {
+  border-bottom: 0;
+  font-weight: 600;
+}
+.tr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.tr-law {
+  flex-basis: 100%;
+}
+.tr-foot a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.tr-question {
+  margin-top: 0.375rem;
+}
+.tr-places {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.tr-places dt {
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.tr-places dd {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.tr-level--answer .ui-button {
+  margin-top: 1rem;
+}
+
+/* ---- One step at a time, the way so far above it ---- */
+.tr-way {
+  margin-bottom: 1rem;
+}
+.tr-way li {
+  position: relative;
+  padding-left: 1.125rem;
+}
+.tr-way li::before {
+  content: '';
+  position: absolute;
+  left: 0.1875rem;
+  top: 0.875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tr-way li::after {
+  content: '';
+  position: absolute;
+  left: 0.375rem;
+  top: 1rem;
+  bottom: -1rem;
+  width: 1px;
+  background: var(--accent);
+}
+.tr-way button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--text-meta);
+  text-align: left;
+  cursor: pointer;
+}
+.tr-way button:hover {
+  color: var(--ink);
+}
+.tr-way ~ .tr-level {
+  position: relative;
+  padding-left: 1.125rem;
+}
+.tr-way ~ .tr-level::before {
+  content: '';
+  position: absolute;
+  left: 0.0625rem;
+  top: 0.3125rem;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+/* Below a chosen line its name and amount are already on the page. */
+.tr--start .tr-level h3,
+.tr--start .tr-amount {
+  display: none;
+}
+
+/* ---- Steps side by side ---- */
+.tr--columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 25%;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tr--columns .tr-level {
+  min-width: 0;
+  padding: 1.5rem;
+  border-right: 1px solid var(--line);
+  transition:
+    opacity var(--speed) ease-out,
+    translate var(--speed) ease-out;
+}
+@starting-style {
+  .tr--moved .tr-level:not(:first-child) {
+    opacity: 0;
+    translate: -0.5rem 0;
+  }
+}
+/* Rows run over the whole step, so the chosen one touches the step it opened. */
+.tr--columns .tr-parts,
+.tr--columns .tr-rules {
+  margin-inline: -1.5rem;
+}
+.tr--columns .tr-part,
+.tr--columns .tr-rules > div {
+  padding-left: 1.5rem;
+  padding-right: 0.75rem;
+}
+.tr--columns .tr-rules > div {
+  padding-right: 2.25rem;
+}
+.tr--columns .tr-total {
+  width: auto;
+  margin-inline: -1.5rem;
+}
+.tr--columns .tr-parts li {
+  position: relative;
+}
+.tr--columns .tr-parts li:has([aria-current])::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -0.375rem;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 2px solid var(--page);
+  border-radius: 50%;
+  background: var(--accent);
+  translate: 0 -50%;
+}
+.tr--columns .tr-level--answer {
+  background: var(--accent-soft);
+}

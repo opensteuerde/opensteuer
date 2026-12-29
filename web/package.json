@@ -1,0 +1,42 @@
+{
+  "name": "@opensteuer/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "e2e:browser": "playwright test --config playwright.browser.config.ts",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "build:browser": "uv run --locked python ../scripts/browser-runtime.py && tsc --noEmit && vite build --mode browser",
+    "build:site": "tsc --noEmit && node site/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@tanstack/react-query": "5.108.4",
+    "lucide-react": "^1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}

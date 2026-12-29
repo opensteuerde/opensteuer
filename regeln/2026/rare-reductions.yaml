@@ -1,0 +1,53 @@
+# Year 2026: monuments, cultural assets and the reduction for inheritance tax, §§ 7h, 7i, 10f, 10g, 35b EStG (E3l).
+year: 2026
+topic: rare-reductions
+parameters:
+  monument_first_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7i.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  monument_first_years:
+    value: "8"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7i.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Year of completion and the seven following years."
+  monument_second_rate:
+    value: "7"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7i.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  monument_second_years:
+    value: "4"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7i.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  own_use_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10f.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  own_use_years:
+    value: "10"
+    unit: years
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10f.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Year of completion and the nine following years."
+  inheritance_previous_years:
+    value: "4"
+    unit: years
+    citation: "§ 35b Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35b.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. The death lies in the year or in this many years before."

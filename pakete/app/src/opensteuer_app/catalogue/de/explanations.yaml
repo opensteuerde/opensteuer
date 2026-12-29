@@ -1,0 +1,751 @@
+# "Einfach erklärt": the words and result lines everybody meets, read by explanations.py. Rules for the texts:
+# docs/app/e6a-explanations.md.
+#
+# term      the official word; `plain` says it in everyday words, `also` is only searched
+# words     forms that get underlined in other texts; default is the term, [] never
+# what      what it is, `example` one case with numbers, `you` what it means for the reader
+# law       where it stands; the paragraph of every value used has to be among them
+# nodes     lines of the calculation it explains, `asks` keys, steps or topics of the questions
+# figure    the picture shown instead of the example: steps, hundred or flat
+#
+# {param:file.name} is a value of the year's rules, {param:file.name.row|€} or |% a row of a table.
+# {= ...} is calculated from whole numbers, rule values, `tariff.*`, `case.<name>.<node>`, tax(x) and split(x).
+
+# Invented people the engine calculates for the pictures and examples. No amount here is a value from the law.
+cases:
+  low:
+    gross_wage: "24000"
+    pension_employee: "2232"
+    health_employee: "2050"
+    care_employee: "576"
+    unemployment_employee: "312"
+  middle:
+    gross_wage: "42000"
+    pension_employee: "3906"
+    health_employee: "3600"
+    care_employee: "1008"
+    unemployment_employee: "546"
+  high:
+    gross_wage: "75000"
+    pension_employee: "6975"
+    health_employee: "5650"
+    care_employee: "1588"
+    unemployment_employee: "975"
+  parental:
+    gross_wage: "24000"
+    pension_employee: "2232"
+    health_employee: "2050"
+    care_employee: "576"
+    unemployment_employee: "312"
+    benefit_parental: "6000"
+
+terms:
+  tax_return:
+    term: Steuererklärung
+    plain: Was du dem Finanzamt über dein Jahr meldest
+    words: []
+    what: "Darin schreibst du dem Finanzamt auf, was du im Jahr verdient und wofür du Geld ausgegeben hast. Daraus wird deine Steuer genau ausgerechnet."
+    example: "Dein Arbeitgeber hat im Lauf des Jahres 3.000 € Lohnsteuer abgeführt. Kommt am Ende eine Steuer von 2.600 € heraus, bekommst du {= 3000 - 2600} zurück."
+    you: "Dein Arbeitgeber kennt deine privaten Ausgaben nicht. Deshalb zieht er oft mehr Steuer ab, als du am Ende zahlen musst."
+    law: "§ 25, § 36 Abs. 4 EStG"
+
+  assessment_reason:
+    term: Pflichtveranlagung
+    plain: Wann du abgeben musst
+    also: "Pflicht zur Abgabe, Antragsveranlagung, muss ich eine Steuererklärung machen, freiwillig"
+    what: "Manche müssen eine Steuererklärung abgeben, andere machen es freiwillig. Müssen heißt es zum Beispiel, wenn du neben dem Lohn noch Geld hattest, von dem keine Steuer abging."
+    example: "Du hast neben deinem Lohn 1.500 € mit einem Nebenjob auf Rechnung verdient. Das sind mehr als {param:employment.mandatory_assessment_side_income_threshold}, also musst du abgeben."
+    you: "opensteuer sagt dir auf der Übersicht, was bei dir gilt. Freiwillig abzugeben kann sich lohnen, weil oft Geld zurückkommt."
+    law: "§ 46 Abs. 2 EStG"
+    nodes: [assessment_reason, side_income, electronic_filing]
+
+  deadline:
+    term: Abgabefrist
+    plain: Bis wann du fertig sein musst
+    also: "Frist, Termin, zu spät, Verspätungszuschlag"
+    what: "Bis zu diesem Tag muss die Steuererklärung beim Finanzamt sein, wenn du abgeben musst. Wer freiwillig abgibt, hat {param:filing.voluntary_years} Jahre Zeit."
+    example: "Für {year} ist der letzte Tag der {deadline}. Freiwillig geht es noch bis zum {voluntary_deadline}."
+    you: "Kommt eine Pflicht-Erklärung zu spät, kann das Finanzamt einen Zuschlag verlangen. Du kannst vorher um mehr Zeit bitten."
+    law: "§ 109, § 149 Abs. 2, § 152, § 169 Abs. 2, § 170 Abs. 1 AO"
+
+  annex:
+    term: Anlage
+    plain: Zusatzblatt zur Steuererklärung
+    words: [Hauptvordruck]
+    also: "Formular, Vordruck, Hauptvordruck, Anlage N, Anlage KAP, Anlage Vorsorgeaufwand"
+    what: "Die Steuererklärung besteht aus dem Hauptvordruck und mehreren Zusatzblättern. Jedes Thema hat sein eigenes Blatt, der Lohn steht zum Beispiel auf der Anlage N."
+    example: "Du bist angestellt und hast ein Kind. Dann füllst du den Hauptvordruck, die Anlage N, die Anlage Vorsorgeaufwand und die Anlage Kind aus. Das sind 4 Blätter."
+    you: "Du musst nicht wissen, welche Blätter du brauchst. opensteuer stellt sie aus deinen Angaben zusammen."
+    law: "§ 150 Abs. 1 AO, § 25 Abs. 3 EStG"
+
+  elster:
+    term: ELSTER
+    plain: So geht die Erklärung online ans Finanzamt
+    words: [Mein ELSTER]
+    also: "Elster-Konto, online abgeben, Zertifikat, Mein ELSTER"
+    what: "ELSTER ist das Verfahren der Finanzämter für Steuererklärungen über das Internet. Die Seite für Privatleute heißt Mein ELSTER und kostet nichts."
+    example: "Du meldest dich zum ersten Mal an. Einen Teil der Zugangsdaten bekommst du per Mail, den anderen mit der Post. Das dauert oft ein bis zwei Wochen."
+    you: "opensteuer schickt selbst nichts ab. Du überträgst die Werte in Mein ELSTER und siehst vor dem Senden alles noch einmal."
+    law: "§ 87a Abs. 6 AO, § 25 Abs. 4 EStG"
+
+  tax_id:
+    term: Steuer-ID
+    plain: Deine Nummer fürs ganze Leben
+    words: [Steuer-ID, Identifikationsnummer]
+    also: "Steueridentifikationsnummer, Identifikationsnummer, IdNr, Steuernummer"
+    what: "Die Steuer-ID hat elf Ziffern. Du bekommst sie einmal und behältst sie, auch wenn du umziehst oder heiratest."
+    example: "Auf deiner Lohnsteuerbescheinigung steht sie als „Identifikationsnummer“, zum Beispiel 12 345 678 901. Die Steuernummer ist eine zweite Nummer, die dein Finanzamt vergibt. Sie steht oben auf dem Steuerbescheid."
+    you: "Auf dem Formular brauchst du die Steuer-ID immer. Hast du noch keine Steuernummer, lässt du das Feld dafür frei."
+    law: "§ 139a, § 139b AO"
+
+  notice:
+    term: Steuerbescheid
+    plain: Die Antwort vom Finanzamt
+    words: [Steuerbescheid, Steuerbescheids]
+    also: "Bescheid, Einkommensteuerbescheid"
+    what: "Diesen Brief schickt dir das Finanzamt, wenn es deine Steuererklärung bearbeitet hat. Darin steht, wie hoch deine Steuer ist und was du zurückbekommst oder nachzahlst."
+    example: "Du hast mit 350 € Erstattung gerechnet, im Bescheid stehen 290 €. Dann hat das Finanzamt {= 350 - 290} anders gerechnet. Den Grund findest du unter „Erläuterungen“."
+    you: "Vergleich den Bescheid mit deinen eigenen Zahlen. Passt etwas nicht, hast du {param:filing.objection_months} Monat Zeit für einen Einspruch."
+    law: "§ 155, § 355 Abs. 1 AO"
+
+  objection:
+    term: Einspruch
+    plain: Dem Bescheid widersprechen
+    also: "Widerspruch, Frist, Bescheid falsch"
+    what: "Mit einem Einspruch bittest du das Finanzamt, den Bescheid noch einmal zu prüfen. Es genügt ein kurzer Brief, eine E-Mail oder eine Nachricht über Mein ELSTER."
+    example: "Ein Bescheid vom 4. Mai 2026 gilt {param:filing.notice_announcement_days} Tage später als angekommen, also am 8. Mai. Dein Einspruch muss dann bis zum 8. Juni beim Finanzamt sein."
+    you: "Der Einspruch selbst kostet nichts. Das Finanzamt prüft dabei den ganzen Bescheid noch einmal. Will es zu deinem Nachteil ändern, sagt es dir das vorher und du kannst den Einspruch zurücknehmen."
+    law: "§ 122 Abs. 2, § 355 Abs. 1, § 357, § 367 Abs. 2 AO"
+
+  refund:
+    term: Erstattung
+    plain: Geld, das du zurückbekommst
+    words: []
+    also: "Nachzahlung, Geld zurück, nachzahlen"
+    what: "Während des Jahres geht schon Steuer von deinem Lohn ab. War das mehr als deine wirkliche Steuer, bekommst du den Unterschied zurück. War es weniger, zahlst du nach."
+    example: "Abgezogen wurden 5.200 €, deine Steuer für das Jahr beträgt 4.650 €. Du bekommst {= 5200 - 4650} auf dein Konto."
+    you: "Der Betrag hier ist eine Berechnung aus deinen Angaben. Verbindlich ist, was im Steuerbescheid steht."
+    law: "§ 36 Abs. 2 und 4 EStG"
+    nodes: [balance]
+
+  gross_wage:
+    term: Bruttoarbeitslohn
+    plain: Lohn vor allen Abzügen
+    words: [Bruttoarbeitslohn, Bruttolohn]
+    also: "Brutto, Gehalt, Bruttogehalt"
+    what: "Das ist dein Lohn, bevor Steuern und Versicherungen abgehen. Urlaubsgeld, Weihnachtsgeld und Prämien zählen mit."
+    example: "Du verdienst 3.000 € im Monat und bekommst einmal 1.500 € Weihnachtsgeld. Dein Bruttoarbeitslohn für das Jahr ist {= 3000 * 12 + 1500}."
+    you: "Die Summe steht auf deiner Lohnsteuerbescheinigung bei Nr. 3. Du musst nichts selbst zusammenrechnen."
+    law: "§ 19 Abs. 1, § 41b Abs. 1 EStG"
+    nodes: [wages]
+    asks: ["src.{source}.gross_wage"]
+
+  wage_tax_certificate:
+    term: Lohnsteuerbescheinigung
+    plain: Der Jahreszettel vom Arbeitgeber
+    also: "Lohnsteuerkarte, Jahresbescheinigung, Zettel vom Arbeitgeber"
+    what: "Auf diesem Blatt steht, was du im Jahr verdient hast und was davon abgezogen wurde. Dein Arbeitgeber meldet dieselben Zahlen ans Finanzamt."
+    example: "Bei Nr. 3 steht dein Lohn, zum Beispiel 37.500 €. Bei Nr. 4 steht die Lohnsteuer, die davon schon abgegangen ist, zum Beispiel 4.100 €."
+    you: "Mit diesem Blatt hast du die meisten Zahlen beisammen. Hattest du zwei Arbeitgeber, brauchst du beide Bescheinigungen."
+    law: "§ 41b Abs. 1 EStG"
+
+  tax_class:
+    term: Steuerklasse
+    plain: Wie viel jeden Monat vom Lohn abgeht
+    words: [Steuerklasse, Steuerklassen]
+    also: "Lohnsteuerklasse, Klasse 3 und 5, Klasse 1"
+    what: "Nach der Steuerklasse richtet sich, wie viel Lohnsteuer dein Arbeitgeber jeden Monat abzieht. Klasse 1 haben Ledige. Eheleute haben beide Klasse 4 oder wählen 3 und 5."
+    example: "Ein Ehepaar wechselt von 4 und 4 zu 3 und 5 und hat dadurch jeden Monat 150 € mehr auf dem Konto. Die Steuer für das ganze Jahr ändert sich dadurch nicht. Die {= 150 * 12} fehlen am Ende bei der Abrechnung."
+    you: "In der Steuererklärung spielt die Klasse für die Höhe deiner Steuer keine Rolle mehr. Hattet ihr 3 und 5, müsst ihr eine Erklärung abgeben."
+    law: "§ 38b, § 46 Abs. 2 Nr. 3a EStG"
+    asks: ["src.{source}.tax_class"]
+
+  wage_tax:
+    term: Lohnsteuer
+    plain: Steuer, die gleich vom Lohn abgeht
+    also: "einbehaltene Steuer, abgeführte Steuer"
+    what: "Dein Arbeitgeber zieht sie jeden Monat vom Lohn ab und überweist sie ans Finanzamt. Sie ist eine Anzahlung auf deine Einkommensteuer für das Jahr."
+    example: "Im Jahr wurden 4.900 € Lohnsteuer abgezogen. Deine Steuer beträgt am Ende 4.300 €. Du bekommst {= 4900 - 4300} zurück."
+    you: "Jeder Euro Lohnsteuer wird dir angerechnet. Die Summe steht auf der Lohnsteuerbescheinigung bei Nr. 4."
+    law: "§ 36 Abs. 2, § 38 EStG"
+    nodes: [withheld_income_tax]
+    asks: ["src.{source}.wage_tax"]
+
+  prepayments:
+    term: Vorauszahlungen
+    plain: Steuer, die du selbst im Voraus zahlst
+    words: [Vorauszahlung, Vorauszahlungen]
+    also: "Vorauszahlungsbescheid, vierteljährlich"
+    what: "Von manchem Einkommen zieht niemand Steuer ab, zum Beispiel von Miete oder Gewinn aus einer Firma. Dann verlangt das Finanzamt alle drei Monate eine Zahlung im Voraus."
+    example: "Du hast im März, Juni, September und Dezember je 300 € überwiesen. Das sind {= 4 * 300}, die von deiner Steuer für das Jahr abgehen."
+    you: "Trag nur ein, was du für dieses Steuerjahr gezahlt hast. Eine Nachzahlung für ein früheres Jahr gehört nicht dazu."
+    law: "§ 36 Abs. 2 Nr. 1, § 37 EStG"
+    nodes: [prepaid_income_tax]
+    asks: [church_other]
+
+  income_kinds:
+    term: Einkünfte
+    plain: Was vom Verdienst übrig bleibt
+    words: [Einkünfte aus nichtselbständiger Arbeit, sonstige Einkünfte]
+    also: "Einnahmen, Einkunftsarten"
+    what: "Einkünfte sind das, was du eingenommen hast, minus die Kosten, die du dafür hattest. Beim Lohn gehen also die Ausgaben für den Job ab."
+    example: "Du hast 30.000 € Lohn und {param:employment.employee_lump_sum} für den Job werden abgezogen. Deine Einkünfte aus dieser Arbeit sind {= 30000 - employment.employee_lump_sum}."
+    you: "Fragt ein Formular nach Einkünften, ist der Betrag nach Abzug der Kosten gemeint. Bei Einnahmen ist es der Betrag davor."
+    law: "§ 2 Abs. 2, § 9a EStG"
+    nodes: [employment_income, other_income, agriculture_income]
+
+  total_income:
+    term: Gesamtbetrag der Einkünfte
+    plain: Alles zusammen, nach Abzug der Kosten
+    also: "Summe der Einkünfte, Gesamteinkommen"
+    what: "Dafür werden alle deine Einkünfte zusammengezählt. Versicherungen, Spenden und Krankheitskosten sind darin noch nicht abgezogen."
+    example: "Nach Abzug der Kosten bleiben dir 34.000 € aus dem Job und 2.500 € aus einer Vermietung. Der Gesamtbetrag ist {= 34000 + 2500}."
+    you: "Von diesem Betrag hängt ab, wie viele Krankheitskosten du selbst tragen musst und bis zu welcher Höhe Spenden zählen."
+    law: "§ 2 Abs. 3, § 10b Abs. 1, § 33 Abs. 3 EStG"
+    nodes: [sum_of_income, total_income]
+
+  taxable_income:
+    term: Zu versteuerndes Einkommen
+    plain: Der Betrag, von dem die Steuer berechnet wird
+    words: [zu versteuerndes Einkommen, zu versteuernden Einkommen, zu versteuernde Einkommen]
+    also: "zvE, steuerpflichtiges Einkommen, wie wird die Steuer berechnet"
+    what: "Von deinem Lohn gehen zuerst die Ausgaben für den Job und die Versicherungen ab. Von dem, was dann übrig ist, wird die Steuer berechnet."
+    example: "Von {= case.middle.wages} Lohn bleiben nach den Abzügen {= case.middle.taxable_income} übrig. Darauf kommen {= case.middle.tariff_tax} Einkommensteuer."
+    you: "Alles, was du in der Steuererklärung abziehen kannst, macht diesen Betrag kleiner. Er steht auch im Steuerbescheid."
+    law: "§ 2 Abs. 5, § 32a EStG"
+    nodes: [taxable_income, income]
+    figure: steps
+
+  tariff:
+    term: Einkommensteuer
+    plain: Die Steuer auf das, was du verdienst
+    words: [tarifliche Einkommensteuer, festgesetzte Einkommensteuer]
+    also: "tarifliche Einkommensteuer, festgesetzte Einkommensteuer, Steuertabelle, Steuertarif"
+    what: "Sie wird aus dem zu versteuernden Einkommen berechnet. Der erste Teil bleibt frei, danach steigt der Satz mit jedem weiteren Euro ein wenig an."
+    example: "Für 25.000 € sind es {= tax(25000)}. Für 50.000 € sind es {= tax(50000)}, also mehr als das Doppelte."
+    you: "Wer mehr verdient, zahlt auch einen größeren Teil davon als Steuer. Vom zusätzlichen Geld bleibt dir trotzdem immer etwas."
+    law: "§ 32a Abs. 1 EStG"
+    nodes: [tariff_tax, assessed_income_tax]
+
+  basic_allowance:
+    term: Grundfreibetrag
+    plain: Bis hierhin zahlst du keine Steuer
+    also: "steuerfreies Existenzminimum, ab wann zahlt man Steuern"
+    what: "So viel Einkommen bleibt für jeden im Jahr frei von Einkommensteuer. {year} sind das {= tariff.basic}, bei Ehepaaren mit gemeinsamer Erklärung doppelt so viel."
+    example: "Nach allen Abzügen bleiben dir {= tariff.basic + 1000}. Steuer fällt nur für die letzten 1.000 € an, das sind {= tax(tariff.basic + 1000)}."
+    you: "Eintragen musst du ihn nirgends. Er steckt schon in der Berechnung."
+    law: "§ 32a Abs. 1 und 5 EStG"
+
+  marginal_rate:
+    term: Grenzsteuersatz
+    plain: Die Steuer auf deinen letzten Euro
+    words: [Grenzsteuersatz, persönlicher Steuersatz]
+    also: "Steuersatz, wie viel bekomme ich zurück, Spitzensteuersatz, 42 Prozent"
+    what: "Er sagt, wie viel Steuer auf den letzten Euro deines Einkommens fällt. Ziehst du einen Euro ab, sparst du ungefähr diesen Teil."
+    example: "Bei einem zu versteuernden Einkommen von 40.000 € senken 100 € Ausgaben deine Steuer um {= tax(40000) - tax(39900)}."
+    you: "Ausgaben senken dein Einkommen. Zurück kommt nur die Steuer, die du auf dieses Geld gezahlt hättest, und der Rest bleibt deine Ausgabe."
+    law: "§ 32a Abs. 1 EStG"
+    figure: hundred
+
+  average_rate:
+    term: Durchschnittssteuersatz
+    plain: Dein Steueranteil auf das ganze Einkommen
+    also: "durchschnittlicher Steuersatz, wie viel Prozent Steuern zahle ich"
+    what: "Teilst du deine Steuer durch dein zu versteuerndes Einkommen, kommt dieser Satz heraus. Er ist niedriger als der Satz auf den letzten Euro, weil der Anfang steuerfrei ist."
+    example: "Bei 40.000 € sind {= tax(40000)} Steuer fällig. Das sind rund {= 100 * tax(40000) / 40000|%} im Durchschnitt, während auf die letzten 100 € schon {= tax(40000) - tax(39900)} kommen."
+    you: "Eine Gehaltserhöhung kostet dich durch den höheren Satz nie mehr Steuer, als sie bringt. Der höhere Satz gilt nur für das zusätzliche Geld."
+    law: "§ 32a Abs. 1 EStG"
+
+  progression:
+    term: Progressionsvorbehalt
+    plain: Steuerfreies Geld, das deinen Steuersatz erhöht
+    words: [Progressionsvorbehalt, Lohnersatzleistung, Lohnersatzleistungen]
+    also: "Elterngeld, Arbeitslosengeld, Krankengeld, Kurzarbeitergeld, Lohnersatz, Nachzahlung wegen Elterngeld"
+    what: "Elterngeld, Arbeitslosengeld und Krankengeld sind steuerfrei. Das Finanzamt rechnet sie aber mit, wenn es den Steuersatz für deinen Lohn bestimmt."
+    example: "Du hast {= case.low.wages} Lohn und dazu 6.000 € Elterngeld. Auf das Elterngeld zahlst du nichts. Auf den Lohn zahlst du {= case.parental.tariff_tax} statt {= case.low.tariff_tax}."
+    you: "Von diesem Geld wurde keine Steuer abgezogen, deshalb kann eine Nachzahlung kommen. Ab mehr als {param:employment.mandatory_assessment_side_income_threshold} im Jahr musst du eine Steuererklärung abgeben."
+    law: "§ 32b, § 46 Abs. 2 Nr. 1 EStG"
+    nodes: [progression_amount, benefits_gross]
+    asks: [benefits]
+
+  solidarity_surcharge:
+    term: Solidaritätszuschlag
+    plain: Ein Zuschlag auf die Einkommensteuer
+    words: [Solidaritätszuschlag, Soli]
+    also: "Soli"
+    what: "Der Soli kommt zur Einkommensteuer dazu. Bei den meisten fällt er weg, weil er erst ab einer hohen Einkommensteuer beginnt."
+    example: "{year} beginnt er, wenn deine Einkommensteuer im Jahr über {= tariff.soli_limit} liegt. Bei Ehepaaren mit gemeinsamer Erklärung sind es {= tariff.soli_limit_joint}."
+    you: "Auf Zinsen und Gewinne nimmt die Bank ihn weiterhin. Das sind {param:tariff.soli_rate} der Steuer darauf."
+    law: "§ 3 Abs. 3, § 4 SolzG"
+    nodes: [solidarity_surcharge, withheld_solidarity, prepaid_solidarity]
+    asks: ["src.{source}.solidarity_withheld"]
+
+  church_tax:
+    term: Kirchensteuer
+    plain: Ein Aufschlag für Mitglieder einer Kirche
+    also: "Kirchgeld, Kirchenaustritt, evangelisch, katholisch"
+    what: "Sie ist ein fester Anteil deiner Einkommensteuer. Wie hoch er ist, hängt vom Bundesland ab."
+    example: "Dein Arbeitgeber hat im Jahr 360 € Kirchensteuer abgezogen. Nach der Berechnung sind nur 310 € fällig. Du bekommst {= 360 - 310} zurück."
+    you: "Was du an Kirchensteuer gezahlt hast, zählt wieder als Sonderausgabe. Bist du in keiner Kirche, betrifft dich das Thema nicht."
+    law: "§ 10 Abs. 1 Nr. 4, § 51a EStG, Landeskirchensteuergesetze"
+    nodes: [church_tax, church_tax_base, church_tax_special_expense, withheld_church_tax, prepaid_church_tax]
+    asks: ["tp.{taxpayer}.church_member", "src.{source}.church_tax_withheld", church_share, church_change]
+
+  work_expenses:
+    term: Werbungskosten
+    plain: Deine Ausgaben für den Job
+    also: "Berufskosten, Arbeitskosten, was kann ich absetzen, Ausgaben für die Arbeit"
+    what: "So heißt alles, was du bezahlst, um arbeiten zu können. Dazu gehören der Weg zur Arbeit, ein Schreibtisch, Fachbücher oder ein Kurs."
+    example: "Du hast 1.700 € für die Arbeit ausgegeben. {param:employment.employee_lump_sum} werden sowieso abgezogen. Durch deine Belege kommen {= 1700 - employment.employee_lump_sum} dazu."
+    you: "Zähl erst einmal alles zusammen. Liegst du unter {param:employment.employee_lump_sum}, brauchst du dafür in der Regel keine Belege herauszusuchen."
+    law: "§ 9, § 9a EStG"
+    nodes: [work_expenses, minor_work_expenses, training_expenses, union_fees]
+    asks: [work_costs]
+    figure: flat
+
+  lump_sum:
+    term: Pauschbetrag
+    plain: Ein fester Betrag ohne Belege
+    words: [Pauschbetrag, Pauschbeträge]
+    also: "Pauschale, Arbeitnehmer-Pauschbetrag, Werbungskostenpauschale, wann lohnen sich Belege"
+    what: "Einen Pauschbetrag zieht das Finanzamt ab, ohne Belege zu verlangen. Für den Job sind es {param:employment.employee_lump_sum} im Jahr."
+    example: "Du hast nur 400 € für die Arbeit ausgegeben. Abgezogen werden trotzdem {param:employment.employee_lump_sum}."
+    you: "Deine Belege lohnen sich in der Regel erst, wenn alle Ausgaben zusammen über dem festen Betrag liegen. Dann zählt der höhere Betrag."
+    law: "§ 9a EStG"
+    figure: flat
+
+  allowance:
+    term: Freibetrag
+    plain: Ein Teil, der immer steuerfrei bleibt
+    words: [Freibetrag, Freibeträge]
+    also: "Freigrenze Unterschied"
+    what: "Bis zur Höhe des Freibetrags zahlst du keine Steuer. Hast du mehr, wird nur der Teil darüber versteuert."
+    example: "Du bekommst im Jahr {= capital.saver_allowance + 400} Zinsen. {param:capital.saver_allowance} davon sind frei. Steuer zahlst du auf {= 400}."
+    you: "Bei einer Freigrenze ist das strenger. Kommst du dort darüber, wird alles versteuert."
+    law: "§ 20 Abs. 9 EStG"
+    nodes: [farm_allowance]
+
+  threshold:
+    term: Freigrenze
+    plain: Darunter steuerfrei, sonst alles steuerpflichtig
+    words: [Freigrenze, Freigrenzen]
+    what: "Bleibst du unter der Freigrenze, zahlst du nichts. Erreichst du sie, zahlst du auf den ganzen Betrag Steuern."
+    example: "Bei privaten Verkäufen liegt sie bei {param:other-income.private_sales_limit} Gewinn im Jahr. Mit {= other-income.private_sales_limit - 10} zahlst du nichts. Mit {= other-income.private_sales_limit + 10} versteuerst du die ganzen {= other-income.private_sales_limit + 10}."
+    you: "Kurz vor der Grenze kann es sich lohnen, den nächsten Verkauf ins neue Jahr zu legen."
+    law: "§ 23 Abs. 3 Satz 5 EStG"
+
+  commuting:
+    term: Entfernungspauschale
+    plain: Geld für den Weg zur Arbeit
+    words: [Entfernungspauschale, Pendlerpauschale]
+    also: "Pendlerpauschale, Kilometerpauschale, Fahrtkosten, Arbeitsweg"
+    what: "Für jeden Tag, an dem du zur Arbeit fährst, zählt ein fester Betrag je Kilometer. Gerechnet wird nur der Hinweg, egal ob du mit Auto, Bahn oder Rad fährst."
+    example: "Du fährst an 200 Tagen 15 Kilometer zur Arbeit. Bei {param:employment.commuting_allowance_tiers.1|€} je Kilometer sind das {= 200 * 15 * employment.commuting_allowance_tiers.1} im Jahr."
+    you: "Der Weg zählt zu deinen Ausgaben für den Job. Bei vielen Kilometern kommst du allein damit über den Pauschbetrag."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 4 EStG"
+    nodes: [commuting_allowance]
+    asks: [commute, business_mobility]
+
+  mobility_premium:
+    term: Mobilitätsprämie
+    plain: Zuschuss für lange Wege bei wenig Einkommen
+    also: "Zuschuss Arbeitsweg, langer Arbeitsweg, Fernpendler, wenig Einkommen"
+    what: "Wer wegen eines kleinen Einkommens keine Steuer zahlt, spart mit der Entfernungspauschale nichts. Für die Kilometer ab dem {param:employment.mobility_premium_first_km}. gibt es dafür einen Zuschuss."
+    example: "Du verdienst wenig und fährst weit. Für die Kilometer ab dem {param:employment.mobility_premium_first_km}. kommen im Jahr 1.100 € zusammen. Liegen deine Ausgaben für den Job auch ohne sie über dem Pauschbetrag, sind {param:employment.mobility_premium_rate} davon dein Zuschuss, also {= 1100 * employment.mobility_premium_rate}."
+    you: "Du bekommst ihn ausgezahlt, auch wenn du gar keine Steuer bezahlt hast. Er muss mindestens {param:employment.mobility_premium_minimum} ergeben, und du beantragst ihn mit der Steuererklärung."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 4, § 101, § 104, § 105 Abs. 1 EStG"
+    nodes: [mobility_premium]
+
+  home_office:
+    term: Homeoffice-Pauschale
+    plain: Fester Betrag für Tage zu Hause
+    words: [Homeoffice-Pauschale]
+    also: "Tagespauschale, Arbeiten von zu Hause, Küchentisch"
+    what: "Für jeden Tag, an dem du überwiegend zu Hause gearbeitet hast, zählen {param:employment.home_office_daily_rate}. Mehr als {param:employment.home_office_max_days} Tage im Jahr zählen nicht."
+    example: "Du warst an 80 Tagen im Homeoffice. Das sind {= 80 * employment.home_office_daily_rate}, die zu deinen Ausgaben für den Job zählen."
+    you: "Ein eigenes Zimmer brauchst du dafür nicht, der Küchentisch reicht. Zähl die Tage im Kalender nach, falls das Finanzamt fragt."
+    law: "§ 4 Abs. 5 Satz 1 Nr. 6c, § 9 Abs. 5 EStG"
+    nodes: [home_office_allowance, home_office_room_expenses]
+    asks: [home_office, business_home_office]
+
+  work_equipment:
+    term: Arbeitsmittel
+    plain: Dinge, die du für die Arbeit kaufst
+    also: "Laptop, Computer, Schreibtisch, Werkzeug, geringwertige Wirtschaftsgüter, GWG"
+    what: "Dazu gehören zum Beispiel ein Bürostuhl, Werkzeug oder ein Laptop. Nutzt du etwas auch privat, zählt nur der Teil für die Arbeit."
+    example: "Ein Bürostuhl hat 300 € gekostet. Du nutzt ihn zu 70 Prozent für die Arbeit, also zählen {= 300 * 70 / 100}."
+    you: "Was ohne Mehrwertsteuer höchstens {param:employment.low_value_asset_limit_net} gekostet hat, zählt sofort ganz. Teurere Dinge werden auf mehrere Jahre verteilt, Computer meistens nicht."
+    law: "§ 6 Abs. 2, § 9 Abs. 1 Satz 3 Nr. 6 und 7 EStG"
+    nodes: [work_equipment_expenses]
+
+  depreciation:
+    term: Abschreibung (AfA)
+    plain: Große Kosten auf Jahre verteilen
+    words: [Abschreibung, Abschreibungen, AfA]
+    also: "AfA, Absetzung für Abnutzung, abschreiben, Gebäude"
+    what: "Teure Dinge, die lange halten, zählen nicht auf einmal. Ihr Preis wird auf die Jahre verteilt, in denen du sie nutzt. Im Formular steht dafür oft die Abkürzung AfA."
+    example: "Du vermietest eine Wohnung aus dem Jahr 1980. Auf das Gebäude entfallen 200.000 € vom Kaufpreis. Davon zählen jedes Jahr {param:rental.rate_standard}, das sind {= 200000 * rental.rate_standard}."
+    you: "Die Abschreibung senkt dein Einkommen auch in Jahren, in denen du nichts bezahlt hast. Der Preis für das Grundstück zählt dabei nicht mit."
+    law: "§ 7 EStG"
+    nodes: [monument_deduction]
+    asks: [rental_building, business_assets]
+
+  second_household:
+    term: Doppelte Haushaltsführung
+    plain: Eine zweite Wohnung wegen der Arbeit
+    words: [doppelte Haushaltsführung]
+    also: "Zweitwohnung, Zimmer am Arbeitsort, Familienheimfahrt"
+    what: "So heißt es, wenn du am Arbeitsort eine zweite Wohnung brauchst und dein Zuhause woanders bleibt. Miete und eine Heimfahrt je Woche zählen dann als Ausgaben für den Job."
+    example: "Das Zimmer am Arbeitsort kostet 600 € im Monat. Im Jahr sind das {= 600 * 12}, dazu kommen die Fahrten nach Hause."
+    you: "Für die Unterkunft in Deutschland zählen höchstens {param:employment.double_household_accommodation_cap} im Monat. Du musst dich auch an den Kosten deines Hauptwohnsitzes beteiligen."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 5 EStG"
+    nodes: [double_household_expenses]
+    asks: [double_household, business_second_home]
+
+  business_travel:
+    term: Reisekosten
+    plain: Unterwegs für die Arbeit
+    also: "Dienstreise, Verpflegungspauschale, Verpflegungsmehraufwand, Spesen, Montage"
+    what: "Sie entstehen, wenn du außerhalb deines normalen Arbeitsplatzes arbeitest. Dazu gehören Fahrten, das Hotel und ein fester Betrag für das Essen."
+    example: "Du fährst für zwei Tage auf eine Messe und übernachtest dort. Für An- und Abreise zählen je {param:employment.meal_allowance_partial_day}, zusammen {= 2 * employment.meal_allowance_partial_day}. Für 300 Kilometer mit dem eigenen Auto kommen {= 300 * employment.business_travel_car_rate} dazu."
+    you: "Was dein Arbeitgeber dir erstattet hat, geht davon ab. Für das Essen brauchst du keine Belege."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 4a und 5a, Abs. 4a EStG"
+    nodes: [business_travel_expenses]
+    asks: [travel, business_trips]
+
+  special_expenses:
+    term: Sonderausgaben
+    plain: Private Ausgaben, die deine Steuer senken
+    also: "Sonderausgabenabzug, private Ausgaben absetzen"
+    what: "Die meisten privaten Ausgaben zählen bei der Steuer nicht. Ausnahmen sind zum Beispiel Versicherungen, Spenden, Kirchensteuer und Kinderbetreuung."
+    example: "Du hast 200 € gespendet und 350 € Kirchensteuer gezahlt. Zusammen senken sie dein Einkommen um {= 200 + 350}."
+    you: "Trag alles ein, was du hattest. Ohne Spenden, Kirchensteuer und Ähnliches werden immerhin {param:special-expenses.special_expenses_lump_sum} abgezogen."
+    law: "§ 10, § 10b, § 10c EStG"
+    nodes: [special_expenses]
+
+  provisions:
+    term: Vorsorgeaufwendungen
+    plain: Beiträge für Rente und Krankenkasse
+    words: [Vorsorgeaufwendungen, Altersvorsorgeaufwendungen]
+    also: "Vorsorge, Versicherungen, Krankenversicherung, Pflegeversicherung, Rentenversicherung, Haftpflicht"
+    what: "Das sind Beiträge, mit denen du dich absicherst. Dazu gehören Rentenversicherung, Krankenkasse, Pflegeversicherung und Haftpflicht."
+    example: "Von deinem Lohn gingen 3.900 € in die Rentenversicherung. Dieser Betrag senkt dein Einkommen in voller Höhe."
+    you: "Haftpflicht und Unfallversicherung bringen vielen nichts mehr. Bei Angestellten gilt dafür eine Grenze von {param:provisions.other_provisions_cap_reduced}, und die ist mit der Krankenkasse meist schon erreicht."
+    law: "§ 10 Abs. 1 Nr. 2, 3 und 3a, Abs. 3 und 4 EStG"
+    nodes: [pension_provisions, other_provisions, basic_health_provisions, dependants_health_provisions, foreign_health_provisions, further_insurance, sick_pay_contributions, excess_health_refund]
+    asks: [cert_b, own_health, private_health, insured_others, other_insurance]
+
+  basis_pension:
+    term: Rürup-Rente
+    plain: Selbst fürs Alter sparen
+    words: [Rürup-Rente, Basisrente]
+    also: "Basisrente, private Altersvorsorge, Versorgungswerk"
+    what: "Das ist ein privater Vertrag, der dir später eine lebenslange Rente zahlt. Die Beiträge zählen wie die zur gesetzlichen Rentenversicherung."
+    example: "Du zahlst 100 € im Monat ein. Im Jahr senken {= 100 * 12} dein Einkommen."
+    you: "Im Jahr zählt es nur bis zu einem Höchstbetrag, in den auch deine gesetzliche Rentenversicherung gehört. Die Rente daraus musst du später versteuern."
+    law: "§ 10 Abs. 1 Nr. 2, Abs. 3, § 22 EStG"
+    asks: [basis_pension]
+
+  riester:
+    term: Riester-Rente
+    plain: Sparen mit Zuschuss vom Staat
+    words: [Riester-Rente, Riester-Zulage]
+    also: "Riester, Grundzulage, Kinderzulage, Zulage"
+    what: "In einen Riester-Vertrag zahlst du selbst ein und der Staat gibt einen Zuschuss dazu. Bringt es dir mehr, werden die Beiträge zusätzlich von deinem Einkommen abgezogen."
+    example: "Du hast ein Kind, das nach 2007 geboren ist. Der volle Zuschuss sind {param:retirement-savings.basic_allowance} für dich und {param:retirement-savings.child_allowance_new} für das Kind, zusammen {= retirement-savings.basic_allowance + retirement-savings.child_allowance_new} im Jahr."
+    you: "Trag deine Beiträge auch dann ein, wenn du den Zuschuss schon bekommst. Das Finanzamt prüft, ob der Abzug für dich besser ist."
+    law: "§ 10a, § 84, § 85 EStG"
+    nodes: [riester_allowance, riester_deduction, riester_deduction_claim, riester_allowance_addition]
+    asks: [riester]
+
+  donations:
+    term: Spenden
+    plain: Geld für einen guten Zweck
+    words: [Spendenbescheinigung, Zuwendungsbestätigung]
+    also: "Spendenbescheinigung, Zuwendungsbestätigung, Mitgliedsbeitrag, Verein, Partei"
+    what: "Spenden an gemeinnützige Organisationen senken dein Einkommen. Sie zählen bis zu {param:special-expenses.donations_cap_rate} vom Gesamtbetrag deiner Einkünfte. Spenden an Parteien senken zuerst direkt die Steuer."
+    example: "Du hast 100 € an eine Partei gegeben. Deine Steuer sinkt dadurch um {= 100 * reductions.party_donation_reduction_rate}."
+    you: "Heb die Bescheinigung auf. Schicken musst du sie nur, wenn das Finanzamt danach fragt."
+    law: "§ 10b, § 34g EStG, § 50 EStDV"
+    nodes: [donations_deduction, party_donation_reduction, donation_opening, donation_carryforward_closing]
+    asks: [donations, foundation_spread]
+
+  extraordinary_burdens:
+    term: Außergewöhnliche Belastungen
+    plain: Hohe Kosten, die du nicht vermeiden konntest
+    words: [außergewöhnliche Belastung, außergewöhnliche Belastungen]
+    also: "Krankheitskosten, Zahnarzt, Brille, Pflegekosten, Beerdigung"
+    what: "Gemeint sind große Ausgaben, die andere nicht haben, zum Beispiel für Zahnersatz, eine Kur oder Pflege. Einen Teil davon musst du selbst tragen, der Rest senkt dein Einkommen."
+    example: "Dein Zahnersatz hat dich 2.500 € gekostet. 1.500 € davon musst du nach deinem Einkommen selbst tragen. Die übrigen {= 2500 - 1500} zählen."
+    you: "Eine einzelne Brille bringt meist noch nichts. Sammle alle Rechnungen eines Jahres und zähl sie zusammen."
+    law: "§ 33 EStG"
+    nodes: [extraordinary_burdens, illness_burden]
+    asks: [illness, other_burdens]
+
+  reasonable_burden:
+    term: Zumutbare Belastung
+    plain: Der Teil der Kosten, den du selbst trägst
+    words: [zumutbare Belastung]
+    also: "Eigenanteil, Krankheitskosten Grenze"
+    what: "Bei Krankheitskosten zählt erst, was über diesem Betrag liegt. Er hängt von deinem Einkommen, vom Familienstand und von der Zahl deiner Kinder ab."
+    example: "Du bist ledig, hast keine Kinder und der Gesamtbetrag deiner Einkünfte ist 30.000 €. Dann trägst du {= burdens.reasonable_burden_income_thresholds.0 * burdens.reasonable_burden_rates.no_children_basic.0 / 100 + (30000 - burdens.reasonable_burden_income_thresholds.0) * burdens.reasonable_burden_rates.no_children_basic.1 / 100} selbst. Mit einem Kind wären es {= burdens.reasonable_burden_income_thresholds.0 * burdens.reasonable_burden_rates.one_or_two_children.0 / 100 + (30000 - burdens.reasonable_burden_income_thresholds.0) * burdens.reasonable_burden_rates.one_or_two_children.1 / 100}."
+    you: "Hast du die Grenze im Dezember schon überschritten, zählt jede weitere Rechnung ganz. Eine geplante Behandlung noch im selben Jahr zu bezahlen kann sich dann lohnen."
+    law: "§ 33 Abs. 3 EStG"
+    nodes: [reasonable_burden, children_for_reasonable_burden]
+
+  disability:
+    term: Behinderten-Pauschbetrag
+    plain: Fester Betrag bei einer Behinderung
+    also: "GdB, Grad der Behinderung, Schwerbehindertenausweis"
+    what: "Mit einer anerkannten Behinderung kannst du einen festen Betrag abziehen. Wie hoch er ist, richtet sich nach dem Grad der Behinderung, kurz GdB."
+    example: "Bei einem GdB von 50 sind es {param:burdens.disability_lump_sums.50|€} im Jahr, bei 80 sind es {param:burdens.disability_lump_sums.80|€}."
+    you: "Kosten für Hilfe im Alltag, Pflege und Wäsche sind damit abgegolten. Du kannst stattdessen auch die einzelnen Kosten angeben, wenn sie höher sind."
+    law: "§ 33b Abs. 1 bis 3 EStG"
+    nodes: [disability_lump_sum, child_disability_transfer, disability_travel_lump_sum]
+    asks: [disability, child_disability]
+
+  care:
+    term: Pflege-Pauschbetrag
+    plain: Du pflegst jemanden ohne Bezahlung
+    also: "Angehörige pflegen, Pflegegrad, Pflegegeld"
+    what: "Pflegst du einen nahestehenden Menschen selbst und ohne Bezahlung, kannst du einen festen Betrag abziehen. Er richtet sich nach dem Pflegegrad und beginnt bei Pflegegrad 2."
+    example: "Du pflegst deine Mutter mit Pflegegrad 3 bei ihr zu Hause. Dafür zählen {param:burdens.care_lump_sums.3|€} im Jahr."
+    you: "Belege über einzelne Kosten brauchst du nicht. Teilt ihr euch die Pflege, wird auch der Betrag geteilt."
+    law: "§ 33b Abs. 6 EStG"
+    nodes: [care_lump_sum]
+    asks: [care]
+
+  support:
+    term: Unterhalt an Angehörige
+    plain: Du unterstützt Eltern oder erwachsene Kinder
+    words: []
+    also: "Unterhaltsleistungen, Eltern unterstützen, Realsplitting"
+    what: "Zahlst du für jemanden, dem du zum Unterhalt verpflichtet bist, senkt das dein Einkommen. Für das eigene Kind gilt das nur, wenn niemand mehr Kindergeld bekommt."
+    example: "Du überweist deiner Mutter jeden Monat 300 €. Im Jahr sind das {= 300 * 12}. Zählen können bis zu {param:burdens.support_max}."
+    you: "Überweise das Geld, dann hast du einen Nachweis. Hat die Person eigenes Einkommen, zählt oft weniger."
+    law: "§ 33a Abs. 1 EStG"
+    nodes: [support_deduction, maintenance_deduction]
+    asks: [support]
+
+  household_services:
+    term: Haushaltsnahe Dienstleistungen
+    plain: Handwerker und Hilfe im Haushalt
+    words: [haushaltsnahe Dienstleistungen, haushaltsnahen Dienstleistungen]
+    also: "Handwerkerleistungen, Putzhilfe, Gärtner, Nebenkostenabrechnung, Minijob im Haushalt"
+    what: "Lässt du bei dir zu Hause putzen, streichen oder reparieren, gehen {param:reductions.household_reduction_rate} der Arbeitskosten direkt von deiner Steuer ab. Das Material zählt nicht."
+    example: "Der Maler berechnet 1.100 € für die Arbeit und 300 € für die Farbe. Deine Steuer sinkt um {= 1100 * reductions.household_reduction_rate}."
+    you: "Du brauchst eine Rechnung und musst überweisen, bar bezahlt zählt nicht. Als Mieter findest du solche Kosten auch in der Nebenkostenabrechnung."
+    law: "§ 35a EStG"
+    nodes: [household_reduction]
+    asks: [craftsmen, services]
+
+  tax_reduction:
+    term: Steuerermäßigung
+    plain: Geht direkt von der Steuer ab
+    words: [Steuerermäßigung, Steuerermäßigungen]
+    also: "energetische Sanierung, Gewerbesteuer, Abzug von der Steuer"
+    what: "Die meisten Ausgaben senken dein Einkommen. Eine Steuerermäßigung wird dagegen erst am Schluss von der fertigen Steuer abgezogen und bringt dir den vollen Betrag."
+    example: "Eine Ermäßigung von 100 € spart dir 100 € Steuer. Bei 40.000 € zu versteuerndem Einkommen sparen dir 100 € Ausgaben nur {= tax(40000) - tax(39900)}."
+    you: "Handwerker, Hilfe im Haushalt und Spenden an Parteien gehören dazu. Ist deine Steuer schon bei 0 €, bringt eine Ermäßigung nichts mehr."
+    law: "§ 32a, § 34g, § 35, § 35a, § 35c EStG"
+    nodes: [energy_reduction, trade_tax_reduction, inheritance_tax_relief]
+    asks: [energy]
+
+  child_allowance:
+    term: Kinderfreibetrag
+    plain: Kindergeld oder weniger Steuer
+    words: [Kinderfreibetrag, Freibeträge für Kinder]
+    also: "Kindergeld, Betreuungsfreibetrag, Freibetrag für Kinder"
+    what: "Für ein Kind gibt es Kindergeld oder einen Freibetrag, der dein Einkommen senkt. Das Finanzamt vergleicht beides von selbst und nimmt, was für dich besser ist."
+    example: "Das Kindergeld bringt {= 12 * children.child_benefit_per_month} im Jahr. Die Freibeträge für beide Eltern sind zusammen {= 2 * (children.child_allowance_per_parent + children.care_education_allowance_per_parent)}. Sie bringen erst mehr, wenn ihr dadurch mehr Steuer spart als das Kindergeld."
+    you: "Das ist erst bei höherem Einkommen so. Beim Soli und bei der Kirchensteuer zählen die Freibeträge immer."
+    law: "§ 31, § 32 Abs. 6, § 51a, § 66 EStG"
+    nodes: [child_allowances, child_allowances_full, child_allowance_share, child_benefit_addition, child_benefit_credit, child_transfer_months, child_care_transfer_months, child_months]
+    asks: [child, child_transfer]
+
+  better_option:
+    term: Günstigerprüfung
+    plain: Das Finanzamt nimmt das Bessere für dich
+    also: "Kindergeld oder Freibetrag, Zinsen mit eigenem Steuersatz"
+    what: "Bei manchen Themen gibt es zwei Wege, die Steuer zu berechnen. Dann wird beides ausgerechnet und der Weg genommen, der dir mehr bringt."
+    example: "Die Bank hat {param:capital.flat_rate} Steuer von deinen Zinsen abgezogen. Bei 14.000 € zu versteuerndem Einkommen fallen auf die letzten 100 € nur {= tax(14000) - tax(13900)} an. Der Weg über deinen eigenen Satz ist hier besser."
+    you: "opensteuer rechnet das mit und zeigt dir das Ergebnis. Bei Zinsen musst du die Prüfung in der Erklärung ankreuzen."
+    law: "§ 10a Abs. 2, § 31, § 32a, § 32d Abs. 1 und 6 EStG"
+    nodes: [child_allowance_test, capital_tax_option, capital_income_in_sum, capital_tariff_income]
+
+  single_parent:
+    term: Entlastungsbetrag für Alleinerziehende
+    plain: Freibetrag, wenn du allein mit Kind lebst
+    also: "alleinerziehend, Steuerklasse 2"
+    what: "Lebst du allein mit deinem Kind in einem Haushalt, bleibt ein zusätzlicher Betrag steuerfrei. Wohnt noch eine andere erwachsene Person dort, fällt er in der Regel weg."
+    example: "Mit einem Kind sind es {param:children.single_parent_relief} im Jahr, mit zwei Kindern {= children.single_parent_relief + children.single_parent_relief_per_additional_child}."
+    you: "Mit Steuerklasse 2 ist der Betrag für das erste Kind schon im Lohn berücksichtigt. Trotzdem gehört er in die Steuererklärung."
+    law: "§ 24b, § 38b EStG"
+    nodes: [single_parent_relief]
+    asks: [single_parent]
+
+  childcare:
+    term: Kinderbetreuungskosten
+    plain: Kita, Hort und Tagesmutter
+    also: "Kita, Kindergarten, Babysitter, Hort, Au-pair"
+    what: "Was du für die Betreuung deines Kindes bezahlst, zählt zum größten Teil. Das gilt für Kinder unter {param:special-expenses.childcare_age_limit} Jahren. Essen und Unterricht gehören nicht dazu."
+    example: "Die Kita hat im Jahr 3.000 € gekostet, ohne das Essen. Davon zählen {param:special-expenses.childcare_share}, also {= 3000 * special-expenses.childcare_share}."
+    you: "Je Kind zählen höchstens {param:special-expenses.childcare_cap_per_child} im Jahr. Du brauchst eine Rechnung und musst überweisen."
+    law: "§ 10 Abs. 1 Nr. 5 EStG"
+    nodes: [childcare_expenses]
+    asks: [childcare]
+
+  splitting:
+    term: Ehegattensplitting
+    plain: Die gemeinsame Rechnung für Paare
+    words: [Ehegattensplitting, Splittingtarif, Zusammenveranlagung]
+    also: "Zusammenveranlagung, Splittingtarif, gemeinsame Steuererklärung, verheiratet"
+    what: "Geben Eheleute eine gemeinsame Erklärung ab, wird ihr Einkommen zusammengezählt und halbiert. Für die Hälfte wird die Steuer berechnet und dann verdoppelt."
+    example: "Eine Person versteuert 50.000 €, die andere 10.000 €. Einzeln zahlen sie zusammen {= tax(50000) + tax(10000)}, gemeinsam {= split(60000)}."
+    you: "Je weiter eure Einkommen auseinanderliegen, desto mehr spart ihr. Verdient ihr gleich viel, macht es keinen Unterschied."
+    law: "§ 26b, § 32a Abs. 1 und 5 EStG"
+    nodes: [splitting_tariff]
+
+  capital_tax:
+    term: Abgeltungsteuer
+    plain: Feste Steuer auf Zinsen und Gewinne
+    words: [Abgeltungsteuer]
+    also: "Kapitalertragsteuer, Zinsen, Dividenden, Aktien, ETF"
+    what: "Auf Zinsen, Dividenden und Gewinne aus Wertpapieren gilt ein fester Satz von {param:capital.flat_rate}. Eine deutsche Bank zieht die Steuer gleich ab und überweist sie."
+    example: "Du hast 500 € Zinsen mehr, als steuerfrei sind. Die Bank zieht davon {= 500 * capital.flat_rate} ab, dazu den Soli."
+    you: "Hat eine deutsche Bank alles richtig abgezogen, ist das Thema meist erledigt. Mit wenig Einkommen kannst du dir einen Teil zurückholen."
+    law: "§ 32d, § 43 Abs. 5 EStG"
+    nodes: [capital_flat_tax, capital_taxable, capital_netting]
+    asks: [capital, funds]
+
+  saver_allowance:
+    term: Sparer-Pauschbetrag
+    plain: So viele Zinsen bleiben steuerfrei
+    also: "Freibetrag für Zinsen, Sparerfreibetrag"
+    what: "Bis zu {param:capital.saver_allowance} Zinsen, Dividenden und Gewinne im Jahr sind steuerfrei. Bei Ehepaaren mit gemeinsamer Erklärung sind es {param:capital.saver_allowance_joint}."
+    example: "Du bekommst {= capital.saver_allowance + 250} Zinsen. Versteuert werden nur {= 250}."
+    you: "Die Bank beachtet den Betrag nur, wenn du ihr einen Freistellungsauftrag gibst. Hast du das vergessen, holst du dir die Steuer mit der Erklärung zurück."
+    law: "§ 20 Abs. 9, § 44a EStG"
+    nodes: [saver_allowance_used]
+
+  exemption_order:
+    term: Freistellungsauftrag
+    plain: Damit die Bank keine Steuer abzieht
+    also: "Freistellung, Bank, Zinsen steuerfrei"
+    what: "Mit diesem Formular sagst du deiner Bank, wie viele Zinsen sie ohne Steuerabzug auszahlen soll. Es geht meist in wenigen Klicks im Onlinebanking."
+    example: "Du hast Konten bei zwei Banken. Der einen erlaubst du 700 €. Für die andere bleiben noch {= capital.saver_allowance - 700}."
+    you: "Alle Aufträge zusammen dürfen {param:capital.saver_allowance} nicht übersteigen. Du kannst sie jederzeit ändern."
+    law: "§ 20 Abs. 9, § 44a EStG"
+
+  foreign_tax:
+    term: Ausländische Quellensteuer
+    plain: Steuer, die ein anderes Land schon abgezogen hat
+    words: [Quellensteuer, ausländische Quellensteuer]
+    also: "ausländische Steuer, Doppelbesteuerung, Dividenden aus dem Ausland, Anrechnung"
+    what: "Manche Länder behalten von Dividenden oder Löhnen selbst Steuer ein. Damit du nicht doppelt zahlst, wird sie oft auf die deutsche Steuer angerechnet."
+    example: "Von 100 € Dividende hat das andere Land 15 € behalten. Hier wären {= 100 * capital.flat_rate} fällig. Werden die 15 € angerechnet, zahlst du noch {= 100 * capital.flat_rate - 15}."
+    you: "Was angerechnet werden darf, steht auf der Steuerbescheinigung deiner Bank. Mehr als die deutsche Steuer auf dasselbe Geld bekommst du nicht zurück."
+    law: "§ 32d Abs. 1 und 5, § 34c EStG"
+    nodes: [capital_foreign_tax_credit, income_tax_foreign_credit, foreign_tax_deduction]
+
+  losses:
+    term: Verlustvortrag
+    plain: Verluste, die in anderen Jahren helfen
+    words: [Verlustvortrag, Verlustrücktrag, Verlustabzug]
+    also: "Verlustrücktrag, Verlustabzug, Verlust mitnehmen"
+    what: "Hattest du in einem Jahr mehr Kosten als Einnahmen, geht der Verlust nicht verloren. Er kann dein Einkommen im Jahr davor oder in späteren Jahren senken."
+    example: "Du hast dich selbstständig gemacht und im ersten Jahr 3.000 € Verlust. Im nächsten Jahr verdienst du 20.000 €. Nach Abzug des Verlusts bleiben {= 20000 - 3000}."
+    you: "Gib auch für ein Jahr mit Verlust eine Erklärung ab. Erst dann stellt das Finanzamt den Verlust fest."
+    law: "§ 10d EStG"
+    nodes: [loss_deduction, loss_arising, loss_available_for_carryback, loss_carried_back, loss_carryback_received, loss_carryforward_closing, loss_carryforward_deduction, loss_opening, loss_used]
+    asks: [loss]
+
+  private_sales:
+    term: Private Veräußerungsgeschäfte
+    plain: Etwas mit Gewinn weiterverkauft
+    words: [private Veräußerungsgeschäfte, privaten Veräußerungsgeschäften]
+    also: "Krypto, Bitcoin, Gold, Spekulationssteuer, Spekulationsfrist, Haus verkaufen"
+    what: "Verkaufst du Kryptowährung oder Gold innerhalb eines Jahres nach dem Kauf, ist der Gewinn steuerpflichtig. Bei Grundstücken sind es {param:rental.private_sale_years} Jahre. Dinge für den Alltag wie dein Sofa zählen nicht."
+    example: "Du hast Bitcoin nach acht Monaten mit {= other-income.private_sales_limit + 500} Gewinn verkauft. Das ist über der Freigrenze von {param:other-income.private_sales_limit}, also versteuerst du den ganzen Gewinn."
+    you: "Notier dir bei jedem Kauf den Tag und den Preis. Nach Ablauf der Frist zahlst du auf den Gewinn keine Steuer."
+    law: "§ 22 Nr. 2, § 23 EStG"
+    nodes: [private_sales_income, private_sales_closing]
+    asks: [private_sales]
+
+  rental_income:
+    term: Einkünfte aus Vermietung
+    plain: Was von der Miete übrig bleibt
+    words: [Einkünfte aus Vermietung]
+    also: "Miete, Vermieter, Vermietung und Verpachtung"
+    what: "Du versteuerst nur, was von der Miete nach allen Kosten übrig bleibt. Zu den Kosten gehören Zinsen, Reparaturen, Versicherungen und die Abschreibung des Gebäudes."
+    example: "Du bekommst 9.600 € Miete im Jahr. Zinsen kosten 3.200 €, die Abschreibung sind 4.000 € und Reparaturen 900 €. Versteuert werden {= 9600 - 3200 - 4000 - 900}."
+    you: "Was du vom Kredit zurückzahlst, zählt nicht als Ausgabe. Nur die Zinsen gehören dazu."
+    law: "§ 9 Abs. 1, § 21 EStG"
+    nodes: [rental_income]
+    asks: [rental, rental_reduced, rental_maintenance]
+
+  business_profit:
+    term: Einnahmen-Überschuss-Rechnung
+    plain: Gewinn ausrechnen als Selbstständiger
+    words: [Einnahmen-Überschuss-Rechnung, Einnahmenüberschussrechnung, EÜR]
+    also: "EÜR, Gewinn, selbstständig, Freiberufler, Kleinunternehmer"
+    what: "Damit rechnest du aus, was deine Arbeit auf eigene Rechnung eingebracht hat. Du zählst zusammen, was auf dem Konto ankam, und ziehst ab, was du für die Arbeit bezahlt hast."
+    example: "Deine Kunden haben 18.000 € gezahlt. Für Material, Laptop und Fahrten hast du 5.500 € ausgegeben. Dein Gewinn ist {= 18000 - 5500}."
+    you: "Es zählt der Tag, an dem das Geld geflossen ist. Eine Rechnung vom Dezember, die im Februar bezahlt wird, gehört meist ins neue Jahr."
+    law: "§ 4 Abs. 3, § 11 EStG"
+    nodes: [business_profit]
+    asks: [business]
+
+  volunteer:
+    term: Übungsleiterpauschale
+    plain: Steuerfreies Geld für ein Ehrenamt
+    words: [Übungsleiterpauschale, Ehrenamtspauschale]
+    also: "Trainer, Ehrenamt, Ehrenamtspauschale, Verein, Aufwandsentschädigung"
+    what: "Bekommst du als Trainerin, Ausbilder oder Betreuer in einem Verein Geld, bleibt ein Teil steuerfrei. Im Jahr sind das {param:business.volunteer_instructor_allowance}. Für andere Ehrenämter sind es {param:business.volunteer_honorary_allowance}."
+    example: "Du trainierst nebenbei eine Jugendmannschaft und bekommst 150 € im Monat. Das sind {= 150 * 12} im Jahr und bleibt ganz steuerfrei."
+    you: "Der Verein muss gemeinnützig sein. Bekommst du mehr, versteuerst du nur den Teil darüber."
+    law: "§ 3 Nr. 26 und 26a EStG"
+    asks: [volunteer]
+
+  hardship:
+    term: Härteausgleich
+    plain: Kleine Nebenverdienste bleiben frei
+    also: "410 Euro, Nebeneinkünfte, Nebenverdienst"
+    what: "Verdienst du neben dem Lohn nur wenig dazu, zahlst du darauf keine Steuer. Die Grenze liegt bei {param:employment.hardship_relief_threshold} im Jahr."
+    example: "Du hast neben deinem Job 300 € mit einem Vortrag verdient. Sie werden zuerst mitgezählt und dann wieder abgezogen."
+    you: "Eintragen musst du das Geld trotzdem, der Abzug kommt von selbst. Liegst du etwas über der Grenze, wird noch ein Teil abgezogen."
+    law: "§ 46 Abs. 3 und 5 EStG, § 70 EStDV"
+    nodes: [hardship_relief]
+
+  severance:
+    term: Fünftelregelung
+    plain: Weniger Steuer auf eine Abfindung
+    also: "Abfindung, Abfindung versteuern, Lohn für mehrere Jahre"
+    what: "Eine Abfindung kommt auf einmal und würde deinen Steuersatz stark erhöhen. Deshalb wird die Steuer so berechnet, als hättest du nur ein Fünftel bekommen, und dann mal fünf genommen."
+    example: "Du versteuerst 30.000 € und bekommst 20.000 € Abfindung dazu. Ohne die Regel kostet die Abfindung {= tax(50000) - tax(30000)} Steuer, mit ihr {= extraordinary.spread_years * (tax(30000 + 20000 / extraordinary.spread_years) - tax(30000))}."
+    you: "Seit 2025 rechnet dein Arbeitgeber die Regel nicht mehr ein. Du bekommst den Vorteil dann nur mit der Steuererklärung."
+    law: "§ 32a, § 34 Abs. 1 und 2 EStG"
+    nodes: [reduced_rate_income]
+    asks: [severance]
+
+  pension_share:
+    term: Besteuerungsanteil
+    plain: Dieser Teil deiner Rente wird versteuert
+    words: [Besteuerungsanteil, steuerpflichtiger Teil der Rente]
+    also: "Rente versteuern, Rentenfreibetrag, wie viel Rente ist steuerfrei"
+    what: "Von der gesetzlichen Rente wird nur ein Teil versteuert. Wie groß er ist, hängt vom Jahr ab, in dem deine Rente begonnen hat."
+    example: "Deine Rente hat 2020 begonnen, dafür gelten {param:pensions.statutory_taxable_share.2020|%}. Bei 15.000 € Rente im Jahr werden {= 15000 * pensions.statutory_taxable_share.2020 / 100} versteuert und {= 15000 - 15000 * pensions.statutory_taxable_share.2020 / 100} bleiben frei."
+    you: "Der freie Betrag bleibt in den Jahren danach gleich. Jede Rentenerhöhung wird deshalb ganz versteuert."
+    law: "§ 22 Nr. 1 Satz 3 EStG"
+    nodes: [pension_income, pension_taxable_part]
+    asks: [pension_received]
+
+  old_age_relief:
+    term: Altersentlastungsbetrag
+    plain: Freibetrag ab 64 für anderes Einkommen als die Rente
+    also: "Rentner arbeiten, Senioren, 64"
+    what: "Bist du vor Beginn des Jahres {param:income.old_age_relief_age} geworden, bleibt ein Teil deines Lohns, deiner Miete oder deiner Zinsen steuerfrei. Für die Rente selbst gilt das nicht."
+    example: "Du bist 2019 64 geworden. Dann sind {param:income.old_age_relief_table.2020.percent|%} frei, höchstens {param:income.old_age_relief_table.2020.max|€} im Jahr. Bei 3.000 € aus einem Nebenjob sind das {= 3000 * income.old_age_relief_table.2020.percent / 100}."
+    you: "Dein Satz bleibt für immer der aus dem ersten Jahr. Beantragen musst du nichts, opensteuer rechnet ihn mit deinem Geburtsdatum aus."
+    law: "§ 24a EStG"
+    nodes: [old_age_relief]

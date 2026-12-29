@@ -1,0 +1,33 @@
+name: Falscher Betrag / Wrong amount
+description: opensteuer rechnet etwas anderes als erwartet
+labels: [calculation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bitte keine echten Steuerdaten.** Erfundene, runde Beträge reichen. / **No real tax data.** Invented, round amounts are enough.
+  - type: dropdown
+    id: year
+    attributes:
+      label: Steuerjahr / Tax year
+      options: ["2026", "2025", "2024", "2023"]
+    validations: {required: true}
+  - type: textarea
+    id: entries
+    attributes:
+      label: Angaben / Entries
+      description: Die kürzeste erfundene Eingabe, die den Fehler zeigt. / The shortest invented case that shows it.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was kommt heraus, was hast du erwartet? / Result and expectation
+      description: Woher weißt du es? Zum Beispiel Paragraf, amtlicher Rechner, Anleitung zum Formular.
+    validations: {required: true}
+  - type: checkboxes
+    id: invented
+    attributes:
+      label: Daten / Data
+      options:
+        - label: Alle Angaben sind erfunden. / All data is invented.
+          required: true

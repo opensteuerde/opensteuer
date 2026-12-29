@@ -1,0 +1,400 @@
+/* Who files, with all their years: one block per person on open ground, no boxes around boxes. */
+.pp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.pp-list {
+  display: grid;
+  gap: 2.5rem;
+}
+.pp-entry {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+}
+.pp-who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.pp-who h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+/* The words end where the sheet below ends; the button may reach to the edge of a phone, not over it. */
+.pp-who > .ui-button {
+  margin-right: -1rem;
+}
+.pp-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.pp-years {
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--page);
+}
+.pp-years li + li,
+.pp-years details {
+  border-top: 1px solid var(--line);
+}
+.pp-year,
+.pp-start {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pp-year > strong {
+  font-size: var(--text-title);
+  letter-spacing: -0.015em;
+}
+.pp-year > .ui-icon {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--ink-soft);
+}
+.pp-year:hover,
+.pp-start:hover {
+  background: var(--surface);
+}
+.pp-state {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ink-soft);
+}
+.pp-state--done {
+  color: var(--good);
+  font-weight: 600;
+}
+.pp-state--missing {
+  color: var(--missing);
+  font-weight: 600;
+}
+.pp-amount {
+  grid-column: 2;
+  font-weight: 700;
+}
+.pp-start {
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+}
+.pp-start > span {
+  grid-column: 2;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.pp-years summary {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.25rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.pp-years summary::-webkit-details-marker {
+  display: none;
+}
+.pp-years summary:hover {
+  color: var(--ink);
+}
+.pp-years [open] > summary > .ui-icon,
+.ck details[open] > summary > .ui-icon {
+  rotate: 180deg;
+}
+.pp-years details > ul {
+  border-top: 1px solid var(--line);
+}
+.pp-actions,
+.pp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Names, files, deleting */
+.pp-edit {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--page);
+}
+.pp-edit form {
+  display: grid;
+  align-items: end;
+  gap: 0.75rem;
+}
+.pp-edit li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  min-height: 3.5rem;
+  border-top: 1px solid var(--line);
+}
+.pp-edit li > strong {
+  margin-right: auto;
+}
+.pp-edit li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pp-remove {
+  justify-self: start;
+  margin-left: -1.25rem;
+}
+.pp-sure {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  padding-block: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .pp {
+    gap: 2.75rem;
+    padding: 3rem 2rem 4rem;
+  }
+  .pp-list {
+    gap: 3rem;
+  }
+  /* The name stands beside its years, like a heading in the margin. */
+  .pp-entry {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .pp-who {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    padding-top: 0.625rem;
+  }
+  .pp-who > .ui-button {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0 0 0 -1.25rem;
+  }
+  .pp-year {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto auto;
+  }
+  .pp-year > .ui-icon {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .pp-amount {
+    grid-column: 3;
+  }
+  .pp-edit form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+  .pp-edit form > button {
+    grid-column: 3;
+  }
+}
+
+/* ---- What came along from another year ---- */
+.flow--check {
+  max-width: 48rem;
+}
+.ck-areas {
+  display: grid;
+  gap: 1.75rem;
+}
+.ck-owner {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.ck h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+/* The areas of one person are lines on one sheet. */
+.ck-area {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.75rem 1.25rem 1rem;
+  scroll-margin-top: 5rem;
+}
+.ck-area + .ck-area {
+  border-top: 1px solid var(--line);
+}
+.ck-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ck-head > .ui-choice-icon {
+  width: 2rem;
+  height: 2rem;
+}
+.ck-head > :is(h2, h3) {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+.ck-head > .ui-button--quiet {
+  margin-right: -1.25rem;
+}
+.ck-topics,
+.ck-note {
+  color: var(--ink-soft);
+}
+.ck-note {
+  font-size: var(--text-meta);
+}
+.ck-area:not(.ck-area--open) > :is(.ck-topics, .ck-subject) {
+  margin-left: 2.75rem;
+}
+.ck-subject {
+  display: grid;
+  gap: 0.125rem;
+}
+.ck-subject h4 {
+  font-weight: 600;
+}
+.ck-area--open > .ck-subject + .ck-subject {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.ck-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.125rem;
+}
+.ck-rows dt {
+  min-width: 0;
+  color: var(--ink-soft);
+}
+.ck-rows dd {
+  max-width: 60%;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+.ck-rows dd::first-letter {
+  text-transform: uppercase;
+}
+.ck-rows[data-off] dd {
+  color: var(--ink-soft);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+.ck summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.ck summary::-webkit-details-marker {
+  display: none;
+}
+.ck summary:hover {
+  color: var(--ink);
+}
+.ck-use[aria-pressed='true'] {
+  border-color: var(--marker);
+  background: var(--marker);
+  color: var(--on-marker);
+}
+.ck-warning {
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--missing-soft);
+  color: var(--missing);
+  font-weight: 600;
+}
+.ck-empty {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.ck-empty ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ck-empty .ui-button {
+  padding-left: 0.375rem;
+}
+.ck-empty .ui-choice-icon {
+  width: 2rem;
+  height: 2rem;
+}
+.ck-area--open {
+  gap: 0.75rem;
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.ck-area--open .ui-choices--tiles > .ui-choice:not([aria-pressed='true']) {
+  background: var(--surface);
+}
+.ck-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ck-name .ui-button {
+  margin-right: -1.25rem;
+}
+.ck-buttons {
+  justify-content: flex-end;
+}
+
+/* ---- Last year beside an empty field ---- */
+.reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.reminder > .ui-button {
+  font-size: inherit;
+}
+
+/* On a phone everything of a question begins at the left edge. */
+@media (max-width: 599px) {
+  .reminder {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}

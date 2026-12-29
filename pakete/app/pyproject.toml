@@ -1,0 +1,44 @@
+[project]
+name = "opensteuer-app"
+version = "0.1.0"
+description = "Application backend of the opensteuer tax assistant (storage, API, question catalogue)"
+requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
+license-files = []
+dependencies = [
+    "fastapi>=0.115",
+    # Client for the optional assistant model (assistant.py).
+    "httpx>=0.27",
+    "uvicorn>=0.30",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    # Reading an uploaded wage certificate (document_worker.py): PDF text with positions and rendering, photos.
+    "pypdfium2>=5.0",
+    "pillow>=12.0",
+    # Reading a calendar file and its repetitions (calendar_worker.py), see docs/app/e4c-calendar-import.md.
+    "icalendar>=7.0",
+    "recurring-ical-events>=3.8",
+    # Signature of rule packages (updates.py), see docs/app/e5b-rule-updates.md.
+    "cryptography>=44",
+    # Setting the PDF with the lines of the forms (guide_pdf.py): no browser, embedded fonts, tagged PDF.
+    "typst>=0.15",
+    "steuerkern",
+]
+
+[project.scripts]
+opensteuer-app = "opensteuer_app.cli:main"
+
+[tool.uv.sources]
+steuerkern = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opensteuer_app"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The assistant knows the tips; in the repository it reads them from the same folder (assist/knowledge.py).
+"../../tipps" = "opensteuer_app/tipps"

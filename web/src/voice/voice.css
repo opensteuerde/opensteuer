@@ -1,0 +1,389 @@
+/* Spoken questions: one button that hears, one value that needs a yes. */
+@layer components {
+  .voice-start {
+    margin-top: 1.25rem;
+  }
+  .voice-stage {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .voice-line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: 38rem;
+    line-height: 1.45;
+  }
+  .voice-hand {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    width: 100%;
+    & > :first-child {
+      width: 100%;
+    }
+  }
+  .upload-button--large {
+    min-height: 3.75rem;
+  }
+  .voice-ear {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .voice-orb {
+    --level: 0;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 6.5rem;
+    height: 6.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--marker);
+    color: var(--on-marker);
+    cursor: pointer;
+    transition:
+      transform var(--speed) ease-out,
+      background var(--speed) ease-out;
+  }
+  .voice-orb:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .voice-orb:disabled {
+    cursor: progress;
+  }
+  .voice-orb .ui-icon,
+  .voice-orb svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  [data-activity='speaking'] .voice-orb,
+  [data-activity='thinking'] .voice-orb {
+    background: var(--ground-strong);
+    color: var(--ink);
+  }
+  .voice-bar {
+    width: 0.4rem;
+    height: 2.75rem;
+    border-radius: 99rem;
+    background: currentColor;
+    transform: scaleY(0.2);
+  }
+  /* Listening follows the voice where the level is known and breathes otherwise. */
+  [data-activity='listening'] .voice-bar {
+    animation: voice-breathe 1.6s ease-in-out infinite;
+    scale: 1 calc(1 + var(--level) * 1.6);
+    transition: scale 90ms linear;
+  }
+  [data-activity='speaking'] .voice-bar {
+    animation: voice-speak 900ms ease-in-out infinite;
+  }
+  [data-activity='thinking'] .voice-bar {
+    animation: voice-think 1.2s ease-in-out infinite;
+  }
+  .voice-bar:nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .voice-bar:nth-child(3) {
+    animation-delay: 240ms;
+  }
+  .voice-bar:nth-child(4) {
+    animation-delay: 360ms;
+  }
+  .voice-bar:nth-child(5) {
+    animation-delay: 480ms;
+  }
+  .voice-state {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .voice-ear--small {
+    gap: 0.75rem;
+    & .voice-orb {
+      gap: 0.15rem;
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+    & .voice-bar {
+      width: 0.2rem;
+      height: 1.4rem;
+    }
+    & .voice-orb svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    & .voice-state {
+      font-size: var(--text-ui);
+      font-weight: 600;
+    }
+  }
+  .voice-heard {
+    min-height: 1.6em;
+    font-size: var(--text-title);
+    overflow-wrap: anywhere;
+  }
+  .voice-heard:empty {
+    display: none;
+  }
+  .voice-stage > .ui-field-error {
+    font-size: var(--text-body);
+  }
+  .voice-offer {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .voice-offer dl {
+    display: grid;
+    gap: 1rem;
+  }
+  .voice-offer > p,
+  .voice-offer dt {
+    color: var(--ink-soft);
+  }
+  .voice-offer dd {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-figure);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .voice-offer dd.voice-long {
+    font-size: var(--text-question);
+  }
+  .voice-offer mark {
+    padding: 0 0.2em;
+    border-radius: 0.15em;
+    background: var(--marker);
+    color: var(--on-marker);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .voice-decide {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .voice-decide .ui-button {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    font-size: var(--text-body);
+  }
+  .voice-options {
+    display: grid;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .voice-options li {
+    border-bottom: 1px solid var(--line);
+  }
+  .voice-options button {
+    display: grid;
+    align-content: center;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .voice-options strong {
+    font-weight: 600;
+  }
+  .voice-options span {
+    color: var(--ink-soft);
+    font-size: var(--text-meta);
+  }
+  .voice-options button:hover {
+    background: var(--surface-strong);
+  }
+  .voice-options button[aria-pressed='true'] {
+    background: var(--marker);
+    color: var(--on-marker);
+    & span {
+      color: inherit;
+    }
+  }
+  .voice-options--two {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border: 0;
+    & li {
+      flex: 1 1 8rem;
+      max-width: 11rem;
+      border: 0;
+    }
+    & button {
+      border: 1px solid var(--line-button);
+      border-radius: var(--radius-control);
+      background: var(--page);
+      text-align: center;
+    }
+  }
+  .voice > .actions .ui-button {
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .voice > .actions .ui-button:not(.back) svg {
+      display: none;
+    }
+  }
+  .voice-wishes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-left: -0.75rem;
+  }
+  .voice-wishes .ui-button {
+    padding-inline: 0.75rem;
+  }
+  .voice-hands {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.25rem 0.75rem;
+    padding: 1rem 1rem 0.5rem;
+    border-radius: var(--radius-control);
+    background: var(--marker-soft);
+    color: var(--ink);
+    & svg {
+      margin-top: 0.2rem;
+    }
+    & .ui-button {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  .voice-choose {
+    width: min(34rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--page);
+    box-shadow: var(--shadow-float);
+    color: var(--ink);
+  }
+  .voice-choose::backdrop {
+    background: var(--backdrop);
+  }
+  .voice-choose > h2 {
+    padding: 1.5rem 1.5rem 0;
+    font-size: var(--text-title);
+    font-weight: 700;
+  }
+  .voice-choose .voice-choose-body {
+    padding: 0.5rem 1.5rem 1rem;
+  }
+  .voice-choose-offer {
+    padding: 0.5rem 1.5rem 0;
+  }
+  .voice-choose .voice-choose-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 0;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--page);
+  }
+  .voice-open {
+    justify-self: start;
+  }
+  .voice-choose-body {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .voice-choose-actions {
+    display: flex;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .voice-choose-note:empty {
+    display: none;
+  }
+  .voice-included-other {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .voice-other {
+    justify-self: start;
+  }
+  .voice-price a {
+    text-decoration: underline;
+  }
+  .voice-fields {
+    display: grid;
+    gap: 1rem;
+  }
+  .voice-fields:empty {
+    display: none;
+  }
+  .voice-consent {
+    display: grid;
+    gap: 1rem;
+  }
+  .voice-tick {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    cursor: pointer;
+    & input {
+      width: 1.5rem;
+      height: 1.5rem;
+      accent-color: var(--accent);
+    }
+    & > span {
+      display: grid;
+      gap: 0.125rem;
+    }
+    & strong {
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes voice-breathe {
+  50% {
+    transform: scaleY(0.42);
+  }
+}
+@keyframes voice-speak {
+  50% {
+    transform: scaleY(0.75);
+  }
+}
+@keyframes voice-think {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice .voice-bar {
+    animation: none;
+    transform: scaleY(0.45);
+  }
+}

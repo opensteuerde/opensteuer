@@ -1,0 +1,19 @@
+# Synthetic calibration case (invented numbers, no real person). Wages 40,000, no other facts.
+year: 2026
+tolerance: "0.00"
+assessment:
+  year: 2026
+  filing: single
+  taxpayers: [{id: a}]
+  sources: [{id: s1, taxpayer_id: a, kind: employment}]
+  facts:
+    - {key: tp.a.birth_date, value: "1990-01-01", origin: user}
+    - {key: tp.a.church_member, value: false, origin: user}
+    - {key: tp.a.health_cost_support, value: true, origin: user}
+    - {key: src.s1.gross_wage, value: 40000, origin: user}
+    - {key: src.s1.wage_tax, value: 0, origin: user}
+    - {key: src.s1.tax_class, value: "1", origin: user}
+    - {key: src.s1.other_work_expenses, value: 0, origin: user}
+expected:
+  sum_of_income: 38770.00     # 40,000 - 1,230 employee lump sum
+  total_income: 38770

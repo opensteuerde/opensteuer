@@ -1,0 +1,217 @@
+# What the assistant can look up besides the texts of the questions: names for the values of the rule files and
+# everyday words for the search. Values never stand here, they come from regeln/<year>/.
+
+# file.name of a rule parameter: how people call it. A parameter without a name is not offered as an answer.
+parameters:
+  agriculture.allowance: Freibetrag für Land- und Forstwirte
+  agriculture.allowance_income_limit: Einkommensgrenze für den Freibetrag für Land- und Forstwirte
+  agriculture.commercial_receipts_expense_percent: Pauschale Betriebsausgaben für andere Einnahmen eines Hofs mit Durchschnittssätzen
+  agriculture.wood_felled_expense_percent: Pauschale Betriebsausgaben bei geschlagenem Holz
+  agriculture.wood_standing_expense_percent: Pauschale Betriebsausgaben bei Holz auf dem Stamm
+  burdens.support_max: Höchstbetrag für Unterhalt an Angehörige
+  burdens.support_own_income_allowance: Eigene Einkünfte, die beim Unterhalt an Angehörige nicht stören
+  burdens.training_allowance: Freibetrag für ein Kind in Ausbildung, das auswärts wohnt
+  burdens.disability_lump_sums: Behinderten-Pauschbetrag je Grad der Behinderung (GdB)
+  burdens.disability_lump_sum_helpless_blind: Behinderten-Pauschbetrag für hilflose, blinde und taubblinde Menschen
+  burdens.disability_travel_lump_sum: Fahrtkostenpauschale bei Behinderung
+  burdens.disability_travel_lump_sum_severe: Höhere Fahrtkostenpauschale bei Behinderung, zum Beispiel mit den Merkzeichen aG, Bl oder H
+  burdens.survivors_lump_sum: Hinterbliebenen-Pauschbetrag
+  burdens.care_lump_sums: Pflege-Pauschbetrag je Pflegegrad
+  burdens.care_lump_sum_helpless: Pflege-Pauschbetrag für die Pflege eines hilflosen Menschen
+  business.gift_limit: Grenze für Geschenke an Geschäftsfreunde je Person und Jahr
+  business.meals_deductible_percent: Abziehbarer Anteil der Kosten für ein Geschäftsessen, Bewirtung
+  business.interest_exempt_from_withdrawal_rule: Schuldzinsen, die bei Überentnahmen immer abziehbar bleiben
+  business.pool_lower_limit_net: Untergrenze für den Sammelposten, netto
+  business.pool_upper_limit_net: Obergrenze für den Sammelposten, netto
+  business.pool_years: Jahre, über die ein Sammelposten verteilt wird
+  business.special_depreciation_percent: Sonderabschreibung für kleine Betriebe
+  business.investment_deduction_percent: Investitionsabzugsbetrag, Anteil der geplanten Anschaffung
+  business.investment_deduction_profit_limit: Gewinngrenze für den Investitionsabzugsbetrag und die Sonderabschreibung
+  business.investment_deduction_total_limit: Höchstsumme aller Investitionsabzugsbeträge
+  business.disposal_allowance: Freibetrag beim Verkauf des eigenen Betriebs
+  business.disposal_allowance_threshold: Gewinn beim Betriebsverkauf, ab dem der Freibetrag schmilzt
+  business.disposal_age: Alter für den Freibetrag beim Betriebsverkauf
+  business.volunteer_instructor_allowance: Übungsleiterpauschale, Freibetrag für Trainer, Ausbilder und Betreuer
+  business.volunteer_honorary_allowance: Ehrenamtspauschale, Freibetrag für ein Ehrenamt
+  business.car_private_percent: Ein-Prozent-Regel für die private Nutzung eines Firmenwagens
+  business.car_commute_percent: Firmenwagen, Zuschlag je Kilometer für Fahrten zur Arbeit
+  business.vat_standard_rate: Umsatzsteuer, normaler Satz
+  business.flat_writer_percent: Pauschale Betriebsausgaben für hauptberufliche Schriftsteller und Journalisten
+  business.flat_writer_cap: Höchstbetrag der pauschalen Betriebsausgaben für Schriftsteller und Journalisten
+  business.flat_side_job_percent: Pauschale Betriebsausgaben für nebenberufliche Autoren, Künstler und Dozenten
+  business.flat_side_job_cap: Höchstbetrag der pauschalen Betriebsausgaben für nebenberufliche Autoren, Künstler und Dozenten
+  business.flat_childcare_monthly: Betriebsausgabenpauschale in der Kindertagespflege je Kind und Monat
+  business.share_sale_min_holding: Beteiligung an einer Kapitalgesellschaft, ab der ein Verkauf als gewerblich gilt
+  business.share_sale_allowance: Freibetrag beim Verkauf einer Beteiligung an einer GmbH
+  capital.flat_rate: Abgeltungsteuer auf Zinsen, Dividenden und Kursgewinne
+  capital.saver_allowance: Sparer-Pauschbetrag für eine Person
+  capital.saver_allowance_joint: Sparer-Pauschbetrag für Ehepaare zusammen
+  capital.fund_exemption: Teilfreistellung bei Fonds und ETF
+  capital.partial_income_exempt_share: Steuerfreier Teil beim Teileinkünfteverfahren
+  capital.advance_lump_sum_base_rate_previous_year: Basiszins für die Vorabpauschale der Fonds
+  capital.insurance_min_years: Mindestlaufzeit einer Lebensversicherung für die halbe Steuer
+  capital.insurance_age: Mindestalter bei der Auszahlung einer Lebensversicherung für die halbe Steuer
+  capital.old_fund_allowance: Freibetrag für Fonds aus der Zeit vor 2009
+  children.child_allowance_per_parent: Kinderfreibetrag je Elternteil
+  children.care_education_allowance_per_parent: Freibetrag für Betreuung, Erziehung und Ausbildung je Elternteil (BEA)
+  children.child_benefit_per_month: Kindergeld je Kind und Monat
+  children.child_age_limit_general: Alter, bis zu dem ein Kind ohne weitere Bedingung zählt
+  children.child_age_limit_education: Alter, bis zu dem ein Kind in Ausbildung oder Studium zählt
+  children.child_age_limit_job_seeking: Alter, bis zu dem ein arbeitsuchendes Kind zählt
+  children.single_parent_relief: Entlastungsbetrag für Alleinerziehende
+  children.single_parent_relief_per_additional_child: Entlastungsbetrag für Alleinerziehende, mehr für jedes weitere Kind
+  children.child_transition_max_months: Übergangszeit zwischen zwei Ausbildungen eines Kindes
+  children.child_max_weekly_hours: Wochenstunden, die ein Kind nach der ersten Ausbildung arbeiten darf
+  church-tax.church_tax_rates: Kirchensteuer, Satz je Bundesland
+  employment.employee_lump_sum: Arbeitnehmer-Pauschbetrag für Werbungskosten
+  employment.commuting_allowance_tiers: Entfernungspauschale (Pendlerpauschale) je Kilometer
+  employment.commuting_allowance_cap: Höchstbetrag der Entfernungspauschale ohne eigenes Auto
+  employment.home_office_daily_rate: Homeoffice-Pauschale je Tag
+  employment.home_office_max_days: Homeoffice-Pauschale, höchstens so viele Tage im Jahr
+  employment.home_office_room_lump_sum: Jahrespauschale für ein häusliches Arbeitszimmer
+  employment.low_value_asset_limit_net: Grenze für den sofortigen Abzug von Arbeitsmitteln, netto (geringwertige Wirtschaftsgüter)
+  employment.computer_useful_life_years: Nutzungsdauer von Computern und Software
+  employment.business_travel_car_rate: Kilometerpauschale für Dienstreisen mit dem eigenen Auto
+  employment.motorcycle_travel_rate: Kilometerpauschale für Dienstreisen mit Motorrad, Moped oder E-Bike mit Kennzeichen
+  employment.driver_night_lump_sum: Übernachtungspauschale für Berufskraftfahrer
+  employment.meal_allowance_full_day: Verpflegungspauschale für einen vollen Reisetag im Inland
+  employment.meal_allowance_partial_day: Verpflegungspauschale ab acht Stunden und für An- und Abreisetage im Inland
+  employment.double_household_accommodation_cap: Höchstbetrag für die Unterkunft bei doppelter Haushaltsführung je Monat
+  employment.work_phone_share: Beruflicher Anteil an Telefon und Internet ohne Nachweis
+  employment.work_phone_monthly_cap: Beruflicher Anteil an Telefon und Internet, höchstens je Monat
+  employment.account_fee_flat: Pauschale für Kontoführungsgebühren
+  employment.hardship_relief_threshold: Kleine Nebeneinkünfte, die neben dem Lohn steuerfrei bleiben (Härteausgleich)
+  employment.mandatory_assessment_side_income_threshold: Nebeneinkünfte, ab denen Arbeitnehmer eine Steuererklärung abgeben müssen
+  employment.mobility_premium_rate: Mobilitätsprämie für Pendler mit kleinem Einkommen
+  employment.mobility_premium_first_km: Mobilitätsprämie, ab diesem Kilometer
+  employment.savings_bonus_funds_max: Arbeitnehmer-Sparzulage für Fonds, begünstigter Betrag
+  employment.savings_bonus_funds_rate: Arbeitnehmer-Sparzulage für Fonds, Satz
+  employment.savings_bonus_building_max: Arbeitnehmer-Sparzulage für Bausparen, begünstigter Betrag
+  employment.savings_bonus_building_rate: Arbeitnehmer-Sparzulage für Bausparen, Satz
+  employment.savings_bonus_income_limit: Einkommensgrenze für die Arbeitnehmer-Sparzulage
+  employment.active_pension_monthly: Aktivrente, steuerfreier Lohn im Rentenalter je Monat
+  extraordinary.spread_years: Fünftelregelung für Abfindungen, gerechnet über so viele Jahre
+  filing.mandatory_months: Abgabefrist, wenn du abgeben musst, in Monaten nach dem Jahresende
+  filing.adviser_months: Abgabefrist mit Steuerberatung oder Lohnsteuerhilfeverein, in Monaten nach dem Jahresende
+  filing.voluntary_years: Frist für eine freiwillige Steuererklärung in Jahren
+  foreign.unlimited_liability_income_share: Anteil deutscher Einkünfte, ab dem man auch ohne Wohnung hier wie ein Einwohner behandelt wird
+  foreign.double_household_abroad_cap: Höchstbetrag für eine zweite Wohnung im Ausland je Monat
+  income.old_age_relief_age: Alter für den Altersentlastungsbetrag
+  loss.carryback_cap: Höchstbetrag für den Verlustrücktrag
+  loss.carryback_years: Verlustrücktrag, so viele Jahre zurück
+  loss.carryforward_threshold: Verlustvortrag, bis zu diesem Betrag voll abziehbar
+  other-income.other_services_limit: Freigrenze für gelegentliche Nebeneinkünfte aus Leistungen
+  other-income.private_sales_limit: Freigrenze für private Verkäufe, zum Beispiel Krypto, Gold oder Fremdwährung
+  pensions.pension_lump_sum: Werbungskosten-Pauschbetrag für Rentner
+  pensions.service_pension_lump_sum: Werbungskosten-Pauschbetrag für Pensionäre
+  provisions.pension_contributions_max: Höchstbetrag für Beiträge zur Altersvorsorge (Rentenversicherung und Rürup)
+  provisions.pension_assessment_ceiling: Beitragsbemessungsgrenze der Rentenversicherung im Jahr
+  provisions.pension_contribution_rate: Beitragssatz der gesetzlichen Rentenversicherung
+  provisions.other_provisions_cap_reduced: Höchstbetrag für sonstige Versicherungen bei Arbeitnehmern
+  provisions.other_provisions_cap_full: Höchstbetrag für sonstige Versicherungen, wenn man die Krankenversicherung allein zahlt
+  provisions.health_insurance_sick_pay_reduction: Kürzung der Krankenversicherung wegen Krankengeld
+  provisions.health_bonus_exempt: Bonus der Krankenkasse, der den Abzug nicht mindert
+  reductions.household_reduction_rate: Steuerermäßigung für Handwerker und Haushaltshilfen, Anteil der Kosten
+  reductions.household_minijob_cap: Höchste Ermäßigung für einen Minijob im Haushalt
+  reductions.household_services_cap: Höchste Ermäßigung für haushaltsnahe Dienstleistungen
+  reductions.craftsmen_cap: Höchste Ermäßigung für Handwerker
+  reductions.party_donation_reduction_rate: Ermäßigung für Spenden an Parteien, Anteil
+  reductions.party_donation_reduction_cap: Höchste Ermäßigung für Spenden an Parteien
+  reductions.energy_rate_first_years: Energetische Sanierung am eigenen Haus, Satz im ersten und zweiten Jahr
+  reductions.energy_rate_third_year: Energetische Sanierung am eigenen Haus, Satz im dritten Jahr
+  reductions.energy_cap_total: Höchste Ermäßigung für die energetische Sanierung je Haus
+  reductions.energy_audit_rate: Energieberatung, Anteil der Kosten
+  rental.rate_new: Abschreibung (AfA) für vermietete Gebäude ab Baujahr 2023
+  rental.rate_standard: Abschreibung (AfA) für vermietete Gebäude von 1925 bis 2022
+  rental.rate_old: Abschreibung (AfA) für vermietete Gebäude vor 1925
+  rental.declining_rate: Degressive Abschreibung für neue Mietwohnungen
+  rental.special_rate: Sonderabschreibung für neue Mietwohnungen
+  rental.near_acquisition_percent: Grenze für Reparaturen in den ersten drei Jahren nach dem Kauf (anschaffungsnahe Kosten)
+  rental.spread_max_years: Große Reparaturen verteilen, höchstens so viele Jahre
+  rental.reduced_rent_split_below: Verbilligte Vermietung, unter diesem Anteil der ortsüblichen Miete wird gekürzt
+  rental.reduced_rent_full_from: Verbilligte Vermietung, ab diesem Anteil der ortsüblichen Miete zählen alle Kosten
+  rental.private_sale_years: Spekulationsfrist beim Verkauf einer Immobilie
+  rare-reductions.own_use_rate: Baudenkmal, das man selbst bewohnt, Abzug je Jahr
+  retirement-savings.basic_allowance: Riester, Grundzulage im Jahr
+  retirement-savings.child_allowance: Riester, Kinderzulage für Kinder bis Geburtsjahr 2007
+  retirement-savings.child_allowance_new: Riester, Kinderzulage für Kinder ab Geburtsjahr 2008
+  retirement-savings.youth_bonus: Riester, einmaliger Bonus für junge Leute
+  retirement-savings.max_deduction: Riester, Höchstbetrag für den Abzug als Sonderausgaben
+  retirement-savings.min_own_contribution_percent: Riester, Mindesteigenbeitrag vom Bruttolohn des Vorjahres
+  retirement-savings.min_own_contribution_floor: Riester, Sockelbetrag
+  special-expenses.special_expenses_lump_sum: Sonderausgaben-Pauschbetrag
+  special-expenses.childcare_cap_per_child: Kinderbetreuungskosten, Höchstbetrag je Kind
+  special-expenses.childcare_age_limit: Kinderbetreuungskosten, Altersgrenze des Kindes
+  special-expenses.school_fee_rate: Schulgeld, Anteil, der zählt
+  special-expenses.school_fee_cap_per_child: Schulgeld, Höchstbetrag je Kind
+  special-expenses.donations_cap_rate: Spenden, höchstens dieser Anteil vom Einkommen
+  special-expenses.maintenance_payments_cap: Unterhalt an den Ex-Partner, Höchstbetrag (Realsplitting)
+  special-expenses.vocational_training_cap: Kosten der ersten Ausbildung oder des Erststudiums, Höchstbetrag
+
+# Counts have no unit in the rule files.
+units:
+  children.child_max_weekly_hours: Stunden je Woche
+  employment.mobility_premium_first_km: "Kilometer"
+  filing.adviser_months: Monate
+  filing.mandatory_months: Monate
+  loss.carryback_years: Jahre
+  extraordinary.spread_years: Jahre
+  children.child_transition_max_months: Monate
+
+# Flat tables: how a row is read. Other tables are named with their law only.
+rows:
+  burdens.disability_lump_sums: "GdB {key}: {value} €"
+  burdens.care_lump_sums: "Pflegegrad {key}: {value} €"
+  employment.commuting_allowance_tiers: "ab dem {key}. Kilometer: {value} €"
+  church-tax.church_tax_rates: "{key}: {value} %"
+
+# English words in the citations of the rule files.
+citations:
+  "BMF letter of 22.02.2022 (useful life of computer hardware and software), administrative regulation": BMF-Schreiben vom 22.02.2022
+  "Administrative practice of the tax offices (account fees), basis ": "Verwaltungspraxis der Finanzämter, Grundlage "
+  "(administrative practice)": (Verwaltungspraxis)
+  "in the versions until": in den Fassungen bis
+  "in the version until": in der Fassung bis
+  "in the versions for purchases 2020 to 2022 and April to December 2024": in den Fassungen für Käufe 2020 bis 2022 und April bis Dezember 2024
+  "in the version for purchases 2020 to 2022": in der Fassung für Käufe 2020 bis 2022
+  " as of ": " Stand "
+  " with ": " mit "
+  " and ": " und "
+  " to ": " bis "
+
+tariff:
+  basic_allowance: Grundfreibetrag, bis dahin zahlst du keine Einkommensteuer
+  basic_allowance_joint: Für Ehepaare, die zusammen abgeben, gilt er für beide.
+  surcharge_limit: Solidaritätszuschlag, Einkommensteuer bis zu diesem Betrag bleibt frei
+  surcharge_rate: Solidaritätszuschlag, Satz
+
+# Everyday words and the words of the catalogue. Every word of a line finds the others.
+synonyms:
+  - [homeoffice, heimarbeit, arbeitszimmer]
+  - [pendeln, pendler, arbeitsweg, entfernungspauschale, kilometergeld]
+  - [auto, wagen, pkw]
+  - [firmenwagen, dienstwagen]
+  - [bahn, zug, bus, ticket]
+  - [laptop, computer, arbeitsmittel, notebook]
+  - [kita, kindergarten, tagesmutter, hort, kinderbetreuung]
+  - [putzfrau, putzhilfe, haushaltshilfe, dienstleistungen]
+  - [klempner, maler, elektriker, handwerker]
+  - [arzt, zahnarzt, brille, medikamente, krankheit]
+  - [scheidung, geschieden, ehemalige, unterhalt]
+  - [aktien, wertpapiere, depot, kapitalerträge]
+  - [zinsen, tagesgeld, kapitalerträge]
+  - [etf, fonds]
+  - [bitcoin, krypto, kryptowährung, verkäufe]
+  - [abfindung, kündigung]
+  - [elterngeld, krankengeld, arbeitslosengeld, kurzarbeitergeld, lohnersatz]
+  - [miete, vermietung, mieter]
+  - [umziehen, umzug]
+  - [studium, uni, ausbildung]
+  - [gewerkschaft, gewerkschaftsbeitrag]
+  - [frist, abgabe, abgeben, deadline]
+  - [oma, opa, pflegen, pflege]
+  - [behinderung, schwerbehindert, gdb]
+  - [verein, trainer, ehrenamt, übungsleiter]
+  - [werbungskosten, arbeitskosten, job]
+  - [soli, solidaritätszuschlag]
+  - [rürup, basisrente]

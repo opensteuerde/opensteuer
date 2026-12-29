@@ -1,0 +1,88 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: special-expenses
+parameters:
+  special_expenses_lump_sum:
+    value: "36"
+    unit: EUR
+    citation: "§ 10c Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10c.html"
+    checked: true
+    note: "Doubles to 72 EUR for spouses assessed jointly (Satz 2). Verified 16.12.2026: current official text of section 10c EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amended 2015."
+  childcare_share:
+    value: {numerator: "4", denominator: "5"}
+    unit: table
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "80 percent of the costs; a fraction, because the two thirds until 2024 have no exact percentage. Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  childcare_cap_per_child:
+    value: "4800"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Cap on the deductible amount: 80 % of the expenses, at most 4,800 EUR per child (i.e. expenses up to 6,000 EUR are fully used). Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  childcare_age_limit:
+    value: "14"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Child must not have completed the 14th year. Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  childcare_disability_age_limit:
+    value: "25"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Disability must have arisen before completing the 25th year. Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  school_fee_rate:
+    value: "30"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  school_fee_cap_per_child:
+    value: "5000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Cap on the deductible amount (30 % of the fee, at most 5,000 EUR), once per child per parent pair. Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  donations_cap_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 10b Abs. 1 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10b.html"
+    checked: true
+    note: "Percent of the Gesamtbetrag der Einkünfte. Alternative Nr. 2: 4 per mille of turnover plus wages. Verified 16.12.2026: current official text of section 10b Abs. 1 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: 2026 amendment concerns only Abs. 2."
+  party_donations_cap:
+    value: "1650"
+    unit: EUR
+    citation: "§ 10b Abs. 2 EStG"
+    source: "https://www.recht.bund.de/bgbl/1/2025/363/regelungstext.pdf?__blob=publicationFile&v=1"
+    checked: true
+    note: "CORRECTED 16.12.2026 (was 3300): BGBl. 2025 I Nr. 363 Art. 2 Nr. 5 replaces 1 650 by 3 300 and 3 300 by 6 600 in section 10b Abs. 2 Satz 1 effective 01.01.2026, so VZ 2025 is 1,650 EUR single and 3,300 EUR joint."
+  maintenance_payments_cap:
+    value: "13805"
+    unit: EUR
+    citation: "§ 10 Abs. 1a Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Increased by health and care insurance contributions paid for the recipient (§ 10 Abs. 1 Nr. 3). Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  vocational_training_cap:
+    value: "6000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 7 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Own vocational training, per person; each spouse has the cap (Satz 2). Read 21.12.2026 in the current text of section 10 EStG. Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  foundation_donations_max:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10b Abs. 1a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10b.html"
+    checked: true
+    note: "Total of ten years; doubled for joint assessment."

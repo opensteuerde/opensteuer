@@ -1,0 +1,11 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: extraordinary
+parameters:
+  spread_years:
+    value: "5"
+    unit: count
+    citation: "§ 34 Abs. 1 Satz 2 und 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34/inhalt.html"
+    checked: true
+    note: "Five-year rule: one fifth of the extraordinary income is added, the tax difference is taken five times. Read 22.12.2026 in the EStH 2024, § 34 EStG in the version for 2024."

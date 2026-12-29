@@ -1,0 +1,114 @@
+/* The receipt of what the answers brought, and the note that an area is finished. */
+.receipt {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem;
+}
+.receipt > h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+.receipt li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px dashed var(--line-button);
+}
+.receipt li > .thing {
+  padding: 0.25rem;
+  border-radius: var(--radius-control);
+  background: var(--tab-soft);
+}
+.receipt li > span > * {
+  display: block;
+}
+.receipt li > span > span {
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.receipt li > .number {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.875rem;
+  font-size: var(--text-title);
+}
+.receipt-total > .marked {
+  font-weight: 750;
+}
+.receipt-note {
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.area-done {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem 0.625rem 0.75rem;
+  border-radius: 99rem;
+  background: var(--deep);
+  color: var(--on-deep);
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+  animation: area-done 2.4s ease-out forwards;
+}
+.area-done > .ui-icon {
+  padding: 0.125rem;
+  border-radius: 50%;
+  background: var(--marker);
+  color: var(--on-marker);
+}
+@keyframes area-done {
+  0% {
+    transform: translateY(1rem) scale(0.94);
+    opacity: 0;
+  }
+  10%,
+  82% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .receipt--new li,
+  .receipt--new .receipt-total {
+    animation: receipt-line 320ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    animation-delay: calc(var(--n) * var(--line-ms));
+  }
+  .receipt--new .marked {
+    animation: marker-pull 520ms cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+    animation-delay: calc(var(--n) * var(--line-ms) + 200ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .area-done {
+    animation-timing-function: step-end;
+  }
+}
+@keyframes receipt-line {
+  from {
+    transform: translateY(-0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes marker-pull {
+  from {
+    background-size: 0 100%;
+  }
+}

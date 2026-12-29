@@ -1,0 +1,191 @@
+# XcodeGen: `xcodegen generate` writes opensteuer.xcodeproj, which is not checked in. Build with scripts/native-build.sh.
+name: opensteuer
+options:
+  bundleIdPrefix: de.opensteuer
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+  developmentLanguage: de
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Nobody is signed in here: only what a simulator and this Mac need. The owner sets a team for a release.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  # The language model of the system (docs/app/e6b-on-device-model.md), our own code.
+  OnDeviceModel:
+    path: OnDeviceModel
+
+targetTemplates:
+  app:
+    type: application
+    sources:
+      - path: App
+    dependencies:
+      - package: OnDeviceModel
+    preBuildScripts:
+      - name: Look for the page
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ ! -f "$SRCROOT/Page/index.html" ]; then
+            echo "error: native/Page is missing. Run scripts/native-build.sh page first."
+            exit 1
+          fi
+        inputFiles: ["$(SRCROOT)/Page/index.html"]
+
+targets:
+  opensteuer-ios:
+    templates: [app]
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_NAME: opensteuer
+        PRODUCT_MODULE_NAME: opensteuer
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    sources:
+      - path: Page
+        type: folder
+        buildPhase: resources
+    info:
+      path: Generated/Info-iOS.plist
+      properties:
+        CFBundleDisplayName: opensteuer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
+        # Encryption: only the password of a backup, AES-GCM and PBKDF2 of the operating system through the web view.
+        # Apple exempts encryption that is built into the system (docs/app/e6-native-app.md, "Before a release").
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Nur wenn du ein Sprachmodell auf einem Gerät in deinem Heimnetz einrichtest, fragt opensteuer es dort.
+        NSCalendarsFullAccessUsageDescription: opensteuer liest aus deinen Terminen ab, wann du wo gearbeitet hast. Der Kalender bleibt auf deinem Gerät und wird nicht verändert.
+        NSMicrophoneUsageDescription: Wenn du mit Batzi sprichst, hört das Mikrofon deine Antwort. Was du sagst, bleibt auf deinem Gerät und wird nicht aufgehoben.
+        NSSpeechRecognitionUsageDescription: Batzi schreibt auf, was du sagst, damit du nicht tippen musst. Das macht dein Gerät selbst, es wird nichts verschickt.
+        NSAppTransportSecurity:
+          # A language model on the own computer or at home answers without https.
+          NSAllowsLocalNetworking: true
+        # Only on a phone or tablet:
+        NSCameraUsageDescription: Mit der Kamera fotografierst du deine Lohnsteuerbescheinigung. Das Bild bleibt auf deinem Gerät und wird danach nicht aufgehoben.
+        UILaunchScreen:
+          UIColorName: Ground
+          UIImageName: LaunchMark
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+
+  opensteuer-mac:
+    templates: [app]
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_NAME: opensteuer
+        PRODUCT_MODULE_NAME: opensteuer
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconMac
+        ENABLE_HARDENED_RUNTIME: YES
+    sources:
+      - path: Page
+        type: folder
+        buildPhase: resources
+    info:
+      path: Generated/Info-macOS.plist
+      properties:
+        CFBundleDisplayName: opensteuer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
+        # Encryption: only the password of a backup, AES-GCM and PBKDF2 of the operating system through the web view.
+        # Apple exempts encryption that is built into the system (docs/app/e6-native-app.md, "Before a release").
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Nur wenn du ein Sprachmodell auf einem Gerät in deinem Heimnetz einrichtest, fragt opensteuer es dort.
+        NSCalendarsFullAccessUsageDescription: opensteuer liest aus deinen Terminen ab, wann du wo gearbeitet hast. Der Kalender bleibt auf deinem Gerät und wird nicht verändert.
+        NSMicrophoneUsageDescription: Wenn du mit Batzi sprichst, hört das Mikrofon deine Antwort. Was du sagst, bleibt auf deinem Gerät und wird nicht aufgehoben.
+        NSSpeechRecognitionUsageDescription: Batzi schreibt auf, was du sagst, damit du nicht tippen musst. Das macht dein Gerät selbst, es wird nichts verschickt.
+        NSAppTransportSecurity:
+          # A language model on the own computer or at home answers without https.
+          NSAllowsLocalNetworking: true
+        LSApplicationCategoryType: public.app-category.finance
+    entitlements:
+      path: Generated/opensteuer.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        # The microphone, for answers said aloud.
+        com.apple.security.device.audio-input: true
+        # Days at work and trips from the calendars somebody picks.
+        com.apple.security.personal-information.calendars: true
+        # The web view needs it to run at all, and a language model that somebody sets up is asked over it.
+        com.apple.security.network.client: true
+
+  opensteuer-ios-tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      # What the calendar of a simulator has to say; pytest compares its days with those of a file.
+      - path: ../pakete/app/tests/calendar-2025-device.ics
+        buildPhase: resources
+    dependencies: [target: opensteuer-ios]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.tests
+        # The product has another name than its target.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/opensteuer.app/opensteuer
+
+  opensteuer-mac-tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies: [target: opensteuer-mac]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.tests
+        # The product has another name than its target.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/opensteuer.app/Contents/MacOS/opensteuer
+
+  opensteuer-ios-uitests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [target: opensteuer-ios]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.uitests
+
+  # Reads pictures from the command line with the same code as the app, for the comparison with the server edition.
+  read-words:
+    type: tool
+    platform: macOS
+    sources: [ReadWords, App/Reading, App/Features/Feature.swift]
+
+schemes:
+  opensteuer-ios:
+    build: {targets: {opensteuer-ios: all}}
+    test: {targets: [opensteuer-ios-tests]}
+  opensteuer-ios-uitests:
+    build: {targets: {opensteuer-ios: all, opensteuer-ios-uitests: [test]}}
+    test: {targets: [opensteuer-ios-uitests]}
+  opensteuer-mac:
+    build: {targets: {opensteuer-mac: all}}
+    test: {targets: [opensteuer-mac-tests]}
+  read-words:
+    build: {targets: {read-words: all}}

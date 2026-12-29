@@ -1,0 +1,115 @@
+# How people name a question when they talk freely, for sentences read by a model (assist/naming.py).
+# Keys under `questions` are those of catalogue/base.yaml. The words of the label and the question itself need no entry.
+#
+# plain: names the question and nothing else, so a clearly said value may count without asking back.
+# doubtful: leads to the question, but the value is always asked back: "der Maler" may include the material.
+# beside: says nothing new next to the value.
+#
+# Several words in one entry have to be said together, in any order. A longer word that ends in an entry of at
+# least four letters ("Volkshochschulkurs") names the question as well, but is asked back.
+
+# Words of labels and questions that name no question on their own: "500 Euro für die Arbeit", "eine Versicherung".
+vague:
+  [viel, dein, deine, dich, eigene, selbst, privat, Arbeit, gearbeitet, Job, Kind, Haus, zuhause, Hilfe, Pflege,
+   Haushalt, Rechnung, Versicherung, Krankenversicherung, Pflegeversicherung, Rente, Geld, Betrag, Beiträge,
+   Vertrag, Verträge, bezahlt, gezahlt, gekostet, kostet, Kosten, ausgegeben, Lohn, Unfall, Krankheit, krank,
+   andere, sonst, eingezahlt, gegen, gab, gute, Zweck, Deutschland, statt, fast, Prüfung, Garten, bekommen, davon,
+   Teil, Anteil, Person, Steuer, dieses, diesem, diesen, welche, welchem, hattest, warst]
+
+questions:
+  # -- work ---------------------------------------------------------------------------------------------------
+  "src.{source}.commuting_km":
+    plain: [Arbeit, Büro, Firma, Betrieb, Werkstatt, Schicht, Arbeitsplatz, Arbeitsstelle]
+    beside: [Weg, Arbeitsweg, Strecke, Hinweg, einfach, einfache, Hause]
+  "src.{source}.commuting_days":
+    plain: [Arbeit, Büro, Firma, Betrieb, Werkstatt, Arbeitsplatz, Arbeitsstelle]
+    doubtful: [Schicht]
+    beside: [Weg, Arbeitsweg, Strecke, Hause]
+  "src.{source}.commuting_own_car":
+    doubtful: [Bus, Bahn, S-Bahn, U-Bahn, Zug, Straßenbahn, Tram, Fahrrad, Rad, E-Bike, Roller, zu Fuß, Wagen, PKW]
+    beside: [Arbeit, Büro, Firma, Betrieb, Werkstatt, Arbeitsplatz, Weg, Arbeitsweg, Strecke, Hause]
+  "src.{source}.home_office_days":
+    plain: [Homeoffice, Home Office, zu Hause gearbeitet, zuhause gearbeitet, daheim gearbeitet, Telearbeit]
+    doubtful: [mobil gearbeitet, remote, Heimarbeit]
+    beside: [Hause, zuhause, daheim]
+  "src.{source}.home_office_room":
+    doubtful: [eigenes Büro]
+  "src.{source}.training_costs":
+    plain:
+      [Kurs, Seminar, Lehrgang, Fortbildung, Weiterbildung, Sprachkurs, Englischkurs, Computerkurs,
+       Excelkurs, Meisterkurs, Meisterschule, Fortbildungskurs, Weiterbildungskurs, Fachbuch, Fachliteratur]
+    doubtful: [Workshop, Schulung, Umschulung, Prüfungsgebühr, Volkshochschule, VHS, Lehrbuch]
+  "src.{source}.other_work_expenses":
+    plain: [Berufskleidung, Arbeitskleidung, Arbeitsschuhe, Sicherheitsschuhe, Arbeitshose]
+    doubtful: [Blaumann, Kittel, Kasack, Handschuhe, Arbeitssachen, Reinigung]
+  "src.{source}.union_fees":
+    plain:
+      [Gewerkschaft, Gewerkschaftsbeitrag, Berufsverband, ver.di, Verdi, IG Metall, IG BAU, IG BCE, GEW, NGG,
+       Marburger Bund, Beamtenbund]
+    beside: [Beitrag, Mitgliedsbeitrag]
+  "src.{source}.application_costs":
+    plain: [Bewerbung]
+    doubtful: [Bewerbungsfoto, Bewerbungsmappe, Vorstellungsgespräch]
+  "src.{source}.travel_accommodation":
+    doubtful: [Übernachtung, Pension, Ferienwohnung]
+  "src.{source}.travel_other_costs":
+    doubtful: [Zugticket, Bahnticket, Fahrkarte, Parkgebühr, Flugticket]
+  "src.{source}.work_phone_monthly_costs":
+    doubtful: [Handyvertrag, Handyrechnung]
+
+  # -- family -------------------------------------------------------------------------------------------------
+  "child.{child}.childcare_costs":
+    plain:
+      [Kita, Kindergarten, Krippe, Kinderkrippe, Kindertagesstätte, Tagesmutter, Tagesvater, Hort, Kitabeitrag,
+       Kitagebühr, Kitaplatz, Kindergartenbeitrag, Kindergartengebühr, Hortbeitrag, Hortgebühr, Elternbeitrag]
+    doubtful: [Babysitter, Au-pair, Nachmittagsbetreuung, Ganztagsbetreuung, Ferienbetreuung, Kinderbetreuung]
+    beside: [Beitrag, Gebühren]
+  "child.{child}.school_fees":
+    plain: [Schulgeld, Schulgebühr, Privatschule]
+    doubtful: [Internat, Waldorfschule, Montessorischule]
+  "child.{child}.child_benefit_months":
+    plain: [Kindergeld]
+
+  # -- insurance ----------------------------------------------------------------------------------------------
+  "tp.{taxpayer}.other_insurance":
+    plain:
+      [Haftpflicht, Haftpflichtversicherung, Privathaftpflicht, Autohaftpflicht, KFZ-Haftpflicht, Unfallversicherung,
+       Risikolebensversicherung]
+    doubtful: [Autoversicherung, KFZ-Versicherung, Hundehaftpflicht, Tierhaftpflicht, Sterbeversicherung]
+    beside: [Beitrag]
+  "tp.{taxpayer}.disability_insurance":
+    plain: [Berufsunfähigkeitsversicherung, Berufsunfähigkeit, BU, BU-Versicherung, Erwerbsunfähigkeitsversicherung]
+    beside: [Beitrag]
+  "tp.{taxpayer}.extra_private_health":
+    plain: [Zahnzusatzversicherung, Krankenzusatzversicherung, Krankenhauszusatzversicherung, Pflegezusatzversicherung]
+    doubtful: [Zahnzusatz, Zahnversicherung]
+    beside: [Beitrag]
+  "tp.{taxpayer}.private_basic_health":
+    doubtful: [PKV, private Krankenversicherung, privat krankenversichert]
+  "tp.{taxpayer}.basic_pension_contributions":
+    plain: [Rürup, Rürup-Rente, Rürup-Vertrag, Basisrente]
+  "tp.{taxpayer}.riester_contributions":
+    plain: [Riester, Riester-Rente, Riester-Vertrag]
+
+  # -- house and helpers --------------------------------------------------------------------------------------
+  "hh.craftsmen_labour":
+    # Only the labour counts, and people tell the whole bill.
+    doubtful:
+      [Handwerker, Maler, Elektriker, Klempner, Installateur, Schornsteinfeger, Kaminkehrer, Kaminfeger, Heizungsbauer,
+       Heizungsmonteur, Dachdecker, Fliesenleger, Tischler, Schreiner, Schlosser, Maurer, Monteur, Heizungswartung]
+  "hh.household_services":
+    plain: [Putzfirma, Reinigungsfirma, Winterdienst, Pflegedienst, Fensterputzer]
+    doubtful: [Gärtner, Gartenarbeit, Putzfrau, Putzhilfe, Putzmann, Haushaltshilfe, Hausmeister, Hausmeisterservice]
+  "hh.household_minijob":
+    doubtful: [Putzfrau, Putzhilfe, Putzmann, Haushaltshilfe, Minijob]
+
+  # -- donations and illness ----------------------------------------------------------------------------------
+  "hh.donations":
+    plain: [Spende, Tierheim, Rotes Kreuz, Unicef, Ärzte ohne Grenzen, Welthungerhilfe, Greenpeace]
+    doubtful: [Patenschaft, Kollekte, Förderverein, Tierschutz, Verein]
+  "hh.party_donations":
+    plain: [Partei, Parteibeitrag, Parteispende]
+    doubtful: [CDU, CSU, SPD, FDP, die Grünen, die Linke]
+  "hh.illness_costs":
+    plain: [Zahnarzt, Augenarzt, Zahnersatz, Hörgerät, Kontaktlinsen, Physiotherapie, Krankengymnastik]
+    doubtful: [Apotheke, Heilpraktiker, Osteopath, Krankenhaus, Zahnspange, Implantat, Tabletten, Massage, Zuzahlung]

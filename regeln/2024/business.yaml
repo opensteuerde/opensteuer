@@ -1,0 +1,414 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: business
+parameters:
+  gift_limit:
+    value: "50"
+    unit: EUR
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  meals_deductible_percent:
+    value: "70"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  interest_exempt_from_withdrawal_rule:
+    value: "2050"
+    unit: EUR
+    citation: "§ 4 Abs. 4a Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  interest_barrier_limit:
+    value: "3000000"
+    unit: EUR
+    citation: "§ 4h Abs. 2 Satz 1 Buchst. a EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4h/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 4h EStG in the version for 2024."
+  pool_lower_limit_net:
+    value: "250"
+    unit: EUR
+    citation: "§ 6 Abs. 2a Satz 1 und 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  pool_upper_limit_net:
+    value: "1000"
+    unit: EUR
+    citation: "§ 6 Abs. 2a Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  pool_years:
+    value: "5"
+    unit: years
+    citation: "§ 6 Abs. 2a Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  asset_max_private_percent:
+    value: "90"
+    unit: percent
+    citation: "R 4.2 Abs. 1 Satz 5 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024."
+  investment_max_private_percent:
+    value: "10"
+    unit: percent
+    citation: "§ 7g Abs. 1 Satz 1, Abs. 6 Nr. 2 EStG, BMF 15.06.2022"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-18/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024."
+  declining_windows:
+    value:
+      "202001": {last: "202212", factor: "2.5", max_percent: "25"}
+      "202404": {last: "202412", factor: "2", max_percent: "20"}
+    unit: table
+    citation: "§ 7 Abs. 2 EStG in the versions for purchases 2020 to 2022 and April to December 2024"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7/inhalt.html"
+    checked: true
+    note: "Key = first month of purchase (YYYYMM), last = last month. Read 22.12.2026 in the EStH 2024."
+  special_depreciation_percent:
+    value:
+      "200001": "20"
+      "202401": "40"
+    unit: table
+    citation: "§ 7g Abs. 5, § 52 Abs. 16 Satz 6 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7g/inhalt.html"
+    checked: true
+    note: "Key = first month of purchase (YYYYMM). 40 percent for purchases after 31.12.2023 (Wachstumschancengesetz), 20 percent before (EStH 2023, § 7g). Read 22.12.2026 in the EStH 2024."
+  special_depreciation_years:
+    value: "5"
+    unit: years
+    citation: "§ 7g Abs. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7g/inhalt.html"
+    checked: true
+    note: "Year of purchase and four following. Read 22.12.2026 in the EStH 2024, § 7g EStG in the version for 2024."
+  investment_deduction_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 7g Abs. 1 Satz 1, Abs. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7g/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7g EStG in the version for 2024."
+  investment_deduction_profit_limit:
+    value: "200000"
+    unit: EUR
+    citation: "§ 7g Abs. 1 Satz 2 Nr. 1, Abs. 6 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7g/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7g EStG in the version for 2024."
+  investment_deduction_total_limit:
+    value: "200000"
+    unit: EUR
+    citation: "§ 7g Abs. 1 Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7g/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 7g EStG in the version for 2024."
+  disposal_allowance:
+    value: "45000"
+    unit: EUR
+    citation: "§ 16 Abs. 4 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-16/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 16 EStG in the version for 2024."
+  disposal_allowance_threshold:
+    value: "136000"
+    unit: EUR
+    citation: "§ 16 Abs. 4 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-16/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 16 EStG in the version for 2024."
+  disposal_age:
+    value: "55"
+    unit: years
+    citation: "§ 16 Abs. 4 Satz 1, § 34 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-16/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 16 EStG in the version for 2024."
+  reduced_rate_percent_of_average:
+    value: "56"
+    unit: percent
+    citation: "§ 34 Abs. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34 EStG in the version for 2024."
+  reduced_rate_minimum_percent:
+    value: "14"
+    unit: percent
+    citation: "§ 34 Abs. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34 EStG in the version for 2024."
+  reduced_rate_cap:
+    value: "5000000"
+    unit: EUR
+    citation: "§ 34 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34 EStG in the version for 2024."
+  volunteer_instructor_allowance:
+    value: "3000"
+    unit: EUR
+    citation: "§ 3 Nr. 26 Satz 1, Nr. 26b EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/2-Steuerfreie-Einnahmen-3-3c/Paragraf-3/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 3 EStG in the version for 2024."
+  volunteer_honorary_allowance:
+    value: "840"
+    unit: EUR
+    citation: "§ 3 Nr. 26a Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/2-Steuerfreie-Einnahmen-3-3c/Paragraf-3/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 3 EStG in the version for 2024."
+  car_private_percent:
+    value: "1"
+    unit: percent
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Per calendar month, of the list price. Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_commute_percent:
+    value: "0.03"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Per calendar month and kilometre of distance. Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  car_family_percent:
+    value: "0.002"
+    unit: percent
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Per trip and kilometre of distance. Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  car_min_business_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "The flat rule needs more than this share of business use. Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_list_price_step:
+    value: "100"
+    unit: EUR
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 EStG; BMF 18.11.2009, Rn. 10"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-16/III/inhalt.html"
+    checked: true
+    note: "The list price is cut to full 100 EUR, after the reduction for electric cars (BMF 05.11.2021). Read 22.12.2026 in the EStH 2024."
+  car_reduced_from:
+    value: "201901"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 bis 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Bought from this month (YYYYMM): a fraction of the list price instead of the battery reduction. Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_quarter_price_limits:
+    value:
+      "201901": "60000"
+      "202401": "70000"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3, § 52 Abs. 12 Satz 5 und 6 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "By month of purchase (YYYYMM): highest gross list price of an electric car that counts with one quarter. 70,000 EUR for purchases after 31.12.2023 (Wachstumschancengesetz), 60,000 EUR before (EStH 2023, § 6). Read 22.12.2026 in the EStH 2024."
+  car_quarter_divisor:
+    value: "4"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_half_divisor:
+    value: "2"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_plugin_max_co2:
+    value: "50"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Grams of CO2 per kilometre. Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_plugin_min_range:
+    value:
+      "201901": "40"
+      "202201": "60"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2, 4 und 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "By month of purchase (YYYYMM): electric range in km that replaces the CO2 limit. Read 22.12.2026 in the EStH 2024."
+  car_battery_reduction_until:
+    value: "202212"
+    unit: count
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Last month of purchase (YYYYMM) with the battery reduction. Read 22.12.2026 in the EStH 2024, § 6 EStG in the version for 2024."
+  car_battery_per_kwh:
+    value:
+      "2013": "500"
+      "2014": "450"
+      "2015": "400"
+      "2016": "350"
+      "2017": "300"
+      "2018": "250"
+      "2019": "200"
+      "2020": "150"
+      "2021": "100"
+      "2022": "50"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "By year of first registration; 2013 also stands for earlier years. The statute names the value for 2013 and the yearly step (50 and 500 EUR). Read 22.12.2026 in the EStH 2024."
+  car_battery_cap:
+    value:
+      "2013": "10000"
+      "2014": "9500"
+      "2015": "9000"
+      "2016": "8500"
+      "2017": "8000"
+      "2018": "7500"
+      "2019": "7000"
+      "2020": "6500"
+      "2021": "6000"
+      "2022": "5500"
+    unit: table
+    citation: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html"
+    checked: true
+    note: "By year of first registration; 2013 also stands for earlier years. The statute names the value for 2013 and the yearly step (50 and 500 EUR). Read 22.12.2026 in the EStH 2024."
+  car_vat_flat_cut:
+    value: "20"
+    unit: percent
+    citation: "UStAE 15.23 Abs. 5 (flat rule)"
+    source: "https://usth.bundesfinanzministerium.de/usth/2024/A-Umsatzsteuergesetz/IV-Steuer-und-Vorsteuer/Paragraf-15/inhalt.html"
+    checked: true
+    note: "Flat cut for costs without input VAT. Read 22.12.2026 in the UStH 2024 of the year."
+  car_vat_spread_years:
+    value: "5"
+    unit: years
+    citation: "§ 15a Abs. 1 Satz 1, § 10 Abs. 4 Satz 1 Nr. 2 Satz 2 UStG"
+    source: "https://www.buzer.de/15a_UStG.htm"
+    checked: true
+    note: "Purchase cost is spread over the correction period. Read 22.12.2026: the amendments of § 15a UStG in 2023 and 2025 do not touch this period."
+  car_vat_spread_minimum:
+    value: "500"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 UStG"
+    source: "https://www.buzer.de/10_UStG.htm"
+    checked: true
+    note: "Read 22.12.2026: § 10 UStG was not amended between 2020 and 2025."
+  vat_standard_rate:
+    value: "19"
+    unit: percent
+    citation: "§ 12 Abs. 1 UStG"
+    source: "https://www.buzer.de/12_UStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendments of § 12 UStG since 2021 leave both rates unchanged."
+  withdrawal_interest_percent:
+    value: "6"
+    unit: percent
+    citation: "§ 4 Abs. 4a Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 4 EStG in the version for 2024."
+  building_percent:
+    value:
+      business_new: "3"
+      other_2023: "3"
+      other: "2"
+      other_before_1925: "2.5"
+    unit: table
+    citation: "§ 7 Abs. 4 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-7/inhalt.html"
+    checked: true
+    note: "Keys are the answers of the building question. Read 22.12.2026 in the EStH 2024, § 7 EStG in the version for 2024."
+  flat_writer_percent:
+    value: "30"
+    unit: percent
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year; H 18.2. Read 22.12.2026 in the EStH 2024."
+  flat_writer_cap:
+    value: "3600"
+    unit: EUR
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year; H 18.2. Read 22.12.2026 in the EStH 2024."
+  flat_side_job_percent:
+    value: "25"
+    unit: percent
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year; H 18.2. Read 22.12.2026 in the EStH 2024."
+  flat_side_job_cap:
+    value: "900"
+    unit: EUR
+    citation: "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html"
+    checked: true
+    note: "Per year; H 18.2. Read 22.12.2026 in the EStH 2024."
+  flat_childcare_monthly:
+    value: "400"
+    unit: EUR
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "The letter applies from 2023. Read 22.12.2026 in the EStH 2024."
+  flat_childcare_hours:
+    value: "40"
+    unit: count
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "The letter applies from 2023. Read 22.12.2026 in the EStH 2024."
+  flat_childcare_free_place:
+    value: "50"
+    unit: EUR
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "The letter applies from 2023. Read 22.12.2026 in the EStH 2024."
+  flat_childcare_days_per_month:
+    value: "20"
+    unit: days
+    citation: "BMF 06.04.2023, BStBl I S. 669"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/C-Anhaenge/Anhang-19b/inhalt.html"
+    checked: true
+    note: "The letter applies from 2023. Read 22.12.2026 in the EStH 2024."
+  share_sale_min_holding:
+    value: "1"
+    unit: percent
+    citation: "§ 17 Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/inhalt.html"
+    checked: true
+    note: "Highest holding within the last five years. Read 22.12.2026 in the EStH 2024, § 17 EStG in the version for 2024."
+  share_sale_allowance:
+    value: "9060"
+    unit: EUR
+    citation: "§ 17 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/inhalt.html"
+    checked: true
+    note: "Full amount for 100 percent of the company, else the sold part. Read 22.12.2026 in the EStH 2024, § 17 EStG in the version for 2024."
+  share_sale_allowance_threshold:
+    value: "36100"
+    unit: EUR
+    citation: "§ 17 Abs. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/inhalt.html"
+    checked: true
+    note: "Full amount for 100 percent of the company, else the sold part. Read 22.12.2026 in the EStH 2024, § 17 EStG in the version for 2024."

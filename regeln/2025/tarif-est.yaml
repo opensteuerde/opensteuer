@@ -1,0 +1,24 @@
+# Einkommensteuertarif und Solidaritätszuschlag 2025. Alle Zahlen als Zeichenketten (Decimal).
+# geprueft: true nur, wenn der Wert gegen die Primärquelle (Bundesgesetzblatt, gesetze-im-internet.de) gelesen wurde (QUELLE.md).
+jahr: 2025
+einkommensteuer:
+  fundstelle: "§ 32a Abs. 1 EStG in der Fassung des Art. 1 Nr. 2 des Steuerfortentwicklungsgesetzes vom 23.12.2024 (BGBl. 2024 I Nr. 449), Tarif für den Veranlagungszeitraum 2025"
+  geprueft: true
+  # Zone mit bis (einschließlich, volle Euro) und Formel: quadratisch (a·y + b)·y + c mit
+  # y = (zvE − basis) / 10.000, linear satz·zvE − abzug; ohne Formel: 0 €
+  zonen:
+    - {bis: "12096"}
+    - {bis: "17443", formel: quadratisch, basis: "12096", a: "932.30", b: "1400", c: "0"}
+    - {bis: "68480", formel: quadratisch, basis: "17443", a: "176.64", b: "2397", c: "1015.13"}
+    - {bis: "277825", formel: linear, satz: "0.42", abzug: "10911.92"}
+    - {formel: linear, satz: "0.45", abzug: "19246.67"}
+  rundung: "zvE und Steuer auf volle Euro abrunden (§ 32a Abs. 1 Satz 1 und 6 EStG)"
+  splitting_fundstelle: "§ 32a Abs. 5 und 6 EStG (Splitting: doppelte Steuer auf die Hälfte des gemeinsamen zvE)"
+solidaritaetszuschlag:
+  satz_prozent: "5.5"
+  freigrenze: "19950"
+  freigrenze_zusammen: "39900"
+  milderung_prozent: "11.9"
+  rundung: "Bruchteile eines Cents bleiben außer Ansatz (§ 4 Satz 3 SolzG 1995)"
+  fundstelle: "§ 3 Abs. 3 Satz 1 SolzG 1995 in der Fassung des Art. 3 Nr. 1 Buchst. a des Steuerfortentwicklungsgesetzes (BGBl. 2024 I Nr. 449), erstmals Veranlagungszeitraum 2025"
+  geprueft: true

@@ -1,0 +1,45 @@
+year: 2025
+topic: filing
+parameters:
+  mandatory_months:
+    value: "7"
+    unit: months
+    citation: "§ 149 Abs. 2 Satz 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__149.html"
+    checked: true
+    note: "Deadline without a tax adviser, counted from the end of the calendar year. Art. 97 § 36 EGAO extends it for 2020 to 2024 only. A deadline ending on a Saturday, Sunday or public holiday ends on the next working day (§ 108 Abs. 3 AO)."
+  voluntary_years:
+    value: "4"
+    unit: years
+    citation: "§ 169 Abs. 2 Satz 1 Nr. 2, § 170 Abs. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__169.html"
+    checked: true
+    note: "Application assessment (§ 46 Abs. 2 Nr. 8 EStG): the assessment period of four years starts at the end of the year in which the tax arose."
+  adviser_months:
+    value: "14"
+    unit: months
+    citation: "§ 149 Abs. 3 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__149.html"
+    checked: true
+    note: "Deadline with a tax adviser: the last day of February of the second calendar year after the tax year. Art. 97 § 36 EGAO sets other dates for 2020 to 2024 only. Text read 22.12.2026. Farms with a different financial year have until 31 July. The app uses it to preselect a tax year."
+  objection_months:
+    value: "1"
+    unit: months
+    citation: "§ 355 Abs. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__355.html"
+    checked: true
+    note: "Objection within one month after the notice was announced. An end on a Saturday, Sunday or public holiday moves to the next working day (§ 108 Abs. 3 AO). Read 22.12.2026."
+  notice_announcement_days:
+    value: "4"
+    unit: days
+    citation: "§ 122 Abs. 2 Nr. 1, § 122a Abs. 4 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__122.html"
+    checked: true
+    note: "A posted notice, or one provided for download, counts as announced on the fourth day after; a later receipt counts later. Applies to notices from 2025 on (notice_announcement_from_year). Read 22.12.2026."
+  notice_announcement_from_year:
+    value: "2025"
+    unit: years
+    citation: "Art. 97 § 1 Abs. 15 EGAO"
+    source: "https://www.gesetze-im-internet.de/aoeg_1977/art_97__1.html"
+    checked: true
+    note: "The four days apply to notices posted after 31.12.2024. For older notices the app computes no deadline. Read 22.12.2026."

@@ -1,0 +1,186 @@
+/* The pages about crypto. Frame, sheet and fields come from app.css. */
+.crypto-soft {
+  color: var(--ink-soft);
+  font-size: var(--text-ui);
+}
+.crypto-heading {
+  margin-bottom: 0.75rem;
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+.crypto-entry > .thing {
+  width: 5rem;
+}
+.crypto-drop {
+  border: 2px dashed var(--line-control);
+}
+.crypto-drop[data-over] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.crypto-narrow {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 599px) {
+  .crypto-wide {
+    display: none;
+  }
+  .crypto-narrow {
+    display: inline;
+  }
+}
+.crypto-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.crypto-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.crypto-line > div {
+  min-width: 0;
+}
+.crypto-line > .crypto-outcome {
+  flex: none;
+}
+.crypto-outcome {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Lines that open: the services and the coins. */
+.crypto-where summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.crypto-where summary::-webkit-details-marker {
+  display: none;
+}
+.crypto-where details[open] > summary > .ui-icon {
+  rotate: 180deg;
+}
+.crypto-where summary > .ui-icon {
+  flex: none;
+  color: var(--ink-soft);
+}
+.crypto-where ol {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.crypto-where li::marker {
+  font-variant-numeric: normal;
+}
+.crypto-where details > .ui-button {
+  margin-top: 0.75rem;
+}
+.crypto-coin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.crypto-coin > span:first-child {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 400;
+}
+.crypto-coin strong {
+  font-weight: 700;
+}
+div.crypto-coin {
+  padding-right: 2rem;
+}
+.crypto-sales {
+  display: grid;
+  margin-top: 0.75rem;
+}
+.crypto-sales > li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.crypto-sales > li > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.crypto-verdict {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+}
+.crypto-verdict h2 {
+  font-size: var(--text-question);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.crypto-verdict mark {
+  padding: 0.05em 0.25em;
+  background: var(--marker);
+  color: var(--on-marker);
+  white-space: nowrap;
+}
+
+.crypto-how,
+.crypto-prices,
+.crypto-rejected {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.25rem;
+  justify-items: start;
+}
+.crypto-how > .ui-field,
+.crypto-rejected > .ui-field {
+  width: 100%;
+}
+.crypto-rejected ul {
+  display: grid;
+  gap: 0.75rem;
+}
+.crypto-rejected li > .crypto-soft {
+  display: block;
+}
+
+.crypto-question h2 {
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+.crypto .crypto-question .ui-field {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.75rem;
+}
+.crypto .crypto-question .ui-field > *,
+.crypto .crypto-question .ui-field > .ui-field-head,
+.crypto .crypto-question .ui-field > .ui-field-error {
+  grid-column: 1;
+  grid-row: auto;
+  justify-self: stretch;
+}
+.crypto-fields {
+  display: grid;
+  gap: 0 1rem;
+}
+@media (min-width: 600px) {
+  .crypto-fields {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: start;
+  }
+}
+.crypto-soft > a {
+  text-decoration: underline;
+}

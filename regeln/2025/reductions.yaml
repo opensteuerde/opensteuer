@@ -1,0 +1,95 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: reductions
+parameters:
+  household_reduction_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 35a Abs. 1 bis 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 35a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  household_minijob_cap:
+    value: "510"
+    unit: EUR
+    citation: "§ 35a Abs. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 35a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  household_services_cap:
+    value: "4000"
+    unit: EUR
+    citation: "§ 35a Abs. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 35a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  craftsmen_cap:
+    value: "1200"
+    unit: EUR
+    citation: "§ 35a Abs. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 35a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  party_donation_reduction_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 34g Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34g.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 34g Satz 2 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: StAendG 2025 changes only the caps."
+  party_donation_reduction_cap:
+    value: "825"
+    unit: EUR
+    citation: "§ 34g Satz 2 EStG"
+    source: "https://www.recht.bund.de/bgbl/1/2025/363/regelungstext.pdf?__blob=publicationFile&v=1"
+    checked: true
+    note: "CORRECTED 16.12.2026 (was 1650): BGBl. 2025 I Nr. 363 Art. 2 Nr. 7 replaces 825 by 1 650 and 1 650 by 3 300 in section 34g Satz 2 effective 01.01.2026, so VZ 2025 is 825 EUR single and 1,650 EUR joint."
+  trade_tax_factor:
+    value: "4"
+    unit: count
+    citation: "§ 35 Abs. 1 Satz 1 Nr. 1 und 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35.html"
+    checked: true
+    note: "Multiple of the trade tax base amount (Vierfache), Same factor in 2025; the 2025 version of § 35 was not read. Verified 16.12.2026: current official text of section 35 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amended 2020."
+  energy_rate_first_years:
+    value: "7"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction in the year the measure is completed and in the following year, percent of the taxpayer's costs. Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."
+  energy_cap_first_years:
+    value: "14000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum reduction in each of the two first years, per object. Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."
+  energy_rate_third_year:
+    value: "6"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction in the second year after completion, percent of the taxpayer's costs. Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."
+  energy_cap_third_year:
+    value: "12000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum reduction in the second year after completion, per object. Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."
+  energy_cap_total:
+    value: "40000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum total reduction per object over all years, including the energy consultant costs. Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."
+  energy_audit_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction for the costs of the energy consultant (not limited by the yearly caps). Read 21.12.2026 in the current text of section 35c EStG; amendment history (buzer.de list of amending laws) shows only the 2020 version (Gesetz zur Umsetzung des Klimaschutzprogramms 2030 im Steuerrecht), so the value is the same for VZ 2025."

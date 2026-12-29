@@ -1,0 +1,1461 @@
+# Tippkatalog werbungskosten (Stand 2026-12-16). Schema: SCHEMA.md
+tipps:
+- id: wk-entfernungspauschale
+  titel: Fahrten zur Arbeit absetzen (Entfernungspauschale)
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Für jeden Arbeitstag, an dem du zu deiner Arbeitsstätte fährst, darfst du die einfache Strecke in
+    Kilometern mal einen festen Satz absetzen. Ab 2026 gilt der höhere Satz von 0,38 € schon ab dem ersten
+    Kilometer, egal ob du mit Auto, Rad, Bahn oder als Mitfahrer unterwegs bist.
+  wann: >-
+    Fahrt von der Wohnung zur ersten Tätigkeitsstätte (feste Arbeitsstätte, Betrieb des Arbeitgebers,
+    Filiale). Es zählt die kürzeste Straßenverbindung, nur der einfache Weg, nur für Tage mit tatsächlicher
+    Fahrt.
+  wirkung: >-
+    2025: 0,30 € je km für die ersten 20 km, 0,38 € ab dem 21. km. 2026: 0,38 € je km ab dem ersten km.
+    Höchstbetrag 4.500 € im Jahr, außer bei Nutzung des eigenen oder zur Nutzung überlassenen Pkw. Beispiel
+    2026: 15 km x 220 Tage x 0,38 € = 1.254 €.
+  werte:
+  - jahr: 2025
+    name: satz_bis_20km
+    wert: '0.30'
+    einheit: EUR/km
+  - jahr: 2025
+    name: satz_ab_21km
+    wert: '0.38'
+    einheit: EUR/km
+  - jahr: 2026
+    name: satz
+    wert: '0.38'
+    einheit: EUR/km
+  - jahr: 2026
+    name: hoechstbetrag_ohne_pkw
+    wert: '4500'
+    einheit: EUR/Jahr
+  belege:
+  - Aufstellung der Arbeitstage mit Fahrt (Urlaub, Krankheit, Homeoffice abziehen)
+  - Entfernung laut Routenplaner (kürzeste Strecke)
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:arbeitsweg_km
+    - frage:arbeitstage_pro_woche
+    - frage:homeoffice_tage
+    skizze: >-
+      arbeitsweg_km > 0 and arbeitstage_mit_fahrt > 0; betrag = arbeitstage_mit_fahrt * km * (0.38 if
+      jahr>=2026 else 0.30 für km<=20 sonst 0.38); deckeln auf 4500 wenn nicht Pkw
+  fallen:
+  - Nur einfache Strecke, nur volle Kilometer
+  - Arbeitstage mit Homeoffice-Pauschale ohne Fahrt zählen nicht
+  - >-
+    Steuerfreie Arbeitgeberzuschüsse zum Jobticket und pauschal versteuerte Fahrtkostenzuschüsse mindern
+    die abziehbare Pauschale
+  - >-
+    Bei längerer, aber verkehrsgünstigerer Strecke darf diese angesetzt werden, wenn sie offensichtlich
+    schneller ist
+  - >-
+    Unklar: Bei mehr als einer ersten Tätigkeitsstätte (mehrere Arbeitgeber) je Arbeitsverhältnis prüfen
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 4, Abs. 2 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: 'Steueränderungsgesetz 2025: Pendlerpauschale, Ehrenamt, Gastronomie'
+    url: >-
+      https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/steueraenderungsgesetz-bundesrat-2383684
+    herausgeber: Bundesregierung
+    abgerufen: '2026-12-16'
+  - titel: Homeoffice-Pauschale und Arbeitszimmer
+    url: https://www.steuerschroeder.de/Homeoffice.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-oepnv-tatsaechliche-kosten
+  titel: 'Bahn, Bus oder Deutschlandticket: tatsächliche Kosten statt Pauschale'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Fährst du mit Bus und Bahn, kannst du statt der Pauschale die echten Ticketkosten ansetzen, wenn sie
+    höher sind. Das gilt auch für das Deutschlandticket.
+  wann: >-
+    Nutzung öffentlicher Verkehrsmittel auf dem Arbeitsweg, tatsächliche Jahreskosten höher als die Entfernungspauschale
+    (und bei Pauschale-Höchstbetrag 4.500 € ohne Pkw).
+  wirkung: >-
+    Es gilt der höhere Betrag aus Pauschale und tatsächlichen Kosten. Deutschlandticket 2026: 63 € im
+    Monat (756 € im Jahr), 2025: 58 € im Monat (696 € im Jahr). Bei 5 km Arbeitsweg ist das Ticket oft
+    die höhere Zahl. Auch Privatfahrten mit dem Ticket schaden nicht.
+  werte:
+  - jahr: 2025
+    name: deutschlandticket_monat
+    wert: '58'
+    einheit: EUR
+  - jahr: 2026
+    name: deutschlandticket_monat
+    wert: '63'
+    einheit: EUR
+  belege:
+  - Ticketkäufe, Abbuchungen, Jahresabrechnung
+  erkennung:
+    daten:
+    - frage:verkehrsmittel
+    - kontor:oepnv
+    skizze: >-
+      verkehrsmittel in {bahn,bus,deutschlandticket} and ticketkosten_jahr > entfernungspauschale_betrag
+  fallen:
+  - Arbeitgeberzuschüsse zum Ticket abziehen
+  - Preis Deutschlandticket 2026 laut Verkehrsministerium 63 €, bitte bei Anpassung prüfen
+  rechtsgrundlage: § 9 Abs. 2 Satz 2 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: 'Steueränderungsgesetz 2025: Pendlerpauschale, Ehrenamt, Gastronomie'
+    url: >-
+      https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/steueraenderungsgesetz-bundesrat-2383684
+    herausgeber: Bundesregierung
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-erste-taetigkeitsstaette-pruefen
+  titel: Keine feste Arbeitsstätte? Dann gelten Reisekosten statt Pendlerpauschale
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Wenn du im Außendienst, auf Baustellen, bei Kunden oder im Homeoffice ohne feste Arbeitsstätte arbeitest,
+    zählt jede Fahrt als Dienstreise. Dann sind 0,30 € je gefahrenem Kilometer (hin und zurück!) und oft
+    Verpflegungspauschalen absetzbar.
+  wann: >-
+    Arbeitsvertrag oder Weisung nennt keine ortsfeste betriebliche Einrichtung als erste Tätigkeitsstätte,
+    oder du arbeitest nicht dauerhaft und typischerweise dort (Einsatzwechsel, Fahrtätigkeit, Leiharbeit,
+    Projektstellen).
+  wirkung: >-
+    Statt einfacher Strecke x 0,38 € zählen beide Wege x 0,30 €. Bei 30 km Weg sind das 18 € statt 11,40
+    € pro Tag, dazu 14 € Verpflegungspauschale bei mehr als 8 Stunden Abwesenheit (nur die ersten drei
+    Monate am selben Einsatzort).
+  werte:
+  - jahr: 2025
+    name: km_pauschale_dienstreise
+    wert: '0.30'
+    einheit: EUR/km
+  - jahr: 2026
+    name: km_pauschale_dienstreise
+    wert: '0.30'
+    einheit: EUR/km
+  belege:
+  - Arbeitsvertrag, Tätigkeitsnachweise, Fahrtenaufstellung, Einsatzorte
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:feste_arbeitsstaette
+    - frage:einsatzorte
+    skizze: >-
+      frage:feste_arbeitsstaette == nein or berufsgruppe in {aussendienst, leiharbeit, monteur, handwerker_mobil}
+  fallen:
+  - >-
+    Dauerhafter Einsatz am selben Ort über 4 Jahre (Befristung mitzählen) macht ihn zur ersten Tätigkeitsstätte
+  - Qualitative Prüfung nach Arbeitsvertrag; bei Zweifeln Vertrag vorlegen
+  - Arbeitgebererstattungen gegenrechnen
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 4a, Abs. 4 EStG; R 9.4 LStR
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Homeoffice-Pauschale und Arbeitszimmer
+    url: https://www.steuerschroeder.de/Homeoffice.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2014
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-entfernung-behinderung
+  titel: 'Fahrten zur Arbeit mit Behinderung: tatsächliche Kosten'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hast du einen höheren Grad der Behinderung (ab 70, oder ab 50 mit Merkzeichen G), darfst du für Fahrten
+    zur Arbeit die echten Kosten ansetzen statt der Pauschale, bei Auto meist 0,30 € je Kilometer für
+    Hin- und Rückweg.
+  wann: >-
+    GdB mindestens 70, oder GdB mindestens 50 und erheblich beeinträchtigt in der Bewegungsfähigkeit (Merkzeichen
+    G, aG, H, Bl, TBl).
+  wirkung: >-
+    Statt 0,38 € x einfache Strecke zählen 0,30 € x gefahrene Kilometer (hin und zurück), also das 1,6-fache
+    bei gleicher Strecke. Alternativ Einzelnachweis.
+  belege:
+  - Schwerbehindertenausweis
+  erkennung:
+    daten:
+    - frage:gdb
+    - frage:merkzeichen
+    skizze: gdb >= 70 or (gdb >= 50 and merkzeichen_g)
+  fallen:
+  - Nicht neben der Entfernungspauschale für dieselbe Fahrt
+  - Pauschsatz 0,30 € je km (Pkw) nach Verwaltungspraxis, Einzelnachweis möglich
+  rechtsgrundlage: § 9 Abs. 2 Satz 3 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-homeoffice-pauschale
+  titel: Homeoffice-Tagespauschale
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Für jeden Tag, an dem du überwiegend von zu Hause arbeitest, bekommst du 6 € ohne Nachweis der echten
+    Kosten, höchstens 1.260 € im Jahr. Du brauchst dafür kein eigenes Arbeitszimmer.
+  wann: >-
+    Betriebliche oder berufliche Tätigkeit überwiegend in der häuslichen Wohnung, und an dem Tag wird
+    keine erste Tätigkeitsstätte aufgesucht, oder es steht dort kein anderer Arbeitsplatz zur Verfügung.
+    Höchstens 210 Tage.
+  wirkung: >-
+    6 € je Tag, höchstens 1.260 € im Jahr (2025 und 2026). Wird zusammen mit den anderen Werbungskosten
+    über den Pauschbetrag von 1.230 € gerechnet.
+  werte:
+  - jahr: 2025
+    name: tagespauschale
+    wert: '6'
+    einheit: EUR/Tag
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '1260'
+    einheit: EUR/Jahr
+  - jahr: 2026
+    name: tagespauschale
+    wert: '6'
+    einheit: EUR/Tag
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '1260'
+    einheit: EUR/Jahr
+  belege:
+  - Kalender der Homeoffice-Tage (Nachweis nicht zwingend, aber Finanzamt kann fragen)
+  - Bescheinigung Arbeitgeber, dass kein Arbeitsplatz zur Verfügung stand (bei Tagen mit Büro)
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:homeoffice_tage
+    skizze: homeoffice_tage > 0; betrag = min(homeoffice_tage * 6, 1260)
+  fallen:
+  - Nicht für Tage mit Arbeitszimmer-Abzug (Mittelpunkt) kombinierbar
+  - Nur bis 210 Tage
+  - >-
+    Fahrten an solchen Tagen zur ersten Tätigkeitsstätte: Pauschale nur, wenn dort kein Arbeitsplatz verfügbar
+    ist
+  - 'Allein nutzt sie wenig: erst Werbungskosten über 1.230 € ergeben Steuervorteil'
+  rechtsgrundlage: § 4 Abs. 5 Satz 1 Nr. 6b, § 9 Abs. 5 Satz 1 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Homeoffice-Pauschale und Arbeitszimmer
+    url: https://www.steuerschroeder.de/Homeoffice.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-arbeitszimmer
+  titel: 'Arbeitszimmer: Jahrespauschale oder echte Kosten'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Ein abgeschlossenes Arbeitszimmer zu Hause zählt nur, wenn es der Mittelpunkt deiner gesamten Arbeit
+    ist. Dann setzt du entweder 1.260 € pauschal ab oder die echten anteiligen Kosten für Miete, Strom,
+    Heizung.
+  wann: >-
+    Eigenes, nahezu ausschließlich beruflich genutztes Zimmer und dieses bildet den Mittelpunkt der beruflichen
+    Tätigkeit (z. B. Außendienstler ohne Büro, Lehrer ohne Arbeitsplatz in der Schule meist nicht).
+  wirkung: >-
+    1.260 € Jahrespauschale (anteilig 105 € je Monat) oder tatsächliche Kosten (Zimmer-Anteil an Wohnfläche).
+    Statt Tagespauschale, nicht zusätzlich für denselben Tag.
+  werte:
+  - jahr: 2025
+    name: jahrespauschale
+    wert: '1260'
+    einheit: EUR/Jahr
+  - jahr: 2026
+    name: jahrespauschale
+    wert: '1260'
+    einheit: EUR/Jahr
+  belege:
+  - Grundriss mit Zimmeranteil
+  - Miet-/Nebenkostenabrechnung
+  - Nachweis, dass kein anderer Arbeitsplatz vorhanden ist
+  erkennung:
+    daten:
+    - frage:arbeitszimmer
+    - frage:anderer_arbeitsplatz
+    skizze: arbeitszimmer_ausschliesslich_beruflich and mittelpunkt
+  fallen:
+  - Mittelpunkt ist Voraussetzung, sonst nur Tagespauschale
+  - >-
+    Bei Eigentum: Gebäudekosten, AfA und Zinsen anteilig, spätere Veräußerung kann steuerlich relevant
+    werden (Unklar: Wirkung bei Verkauf nach § 23 EStG im Einzelfall prüfen)
+  - Tagespauschale und Jahrespauschale nicht zugleich für dieselbe Tätigkeit
+  rechtsgrundlage: § 4 Abs. 5 Satz 1 Nr. 6b, § 9 Abs. 5 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Homeoffice-Pauschale und Arbeitszimmer
+    url: https://www.steuerschroeder.de/Homeoffice.html
+    herausgeber: Steuerschroeder
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-arbeitsmittel-gwg
+  titel: Arbeitsmittel bis 800 € sofort absetzen
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Was du für den Job kaufst (Werkzeug, Bürostuhl, Schreibtisch, Tablet), kannst du bis 800 € sofort
+    im Jahr des Kaufs absetzen. Teurere Dinge verteilst du über die Nutzungsdauer.
+  wann: >-
+    Beruflich genutzte Wirtschaftsgüter, die selbständig nutzbar sind. Anschaffungskosten (für Arbeitnehmer
+    inklusive Umsatzsteuer) höchstens 800 €.
+  wirkung: >-
+    Sofortabzug bis 800 € (brutto, weil Arbeitnehmer keine Vorsteuer abziehen). Darüber Abschreibung nach
+    Nutzungsdauer (z. B. Schreibtisch 13 Jahre, Bürostuhl 13 Jahre).
+  werte:
+  - jahr: 2025
+    name: gwg_grenze
+    wert: '800'
+    einheit: EUR
+  - jahr: 2026
+    name: gwg_grenze
+    wert: '800'
+    einheit: EUR
+  belege:
+  - Rechnung mit Datum, Kaufpreis und Bezeichnung
+  - Zahlungsnachweis
+  erkennung:
+    daten:
+    - kontor:belege
+    - frage:arbeitsmittel
+    skizze: arbeitsmittel_kosten > 0
+  fallen:
+  - 'Gemischte Nutzung: Anteil schätzen oder aufzeichnen'
+  - 800 € gelten pro Wirtschaftsgut, bei Arbeitnehmern brutto
+  - Bei Zuschuss vom Arbeitgeber nur den eigenen Anteil
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 7, § 6 Abs. 2, § 7 EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2018
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-computer-eine-jahr
+  titel: 'Computer und Software: komplett im Jahr des Kaufs'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Laptop, Monitor, Tastatur, Drucker oder Software gelten steuerlich nur ein Jahr lang. Du kannst den
+    ganzen Kaufpreis im Jahr des Kaufs absetzen, auch über 800 €.
+  wann: Computer, Notebook, Tablet mit Tastatur, Dockingstation, externer Speicher, Bildschirm, Drucker, Tastatur,
+    Maus, Webcam, Headset sowie Betriebs- und Anwendungssoftware, soweit sie beruflich genutzt werden.
+  wirkung: Voller beruflicher Anteil im Jahr des Kaufs, weil die Nutzungsdauer mit einem Jahr angesetzt werden
+    kann.
+  belege:
+  - Rechnung
+  - Beschreibung der beruflichen Nutzung
+  erkennung:
+    daten:
+    - kontor:belege
+    - frage:homeoffice_tage
+    skizze: kauf in {computer, laptop, monitor, drucker, software} and beruflich_genutzt
+  fallen:
+  - Smartphones stehen nicht auf der Liste des BMF-Schreibens
+  - Bei privater Mitnutzung zählt nur der berufliche Anteil
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 7, § 7 Abs. 1 EStG; BMF-Schreiben vom 22.02.2022 (BStBl I S. 187)
+  quellen:
+  - titel: BMF-Schreiben vom 22.02.2022, Nutzungsdauer von Computerhardware und Software (Amtliches Einkommensteuer-Handbuch
+      2025)
+    url: https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-01/V/inhalt.html
+    herausgeber: BMF
+    abgerufen: '2026-12-22'
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-arbeitsmittel-sonstige
+  titel: Weitere Arbeitsmittel und Berufsbedarf
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Fachbücher, Fachzeitschriften, Werkzeug, Taschenrechner, Schutzausrüstung, Bürobedarf und Berufskleidung
+    sind absetzbar, auch kleine Beträge, die sich über das Jahr summieren.
+  wann: >-
+    Gegenstände, die nahezu ausschließlich beruflich genutzt werden, nicht allgemeine Zeitungen oder Alltagskleidung.
+  wirkung: >-
+    Je nach Betrag sofort absetzbar; viele Posten summieren sich leicht über den Pauschbetrag von 1.230
+    €.
+  belege:
+  - Kassenbons, Rechnungen
+  erkennung:
+    daten:
+    - kontor:belege
+    skizze: arbeitsmittel_summe > 0
+  fallen:
+  - Bei Zweifeln zählen Allgemeinbildung und Alltagsgegenstände nicht
+  - >-
+    Belege 6 Jahre aufbewahren (Unklar: Rechtliche Pflicht für Privatpersonen schwach, Aufbewahrung ratsam)
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 6 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: wk-arbeitskleidung
+  titel: Berufskleidung und deren Reinigung
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Typische Berufskleidung (Uniform, Kittel, Sicherheitsschuhe) und die Reinigung zu Hause kannst du
+    absetzen. Normale Straßenkleidung zählt nicht, auch nicht der schwarze Anzug.
+  wann: >-
+    Kleidung mit objektiv berufsspezifischem Charakter (Schutzkleidung, Uniform, Logo-Kleidung, Kittel,
+    Sicherheitsschuhe) oder Pflicht zur Berufskleidung.
+  wirkung: >-
+    Kaufkosten, Instandhaltung und Waschen. Waschkosten können geschätzt werden (üblich sind etwa 1 €
+    je Waschgang bei Berufswäsche; Unklar: Satz nicht gesetzlich).
+  belege:
+  - Rechnungen, Waschaufstellung
+  erkennung:
+    daten:
+    - frage:berufskleidung
+    skizze: berufsgruppe in {pflege,handwerk,gastro,sicherheit,medizin} or frage:berufskleidung
+  fallen:
+  - Arbeitgeber-Erstattung abziehen
+  - Reine Bürokleidung nie absetzbar
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 6 EStG; R 3.31 LStR
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: wk-fortbildung
+  titel: Fortbildung, Weiterbildung und Umschulung
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Kurse, Seminare, Prüfungsgebühren, Lehrgänge und Fachliteratur, die dich im Job weiterbringen, kannst
+    du als Werbungskosten absetzen.
+  wann: >-
+    Berufliche Weiterbildung im ausgeübten oder künftigen Beruf (Fortbildung, Meisterkurs, Umschulung,
+    Sprachkurs mit Berufsbezug).
+  wirkung: Gebühren, Lernmittel, Fahrten, Übernachtung und Verpflegung. Erstattungen des Arbeitgebers werden
+    abgezogen.
+  belege:
+  - Rechnungen, Teilnahmebestätigungen, Fahrtenaufstellung
+  erkennung:
+    daten:
+    - kontor:belege
+    - frage:fortbildung
+    skizze: fortbildung_kosten > 0
+  fallen:
+  - Kurse ohne Bezug zum Beruf zählen nicht
+  - Bei einem Studium oder einer Bildungsmaßnahme in Vollzeit ohne Arbeitsverhältnis gilt der Bildungsort als
+    erste Tätigkeitsstätte (§ 9 Abs. 4 Satz 8 EStG)
+  - 'Studium/Ausbildung: Sonderregeln siehe wk-zweitausbildung-verlustvortrag'
+  rechtsgrundlage: § 9 Abs. 1 Satz 1, Abs. 4 Satz 8, Abs. 6 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-zweitausbildung-verlustvortrag
+  titel: 'Zweitausbildung und Zweitstudium: Kosten als Werbungskosten mit Verlustvortrag'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - studierende
+  - arbeitnehmer
+  laientext: >-
+    Wenn du nach einer abgeschlossenen Ausbildung oder einem Studium noch einmal studierst oder lernst,
+    sind alle Kosten voll als Werbungskosten absetzbar. Hast du noch kein oder wenig Einkommen, wird der
+    Verlust in spätere Jahre vorgetragen.
+  wann: >-
+    Zweitausbildung nach einer abgeschlossenen Erstausbildung (mindestens 12 Monate Vollzeit, mit Abschlussprüfung)
+    oder nach einem Erststudium, auch Masterstudium in der Regel.
+  wirkung: >-
+    Studiengebühren, Semesterbeitrag, Fachbücher, Laptop, Fahrten, Miete/Zweitwohnung am Studienort. Ein
+    negativer Gesamtbetrag wird als Verlust festgestellt und mit späteren Einkünften verrechnet.
+  belege:
+  - Studienbescheinigung
+  - Kostenaufstellung und Belege
+  - Fahrtenaufstellung
+  erkennung:
+    daten:
+    - frage:studium
+    - frage:erstausbildung_abgeschlossen
+    skizze: in_ausbildung and erstausbildung_abgeschlossen_vor_beginn
+  fallen:
+  - >-
+    Erstausbildung/Erststudium (ohne vorherige abgeschlossene Ausbildung) sind nur Sonderausgaben bis
+    6.000 €, siehe sa-erstausbildung
+  - 'Dualer Studiengang mit Ausbildungsdienstverhältnis: Werbungskosten auch bei Erstausbildung'
+  - Freiwillige Steuererklärung bis 4 Jahre rückwirkend, damit der Verlust festgestellt wird
+  - Verluste verfallen nicht
+  rechtsgrundlage: § 9 Abs. 6, § 10d, § 12 Nr. 5 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 10d EStG
+    url: https://www.gesetze-im-internet.de/estg/__10d.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 12 EStG
+    url: https://www.gesetze-im-internet.de/estg/__12.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2015
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: wk-dienstreise-verpflegung
+  titel: Verpflegungsmehraufwand bei Dienstreisen und Auswärtstätigkeit
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Bist du beruflich unterwegs, bekommst du für Essen pauschal 14 € (ab 8 Stunden unterwegs) oder 28
+    € (ganzer Tag, An- und Abreisetag bei mehrtägiger Reise), ohne Belege.
+  wann: >-
+    Abwesenheit von Wohnung und erster Tätigkeitsstätte beruflich bedingt: mehr als 8 Stunden = 14 €,
+    24 Stunden = 28 €, An-/Abreisetag bei Übernachtung = 14 €. Gilt am selben Ort nur für die ersten drei
+    Monate.
+  wirkung: >-
+    14 € oder 28 € je Tag. Kürzung bei vom Arbeitgeber gestellten Mahlzeiten: Frühstück 5,60 €, Mittag/Abendessen
+    je 11,20 €. Auslandspauschalen nach BMF-Tabelle.
+  werte:
+  - jahr: 2025
+    name: pauschale_8h
+    wert: '14'
+    einheit: EUR/Tag
+  - jahr: 2025
+    name: pauschale_24h
+    wert: '28'
+    einheit: EUR/Tag
+  - jahr: 2026
+    name: pauschale_8h
+    wert: '14'
+    einheit: EUR/Tag
+  - jahr: 2026
+    name: pauschale_24h
+    wert: '28'
+    einheit: EUR/Tag
+  belege:
+  - Reisekostenabrechnung, Kalender mit Abwesenheitszeiten
+  erkennung:
+    daten:
+    - frage:dienstreisen
+    - lohnsteuerbescheinigung
+    skizze: abwesenheit_stunden > 8
+  fallen:
+  - Gestellte Mahlzeiten kürzen, auch wenn nicht genutzt
+  - Steuerfreie Arbeitgeber-Erstattungen anrechnen
+  - Drei-Monats-Frist bei längerem Einsatz am selben Ort
+  rechtsgrundlage: § 9 Abs. 4a EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2020
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-auslandsreisen
+  titel: 'Auslandsreisen: höhere Verpflegungs- und Übernachtungspauschalen'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Für Dienstreisen ins Ausland gelten länderspezifische Pauschalen, die oft deutlich höher sind als
+    14 € und 28 €.
+  wann: >-
+    Beruflich bedingte Auswärtstätigkeit im Ausland; Pauschale richtet sich nach dem Ort, an dem die Tätigkeit
+    zuletzt ausgeübt wurde.
+  wirkung: >-
+    Je nach Land und Jahr, z. B. rund 30 bis 70 € je ganzem Tag zuzüglich Übernachtungspauschale (Unklar:
+    aktuelle Beträge aus BMF-Schreiben Auslandsreisekosten 2026 prüfen).
+  belege:
+  - Reiseabrechnung, Flug-/Hotelrechnungen
+  erkennung:
+    daten:
+    - frage:dienstreisen_ausland
+    skizze: dienstreise_ausland
+  fallen:
+  - >-
+    Übernachtung nur mit Beleg, sonst Pauschale ohne Kürzung bei Dienstreisen mit Arbeitgebererstattung
+    bedingt
+  - Im BMF-Schreiben nachschlagen
+  rechtsgrundlage: § 9 Abs. 4a Satz 5 EStG; BMF-Schreiben Auslandsreisekosten (jährlich)
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-reise-uebernachtung
+  titel: Übernachtung und Reisenebenkosten bei Dienstreisen
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hotel, Parkgebühren, Taxi und Gepäck bei Dienstreisen setzt du in der tatsächlichen Höhe ab.
+  wann: >-
+    Beruflich veranlasste Übernachtung außerhalb der ersten Tätigkeitsstätte, nicht privater Anteil.
+  wirkung: >-
+    Tatsächliche Kosten. Frühstück im Hotelpreis muss herausgerechnet werden (20 % von 28 € = 5,60 €,
+    wenn Hotelrechnung nicht trennt).
+  belege:
+  - Hotelrechnung mit Namen, Parkquittungen
+  erkennung:
+    daten:
+    - kontor:belege
+    skizze: dienstreise and hotel_kosten > 0
+  fallen:
+  - Beim Arbeitgeber erstattete Beträge nicht zusätzlich
+  - Private Anteile abziehen
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 5a EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2014
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-doppelte-haushaltsfuehrung
+  titel: 'Doppelte Haushaltsführung: Zweitwohnung am Arbeitsort'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hast du eine Wohnung am Arbeitsort und deinen Lebensmittelpunkt woanders, sind Miete der Zweitwohnung
+    (bis 1.000 € im Monat), Familienheimfahrten und weitere Kosten absetzbar.
+  wann: >-
+    Eigener Hausstand am Lebensmittelpunkt (finanziell beteiligt) und zusätzliche Unterkunft am Arbeitsort
+    aus beruflichen Gründen.
+  wirkung: >-
+    Unterkunftskosten bis 1.000 € je Monat (Inland, 2.000 € Ausland), eine Familienheimfahrt pro Woche
+    mit 0,38 € je km ab VZ 2026 (für 2025 gilt die Staffelung wie bei der Entfernungspauschale), Verpflegungspauschalen für die ersten drei Monate, Umzug und Einrichtung.
+  werte:
+  - jahr: 2025
+    name: unterkunft_max
+    wert: '1000'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: unterkunft_max
+    wert: '1000'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: familienheimfahrt
+    wert: '0.38'
+    einheit: EUR/km
+  belege:
+  - Mietvertrag Zweitwohnung
+  - Nachweis Hausstand am Hauptwohnsitz, Kostenbeteiligung
+  - Fahrtenaufstellung
+  erkennung:
+    daten:
+    - frage:zweitwohnung
+    - frage:hauptwohnsitz_entfernung
+    skizze: zweitwohnung_am_arbeitsort and hausstand_woanders
+  fallen:
+  - Beteiligung an den Kosten des Haupthaushalts über 10 % nachweisen
+  - Bei Alleinstehenden Mittelpunkt der Lebensinteressen prüfen
+  - >-
+    Keine doppelte Haushaltsführung mehr nach sehr langer Zeit am Arbeitsort ohne Heimfahrten (Unklar:
+    Einzelfall)
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 5 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-umzugskosten
+  titel: Umzug wegen des Jobs
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Ziehst du wegen eines neuen Jobs oder eines kürzeren Arbeitswegs um, kannst du die Umzugskosten absetzen.
+    Ohne Belege gibt es Pauschalen.
+  wann: >-
+    Beruflich bedingter Umzug (Arbeitsplatzwechsel, tägliche Fahrzeitersparnis von mindestens einer Stunde,
+    Zuzug in die Nähe der Arbeit).
+  wirkung: 'Tatsächliche Kosten (Spedition, Maklergebühr für die Mietwohnung, doppelte Miete), dazu eine Pauschale
+    für sonstige Umzugsauslagen: 964 € für dich, 643 € für Partner und jedes Kind im Haushalt (Umzüge ab 1.3.2024).'
+  werte:
+  - jahr: 2025
+    name: pauschale_person
+    wert: '964'
+    einheit: EUR
+  - jahr: 2025
+    name: pauschale_weitere
+    wert: '643'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschale_person
+    wert: '964'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschale_weitere
+    wert: '643'
+    einheit: EUR
+  belege:
+  - Rechnungen, Mietverträge, Meldebescheinigung
+  - Arbeitsvertrag
+  erkennung:
+    daten:
+    - frage:umzug_beruflich
+    skizze: umzug_beruflich
+  fallen:
+  - Ein privater Umzug zählt nicht
+  - Doppelte Miete nur für die Zeit der Überschneidung
+  - Die Pauschalen ändern sich mit der Beamtenbesoldung; maßgeblich ist der Tag vor dem Einladen des Umzugsguts
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; § 10 BUKG; BMF-Schreiben
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 10 BUKG
+    url: https://www.gesetze-im-internet.de/bukg_1990/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-bewerbungskosten
+  titel: Bewerbungskosten
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Auch ohne Job setzt du Kosten für Bewerbungen ab: Fotos, Mappe, Porto, Fahrten zu Vorstellungsgesprächen.
+    Wird nichts daraus, sind sie trotzdem abziehbar.
+  wann: Bewerbung um eine Arbeitsstelle, egal ob erfolgreich.
+  wirkung: Alle Kosten der Bewerbung, Fahrten zum Vorstellungsgespräch mit 0,30 € je gefahrenem Kilometer. Eine
+    gesetzliche Pauschale je Bewerbung gibt es nicht.
+  belege:
+  - Rechnungen, Porto, Fahrtenaufstellung
+  erkennung:
+    daten:
+    - frage:bewerbungen
+    skizze: bewerbungen > 0
+  fallen:
+  - Erstattungen des Arbeitgebers oder der Arbeitsagentur werden abgezogen
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: wk-kontofuehrung
+  titel: Kontoführungsgebühren pauschal
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Für das Gehaltskonto darfst du ohne Beleg 16 € pro Jahr absetzen, bei höheren nachgewiesenen Gebühren
+    auch mehr.
+  wann: Arbeitslohn wird auf ein Konto gezahlt.
+  wirkung: 16 € pro Jahr nach Verwaltungspraxis, höher bei Nachweis.
+  werte:
+  - jahr: 2025
+    name: pauschale
+    wert: '16'
+    einheit: EUR/Jahr
+  - jahr: 2026
+    name: pauschale
+    wert: '16'
+    einheit: EUR/Jahr
+  belege:
+  - Kontoauszug mit Gebühren
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: arbeitnehmer
+  fallen:
+  - Gilt nur für Arbeitnehmer-Konto, nicht für kostenfreie Girokonten über Pauschalen hinaus
+  - 'Unklar: Konkreter Satz ist Verwaltungspraxis, gesetzlich nicht festgelegt'
+  rechtsgrundlage: Verwaltungspraxis (H 9.1 LStH)
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-telefon-internet
+  titel: Telefon und Internet beruflich
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Nutzt du dein privates Handy oder Internet auch für die Arbeit, zählen ohne genaue Aufzeichnung
+    20 % der Rechnung, höchstens 20 € im Monat.
+  wann: >-
+    Berufliche Nutzung von Telefon, Handy, Internet bei Arbeitnehmern ohne Arbeitgebererstattung.
+  wirkung: >-
+    20 % der Kosten, maximal 20 € im Monat (240 € im Jahr). Mit dreimonatiger Aufzeichnung höherer Anteil
+    möglich.
+  werte:
+  - jahr: 2025
+    name: max_monat
+    wert: '20'
+    einheit: EUR/Monat
+  - jahr: 2025
+    name: anteil
+    wert: '0.20'
+    einheit: Anteil
+  - jahr: 2026
+    name: max_monat
+    wert: '20'
+    einheit: EUR/Monat
+  - jahr: 2026
+    name: anteil
+    wert: '0.20'
+    einheit: Anteil
+  belege:
+  - Telefon- und Internetrechnung
+  erkennung:
+    daten:
+    - kontor:telefon
+    skizze: telefon_internet_kosten > 0
+  fallen:
+  - Steuerfreie Erstattungen des Arbeitgebers werden abgezogen
+  - Ein höherer Anteil braucht eine Aufzeichnung über drei Monate
+  rechtsgrundlage: R 9.1 Abs. 5 LStR; § 9 Abs. 1 Satz 1 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: R 9.1 Abs. 5 LStR (Amtliches Lohnsteuer-Handbuch)
+    url: https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html
+    herausgeber: BMF
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-gewerkschaft-berufsverband
+  titel: Gewerkschaftsbeiträge (ab 2026 zusätzlich zum Pauschbetrag) und Berufsverbände
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Beiträge zu Gewerkschaft und Berufsverband sind Werbungskosten. Ab 2026 zählen Gewerkschaftsbeiträge
+    zusätzlich zum Pauschbetrag von 1.230 €, dein Vorteil beginnt also schon bei dem ersten Euro.
+  wann: >-
+    Mitgliedsbeiträge an Gewerkschaften (ab 2026 neben Pauschbetrag), Berufsverbände, Kammern, Beamtenbund.
+    Bei Verbänden ohne Gewerkschaftscharakter weiter nur im Rahmen der Gesamt-Werbungskosten.
+  wirkung: >-
+    Gewerkschaft: voller Beitrag zusätzlich zu 1.230 € Pauschbetrag (VZ 2026). Berufsverband: nur wenn
+    Gesamtwerbungskosten über 1.230 €.
+  werte:
+  - jahr: 2026
+    name: pauschbetrag_zusaetzlich
+    wert: '1230'
+    einheit: EUR
+  belege:
+  - Beitragsbescheinigung der Gewerkschaft
+  erkennung:
+    daten:
+    - kontor:beitraege
+    - frage:gewerkschaft
+    skizze: gewerkschaftsbeitrag > 0
+  fallen:
+  - Zusätzlich zum Pauschbetrag erst ab VZ 2026; 2025 zählt der Beitrag nur mit den übrigen Werbungskosten
+  - § 9a Satz 3 EStG nennt nur Gewerkschaften. Beiträge zu Kammern und anderen Berufsverbänden bleiben Teil der
+    übrigen Werbungskosten
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 3, § 9a Satz 3 EStG
+  quellen:
+  - titel: § 9a EStG
+    url: https://www.gesetze-im-internet.de/estg/__9a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: >-
+      Steueränderungsgesetz 2025: besondere Abzugsfähigkeit von Gewerkschaftsbeiträgen (§ 9a Satz 3 EStG)
+    url: >-
+      https://www.haufe.de/id/beitrag/aktuelles-steueraenderungsgesetz-2025-4-besondere-abzugsfaehigkeit-von-gewerkschaftsbeitraegen-9a-satz3-estg-HI17129672.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  - titel: 'Gewerkschaftsbeiträge absetzen: Ab 2026 zusätzlich zum Arbeitnehmer-Pauschbetrag'
+    url: >-
+      https://www.lohnsteuer-kompakt.de/steuerwissen/gewerkschaftsbeitraege-absetzen-ab-2026-zusaetzlich-zum-arbeitnehmer-pauschbetrag/
+    herausgeber: Lohnsteuer kompakt
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-fachliteratur
+  titel: Fachbücher und Fachzeitschriften
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Fachliteratur, die du für deinen Beruf kaufst oder abonnierst, kannst du absetzen.
+  wann: Bücher, Zeitschriften, Online-Abos mit Berufsbezug, keine allgemeine Presse.
+  wirkung: Voller Kaufpreis, Software-Abos und digitale Fachinhalte ebenso.
+  belege:
+  - Rechnungen, Abo-Bestätigung
+  erkennung:
+    daten:
+    - kontor:belege
+    skizze: fachliteratur_kosten > 0
+  fallen:
+  - Allgemeine Tageszeitung ist nicht abziehbar
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 6 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-arbeitnehmer-pauschbetrag
+  titel: 'Pauschbetrag 1.230 €: Einzelnachweis nur bei höheren Kosten'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Das Finanzamt zieht ohnehin 1.230 € Werbungskosten ab. Erst wenn deine echten Kosten höher sind, hast
+    du etwas von Belegen.
+  wann: >-
+    Summe aller Werbungskosten (Pendeln, Arbeitsmittel, Fortbildung, Beiträge) übersteigt 1.230 €.
+  wirkung: Pauschbetrag 1.230 € (2025 und 2026). Alles darüber mindert die Steuer.
+  werte:
+  - jahr: 2025
+    name: pauschbetrag
+    wert: '1230'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschbetrag
+    wert: '1230'
+    einheit: EUR
+  belege:
+  - Alle Belege
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - kontor:belege
+    skizze: summe_werbungskosten > 1230
+  fallen:
+  - Bei Zusammenveranlagung hat jeder Partner einen eigenen Pauschbetrag
+  - Gewerkschaftsbeiträge ab 2026 zusätzlich (wk-gewerkschaft-berufsverband)
+  rechtsgrundlage: § 9a Satz 1 Nr. 1 Buchst. a EStG
+  quellen:
+  - titel: § 9a EStG
+    url: https://www.gesetze-im-internet.de/estg/__9a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-leiharbeit-fahrtaetigkeit
+  titel: 'Leiharbeit und Fahrtätigkeit: Reisekosten statt Pendlerpauschale'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Als Leiharbeiter oder Fahrer arbeitest du oft an wechselnden Orten. Dann zählen die gefahrenen Kilometer
+    mit 0,30 € und Verpflegungspauschalen.
+  wann: >-
+    Keine erste Tätigkeitsstätte, weil der Einsatzort wechselt oder du ein Fahrzeug an einem Sammelpunkt
+    übernimmst.
+  wirkung: >-
+    Fahrten 0,30 € je gefahrenem Kilometer, Verpflegung 14 €/28 €, bei Fahrern Übernachtung im Lkw 9 €
+    je Tag.
+  werte:
+  - jahr: 2026
+    name: km_satz
+    wert: '0.30'
+    einheit: EUR/km
+  belege:
+  - Einsatzaufstellungen
+  - Arbeitgeberbescheinigung Einsatzorte
+  erkennung:
+    daten:
+    - frage:leiharbeit
+    - frage:fahrtaetigkeit
+    skizze: leiharbeit or fahrtaetigkeit
+  fallen:
+  - 'Sammelpunkt: Weg dorthin mit Entfernungspauschale'
+  - Befristete Einsatzdauer bis zu 48 Monate dauerhaft Entfernungspauschale
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 4a, Nr. 5b, Abs. 4a EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2014
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: wk-berufskraftfahrer-uebernachtung
+  titel: 'Berufskraftfahrer: Übernachtung im Lkw pauschal 9 €'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Schläfst du als Fahrer im Lkw, bekommst du ohne Belege 9 € je Tag für Nebenkosten (Duschen, Toiletten,
+    Parken).
+  wann: Übernachtung in der Schlafkabine des Fahrzeugs, an Tagen mit Verpflegungspauschale.
+  wirkung: 9 € je Kalendertag (2025, 2026) zusätzlich zu Verpflegungspauschalen.
+  werte:
+  - jahr: 2026
+    name: pauschale_lkw
+    wert: '9'
+    einheit: EUR/Tag
+  belege:
+  - Fahrtenbuch oder Tachoscheiben, Arbeitgeberbescheinigung
+  erkennung:
+    daten:
+    - frage:berufskraftfahrer
+    skizze: berufskraftfahrer and uebernachtung_im_lkw
+  fallen:
+  - Nur Nutzung der Schlafkabine, nicht Hotel
+  - Arbeitgebererstattung anrechnen
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 5b EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2020
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-rechtsschutz-arbeitsrecht
+  titel: Arbeitsrechtsschutz und Kosten eines Kündigungsschutzprozesses
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Gerichts- und Anwaltskosten für einen Streit mit dem Arbeitgeber (Kündigung, Zeugnis, Lohn) sind absetzbar,
+    ebenso ein Anteil deiner Rechtsschutzversicherung.
+  wann: >-
+    Rechtsstreit, der das Arbeitsverhältnis betrifft; Anteil der Rechtsschutzversicherung für den Arbeitsrechtsteil.
+  wirkung: Prozess-, Anwalts-, Gutachterkosten voll; Versicherungsbeitrag anteilig (Schätzung).
+  belege:
+  - Anwaltsrechnung, Kostenbescheid, Versicherungsbeitrag mit Aufschlüsselung
+  erkennung:
+    daten:
+    - frage:arbeitsrechtsstreit
+    skizze: arbeitsrechtsstreit or arbeits_rechtsschutz
+  fallen:
+  - Erstattete Kosten (z. B. durch Versicherung) abziehen
+  - Kosten für Scheidung oder private Streitigkeiten nicht
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: wk-steuerberatung-anteil
+  titel: 'Steuerberater, Lohnsteuerhilfe und Steuersoftware: Anteil für Arbeitslohn'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Kosten für Steuerberatung, Lohnsteuerhilfeverein oder Steuersoftware sind teilweise absetzbar, nämlich
+    der Anteil, der auf den Job entfällt.
+  wann: >-
+    Beratungs- oder Softwarekosten für die Steuererklärung; abzugsfähig als Werbungskosten nur der Teil
+    für Einkünfte (nicht Sonderausgaben, Kinder usw.).
+  wirkung: >-
+    Meist wird ein Teil geschätzt (z. B. nach dem Anteil an Werbungskosten); Beträge klein, bei Arbeitnehmer
+    oft einige 10 €.
+  belege:
+  - Rechnung Steuerberater/Verein/Software
+  erkennung:
+    daten:
+    - kontor:belege
+    skizze: steuerberatungskosten > 0
+  fallen:
+  - Nicht mehr als Sonderausgaben absetzbar
+  - Aufteilung nötig
+  - 'Unklar: Aufteilungsschlüssel ist Einzelfall (Finanzamt akzeptiert 50 bis 100 %)'
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; § 12 Nr. 5 EStG (Rechtslage seit 2006)
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2006
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-unfallkosten-arbeitsweg
+  titel: Unfallkosten auf dem Arbeitsweg zusätzlich zur Pauschale
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hattest du auf dem Weg zur Arbeit einen Unfall, sind Reparatur, Gutachter, Selbstbeteiligung und Mietwagen
+    zusätzlich zur Pendlerpauschale absetzbar.
+  wann: Unfall auf dem direkten Weg zwischen Wohnung und Arbeit oder bei Dienstreise.
+  wirkung: Tatsächliche, nicht ersetzte Unfallkosten zusätzlich zur Entfernungspauschale.
+  belege:
+  - Reparaturrechnung, Gutachten, Versicherungsabrechnung
+  erkennung:
+    daten:
+    - frage:unfall
+    skizze: unfall_arbeitsweg
+  fallen:
+  - Erstattungen der Versicherung abziehen
+  - Nur bei beruflich veranlasster Fahrt, kein Umweg aus privaten Gründen
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; BFH-Rechtsprechung (z. B. VI R 29/13)
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-jobticket-wechselwirkung
+  titel: 'Jobticket vom Arbeitgeber: Wechselwirkung mit der Pendlerpauschale'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Bekommst du ein Deutschlandticket vom Arbeitgeber geschenkt oder bezuschusst, ist das steuerfrei,
+    mindert aber deine Pendlerpauschale um diesen Zuschuss.
+  wann: Arbeitgeber zahlt Zuschuss zum Jobticket oder gewährt es als Sachbezug.
+  wirkung: >-
+    Steuerfreier Zuschuss reduziert die Entfernungspauschale (Bescheinigung in Lohnsteuerbescheinigung).
+    Unterm Strich meist günstiger als nicht gezahlter Zuschuss.
+  belege:
+  - Lohnsteuerbescheinigung Zeile 17 (Zuschüsse)
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: jobticket_zuschuss > 0
+  fallen:
+  - Abzug nur in Höhe des steuerfreien Zuschusses
+  - Pauschal versteuerte Zuschüsse (15 %) mindern ebenfalls
+  rechtsgrundlage: § 3 Nr. 15, § 9 Abs. 1 Satz 3 Nr. 4 Satz 6 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: wk-bildschirmbrille
+  titel: Bildschirmarbeitsplatzbrille
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: Eine Brille, die nur für die Arbeit am Bildschirm verordnet wurde, ist absetzbar.
+  wann: Ärztliche Verordnung für Bildschirmarbeit, Arbeitgeber zahlt nicht.
+  wirkung: Kosten der Brille (Gläser und ggf. Gestell) nach Verordnung.
+  belege:
+  - Verordnung des Augenarztes mit Bildschirmbezug
+  - Rechnung
+  erkennung:
+    daten:
+    - frage:bildschirmarbeit
+    skizze: bildschirmbrille
+  fallen:
+  - Normale Sehhilfe zählt nicht, nur mit Bildschirmbezug
+  - Sonst Krankheitskosten (agB), siehe belastungen
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; BFH VI R 21/17
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-studium-kosten
+  titel: Studienkosten, Semesterbeitrag und Laptop
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - studierende
+  laientext: >-
+    Beim Zweitstudium (nach Ausbildung oder Bachelor) zählt fast alles: Beiträge, Bücher, Computer, Fahrten
+    und sogar eine Wohnung am Studienort.
+  wann: >-
+    Zweitstudium oder berufsbegleitendes Studium (Werbungskosten); Erststudium nur Sonderausgaben bis
+    6.000 € (siehe sa-erstausbildung).
+  wirkung: >-
+    Alle Kosten voll absetzbar, Verlust vortragen. Semesterticket nur Anteil, wenn Entfernungspauschale
+    genutzt wird.
+  belege:
+  - Immatrikulationsbescheinigung
+  - Belege
+  erkennung:
+    daten:
+    - frage:studium
+    skizze: zweitstudium
+  fallen:
+  - >-
+    Erststudium nach dem Bachelor ist als Masterstudium regelmäßig Werbungskosten, aber nur wenn Bachelor
+    Erstausbildung
+  - Bei Erststudium Sonderausgabenobergrenze
+  rechtsgrundlage: § 9 Abs. 6 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2015
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: wk-arbeitnehmer-mehrere-quellen
+  titel: 'Mehrere Arbeitsverhältnisse und Minijob: Werbungskosten getrennt prüfen'
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hast du zwei Jobs, kannst du Fahrtkosten und Arbeitsmittel für jeden Job getrennt ansetzen. Auch bei
+    einem Minijob lohnt sich das, wenn die Pauschalen sonst nicht reichen.
+  wann: Mehr als ein Arbeitsverhältnis im Jahr oder zwei Anlagen N.
+  wirkung: Pauschbetrag gilt nur einmal, die tatsächlichen Kosten werden zusammengerechnet.
+  belege:
+  - Aufstellungen je Job
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: anzahl_lohnsteuerbescheinigungen > 1
+  fallen:
+  - Pauschbetrag nur einmal je Person
+  - Pauschal versteuerter Minijob ist nicht in der Erklärung (steuerfrei beim Arbeitnehmer)
+  rechtsgrundlage: § 9, § 9a EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 9a EStG
+    url: https://www.gesetze-im-internet.de/estg/__9a.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: wk-arbeitslos-vorweggenommen
+  titel: Kosten vor dem Berufsstart oder bei Arbeitslosigkeit
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  - studierende
+  laientext: >-
+    Kosten, die du vor oder zwischen Jobs für den Beruf hast (Umschulung, Bewerbungen, Umzug), kannst
+    du als vorweggenommene Werbungskosten absetzen und mit späteren Einkünften verrechnen.
+  wann: >-
+    Beruflich veranlasste Kosten ohne aktuelles Einkommen, z. B. Arbeitslosigkeit, Elternzeit, Studium.
+  wirkung: Verlust wird festgestellt und mit späteren Einkünften verrechnet (§ 10d).
+  belege:
+  - Alle Belege
+  erkennung:
+    daten:
+    - frage:ohne_einkommen
+    skizze: einkommen_im_jahr == 0 and werbungskosten > 0
+  fallen:
+  - Freiwillige Erklärung bis 4 Jahre rückwirkend
+  - Elterngeld/ALG-Bezug kann Progressionsvorbehalt auslösen
+  rechtsgrundlage: § 9 Abs. 1 Satz 1, § 10d EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 10d EStG
+    url: https://www.gesetze-im-internet.de/estg/__10d.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: wk-erstattung-arbeitgeber-beachten
+  titel: Arbeitgebererstattungen sauber abziehen
+  bereich: werbungskosten
+  vordruck:
+  - N
+  zielgruppe:
+  - arbeitnehmer
+  laientext: >-
+    Hat dir der Arbeitgeber Kosten ersetzt, darfst du sie nicht noch einmal absetzen. Steht der Betrag
+    in der Lohnsteuerbescheinigung, wird er automatisch beachtet.
+  wann: Reisekosten, Fahrtkostenzuschüsse, Fortbildung vom Arbeitgeber bezahlt.
+  wirkung: Nur dein eigener, nicht erstatteter Anteil ist absetzbar.
+  belege:
+  - Abrechnungen des Arbeitgebers
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: arbeitgeber_erstattung > 0
+  fallen:
+  - Steuerfrei erstatteter Betrag taucht nicht im Bruttolohn auf
+  rechtsgrundlage: § 3 Nr. 13, 16 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

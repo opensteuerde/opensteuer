@@ -1,0 +1,157 @@
+# Year 2026: agriculture and forestry, §§ 4a, 13, 13a, 32c, 34b EStG (E3l). Areas in hectares, animals in Vieheinheiten.
+year: 2026
+topic: agriculture
+parameters:
+  allowance:
+    value: "900"
+    unit: EUR
+    citation: "§ 13 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Doubled for joint assessment (Satz 3)."
+  allowance_income_limit:
+    value: "30700"
+    unit: EUR
+    citation: "§ 13 Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Limit of the sum of income, doubled for joint assessment (Satz 3)."
+  financial_year_months:
+    value:
+      july: "6"
+      may: "4"
+      october: "9"
+      september: "8"
+      calendar: "12"
+    unit: table
+    citation: "§ 4a Abs. 1 Satz 2 Nr. 1 EStG, § 8c EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__8c.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Months of the financial year that lie in the calendar year in which it ends, by its first month."
+  average_rate_area_limit:
+    value: "20"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  average_rate_animal_limit:
+    value: "50"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  average_rate_forest_limit:
+    value: "50"
+    unit: count
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  average_rate_per_hectare:
+    value: "350"
+    unit: EUR
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.gesetze-im-internet.de/estg/anlage_1a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  average_rate_free_animal_units:
+    value: "25"
+    unit: count
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.gesetze-im-internet.de/estg/anlage_1a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  average_rate_per_animal_unit:
+    value: "300"
+    unit: EUR
+    citation: "§ 13a Abs. 4 EStG, Anlage 1a Nr. 1"
+    source: "https://www.gesetze-im-internet.de/estg/anlage_1a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  special_use_limits:
+    value:
+      vineyard: {access: "0.66", profit: "0.16"}
+      fruit: {access: "1.37", profit: "0.34"}
+      vegetables_outdoor: {access: "0.67", profit: "0.17"}
+      vegetables_glass: {access: "0.06", profit: "0.015"}
+      flowers_outdoor: {access: "0.23", profit: "0.05"}
+      flowers_glass: {access: "0.04", profit: "0.01"}
+      nursery: {access: "0.15", profit: "0.04"}
+      asparagus: {access: "0.42", profit: "0.1"}
+      hops: {access: "0.78", profit: "0.19"}
+      inland_fishery: {access: "2000", profit: "500"}
+      ponds: {access: "1.6", profit: "0.4"}
+      fish_farming: {access: "0.2", profit: "0.05"}
+      bees: {access: "70", profit: "30"}
+      migratory_sheep: {access: "120", profit: "30"}
+      christmas_trees: {access: "0.4", profit: "0.1"}
+    unit: table
+    citation: "§ 13a Abs. 1 Satz 1 Nr. 5, Abs. 6 EStG, Anlage 1a Nr. 2"
+    source: "https://www.gesetze-im-internet.de/estg/anlage_1a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Hectares; inland fishery in kg caught a year, bees in colonies, migratory sheep in ewes."
+  special_use_profit:
+    value: "1000"
+    unit: EUR
+    citation: "§ 13a Abs. 6 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__13a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  commercial_receipts_expense_percent:
+    value: "60"
+    unit: percent
+    citation: "§ 13a Abs. 7 Satz 1 Nr. 3 EStG, Anlage 1a Nr. 3"
+    source: "https://www.gesetze-im-internet.de/estg/anlage_1a.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  wood_felled_expense_percent:
+    value: "55"
+    unit: percent
+    citation: "§ 51 Abs. 2 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__51.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  wood_standing_expense_percent:
+    value: "20"
+    unit: percent
+    citation: "§ 51 Abs. 3 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__51.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026."
+  wood_simplified_area_limit:
+    value: "50"
+    unit: count
+    citation: "R 34b.6 Abs. 3 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "EStH 2025, read 22.12.2026; no newer handbook."
+  wood_simplified_yield_per_hectare:
+    value: "5"
+    unit: count
+    citation: "R 34b.6 Abs. 3 EStR"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-34b/inhalt.html"
+    checked: true
+    note: "EStH 2025, read 22.12.2026; cubic metres a year and hectare without a yield report."
+  wood_rate_within_yield_percent:
+    value: "50"
+    unit: percent
+    citation: "§ 34b Abs. 3 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34b.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Percent of the average tax rate."
+  wood_rate_above_yield_percent:
+    value: "25"
+    unit: percent
+    citation: "§ 34b Abs. 3 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34b.html"
+    checked: true
+    note: "Text read 22.12.2026, the same for 2025 and 2026. Percent of the average tax rate (half of Nr. 1)."
+  smoothing_assessment:
+    value: "0"
+    unit: count
+    citation: "§ 32c Abs. 1 und 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32c.html"
+    checked: true
+    note: "1 if the reduction is granted in the assessment of this year: only the last years 2025 and 2028 of the periods. Text read 22.12.2026."

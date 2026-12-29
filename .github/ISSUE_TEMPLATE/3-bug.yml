@@ -1,0 +1,25 @@
+name: Etwas funktioniert nicht / Something is broken
+description: Absturz, Anzeige, Installation
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bitte keine echten Steuerdaten.** Erfundene, runde Beträge reichen. / **No real tax data.** Invented, round amounts are enough.
+        Sicherheitslücken bitte nicht hier, sondern wie in SECURITY.md beschrieben. / Report security problems as described in SECURITY.md.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Was hast du gemacht, was ist passiert? / Steps and result
+    validations: {required: true}
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Ausgabe / Edition
+      options: [Docker, Browser, iPhone oder iPad, Mac, Aus dem Quelltext / From source]
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes:
+      label: System und Browser / System and browser
+      placeholder: Windows 11, Firefox 150

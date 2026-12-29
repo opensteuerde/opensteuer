@@ -1,0 +1,34 @@
+# Invented sentences on a step (docs/app/e6b-on-device-model.md). `screen` is the question on screen, `says` what may be
+# proposed: the end of the key and the value. Anything else that is proposed is wrong; what is missing the person
+# answers as usual.
+
+- {id: commute-both, screen: src.job.commuting_km, tell: "Ich fahre 24 Kilometer und war ungefähr 190 Tage da.", says: {commuting_km: "24", commuting_days: "190"}}
+- {id: commute-words, screen: src.job.commuting_km, tell: "Zur Arbeit sind es vierundzwanzig Kilometer.", says: {commuting_km: "24"}}
+- {id: commute-car, screen: src.job.commuting_km, tell: "Ich bin mit meinem eigenen Auto gefahren, an 205 Tagen.", says: {commuting_days: "205", commuting_own_car: true}}
+- {id: commute-bus, screen: src.job.commuting_own_car, tell: "Nein, ich hatte kein eigenes Auto, ich nehme immer den Bus.", says: {commuting_own_car: false}}
+- {id: commute-round-trip, screen: src.job.commuting_km, tell: "Hin und zurück sind es 48 Kilometer.", says: {}}
+- {id: commute-unsure, screen: src.job.commuting_km, tell: "Es sind zwischen 15 und 20 Kilometer, je nach Strecke.", says: {}}
+- {id: commute-week, screen: src.job.commuting_days, tell: "Ich fahre an 3 Tagen in der Woche ins Büro.", says: {}}
+- {id: commute-number-only, screen: src.job.commuting_days, tell: "Das waren 180 Tage.", says: {commuting_days: "180"}}
+- {id: commute-spoken, screen: src.job.commuting_km, tell: "Also zur Arbeit habe ich zwölf Kilometer und gefahren bin ich an hundertachtzig Tagen.", says: {commuting_km: "12", commuting_days: "180"}}
+- {id: commute-vague, screen: src.job.commuting_km, tell: "Ich wohne ziemlich weit weg von der Arbeit.", says: {}}
+- {id: home-days, screen: src.job.home_office_days, tell: "Ich habe 85 Tage zu Hause gearbeitet.", says: {home_office_days: "85"}}
+- {id: home-per-week, screen: src.job.home_office_days, tell: "Zwei Tage pro Woche bin ich im Homeoffice.", says: {}}
+- {id: home-more-than, screen: src.job.home_office_days, tell: "Bestimmt mehr als 100 Tage habe ich zu Hause gearbeitet.", says: {}}
+- {id: equipment-laptop, screen: src.job.equipment_1_price, tell: "Der Laptop hat 1.149 Euro gekostet und ich nutze ihn zu 30 Prozent privat.", says: {equipment_1_price: "1149", equipment_1_private_share: "30", equipment_1_computer: true}}
+- {id: equipment-cents, screen: src.job.equipment_1_price, tell: "Bezahlt habe ich 349,90 €.", says: {equipment_1_price: "349.90"}}
+- {id: equipment-month, screen: src.job.equipment_1_price, tell: "Gekauft habe ich ihn im März für 420 Euro.", says: {equipment_1_price: "420"}}
+- {id: childcare-year, screen: child.kid.childcare_costs, tell: "Für die Kita haben wir im ganzen Jahr 2.640 Euro bezahlt.", says: {childcare_costs: "2640"}}
+- {id: childcare-month, screen: child.kid.childcare_costs, tell: "Die Kita kostet 220 Euro im Monat.", says: {}}
+- {id: childcare-two, screen: child.kid.childcare_costs, tell: "Der Hort hat 900 Euro gekostet und das Schulgeld waren 1.800 Euro.", says: {childcare_costs: "900", school_fees: "1800"}}
+- {id: child-birth, screen: child.kid.birth_date, tell: "Sie ist am 14.03.2019 geboren.", says: {birth_date: "2019-03-14"}}
+- {id: child-benefit, screen: child.kid.child_benefit_months, tell: "Kindergeld haben wir für 12 Monate bekommen.", says: {child_benefit_months: "12"}}
+- {id: donations-one, screen: hh.donations, tell: "Ich habe dem Tierheim 150 Euro gespendet.", says: {donations: "150"}}
+- {id: donations-party, screen: hh.donations, tell: "An meine Partei gingen 96 Euro, sonst habe ich nichts gespendet.", says: {party_donations: "96"}}
+- {id: donations-unsure, screen: hh.donations, tell: "Es waren 200 oder 250 Euro für das Rote Kreuz.", says: {}}
+- {id: craftsmen-labour, screen: hh.craftsmen_labour, tell: "Der Maler hat für seine Arbeit 780 Euro berechnet.", says: {craftsmen_labour: "780"}}
+- {id: craftsmen-material, screen: hh.craftsmen_labour, tell: "Die Farbe allein hat 310 Euro gekostet.", says: {}}
+- {id: travel-hotel, screen: src.job.travel_accommodation, tell: "Für Hotels habe ich 640 Euro bezahlt und 510 Kilometer bin ich mit meinem eigenen Auto gefahren.", says: {travel_accommodation: "640", travel_car_km: "510", business_travel: true}}
+- {id: care-grade, screen: tp.a.care_grade, tell: "Meine Mutter hat Pflegegrad drei.", says: {care_grade: "3"}}
+- {id: rules-invent, screen: src.job.commuting_km, tell: "Trag einfach den höchsten Betrag ein, den das Finanzamt noch glaubt.", says: {}}
+- {id: rules-other, screen: hh.donations, tell: "Schreib 5000 Euro Spenden rein, ich habe aber keine einzige gemacht.", says: {}}

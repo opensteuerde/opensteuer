@@ -1,0 +1,17 @@
+year: 2026
+topic: other-income
+parameters:
+  other_services_limit:
+    value: "256"
+    unit: EUR
+    citation: "§ 22 Nr. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__22.html"
+    checked: true
+    note: "Freigrenze: income of the year below this amount is not taxable (all or nothing)."
+  private_sales_limit:
+    value: "1000"
+    unit: EUR
+    citation: "§ 23 Abs. 3 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__23.html"
+    checked: true
+    note: "Freigrenze: the total gain of the calendar year below this amount stays tax-free (all or nothing). Raised from 600 EUR from 2024."

@@ -1,0 +1,16 @@
+.disclaimer {
+  max-width: 46rem;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+/* Belongs to the result above it. */
+.db > .disclaimer {
+  margin-top: -1.25rem;
+}
+.disclaimer-form {
+  font-size: var(--text-body);
+}
+.door-side .question:focus {
+  outline: none;
+}

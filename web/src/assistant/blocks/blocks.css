@@ -1,0 +1,371 @@
+/* Blocks of an answer: soft round cards in the language of the chat. The highlighter stands on one thing only,
+   the figure the answer is about. */
+@layer components {
+  /* The face of Batzi stays with the words; a block takes the whole width. */
+  .assistant-blocks {
+    display: grid;
+    gap: 0.75rem;
+    margin-left: -2.75rem;
+  }
+  .assistant-blocks:empty {
+    display: none;
+  }
+  .answer-block {
+    display: grid;
+    gap: 1.125rem;
+    padding: 0.375rem 0.375rem 1.125rem;
+    border-radius: 1.5rem;
+    background: var(--surface);
+    outline: none;
+    animation: assistant-rise 320ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .answer-block h4 {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .answer-block > :is(.block-below, .block-actions, .block-link, .block-note, .block-line, .block-more, .block-sum, .block-ask, .block-progress, .block-date, .block-try, .ui-field-error) {
+    margin-inline: 0.875rem;
+  }
+  .answer-block > :is(.block-sum, .block-ask, .block-progress, .block-date, .block-try, .block-below):first-child,
+  .answer-block > .sr-only:first-child + .block-sum {
+    margin-top: 0.875rem;
+  }
+  .block-sheet {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.125rem 1rem;
+    border-radius: 1.25rem;
+    background: var(--marker);
+    color: var(--on-marker);
+    transition: opacity var(--speed);
+  }
+  .block-sheet[data-waits] {
+    opacity: 0.6;
+  }
+  .block-sheet p {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .block-sheet h3 {
+    font-size: var(--text-ui);
+    font-weight: 600;
+  }
+  .block-figure {
+    font-size: clamp(2.25rem, 11vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .block-figure--words {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .block-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 0.75rem;
+  }
+  .block-pair dt {
+    font-size: var(--text-meta);
+  }
+  .block-pair dd {
+    font-weight: 600;
+  }
+  .block-below {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .block-lead {
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .block-bars {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .block-bars > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 1rem;
+    line-height: 1.3;
+  }
+  :is(.block-bars, .block-sum) dd {
+    font-weight: 600;
+    text-align: right;
+  }
+  .block-bar {
+    grid-column: 1 / -1;
+    display: block;
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 99rem;
+    background: var(--surface-strong);
+  }
+  .block-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink);
+    transform-origin: left;
+    animation: block-grow 600ms cubic-bezier(0.23, 1, 0.32, 1) backwards 120ms;
+  }
+  .block-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    margin-block: -0.5rem;
+    font-weight: 600;
+  }
+  .block-sum {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .block-sum > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    line-height: 1.35;
+  }
+  .block-sum > .block-total {
+    align-items: center;
+    margin: 0.375rem -0.875rem 0;
+    padding: 0.875rem 1rem;
+    border-radius: 1.25rem;
+    background: var(--marker);
+    color: var(--on-marker);
+    font-weight: 600;
+  }
+  .block-total dd {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .block-note {
+    font-size: var(--text-meta);
+    color: var(--ink-soft);
+  }
+  .block-more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    margin-block: -0.625rem;
+    font-size: var(--text-meta);
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+  }
+  .block-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .block-more summary .ui-icon {
+    transition: transform var(--speed);
+  }
+  .block-more[open] summary .ui-icon {
+    transform: rotate(180deg);
+  }
+  .block-more > div {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    font-size: var(--text-meta);
+    line-height: 1.5;
+  }
+  .block-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* Without a filled button beside it, the words line up with the question. */
+  .block-actions > .ui-button--quiet:first-child {
+    margin: 0 0 -0.625rem -0.75rem;
+    padding-inline: 0.75rem;
+  }
+  .block-date {
+    display: grid;
+    justify-items: start;
+    gap: 0.375rem;
+  }
+  .block-date h3 {
+    font-size: var(--text-ui);
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .block-date .block-figure {
+    font-size: clamp(1.75rem, 8vw, 2.125rem);
+    line-height: 1.15;
+  }
+  .block-days {
+    margin-top: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 99rem;
+    background: var(--marker);
+    font-weight: 600;
+    color: var(--on-marker);
+  }
+  .block-days--over {
+    background: var(--missing-soft);
+    color: var(--missing);
+  }
+  .block-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .block-line > :last-child {
+    font-weight: 600;
+  }
+
+  /* ---- One number to play with ---- */
+  .block-try {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .block-try > label {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .block-number {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .block-number .ui-input {
+    width: 6rem;
+    font-size: var(--text-title);
+    font-weight: 700;
+    text-align: right;
+  }
+  .block-slider {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .block-slider::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 99rem;
+    background: linear-gradient(to right, var(--ink) var(--at), var(--surface-strong) var(--at));
+  }
+  .block-slider::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 99rem;
+    background: linear-gradient(to right, var(--ink) var(--at), var(--surface-strong) var(--at));
+  }
+  .block-slider::-webkit-slider-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: -0.625rem;
+    appearance: none;
+    border: 0.375rem solid var(--ink);
+    border-radius: 50%;
+    background: var(--page);
+    transition: scale var(--speed);
+  }
+  .block-slider::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 0.375rem solid var(--ink);
+    border-radius: 50%;
+    background: var(--page);
+  }
+  .block-slider:active::-webkit-slider-thumb {
+    scale: 1.12;
+  }
+
+  /* ---- Open questions, one after the other ---- */
+  .block-progress {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-meta);
+    color: var(--ink-soft);
+  }
+  .block-progress .block-bar {
+    grid-column: 1;
+  }
+  .block-progress .block-bar > span {
+    animation: none;
+    transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .block-ask {
+    display: grid;
+    gap: 1rem;
+    animation: assistant-rise 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .block-ask .row {
+    padding: 0;
+  }
+  .block-ask .row .ui-field:is(*, .row--stacked *) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .block-ask .ui-field > .ui-field-hint {
+    order: 1;
+    margin-top: -0.375rem;
+  }
+  .block-ask .ui-field > :is(.ui-input-wrap, .ui-input, .ui-choices, .place-select) {
+    order: 2;
+    max-width: none;
+  }
+  .block-ask .ui-field > .ui-field-error {
+    order: 3;
+    align-self: flex-start;
+  }
+  .block-ask .ui-field-head .ui-field-label {
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .block-ask .ui-choices--segments > .ui-choice {
+    flex: 1 1 5rem;
+  }
+  .block-ask .help {
+    background: var(--page);
+  }
+
+  .block-next {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0.25rem 0 0;
+  }
+  .block-next li {
+    max-width: 100%;
+  }
+  .block-next button {
+    text-align: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .answer-block,
+    .block-ask,
+    .block-bar > span {
+      animation: none;
+    }
+    .block-progress .block-bar > span {
+      transition: none;
+    }
+  }
+}
+
+@keyframes block-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

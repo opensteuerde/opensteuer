@@ -1,0 +1,715 @@
+# Tippkatalog sonderausgaben (Stand 2026-12-16). Schema: SCHEMA.md
+tipps:
+- id: sa-kirchensteuer
+  titel: Gezahlte Kirchensteuer absetzen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Die Kirchensteuer, die du gezahlt hast, mindert deine Steuer als Sonderausgabe. Das macht das Finanzamt
+    automatisch, wenn die Daten gemeldet sind; es lohnt sich zu prüfen, ob alle Beträge stehen.
+  wann: >-
+    Du bist Mitglied einer Kirche und hast Kirchensteuer gezahlt (Lohnsteuer, Vorauszahlungen, Nachzahlungen).
+  wirkung: >-
+    Voller Abzug der gezahlten Kirchensteuer (8 % in Baden-Württemberg und Bayern, sonst 9 % der Einkommensteuer).
+    Erstattete Kirchensteuer mindert den Abzug im Jahr der Erstattung.
+  belege:
+  - Lohnsteuerbescheinigung
+  - Steuerbescheid mit Kirchensteuer
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - kontor:kirchensteuer
+    skizze: kirchensteuer_gezahlt > 0
+  fallen:
+  - Kirchensteuer auf Abgeltungsteuer ist schon über Kapitalerträge berücksichtigt
+  - Erstattung und Nachzahlung verrechnen
+  - >-
+    Kirchgeld: Unklar, ob besonderes Kirchgeld in glaubensverschiedener Ehe abziehbar ist, im Einzelfall
+    prüfen
+  rechtsgrundlage: § 10 Abs. 1 Nr. 4 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: sa-kirchensteuer-kappung
+  titel: Kirchensteuer-Kappung bei hohem Einkommen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Bei hohem Einkommen deckelt die Kirche die Kirchensteuer auf einen Prozentsatz deines Einkommens.
+    Das musst du bei der Kirche beantragen.
+  wann: >-
+    Kirchenmitglied mit hohem zu versteuernden Einkommen; Kappungssatz je Landeskirche etwa 2,75 % bis
+    4 % des zu versteuernden Einkommens.
+  wirkung: >-
+    Senkt Kirchensteuer bei sehr hohem Einkommen merklich; Antrag über Kirchenverwaltung. (Unklar: Satz
+    je Bundesland prüfen).
+  belege:
+  - Steuerbescheid
+  erkennung:
+    daten:
+    - frage:kirchenmitglied
+    - steuerbescheid
+    skizze: kirchensteuer > kappungsgrenze
+  fallen:
+  - Antrag nötig
+  rechtsgrundlage: Landeskirchensteuergesetze
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: sa-spenden-grundregel
+  titel: Spenden und Mitgliedsbeiträge absetzen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Spenden an gemeinnützige Organisationen, Hilfswerke, Kirchen und politische Gruppen kannst du absetzen.
+    Für bis zu 20 % deines Einkommens im Jahr.
+  wann: >-
+    Spende oder Mitgliedsbeitrag an begünstigte Zwecke (gemeinnützig, mildtätig, kirchlich, wissenschaftlich)
+    ohne Gegenleistung.
+  wirkung: Absetzbar bis 20 % des Gesamtbetrags der Einkünfte, Rest wird vorgetragen.
+  werte:
+  - jahr: 2026
+    name: hoechstanteil
+    wert: '0.20'
+    einheit: Anteil
+  belege:
+  - Zuwendungsbestätigung
+  - Kontoauszug bis 300 € (vereinfachter Nachweis)
+  erkennung:
+    daten:
+    - kontor:spenden
+    skizze: spenden > 0
+  fallen:
+  - Gegenleistungen (Eintritt, Tombola) herausrechnen
+  - Spendenquittung bei Beträgen über 300 €
+  rechtsgrundlage: § 10b Abs. 1 EStG
+  quellen:
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: sa-spenden-300-euro
+  titel: 'Spenden bis 300 €: einfacher Nachweis'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: Für Spenden bis 300 € brauchst du keine Zuwendungsbestätigung. Es genügen der Kontoauszug und der
+    Beleg des Vereins mit den Angaben zur Gemeinnützigkeit.
+  wann: Einzelne Spenden bis 300 € an gemeinnützige Organisationen.
+  wirkung: Vereinfachter Nachweis mit Buchungsbestätigung (Name, Kontonummer oder anderes Merkmal, Empfänger,
+    Betrag, Buchungstag).
+  werte:
+  - jahr: 2025
+    name: grenze_nachweis
+    wert: '300'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_nachweis
+    wert: '300'
+    einheit: EUR
+  belege:
+  - Kontoauszug
+  - Beleg des Vereins über Zweck und Freistellung
+  erkennung:
+    daten:
+    - kontor:spenden
+    skizze: spende <= 300
+  fallen:
+  - Bei Behörden und anderen öffentlichen Stellen genügt der Kontoauszug allein
+  - Bei Katastrophenhilfe auf ein Sonderkonto gilt der einfache Nachweis ohne Betragsgrenze
+  rechtsgrundlage: § 50 Abs. 4 EStDV
+  quellen:
+  - titel: § 50 EStDV
+    url: https://www.gesetze-im-internet.de/estdv_1955/__50.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: sa-spenden-vortrag-gross
+  titel: Große Spenden verteilen und vortragen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Hast du mehr als 20 % deines Einkommens gespendet, geht der Rest nicht verloren, sondern wird auf
+    die Folgejahre vorgetragen.
+  wann: Spenden über der 20-%-Grenze.
+  wirkung: Vortrag unbefristet; Spenden bei niedrigem Jahr verteilt besser nutzen.
+  belege:
+  - Feststellungsbescheid Spendenvortrag
+  erkennung:
+    daten:
+    - kontor:spenden
+    skizze: spenden > 0.2 * gde
+  fallen:
+  - Vortragsfeststellung beachten
+  rechtsgrundlage: § 10b Abs. 1 Satz 9 EStG
+  quellen:
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: sa-mitgliedsbeitraege-verein
+  titel: 'Mitgliedsbeiträge: Welche Vereine zählen?'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Beiträge an Vereine für Umwelt, Tiere, Soziales oder Bildung sind absetzbar. Beiträge an Sport-, Kultur-,
+    Freizeit- und Heimatvereine nicht.
+  wann: >-
+    Gemeinnütziger Verein; Zweck nicht Sport, Freizeitgestaltung, kulturelle Betätigung, Heimatpflege.
+  wirkung: Beitrag voll als Spende absetzbar, wenn Zuwendungsbestätigung.
+  belege:
+  - Beitragsbescheinigung
+  erkennung:
+    daten:
+    - kontor:vereinsbeitraege
+    skizze: verein_zweck in {umwelt, tierschutz, soziales, bildung}
+  fallen:
+  - Für Sportvereine gibt es kein Abzug als Spende, aber Übungsleiter-Regeln
+  rechtsgrundlage: § 10b Abs. 1 Satz 8 EStG
+  quellen:
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: sa-parteispenden
+  titel: 'Spenden an Parteien: 50 % direkt von der Steuer'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Spenden an Parteien und Wählervereinigungen drückst du direkt von der Steuer ab: die Hälfte bis 3.300
+    € Spende, also bis zu 1.650 € weniger Steuer.
+  wann: Spende oder Mitgliedsbeitrag an Partei oder unabhängige Wählervereinigung.
+  wirkung: >-
+    Steuerermäßigung 50 % der Ausgaben, höchstens 1.650 € (Paare 3.300 €), also für Spenden bis 3.300 €
+    (Paare 6.600 €); darüber Sonderausgaben bis weitere 3.300 € (Paare 6.600 €).
+  werte:
+  - jahr: 2026
+    name: ermaessigung_satz
+    wert: '0.5'
+    einheit: Anteil
+  - jahr: 2026
+    name: ermaessigung_max_spende
+    wert: '3300'
+    einheit: EUR
+  - jahr: 2026
+    name: ermaessigung_max_spende_paar
+    wert: '6600'
+    einheit: EUR
+  belege:
+  - Spendenquittung
+  erkennung:
+    daten:
+    - kontor:spenden
+    skizze: partei_spende > 0
+  fallen:
+  - Erstattung der Steuerermäßigung wirkt direkt, nicht über Steuersatz
+  - 'Nur bei Zuwendungsbestätigung (Unklar: Vereinfachter Nachweis bis 300 €)'
+  rechtsgrundlage: § 34g, § 10b Abs. 2 EStG
+  quellen:
+  - titel: § 34g EStG
+    url: https://www.gesetze-im-internet.de/estg/__34g.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: sa-zustiftung
+  titel: Zustiftung in Stiftungen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Gibst du Geld in das Kapital einer gemeinnützigen Stiftung, kannst du bis 1 Million € zusätzlich absetzen,
+    verteilt auf bis zu zehn Jahre.
+  wann: Zuwendung in das Vermögen einer steuerbegünstigten Stiftung.
+  wirkung: Zusätzlich zu 20 %-Grenze bis 1 Mio. € (Paare 2 Mio. €) in 10 Jahren.
+  belege:
+  - Zuwendungsbestätigung
+  erkennung:
+    daten:
+    - kontor:spenden
+    skizze: stiftung_zustiftung > 0
+  fallen:
+  - Wahlrecht für Verteilung
+  rechtsgrundlage: § 10b Abs. 1a EStG
+  quellen:
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: sa-sonderausgaben-pauschbetrag
+  titel: Sonderausgaben-Pauschbetrag 36 € / 72 €
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Für bestimmte Sonderausgaben zieht das Finanzamt automatisch 36 € (Paare 72 €) ab, auch ohne Belege.
+  wann: Sonderausgaben nach Nr. 4, 5, 7, 9 sowie Realsplitting und Spenden unter dem Pauschbetrag.
+  wirkung: Nur Erklärung nötig, wenn deine Sonderausgaben höher sind.
+  werte:
+  - jahr: 2025
+    name: pauschbetrag
+    wert: '36'
+    einheit: EUR
+  - jahr: 2025
+    name: pauschbetrag_paar
+    wert: '72'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschbetrag
+    wert: '36'
+    einheit: EUR
+  - jahr: 2026
+    name: pauschbetrag_paar
+    wert: '72'
+    einheit: EUR
+  belege:
+  - Keine Belege für den Pauschbetrag nötig
+  - Nachweise der tatsächlichen Sonderausgaben (Spendenbescheinigung, Kirchensteuerbescheid, Betreuungsrechnung) nur, wenn sie 36 € bzw. 72 € übersteigen
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: sonderausgaben_summe < 36
+  fallen:
+  - Gilt nicht für Vorsorgeaufwendungen
+  rechtsgrundlage: § 10c EStG
+  quellen:
+  - titel: § 10c EStG
+    url: https://www.gesetze-im-internet.de/estg/__10c.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: sa-erstausbildung
+  titel: 'Erstausbildung und Erststudium: bis 6.000 € Sonderausgaben'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - studierende
+  - arbeitnehmer
+  laientext: >-
+    Kosten für die erste Ausbildung oder das erste Studium (Bachelor) kannst du bis 6.000 € im Jahr absetzen.
+  wann: >-
+    Erste Berufsausbildung oder erstes Studium ohne vorherige abgeschlossene Ausbildung; kein Ausbildungsdienstverhältnis.
+  wirkung: >-
+    Bis 6.000 € im Jahr Sonderausgaben, mindert nur das Einkommen im selben Jahr (kein Verlustvortrag).
+    Bei Ausbildungsdienstverhältnis (dual) stattdessen Werbungskosten.
+  werte:
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '6000'
+    einheit: EUR
+  belege:
+  - Immatrikulationsbescheinigung
+  - Rechnungen
+  erkennung:
+    daten:
+    - frage:studium
+    skizze: erststudium and einkommen_im_jahr > 0
+  fallen:
+  - 'Kein Vortrag: ohne Einkommen verfällt der Abzug'
+  - Zweitausbildung ist dagegen Werbungskosten mit Vortrag (wk-zweitausbildung-verlustvortrag)
+  rechtsgrundlage: § 10 Abs. 1 Nr. 7, § 9 Abs. 6 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2015
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: sa-schulgeld
+  titel: 'Schulgeld für Privatschulen: 30 % absetzbar'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: >-
+    Gehen deine Kinder auf eine Privatschule oder Auslandsschule, setzt du 30 % des Schulgelds ab, höchstens
+    5.000 € Entgelt.
+  wann: >-
+    Schule in Deutschland, EU oder EWR mit anerkanntem Abschluss; Kind steht noch Kindergeld zu.
+  wirkung: 30 % des Schulgelds, höchstens 1.500 € Steuerminderung je Kind.
+  werte:
+  - jahr: 2026
+    name: satz
+    wert: '0.3'
+    einheit: Anteil
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '5000'
+    einheit: EUR
+  belege:
+  - Schulgeldbescheinigung ohne Verpflegung/Betreuung
+  erkennung:
+    daten:
+    - kontor:schulgeld
+    skizze: schulgeld > 0
+  fallen:
+  - Kein Abzug für Verpflegung, Unterkunft, Betreuung
+  - Nicht bei Hochschule
+  rechtsgrundlage: § 10 Abs. 1 Nr. 9 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: sa-realsplitting
+  titel: 'Unterhalt an Ex-Partner: Realsplitting (Anlage U)'
+  bereich: sonderausgaben
+  vordruck:
+  - Unterhalt
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Zahlst du Unterhalt an deinen geschiedenen oder getrennten Partner, kannst du bis 13.805 € im Jahr
+    plus dessen Kranken-/Pflegebeiträge als Sonderausgaben absetzen, wenn der Empfänger zustimmt.
+  wann: >-
+    Geschiedener oder dauernd getrennt lebender Ehepartner oder Lebenspartner, beide in Deutschland steuerpflichtig;
+    Zustimmung per Anlage U.
+  wirkung: >-
+    Abzug bis 13.805 € + übernommene Basis-KV/PV-Beiträge. Empfänger muss den Betrag als Einkünfte versteuern.
+  werte:
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '13805'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '13805'
+    einheit: EUR
+  belege:
+  - Anlage U mit Unterschrift des Empfängers
+  - Zahlungsnachweise
+  erkennung:
+    daten:
+    - frage:unterhalt
+    skizze: unterhalt_an_exehegatte > 0
+  fallen:
+  - Zustimmung gilt je Jahr, später widerruflich bis Beginn Folgejahr
+  - Nachteilsausgleich zahlen
+  - Unterhaltsleistungen an Ex-Partner sonst agB bis Unterhaltshöchstbetrag, siehe Belastungen
+  rechtsgrundlage: § 10 Abs. 1a Nr. 1 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: sa-realsplitting-nachteilsausgleich
+  titel: 'Realsplitting: Nachteilsausgleich für den Empfänger'
+  bereich: sonderausgaben
+  vordruck:
+  - Unterhalt
+  zielgruppe:
+  - alle
+  laientext: >-
+    Wer Realsplitting nutzt, muss dem Empfänger ersetzen, was dieser mehr an Steuer zahlt. Das ist auch
+    abziehbar.
+  wann: Zustimmung des Empfängers nach Anlage U.
+  wirkung: Erstatteter Steuernachteil zählt als zusätzlicher Unterhalt.
+  belege:
+  - Vereinbarung, Zahlungsbeleg
+  erkennung:
+    daten:
+    - frage:unterhalt
+    skizze: realsplitting_aktiv
+  fallen:
+  - Nachteilsausgleich verlangen kann der Empfänger vor Zustimmung
+  rechtsgrundlage: § 10 Abs. 1a Nr. 1 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: sa-versorgungsausgleich
+  titel: 'Versorgungsausgleich: Ausgleichszahlungen'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Zahlst du nach der Scheidung wegen eines Versorgungsausgleichs (Rente teilen) Ausgleich, ist das oft
+    absetzbar.
+  wann: >-
+    Schuldrechtlicher Versorgungsausgleich oder Ausgleichszahlungen zur Vermeidung eines Versorgungsausgleichs.
+  wirkung: Als Sonderausgabe abziehbar bis 13.805 € (je nach Fall); Empfänger versteuert.
+  werte:
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '13805'
+    einheit: EUR
+  belege:
+  - Vereinbarung, Zahlungen
+  erkennung:
+    daten:
+    - frage:scheidung
+    skizze: versorgungsausgleich
+  fallen:
+  - 'Unklar: Anwendung im Einzelfall (Rentenart des Ausgleichs) prüfen'
+  rechtsgrundlage: § 10 Abs. 1a Nr. 3, 4 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2004
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: sa-kinderbetreuung
+  titel: 'Kinderbetreuungskosten: 80 % bis 4.800 € je Kind'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: >-
+    Kita, Tagesmutter, Hort und Babysitter für Kinder bis 14 Jahre: 80 % der Kosten (ab 2025), höchstens
+    4.800 € pro Kind, setzt du als Sonderausgaben ab.
+  wann: >-
+    Dienstleistungen zur Betreuung eines Kindes bis 14 (bei Behinderung vor 25), nachgewiesen mit Rechnung
+    und Überweisung.
+  wirkung: >-
+    2025 und 2026: 80 % bis 4.800 € je Kind und Jahr (bis 2024: 2/3, 4.000 €), also bis 3.840 € Abzug
+    je Kind. Gilt ohne Erwerbstätigkeitsvoraussetzung.
+  werte:
+  - jahr: 2025
+    name: satz
+    wert: '0.8'
+    einheit: Anteil
+  - jahr: 2025
+    name: hoechstbetrag_je_kind
+    wert: '4800'
+    einheit: EUR
+  - jahr: 2026
+    name: satz
+    wert: '0.8'
+    einheit: Anteil
+  - jahr: 2026
+    name: hoechstbetrag_je_kind
+    wert: '4800'
+    einheit: EUR
+  belege:
+  - Rechnung
+  - Überweisungsbeleg
+  erkennung:
+    daten:
+    - kontor:kinderbetreuung
+    - frage:kinder
+    skizze: kinderbetreuung_kosten > 0
+  fallen:
+  - Keine Barzahlung
+  - Verpflegung nicht ansetzen
+  - Arbeitgeberzuschüsse abziehen
+  - Nur Betreuung, kein Unterricht, keine Nachhilfe, keine Sportkurse
+  - Bei getrennter Veranlagung halbiert; siehe Bereich Familie (fa-)
+  rechtsgrundlage: § 10 Abs. 1 Nr. 5 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: Steuervorteile bei Kinderbetreuungskosten
+    url: >-
+      https://www.steuerzahler.de/fileadmin/user_upload/07_2026_Artikeldienst_Steuervorteile_bei_Kinderbetreuungskosten.pdf
+    herausgeber: Bund der Steuerzahler
+    abgerufen: '2026-12-16'
+  - titel: Kinderbetreuungskosten absetzen
+    url: >-
+      https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kinderbetreuungskosten-absetzen
+    herausgeber: steuertipps.de
+    abgerufen: '2026-12-16'
+  - titel: 'Kinderbetreuung: Welche Kosten kann ich absetzen?'
+    url: >-
+      https://www.vlh.de/familie-leben/kinder/kinderbetreuung-welche-kosten-kann-ich-absetzen.html
+    herausgeber: VLH
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: sa-kinderbetreuung-private
+  titel: Betreuung durch Oma, Au-pair oder Babysitter absetzen
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  - Kind
+  zielgruppe:
+  - eltern
+  laientext: >-
+    Auch wenn die Oma, ein Babysitter oder ein Au-pair dein Kind betreut, kannst du das absetzen. Es braucht
+    einen Vertrag, eine Rechnung und Überweisung, kein Bargeld.
+  wann: Kind unter 14 im eigenen Haushalt, Betreuung durch jemanden, der nicht selbst Elternteil im Haushalt
+    ist; Rechnung oder Vertrag und Zahlung auf ein Konto.
+  wirkung: 'Wie sa-kinderbetreuung: 80 % der Kosten, höchstens 4.800 € je Kind (ab VZ 2025). Beim Au-pair zählt
+    nur der Anteil für die Betreuung.'
+  belege:
+  - Betreuungsvertrag
+  - Überweisungen
+  - Rechnung
+  erkennung:
+    daten:
+    - kontor:kinderbetreuung
+    skizze: betreuung_durch_dritte
+  fallen:
+  - Barzahlung wird nicht anerkannt
+  - Unterricht, Sport und Freizeitangebote zählen nicht
+  - Für die betreuende Person kann die Zahlung eine Einnahme sein
+  rechtsgrundlage: § 10 Abs. 1 Nr. 5 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: 2012
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: sa-spendenbescheinigung-abruf
+  titel: 'Spenden: Daten kommen teils elektronisch'
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Einige Spendenempfänger melden deine Spende direkt ans Finanzamt, wenn du ihnen deine Steuer-ID gegeben
+    hast. Prüfe im Belegabruf, ob sie schon da ist.
+  wann: Spenden mit Zuwendungsbestätigung und angegebener Steuer-ID.
+  wirkung: Weniger Papier, Spenden gehen nicht verloren.
+  belege:
+  - Zuwendungsbestätigung des Empfängers (Papier oder elektronisch)
+  - Übersicht der übermittelten Daten im Belegabruf (ELSTER)
+  - Kontoauszug als Zahlungsnachweis
+  erkennung:
+    daten:
+    - belegabruf
+    skizze: spenden_belegabruf
+  fallen:
+  - Siehe vf- für Belegabruf
+  rechtsgrundlage: § 10b EStG; § 50 EStDV
+  quellen:
+  - titel: § 10b EStG
+    url: https://www.gesetze-im-internet.de/estg/__10b.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2017
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: sa-versorgungsleistungen-uebergabe
+  titel: Versorgungsleistungen bei Vermögensübergabe
+  bereich: sonderausgaben
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - alle
+  laientext: >-
+    Zahlst du an Eltern oder Geschwister lebenslang Rente, weil du einen Betrieb, eine Praxis oder GmbH-Anteile
+    übernommen hast, kann das absetzbar sein.
+  wann: Übertragung eines Betriebs, Teilbetriebs oder GmbH-Anteils gegen Versorgungsleistung.
+  wirkung: Abzug als Sonderausgabe (dauernde Last), Empfänger versteuert.
+  belege:
+  - Übergabevertrag
+  - Zahlungsnachweise
+  erkennung:
+    daten:
+    - frage:uebergabe
+    skizze: uebergabe_betrieb
+  fallen:
+  - Gilt nur für Betriebsvermögen und Mitunternehmeranteile, nicht für Privatvermögen
+  rechtsgrundlage: § 10 Abs. 1a Nr. 2 EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

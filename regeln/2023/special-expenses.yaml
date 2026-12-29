@@ -1,0 +1,90 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: special-expenses
+parameters:
+  special_expenses_lump_sum:
+    value: "36"
+    unit: EUR
+    citation: "§ 10c Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10c/inhalt.html"
+    checked: true
+    note: "Doubles to 72 EUR for spouses assessed jointly (Satz 2). Read 22.12.2026 in the EStH 2023, § 10c EStG in the version for 2023."
+  childcare_share:
+    value:
+      numerator: "2"
+      denominator: "3"
+    unit: table
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Two thirds of the costs count (\"zwei Drittel der Aufwendungen\"). Read 22.12.2026 in the EStH 2023."
+  childcare_cap_per_child:
+    value: "4000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Cap on the deductible amount: two thirds of the expenses, at most 4,000 EUR per child. Read 22.12.2026 in the EStH 2023."
+  childcare_age_limit:
+    value: "14"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Child must not have completed the 14th year. Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  childcare_disability_age_limit:
+    value: "25"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Disability must have arisen before completing the 25th year. Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  school_fee_rate:
+    value: "30"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  school_fee_cap_per_child:
+    value: "5000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Cap on the deductible amount (30 % of the fee, at most 5,000 EUR), once per child per parent pair. Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  donations_cap_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 10b Abs. 1 Satz 1 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10b/inhalt.html"
+    checked: true
+    note: "Percent of the Gesamtbetrag der Einkünfte. Alternative Nr. 2: 4 per mille of turnover plus wages. Read 22.12.2026 in the EStH 2023, § 10b EStG in the version for 2023."
+  party_donations_cap:
+    value: "1650"
+    unit: EUR
+    citation: "§ 10b Abs. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10b/inhalt.html"
+    checked: true
+    note: "Per person; doubled for joint assessment. Read 22.12.2026 in the EStH 2023."
+  maintenance_payments_cap:
+    value: "13805"
+    unit: EUR
+    citation: "§ 10 Abs. 1a Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Increased by health and care insurance contributions paid for the recipient (§ 10 Abs. 1 Nr. 3). Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  vocational_training_cap:
+    value: "6000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 7 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10/inhalt.html"
+    checked: true
+    note: "Own vocational training, per person; each spouse has the cap (Satz 2). Read 22.12.2026 in the EStH 2023, § 10 EStG in the version for 2023."
+  foundation_donations_max:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10b Abs. 1a Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10b/inhalt.html"
+    checked: true
+    note: "Total of ten years; doubled for joint assessment. Read 22.12.2026 in the EStH 2023, § 10b EStG in the version for 2023."

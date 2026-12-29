@@ -1,0 +1,22 @@
+# What differs from base.yaml in 2025 (sections and the operations add, change, remove: docs/app/e3i-years.md).
+entries:
+  remove:
+    # Aktivrente: § 3 Nr. 21 EStG applies from 2026.
+    - "src.{source}.active_pension_tax_free"
+    - "src.{source}.active_pension_missed"
+    - "src.{source}.active_pension_full_health"
+    - "tp.{taxpayer}.active_pension_months"
+    # The exception from the monthly cap abroad; the cap itself applies from 2026 (§ 9 Abs. 1 Satz 3 Nr. 5 EStG).
+    - "src.{source}.dhh_service_housing"
+  change:
+    # Children who are 18 to 24 (and for seeking work 18 to 20) in a part of 2025.
+    "child.{child}.training_all_year":
+      required: {when: birth_date, before: "2007-12-02", since: "2000-01-02"}
+    "child.{child}.training_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2007-12-02", since: "2000-01-02"}, optional: true}
+    "child.{child}.first_training_done":
+      required: {when: birth_date, before: "2007-12-02", since: "2000-01-02"}
+    "child.{child}.job_seeking_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2007-12-02", since: "2004-01-02"}, optional: true}
+screens:
+  remove: [active_pension]

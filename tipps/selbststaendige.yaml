@@ -1,0 +1,1408 @@
+tipps:
+- id: se-eur-zufluss-abfluss
+  titel: Zufluss-/Abflussprinzip und 10-Tage-Regel gezielt nutzen
+  bereich: selbststaendige
+  vordruck: &id002
+  - EÜR
+  - S
+  - G
+  zielgruppe: &id001
+  - selbststaendige
+  laientext: Bei der Einnahmen-Überschuss-Rechnung zählt, wann Geld fließt, nicht wann die Rechnung geschrieben
+    wurde. Mit gut getimten Zahlungen rund um den Jahreswechsel kannst Du Gewinn ins nächste oder übernächste
+    Jahr schieben.
+  wann: Gewinnermittlung per EÜR (die Berechnung selbst übernimmt die Buchhaltungssoftware kontor). Zahlungen
+    kurz vor/nach dem 31.12. bei regelmäßig wiederkehrenden Posten bis zu 10 Tage Spielraum.
+  wirkung: Verschiebung von Einnahmen/Ausgaben zwischen Jahren glättet die Progression und nutzt Freibeträge;
+    Betrag je nach Gewinn. Regelmäßig wiederkehrende Ein-/Ausgaben (Miete, Versicherung, Umsatzsteuer-Vorauszahlung)
+    gehören in das Jahr der wirtschaftlichen Zugehörigkeit, wenn sie innerhalb 10 Tagen vor/nach dem 31.12.
+    fließen.
+  werte:
+  - jahr: 2025
+    name: fenster_tage
+    wert: '10'
+    einheit: Tage
+  - jahr: 2026
+    name: fenster_tage
+    wert: '10'
+    einheit: Tage
+  belege:
+  - Kontoauszüge
+  - Rechnungen mit Zahlungsdatum
+  erkennung:
+    daten:
+    - kontor:eur
+    - kontor:buchungen
+    skizze: eur.gewinn > 0 and datum_zahlung in [dez_ende-10, jan_anfang+10]
+  fallen:
+  - Gilt nur für regelmäßig wiederkehrende Zahlungen; einmalige Zahlungen zählen im Zahlungsjahr
+  - Umsatzsteuer-Vorauszahlung für Dezember, die bis 10.01. gezahlt wird, zählt noch ins Vorjahr
+  - 'Bei Abflüssen vorab: Vorauszahlungen von mehr als 5 Jahren verteilen sich (§ 11 Abs. 2 S. 3)'
+  - Kein Spielraum bei Gestaltungsmissbrauch/Angehörigenzahlungen ohne Fremdvergleich
+  rechtsgrundlage: § 11 Abs. 1, 2 EStG; § 4 Abs. 3 EStG
+  quellen:
+  - titel: § 11 EStG
+    url: https://www.gesetze-im-internet.de/estg/__11.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: se-iab-7g
+  titel: Investitionsabzugsbetrag (IAB) für geplante Anschaffungen
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  - S
+  - G
+  zielgruppe: *id001
+  laientext: Wenn Du in den nächsten drei Jahren etwas Neues oder Gebrauchtes für den Betrieb kaufen willst,
+    kannst Du schon heute bis zu 50 % der erwarteten Kosten vom Gewinn abziehen. Das senkt jetzt die Steuer
+    und verschiebt sie.
+  wann: 'Gewinn im Abzugsjahr (ohne IAB) höchstens 200.000 €; Wirtschaftsgut abnutzbar und beweglich,
+    im Anschaffungs- und Folgejahr ausschließlich oder fast ausschließlich betrieblich genutzt (Verwaltung:
+    mindestens 90 %); Anschaffung/Herstellung geplant, Hinzurechnung bis Ende des dritten auf das Abzugsjahr
+    folgenden Wirtschaftsjahres.'
+  wirkung: Gewinnminderung bis 50 % der voraussichtlichen Anschaffungskosten; Höchstbetrag 200.000 € je
+    Betrieb (Summe aus Abzugsjahr und 3 Vorjahren). Bei Anschaffung wird der IAB hinzugerechnet, die Anschaffungskosten
+    dürfen um bis zu 50 % gemindert werden.
+  werte:
+  - jahr: 2025
+    name: abzugssatz
+    wert: '0.50'
+    einheit: Anteil
+  - jahr: 2026
+    name: abzugssatz
+    wert: '0.50'
+    einheit: Anteil
+  - jahr: 2025
+    name: gewinngrenze
+    wert: '200000'
+    einheit: EUR
+  - jahr: 2026
+    name: gewinngrenze
+    wert: '200000'
+    einheit: EUR
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '200000'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag
+    wert: '200000'
+    einheit: EUR
+  - jahr: 2025
+    name: investitionsfrist
+    wert: '3'
+    einheit: Jahre
+  - jahr: 2026
+    name: investitionsfrist
+    wert: '3'
+    einheit: Jahre
+  belege:
+  - Nachweis der Investitionsabsicht (Angebote, Planung)
+  - Aufstellung der betrieblichen Nutzung
+  erkennung:
+    daten:
+    - frage:geplante_anschaffung
+    - kontor:eur
+    - eur.gewinn
+    skizze: eur.gewinn <= 200000 and frage:geplante_anschaffung_betrieb_3j == true
+  fallen:
+  - Wird der IAB nicht bis Ende des dritten Folgejahres hinzugerechnet, ist er rückgängig zu machen (Bescheid
+    wird geändert, auch wenn bestandskräftig)
+  - Wirtschaftsgut muss im Anschaffungs- und Folgejahr (fast) ausschließlich betrieblich genutzt werden;
+    90 % ist die Verwaltungsgrenze, im Gesetz steht kein Prozentwert
+  - Kein IAB für Grundstücke/Gebäude; Pkw mit hoher Privatnutzung scheiden aus
+  - 'Verweise: se-sonderabschreibung-7g, se-iab-rueckgaengig'
+  rechtsgrundlage: § 7g Abs. 1-4 EStG
+  quellen:
+  - titel: § 7g EStG
+    url: https://www.gesetze-im-internet.de/estg/__7g.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2020
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-iab-rueckgaengig
+  titel: IAB rückgängig machen oder verlängern, wenn Pläne sich ändern
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Hast Du einen Abzug für eine geplante Anschaffung gemacht und kaufst doch nichts, musst Du
+    den Abzug rückgängig machen. Das ist ohne Strafzins möglich und Du solltest es rechtzeitig prüfen,
+    bevor die drei Jahre rum sind.
+  wann: Ein Investitionsabzugsbetrag aus früheren Jahren ist noch offen und die Anschaffung findet nicht
+    oder nicht in vollem Umfang statt; oder das Wirtschaftsgut wird nicht 2 Jahre betrieblich genutzt.
+  wirkung: 'Rückgängigmachung nach Abs. 3: Gewinn des Abzugsjahres steigt, Bescheid wird geändert. In
+    den Fällen von Abs. 3 und 4 ist § 233a Abs. 2a AO nicht anzuwenden, es fallen dafür also keine Verzinsungsfolgen
+    aus der Rückwirkung an.'
+  werte:
+  - jahr: 2025
+    name: investitionsfrist
+    wert: '3'
+    einheit: Jahre
+  - jahr: 2026
+    name: investitionsfrist
+    wert: '3'
+    einheit: Jahre
+  belege:
+  - Bescheide der Abzugsjahre
+  - Aufstellung offener IAB
+  erkennung:
+    daten:
+    - kontor:iab_register
+    skizze: iab.offen and iab.abzugsjahr + 3 <= veranlagungsjahr
+  fallen:
+  - 'Frist: Ende des dritten auf das Abzugsjahr folgenden Wirtschaftsjahres; danach zwingend rückgängig'
+  - Gewinnerhöhung kann die Progression im Abzugsjahr erhöhen
+  - 'Abs. 4: Wird das Gut nicht bis Ende des Folgejahres betrieblich genutzt, werden Kürzung und Hinzurechnung
+    rückgängig gemacht'
+  rechtsgrundlage: § 7g Abs. 3 EStG
+  quellen:
+  - titel: § 7g EStG
+    url: https://www.gesetze-im-internet.de/estg/__7g.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2020
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: se-sonderabschreibung-7g
+  titel: Sonderabschreibung von 40 % im Anschaffungsjahr (§ 7g Abs. 5)
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Für neue oder gebrauchte betriebliche Maschinen, Geräte und Möbel darfst Du zusätzlich zur
+    normalen Abschreibung im ersten Jahr noch 40 % extra absetzen. Das gilt für kleinere Betriebe.
+  wann: Gewinn des Vorjahres bis 200.000 € (EÜR); Wirtschaftsgut beweglich, im Anschaffungs- und Folgejahr
+    mindestens 90 % betrieblich genutzt; Verteilung der 40 % frei auf 5 Jahre (Anschaffungsjahr und folgende
+    4 Jahre).
+  wirkung: Bis zu 40 % der Anschaffungs-/Herstellungskosten im Anschaffungsjahr und den vier folgenden
+    Jahren neben der normalen AfA (insgesamt höchstens 40 %); Gewinn des Vorjahres höchstens 200.000 €
+    (Abs. 6 Nr. 1).
+  werte:
+  - jahr: 2025
+    name: sonderabschreibung
+    wert: '0.40'
+    einheit: Anteil
+  - jahr: 2026
+    name: sonderabschreibung
+    wert: '0.40'
+    einheit: Anteil
+  - jahr: 2025
+    name: gewinngrenze
+    wert: '200000'
+    einheit: EUR
+  - jahr: 2026
+    name: gewinngrenze
+    wert: '200000'
+    einheit: EUR
+  belege:
+  - Anlagenverzeichnis
+  - Rechnung
+  - Nutzungsnachweis
+  erkennung:
+    daten:
+    - kontor:anlagen
+    - eur.gewinn
+    skizze: anschaffung.beweglich and eur.gewinn_vorjahr <= 200000 and nutzung_betrieb >= 0.9
+  fallen:
+  - Nicht für Pkw mit Privatnutzung über 10 % (90 %-Grenze) oder gemischte Nutzung unter 90 %
+  - Sonder-AfA nur bis zum Restwert 1 €
+  - Nur im Anschaffungsjahr und den 4 Folgejahren; sonst verfällt
+  rechtsgrundlage: § 7g Abs. 5, 6 EStG
+  quellen:
+  - titel: § 7g EStG
+    url: https://www.gesetze-im-internet.de/estg/__7g.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2007
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-gwg-sammelposten
+  titel: GWG bis 800 € netto und Sammelposten 250 bis 1.000 €
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Kleine Anschaffungen bis 800 € ohne Umsatzsteuer kannst Du sofort komplett absetzen. Liegt
+    der Preis bis 1.000 €, kannst Du einen Topf bilden, der über fünf Jahre abgeschrieben wird.
+  wann: Selbständig nutzbare, bewegliche, abnutzbare Wirtschaftsgüter; wahlweise GWG-Sofortabzug (netto
+    bis 800 €, Betrieb ist Vorsteuerabzugsberechtigt) oder Sammelposten (über 250 bis 1.000 €) je Wirtschaftsjahr
+    einheitlich.
+  wirkung: 'GWG bis 800 € netto (ohne abziehbare Vorsteuer): sofort als Betriebsausgabe; Verzeichnispflicht
+    bei über 250 €. Sammelposten für Güter über 250 € bis 1.000 €: je ein Fünftel im Bildungsjahr und
+    den 4 Folgejahren. Eine Anhebung der 800-€-Grenze steht im geltenden Gesetzestext nicht (Stand der
+    Abfrage).'
+  werte:
+  - jahr: 2025
+    name: gwg_grenze_netto
+    wert: '800'
+    einheit: EUR
+  - jahr: 2026
+    name: gwg_grenze_netto
+    wert: '800'
+    einheit: EUR
+  - jahr: 2025
+    name: sammelposten_von
+    wert: '250'
+    einheit: EUR
+  - jahr: 2025
+    name: sammelposten_bis
+    wert: '1000'
+    einheit: EUR
+  - jahr: 2026
+    name: sammelposten_bis
+    wert: '1000'
+    einheit: EUR
+  belege:
+  - Rechnung
+  - Anlagenverzeichnis/GWG-Verzeichnis (Pflicht ab 250 € bei GWG-Sofortabzug über 250 €)
+  erkennung:
+    daten:
+    - kontor:anlagen
+    - kontor:buchungen
+    skizze: anschaffung.netto between 250 and 1000
+  fallen:
+  - Wahlrecht einheitlich für alle Güter eines Wirtschaftsjahres
+  - Sammelposten wird bei Ausscheiden eines Guts nicht verringert
+  - Güter bis 250 € netto weiterhin sofort abziehbar
+  - Aufzeichnungspflicht (Verzeichnis) für GWG über 250 €
+  rechtsgrundlage: § 6 Abs. 2, 2a EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-computer-software-1jahr
+  titel: 'Computer, Laptop, Tablet, Software: Nutzungsdauer ein Jahr'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Computer, Laptops und Software kannst Du in der Steuer in einem Jahr komplett absetzen, auch
+    wenn sie mehr als 800 € kosten.
+  wann: Computerhardware (Desktop, Notebook, Tablet, Monitore, Drucker, Zubehör) und Betriebs-/Anwendersoftware;
+    für den Betrieb gekauft; betriebliche Nutzung.
+  wirkung: Volle Abschreibung im Anschaffungsjahr statt 3 Jahren; Kaufpreis wirkt sofort gewinnmindernd
+    (BMF-Schreiben vom 26.02.2021 gilt ab VZ 2021, auch für Altbestand rückwirkend).
+  werte:
+  - jahr: 2025
+    name: nutzungsdauer
+    wert: '1'
+    einheit: Jahre
+  - jahr: 2026
+    name: nutzungsdauer
+    wert: '1'
+    einheit: Jahre
+  belege:
+  - Rechnung
+  - Nachweis Nutzung
+  erkennung:
+    daten:
+    - kontor:anlagen
+    skizze: anschaffung.art in [computer, notebook, tablet, software]
+  fallen:
+  - 'Nur Wahlrecht: längere Nutzungsdauer zulässig'
+  - 'Smartphones: nicht Teil des Schreibens (Unklar)'
+  - Bei gemischter Nutzung nur betrieblicher Anteil
+  rechtsgrundlage: § 7 Abs. 1 EStG; BMF-Schreiben vom 26.02.2021
+  quellen:
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: BMF-Schreiben Nutzungsdauer Computerhardware und Software
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2021-02-26-nutzungsdauer-von-computerhardware-und-software-zur-dateneingabe-und-verarbeitung.html
+    herausgeber: Bundesfinanzministerium
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: se-degressive-afa-30
+  titel: Degressive Abschreibung 30 % für bewegliche Wirtschaftsgüter (Investitionssofortprogramm)
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Wenn Du im zweiten Halbjahr 2025 bis Ende 2027 etwas für den Betrieb anschaffst, kannst Du
+    jedes Jahr 30 % vom Restwert absetzen statt gleichbleibender Beträge. Das bringt früher mehr Steuerersparnis.
+  wann: Neue oder gebrauchte bewegliche Anlagegüter, Anschaffung/Herstellung nach dem 30.06.2025 und vor
+    dem 01.01.2028; Wahlrecht degressiv statt linear.
+  wirkung: 'Statt linearer AfA: höchstens das Dreifache des linearen Satzes, höchstens 30 % vom Restbuchwert,
+    für bewegliche Wirtschaftsgüter des Anlagevermögens, angeschafft/hergestellt nach dem 30.06.2025 und
+    vor dem 01.01.2028. Keine außergewöhnliche Abnutzung bei degressiver AfA. Körperschaftsteuersenkung
+    ab 2028 betrifft die ESt nicht.'
+  werte:
+  - jahr: 2025
+    name: hoechstsatz
+    wert: '0.30'
+    einheit: Anteil
+  - jahr: 2026
+    name: hoechstsatz
+    wert: '0.30'
+    einheit: Anteil
+  - jahr: 2025
+    name: anschaffung_von
+    wert: '2025-07-01'
+    einheit: Datum
+  - jahr: 2026
+    name: anschaffung_bis
+    wert: '2027-12-31'
+    einheit: Datum
+  belege:
+  - Anlagenverzeichnis
+  erkennung:
+    daten:
+    - kontor:anlagen
+    skizze: anschaffung.datum between 2025-07-01 and 2027-12-31 and beweglich
+  fallen:
+  - Nur bewegliche Wirtschaftsgüter, nicht Gebäude oder immaterielle
+  - Monatsregelung (anteilig im Anschaffungsjahr) gilt weiter
+  - Gesetz seit 19.07.2025 in Kraft
+  - 'E-Autos: Sonderregel § 7 Abs. 2a (se-e-auto-75-prozent), nicht kombinierbar'
+  rechtsgrundlage: § 7 Abs. 2 EStG (Fassung Investitionssofortprogramm)
+  quellen:
+  - titel: Steuerliches Investitionsprogramm (IHK)
+    url: https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/steuerrecht/steuermeldungen/steuerliches-investitionsprogramm-fuer-die-wirtschaft-6613702
+    herausgeber: IHK
+    abgerufen: '2026-12-16'
+  - titel: Wachstumsbooster
+    url: https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/Wachstumsbooster/wachstumsbooster.html
+    herausgeber: Bundesfinanzministerium
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: 2027
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-e-auto-75-prozent
+  titel: 'Elektro-Dienstwagen: 75 % im ersten Jahr abschreiben'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Kaufst Du für den Betrieb ein reines Elektroauto zwischen Juli 2025 und Ende 2027, kannst
+    Du dreiviertel des Preises schon im ersten Jahr absetzen.
+  wann: Rein batterieelektrisches Fahrzeug, Anschaffung nach 30.06.2025 und vor 01.01.2028; Zulassung
+    im Betriebsvermögen.
+  wirkung: 'Elektrofahrzeuge im Sinne § 9 Abs. 2 KraftStG im Anlagevermögen, angeschafft nach 30.06.2025
+    und vor 01.01.2028: 75 % im Anschaffungsjahr, danach 10 %, 5 %, 5 %, 3 %, 2 % der Anschaffungskosten.'
+  werte:
+  - jahr: 2025
+    name: afa_jahr1
+    wert: '0.75'
+    einheit: Anteil
+  - jahr: 2026
+    name: afa_jahr1
+    wert: '0.75'
+    einheit: Anteil
+  belege:
+  - Zulassungsbescheinigung
+  - Rechnung
+  - Fahrtenbuch o. 1-%-Nachweis
+  erkennung:
+    daten:
+    - kontor:anlagen
+    - frage:kfz_betrieb
+    skizze: kfz.typ == 'bev' and kfz.anschaffung between 2025-07-01 and 2027-12-31
+  fallen:
+  - Nur wenn keine Sonderabschreibung für das Gut in Anspruch genommen wurde
+  - Monatsregelung gilt nicht (volle 75 % unabhängig vom Anschaffungsmonat)
+  - 'Kein Wechsel zu § 7 Abs. 2 degressiv: abweichende Sonderregel'
+  - Privatanteil bleibt nicht abziehbar
+  rechtsgrundlage: § 7 Abs. 2a EStG
+  quellen:
+  - titel: Steuerliches Investitionsprogramm (IHK)
+    url: https://www.ihk.de/rhein-neckar/recht/steuerrecht/steuerlicher-investitionsbooster-6635996
+    herausgeber: IHK
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: 2027
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-kfz-privatnutzung
+  titel: 'Kfz: 1-%-Regel oder Fahrtenbuch, E-Auto 0,25 % / 0,5 %'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Nutzt Du ein Auto für Betrieb und privat, kannst Du pauschal 1 % vom Listenpreis im Monat
+    als Privatanteil ansetzen oder ein Fahrtenbuch führen. Bei E-Autos und Plug-in-Hybriden zählt deutlich
+    weniger.
+  wann: Betriebliches Kfz zu mehr als 50 % betrieblich genutzt (notwendiges Betriebsvermögen); Entscheidung
+    1-%-Regel vs. Fahrtenbuch für jedes Fahrzeug pro Jahr.
+  wirkung: '1 %-Regel: 1 % des inländischen Bruttolistenpreises je Monat (plus 0,03 % je Entfernungs-km
+    Wohnung–Betriebsstätte als Kürzung nach § 4 Abs. 5 Nr. 6). Reine E-Autos ohne CO2-Ausstoß, Bruttolistenpreis
+    höchstens 100.000 € (Anschaffung 2019 bis 2030): Ansatz nur zu einem Viertel (0,25 %). Plug-in-Hybride
+    (ab Anschaffung 2025 mindestens 80 km elektrische Reichweite oder höchstens 50 g CO2/km): Hälfte (0,5
+    %). Alternativ Fahrtenbuch.'
+  werte:
+  - jahr: 2025
+    name: satz_elektro
+    wert: '0.0025'
+    einheit: Anteil
+  - jahr: 2026
+    name: satz_elektro
+    wert: '0.0025'
+    einheit: Anteil
+  - jahr: 2025
+    name: bruttolistenpreis_grenze
+    wert: '100000'
+    einheit: EUR
+  - jahr: 2026
+    name: bruttolistenpreis_grenze
+    wert: '100000'
+    einheit: EUR
+  - jahr: 2025
+    name: satz_hybrid
+    wert: '0.005'
+    einheit: Anteil
+  - jahr: 2026
+    name: satz_hybrid
+    wert: '0.005'
+    einheit: Anteil
+  belege:
+  - Fahrtenbuch (ordnungsgemäß)
+  - Kaufbeleg
+  - Listenpreisnachweis
+  erkennung:
+    daten:
+    - kontor:kfz
+    - frage:kfz_privat
+    skizze: kfz.privatnutzung and (kfz.listenpreis * 0.01 * 12 > kfz.private_kosten_fahrtenbuch)
+  fallen:
+  - Fahrtenbuch muss zeitnah und lückenlos sein
+  - Mehr als 50 % betriebliche Nutzung nötig, sonst kein Betriebsvermögen
+  - Der 100.000-€-Wert steht im geprüften Gesetzestext; die Anhebung von 70.000 € gilt laut IHK/Bundesregierung
+    für Anschaffungen ab 01.07.2025 (Stichtag nicht im Auszug)
+  - 'Bei 0,25 %: Bruttolistenpreis, nicht Kaufpreis'
+  rechtsgrundlage: § 6 Abs. 1 Nr. 4 Satz 2, 3 EStG; § 4 Abs. 5 Satz 1 Nr. 6 EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: Steuerliches Investitionsprogramm (IHK Rhein-Neckar)
+    url: https://www.ihk.de/rhein-neckar/recht/steuerrecht/steuerlicher-investitionsbooster-6635996
+    herausgeber: IHK
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-arbeitszimmer-homeoffice
+  titel: 'Arbeitszimmer: 1.260 € Jahrespauschale oder Kosten; Tagespauschale 6 €'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Arbeitest Du zu Hause, kannst Du entweder pauschal 6 € pro Tag (bis 1.260 €) absetzen oder,
+    wenn es Dein Arbeitsmittelpunkt ist, die tatsächlichen Kosten für das Zimmer.
+  wann: 'Tagespauschale 6 € für jeden Kalendertag mit überwiegender Tätigkeit in der häuslichen Wohnung,
+    höchstens 1.260 € je Jahr (die 210-Tage-Angabe steht nicht im Gesetzestext, ergibt sich nur rechnerisch).
+    Arbeitszimmer als Mittelpunkt der gesamten Betätigung: tatsächliche Kosten abziehbar oder Jahrespauschale
+    1.260 € (je vollem Monat ohne Voraussetzungen 1/12 weniger).'
+  wirkung: Bis 1.260 € pauschal; bei eigenem Mittelpunkt-Arbeitszimmer volle Kosten (kann deutlich höher
+    sein).
+  werte:
+  - jahr: 2025
+    name: tagespauschale
+    wert: '6'
+    einheit: EUR
+  - jahr: 2025
+    name: hoechstbetrag_pauschale
+    wert: '1260'
+    einheit: EUR
+  - jahr: 2026
+    name: tagespauschale
+    wert: '6'
+    einheit: EUR
+  - jahr: 2026
+    name: hoechstbetrag_pauschale
+    wert: '1260'
+    einheit: EUR
+  belege:
+  - Mietvertrag
+  - Kosten Strom/Heizung
+  - Fotos Raum
+  - Arbeitstagebuch
+  erkennung:
+    daten:
+    - frage:arbeitszimmer
+    - frage:homeoffice_tage
+    skizze: arbeitszimmer.mittelpunkt or homeoffice_tage > 0
+  fallen:
+  - Tagespauschale nur an Tagen ohne anderen Arbeitsplatz; Büro in Betriebsstätte schließt aus
+  - Arbeitszimmer muss abgeschlossen und nur beruflich nutzbar sein (kein Durchgangszimmer)
+  - 'Wechsel zur Jahrespauschale ist je Jahr neu festlegbar; Miete bei Eigenheim: Gebäude-AfA kürzen'
+  - 'Bei Vermietung/Wohnung im Haus: Verweis vm-gemischte-nutzung'
+  rechtsgrundlage: § 4 Abs. 5 Satz 1 Nr. 6b, 6c EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-bewirtung-70
+  titel: 'Bewirtungskosten: 70 % abziehbar mit Belegpflichten'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Essen mit Geschäftspartnern kannst Du zu 70 % absetzen, wenn die Rechnung vollständig ist
+    und Du auf der Rückseite Anlass und Gäste vermerkst.
+  wann: Geschäftlich veranlasste Bewirtung von Kunden/Geschäftsfreunden; Rechnung maschinell erstellt
+    mit Name des Lokals, Datum, Positionen, Betrag; Bewirtungsbeleg mit Anlass, Teilnehmern, Unterschrift.
+  wirkung: '70 % der angemessenen Aufwendungen abziehbar, wenn Höhe und betriebliche Veranlassung nachgewiesen
+    sind (schriftlich: Ort, Tag, Teilnehmer, Anlass, Höhe).'
+  werte:
+  - jahr: 2025
+    name: abziehbar
+    wert: '0.70'
+    einheit: Anteil
+  - jahr: 2026
+    name: abziehbar
+    wert: '0.70'
+    einheit: Anteil
+  belege:
+  - Eigenbeleg Bewirtung
+  - Rechnung mit TSE-Kassenbeleg
+  - Teilnehmerliste
+  erkennung:
+    daten:
+    - kontor:buchungen
+    skizze: buchung.konto == 'bewirtung'
+  fallen:
+  - Reine Eigenverpflegung/Mitarbeiter zählt nicht (100 %/andere Regeln)
+  - Kleinbetragsrechnung bis 250 € brutto reicht, aber Namen des Lokals nötig
+  - Getrenntes Konto Bewirtung (70/30)
+  - 'Seit 2025: Aufzeichnung ''eigene Bewirtung'' einheitlich beachten'
+  rechtsgrundlage: § 4 Abs. 5 Satz 1 Nr. 2 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: se-geschenke-50
+  titel: Geschenke an Geschäftspartner bis 50 € netto
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Kleine Geschenke an Kunden kannst Du bis 50 € je Person und Jahr absetzen (seit 2024, vorher
+    35 €).
+  wann: Geschenke an Nicht-Arbeitnehmer; Wert der einem Empfänger im Wirtschaftsjahr zugewendeten Gegenstände
+    insgesamt höchstens 50 € (netto).
+  wirkung: Bis 50 € je Empfänger und Jahr abziehbar (seit 2024; vorher 35 €); wird die Grenze überschritten,
+    ist der gesamte Betrag nicht abziehbar.
+  werte:
+  - jahr: 2025
+    name: grenze_netto
+    wert: '50'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_netto
+    wert: '50'
+    einheit: EUR
+  belege:
+  - Empfängerliste
+  - Belege
+  erkennung:
+    daten:
+    - kontor:buchungen
+    skizze: buchung.konto == 'geschenke'
+  fallen:
+  - Grenze gilt je Empfänger und Jahr, kumuliert
+  - Aufzeichnung auf eigenem Konto Pflicht
+  - 'Pauschalversteuerung § 37b EStG beim Beschenkten möglich: Unklar, nicht geprüft'
+  rechtsgrundlage: § 4 Abs. 5 Satz 1 Nr. 1 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2024
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: se-gewst-anrechnung-35
+  titel: Gewerbesteuer-Anrechnung auf die Einkommensteuer (Faktor 4,0)
+  bereich: selbststaendige
+  vordruck:
+  - G
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Zahlst Du Gewerbesteuer, wird sie größtenteils auf Deine Einkommensteuer angerechnet. Das
+    passiert automatisch, aber Du musst den Gewerbesteuer-Messbescheid vorhalten.
+  wann: Gewerbliche Einkünfte als Einzelunternehmer oder Personengesellschafter; Gewerbesteuermessbetrag
+    festgesetzt.
+  wirkung: Ermäßigung der Einkommensteuer um das 4,0-Fache des Messbetrags (begrenzt auf tatsächlich gezahlte
+    Gewerbesteuer und auf anteilige ESt auf gewerbliche Einkünfte). Freibetrag Gewerbesteuer 24.500 €
+    Gewerbeertrag bei Einzelunternehmen und Personengesellschaften.
+  werte:
+  - jahr: 2025
+    name: faktor
+    wert: '4.0'
+    einheit: Faktor
+  - jahr: 2026
+    name: faktor
+    wert: '4.0'
+    einheit: Faktor
+  - jahr: 2025
+    name: freibetrag_gewerbeertrag
+    wert: '24500'
+    einheit: EUR
+  - jahr: 2026
+    name: freibetrag_gewerbeertrag
+    wert: '24500'
+    einheit: EUR
+  belege:
+  - Gewerbesteuermessbescheid
+  - Gewerbesteuerbescheid
+  erkennung:
+    daten:
+    - bescheid:gewerbesteuer
+    skizze: anlage_g.gewinn > 24500 or gewst_messbetrag > 0
+  fallen:
+  - Ermäßigung auf die tatsächlich zu zahlende Gewerbesteuer und auf den auf gewerbliche Einkünfte entfallenden
+    Teil der tariflichen ESt begrenzt
+  - Gewerbesteuer selbst ist keine Betriebsausgabe (§ 4 Abs. 5b EStG)
+  - Nur gewerbliche Einkünfte; freie Berufe zahlen keine GewSt
+  - Bei Hebesatz deutlich über ca. 400 % bleibt eine Restbelastung
+  rechtsgrundlage: § 35 EStG; § 4 Abs. 5b EStG
+  quellen:
+  - titel: § 35 EStG
+    url: https://www.gesetze-im-internet.de/estg/__35.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-kleinunternehmer-estwirkung
+  titel: 'Kleinunternehmer: Auswirkung auf Einkommensteuer'
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  - G
+  - S
+  zielgruppe: *id001
+  laientext: Wenn Du die Kleinunternehmerregelung nutzt, kommt keine Umsatzsteuer aufs Rechnungsbild,
+    dafür kannst Du auch keine Vorsteuer ziehen. Für die Einkommensteuer zählt der volle Betrag.
+  wann: Umsatz im Vorjahr bis 25.000 € netto und im laufenden Jahr bis 100.000 € (§ 19 UStG ab 2025);
+    Verzicht (Option) für 5 Jahre möglich.
+  wirkung: 'Befreiung von der USt, wenn Gesamtumsatz im Vorjahr höchstens 25.000 € und im laufenden Jahr
+    höchstens 100.000 €; Verzicht (Option) unwiderruflich, bindet mindestens 5 Kalenderjahre. ESt-Wirkung:
+    Gewinn aus Brutto-Einnahmen, gezahlte Vorsteuer ist Betriebsausgabe. Wechsel in die Regelbesteuerung
+    lohnt bei hohen Investitionen (Vorsteuer).'
+  werte:
+  - jahr: 2025
+    name: grenze_vorjahr
+    wert: '25000'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_vorjahr
+    wert: '25000'
+    einheit: EUR
+  - jahr: 2025
+    name: grenze_laufend
+    wert: '100000'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_laufend
+    wert: '100000'
+    einheit: EUR
+  belege:
+  - Umsatzaufstellung
+  erkennung:
+    daten:
+    - kontor:umsatz
+    skizze: umsatz_vorjahr <= 25000 and umsatz <= 100000
+  fallen:
+  - 'Überschreiten von 100.000 €: Regelbesteuerung sofort im selben Jahr'
+  - Neue Unternehmer müssen Umsatz schätzen; ab 2025 Kleinunternehmer ohne Umsatzsteuer-ID aufpassen
+  - 'Gewinnermittlung: Bruttobeträge als Betriebsausgaben'
+  rechtsgrundlage: § 19 UStG
+  quellen:
+  - titel: § 19 UStG
+    url: https://www.gesetze-im-internet.de/ustg_1980/__19.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: se-pv-steuerfrei-3-72
+  titel: 'Photovoltaik: steuerfreie Einnahmen bis 30 kWp (15 kWp je Einheit)'
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  - S
+  - G
+  - Hauptvordruck
+  zielgruppe:
+  - selbststaendige
+  - vermieter
+  laientext: Einnahmen aus einer kleinen Solaranlage auf Haus, Garage oder Betriebsgebäude sind steuerfrei,
+    wenn sie nicht zu groß ist. Du brauchst dann keinen Gewinn zu ermitteln.
+  wann: Anlage auf, an oder in Gebäuden einschließlich Nebengebäuden; Bruttoleistung laut Marktstammdatenregister
+    höchstens 30 kWp je Wohn- oder Gewerbeeinheit und insgesamt höchstens 100 kWp je Steuerpflichtigem/Mitunternehmerschaft.
+  wirkung: Einnahmen und Entnahme steuerfrei seit 2022 (§ 3 Nr. 72 EStG); Lieferung/Installation 0 % Umsatzsteuer
+    bei Anlage bis 30 kWp (§ 12 Abs. 3 UStG). Kein Verlustabzug, keine Abschreibung der Anlage nötig.
+  werte:
+  - jahr: 2025
+    name: kwp_je_einheit
+    wert: '30'
+    einheit: kWp
+  - jahr: 2026
+    name: kwp_je_einheit
+    wert: '30'
+    einheit: kWp
+  - jahr: 2025
+    name: kwp_gesamt
+    wert: '100'
+    einheit: kWp
+  - jahr: 2026
+    name: kwp_gesamt
+    wert: '100'
+    einheit: kWp
+  - jahr: 2025
+    name: ust_satz
+    wert: '0'
+    einheit: Prozent
+  - jahr: 2026
+    name: ust_satz
+    wert: '0'
+    einheit: Prozent
+  belege:
+  - Inbetriebnahmeprotokoll
+  - Marktstammdatenregister-Eintrag
+  erkennung:
+    daten:
+    - frage:pv_anlage
+    skizze: pv.kwp <= 30 and pv.ort in ['wohngebaeude','gewerbe','garage']
+  fallen:
+  - 'Hinweis zum Brief: 15 kWp je Einheit bei Mehrfamilienhaus steht NICHT im geprüften § 3 Nr. 72 (dort
+    30 kWp je Wohn-/Gewerbeeinheit); 15 kWp war der Entwurfsstand'
+  - Sind alle Einnahmen steuerfrei, ist kein Gewinn zu ermitteln
+  - Registrierung im Marktstammdatenregister
+  - '0 % USt (§ 12 Abs. 3 UStG) bei Lieferung/Installation: Unklar, § 12 UStG nicht geprüft'
+  - Verweis vm-pv-mietshaus
+  rechtsgrundlage: § 3 Nr. 72 EStG; § 12 Abs. 3 UStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2022
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: se-ruerup-selbststaendige
+  titel: Rürup-Rente (Basisrente) für Selbständige
+  bereich: selbststaendige
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe: *id001
+  laientext: Selbständige können mit einer Basisrente fürs Alter vorsorgen und die Beiträge bis zu einem
+    hohen Betrag von der Steuer absetzen.
+  wann: Selbständig ohne gesetzliche Rentenversicherung (oder freiwillig); Beiträge zur Basisrente.
+  wirkung: 'Verweis: Details und Höchstbeträge siehe vs- (Basisrente).'
+  werte: []
+  belege:
+  - Beitragsbescheinigung
+  erkennung:
+    daten:
+    - frage:basisrente
+    skizze: basisrente.beitrag > 0
+  fallen:
+  - Höchstbeträge und Details siehe vs-; hier bewusst keine Zahlen, da nicht geprüft
+  rechtsgrundlage: § 10 Abs. 1 Nr. 2b EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-vorauszahlungen-anpassen
+  titel: Einkommensteuer-Vorauszahlungen an den echten Gewinn anpassen
+  bereich: selbststaendige
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Wenn Dein Gewinn gesunken ist, kannst Du beim Finanzamt beantragen, dass die vierteljährlichen
+    Vorauszahlungen sinken, damit Du nicht zu viel zahlst.
+  wann: Prognose deutlich niedriger als Basis der letzten Festsetzung (z. B. Gewinnrückgang, Investition,
+    Verlust).
+  wirkung: Entlastung der Liquidität; Zinsen sparen; Antrag formlos bis zum Jahresende, mit Prognose.
+  werte: []
+  belege:
+  - Prognose/BWA
+  erkennung:
+    daten:
+    - frage:gewinn_prognose
+    skizze: prognose.gewinn < vorjahr.gewinn * 0.8
+  fallen:
+  - Zu niedrige Vorauszahlung führt zu Nachzahlung und Nachzahlungszinsen (1,8 % p.a. seit 2019)
+  - Verweis vf- für Fristen
+  rechtsgrundlage: § 37 EStG
+  quellen:
+  - titel: § 37 EStG
+    url: https://www.gesetze-im-internet.de/estg/__37.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-verlust-vortrag-ruecktrag
+  titel: Verluste zurücktragen oder vortragen
+  bereich: selbststaendige
+  vordruck:
+  - Hauptvordruck
+  - EÜR
+  zielgruppe: *id001
+  laientext: Hast Du in einem Jahr Verlust gemacht, kannst Du ihn mit dem Gewinn des Vorjahres verrechnen
+    und bekommst Steuer erstattet, oder in die Zukunft mitnehmen.
+  wann: Negativer Gesamtbetrag der Einkünfte; Verlustrücktrag auf das unmittelbar vorangegangene Jahr
+    beantragen; Verlustvortrag wird gesondert festgestellt.
+  wirkung: 'Gesetzestext § 10d: Verlustrücktrag in den unmittelbar vorangegangenen und, soweit kein Ausgleich
+    möglich, den zweiten vorangegangenen VZ, bis 1.000.000 € (2.000.000 € bei Zusammenveranlagung). Verlustvortrag:
+    unbeschränkt bis 1 Mio. € Gesamtbetrag der Einkünfte (2 Mio. bei Ehegatten), darüber bis 70 % des
+    übersteigenden Betrags.'
+  werte:
+  - jahr: 2025
+    name: ruecktrag_hoechstbetrag
+    wert: '1000000'
+    einheit: EUR
+  - jahr: 2026
+    name: ruecktrag_hoechstbetrag
+    wert: '1000000'
+    einheit: EUR
+  - jahr: 2025
+    name: vortrag_sockel
+    wert: '1000000'
+    einheit: EUR
+  - jahr: 2026
+    name: vortrag_sockel
+    wert: '1000000'
+    einheit: EUR
+  - jahr: 2025
+    name: vortrag_prozent_ueber_sockel
+    wert: '0.70'
+    einheit: Anteil
+  - jahr: 2026
+    name: vortrag_prozent_ueber_sockel
+    wert: '0.70'
+    einheit: Anteil
+  belege:
+  - Vorjahresbescheid
+  - Verlustfeststellungsbescheid
+  erkennung:
+    daten:
+    - bescheid:verlustfeststellung
+    skizze: gesamtbetrag_einkuenfte < 0
+  fallen:
+  - 'Der abgerufene Text nennt 70 % (nicht 60 %) und zwei Rücktragsjahre; zeitliche Anwendung je Veranlagungsjahr
+    (§ 52 EStG: befristete Rücktrags-/Prozentregelungen) nicht geprüft: Unklar'
+  - Verzicht auf Rücktrag möglich
+  - Verlustvortrag wird gesondert festgestellt
+  rechtsgrundlage: § 10d EStG
+  quellen:
+  - titel: § 10d EStG
+    url: https://www.gesetze-im-internet.de/estg/__10d.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-betriebsausgabenpauschalen
+  titel: Betriebsausgabenpauschalen (Schriftsteller, Journalisten, Tagesmütter, Wissenschaftler)
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  - S
+  zielgruppe: *id001
+  laientext: Manche Berufe dürfen statt der echten Kosten einen festen Prozentsatz absetzen, ohne Belege.
+  wann: 'Hauptberufliche schriftstellerische/journalistische Tätigkeit: 30 % der Betriebseinnahmen, höchstens
+    3.600 €; nebenberufliche wissenschaftliche, künstlerische, schriftstellerische Tätigkeit sowie Lehr-
+    und Prüfungstätigkeit: 25 % der Betriebseinnahmen, höchstens 900 €; selbständige Tagespflegepersonen:
+    400 € je Kind und Monat bei 40 Wochenstunden (anteilig bei weniger), Freihalteplatz 50 €.'
+  wirkung: Pauschale statt Einzelnachweis; nur alternativ zu nachgewiesenen Betriebsausgaben, nicht gemischt;
+    Pauschale darf keinen Verlust erzeugen. Sätze nach BMF-Schreiben vom 06.04.2023 (ab VZ 2023).
+  werte:
+  - jahr: 2025
+    name: haupt_satz
+    wert: '0.30'
+    einheit: Anteil
+  - jahr: 2025
+    name: haupt_max
+    wert: '3600'
+    einheit: EUR
+  - jahr: 2026
+    name: haupt_max
+    wert: '3600'
+    einheit: EUR
+  - jahr: 2025
+    name: neben_satz
+    wert: '0.25'
+    einheit: Anteil
+  - jahr: 2025
+    name: neben_max
+    wert: '900'
+    einheit: EUR
+  - jahr: 2026
+    name: neben_max
+    wert: '900'
+    einheit: EUR
+  - jahr: 2025
+    name: tagespflege_je_kind_monat
+    wert: '400'
+    einheit: EUR
+  - jahr: 2026
+    name: tagespflege_je_kind_monat
+    wert: '400'
+    einheit: EUR
+  belege:
+  - Einnahmenaufstellung
+  erkennung:
+    daten:
+    - frage:beruf
+    skizze: beruf in [schriftsteller, journalist, tagesmutter, dozent]
+  fallen:
+  - 'Widerspruch zu Vorgabe (3.000 € / 614 €) und zu 2.455 €: 2.455 € und 614 € galten nur bis VZ 2022;
+    ab VZ 2023 gelten 3.600 € bzw. 900 € (BMF 06.04.2023, laut ETL und Datev-Zusammenfassung). 3.000 €
+    ist die Übungsleiterpauschale bis 2025, nicht die Betriebsausgabenpauschale'
+  - 'Tagespflege: 300 € galt nur bis 2022 (jetzt 400 €)'
+  - Nebenberufs-Pauschale gilt nicht, wenn Übungsleiterpauschale greift (siehe so-)
+  - Quelle BMF-Schreiben selbst nur über Sekundärquellen gesehen
+  rechtsgrundlage: 'BMF-Schreiben vom 06.04.2023 (Betriebsausgabenpauschalen); R 18.2 EStR (Fundstelle
+    der Vereinfachung: Unklar); BMF 06.04.2023 Kindertagespflege'
+  quellen:
+  - titel: Steuern sparen mit Betriebsausgabenpauschalen
+    url: https://www.etl.de/aktuelles/steuern-sparen-mit-betriebsausgabenpauschalen/
+    herausgeber: ETL
+    abgerufen: '2026-12-16'
+  - titel: BMF 06.04.2023 Ertragsteuerliche Behandlung der Kindertagespflege
+    url: https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Zielgruppen/Familien/2023-04-06-ertragsteuerliche-behandlung-der-kindertagespflege.pdf
+    herausgeber: Bayerisches Landesamt für Steuern
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-haertausgleich-410
+  titel: Härteausgleich bei geringen Nebeneinkünften (410 €)
+  bereich: selbststaendige
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - selbststaendige
+  - arbeitnehmer
+  laientext: Hast Du neben Deinem Hauptjob nur kleine Nebeneinkünfte (bis 410 € im Jahr), muss Dein Finanzamt
+    dafür keine Steuer erheben.
+  wann: 'Arbeitnehmer mit Nebeneinkünften außer Lohn (Selbständigkeit, Vermietung, Kapital über Pauschbetrag)
+    über 410 €: Härteausgleich bis 820 €.'
+  wirkung: Nebeneinkünfte bis 410 € steuerfrei; zwischen 410 und 820 € gemildert (Veranlagungspflicht
+    beginnt ab 410 €).
+  werte:
+  - jahr: 2025
+    name: grenze
+    wert: '410'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze
+    wert: '410'
+    einheit: EUR
+  belege:
+  - Aufstellung Nebeneinkünfte
+  erkennung:
+    daten:
+    - anlage_s.gewinn
+    skizze: nebeneinkuenfte <= 410
+  fallen:
+  - Betrifft nur Einkünfte, die dem Lohnsteuerabzug nicht unterlegen haben
+  - Veranlagungspflicht ab > 410 €
+  rechtsgrundlage: § 46 Abs. 2 Nr. 1, Abs. 3 EStG
+  quellen:
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-betriebsaufgabe-16
+  titel: 'Betriebsveräußerung/-aufgabe: Freibetrag und Steuervorteil'
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Verkaufst oder schließt Du Deinen Betrieb, bleibt bis zu 45.000 € steuerfrei, wenn Du mindestens
+    55 bist oder dauernd berufsunfähig. Der Rest wird mit ermäßigtem Satz besteuert.
+  wann: Veräußerung/Aufgabe des ganzen Betriebs oder Teilbetriebs; Alter ≥ 55 oder dauernde Berufsunfähigkeit;
+    Antrag.
+  wirkung: Freibetrag 45.000 €, abschmelzend ab 136.000 € Veräußerungsgewinn, ganz weg ab 181.000 €. Fünftelregelung
+    (§ 34 Abs. 1) oder 56 %-Satz (§ 34 Abs. 3, einmal im Leben bis 5 Mio.). Zahlen Unklar bis geprüft.
+  werte:
+  - jahr: 2025
+    name: freibetrag
+    wert: '45000'
+    einheit: EUR
+  - jahr: 2026
+    name: freibetrag
+    wert: '45000'
+    einheit: EUR
+  - jahr: 2025
+    name: abschmelzung_ab
+    wert: '136000'
+    einheit: EUR
+  belege:
+  - Veräußerungsvertrag
+  - Bilanz
+  erkennung:
+    daten:
+    - frage:betriebsaufgabe
+    skizze: betriebsaufgabe == true
+  fallen:
+  - Nur einmal im Leben für 34 Abs. 3
+  - Fristen und Altersangaben
+  - Fünftelregel ab 2025 nur noch im Veranlagungsverfahren
+  rechtsgrundlage: § 16 Abs. 4, § 34 EStG
+  quellen:
+  - titel: § 16 EStG
+    url: https://www.gesetze-im-internet.de/estg/__16.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: § 34 EStG
+    url: https://www.gesetze-im-internet.de/estg/__34.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-existenzgruendung-gruendungszuschuss
+  titel: 'Gründungszuschuss und Existenzgründung: Steuerwirkung'
+  bereich: selbststaendige
+  vordruck:
+  - S
+  - G
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Gründungszuschuss und Einstiegsgeld bleiben steuerfrei, können aber den Steuersatz auf Deine
+    übrigen Einkünfte erhöhen.
+  wann: Bezug von Gründungszuschuss der Agentur für Arbeit/Einstiegsgeld.
+  wirkung: Steuerfrei (§ 3 Nr. 2 EStG), unterliegt aber dem Progressionsvorbehalt (§ 32b); Anlaufverluste
+    prüfen (Liebhaberei).
+  werte: []
+  belege:
+  - Bewilligungsbescheid
+  erkennung:
+    daten:
+    - bescheid:gruendungszuschuss
+    skizze: gruendungszuschuss > 0
+  fallen:
+  - Unklar zur genauen Einordnung der Förderarten
+  rechtsgrundlage: § 3 Nr. 2, § 32b EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: se-liebhaberei
+  titel: 'Liebhaberei vermeiden: Gewinnerzielungsabsicht belegen'
+  bereich: selbststaendige
+  vordruck:
+  - S
+  - G
+  zielgruppe: *id001
+  laientext: Das Finanzamt erkennt Verluste nur an, wenn Du auf Dauer Gewinn erzielen willst. Ein schlüssiger
+    Plan hilft Dir bei Anlaufverlusten.
+  wann: Mehrere Jahre Verlust aus Selbständigkeit; Hobbyähnliche Tätigkeit.
+  wirkung: Anlaufverluste von 3-5 Jahren werden meist anerkannt; bei Liebhaberei kein Verlustabzug.
+  werte: []
+  belege:
+  - Businessplan
+  - Prognose
+  erkennung:
+    daten:
+    - kontor:eur
+    skizze: verlust_jahre >= 3
+  fallen:
+  - Betriebswirtschaftlich schlüssiger Plan nötig
+  - Details Unklar
+  rechtsgrundlage: § 15 Abs. 2 EStG
+  quellen:
+  - titel: § 15 EStG
+    url: https://www.gesetze-im-internet.de/estg/__15.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-gewerbe-vs-freiberuf
+  titel: 'Freier Beruf oder Gewerbe: Abgrenzung (Anlage S oder G)'
+  bereich: selbststaendige
+  vordruck:
+  - S
+  - G
+  zielgruppe: *id001
+  laientext: Bist Du ein freier Beruf (z. B. Berater, Autor), zahlst Du keine Gewerbesteuer. Das lohnt
+    sich zu prüfen.
+  wann: Katalogberuf nach § 18 EStG oder ähnlicher Beruf; Eigenverantwortliche, leitende Tätigkeit.
+  wirkung: Keine Gewerbesteuer, keine Gewerbeanmeldung; EÜR ohne Gewerbesteuererklärung.
+  werte: []
+  belege:
+  - Tätigkeitsbeschreibung
+  erkennung:
+    daten:
+    - frage:beruf
+    skizze: beruf in freie_berufe
+  fallen:
+  - Mischtätigkeit färbt ab
+  - Unklar im Einzelfall
+  rechtsgrundlage: § 18 EStG
+  quellen:
+  - titel: § 18 EStG
+    url: https://www.gesetze-im-internet.de/estg/__18.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-kv-pv-beitraege-selbststaendige
+  titel: Kranken- und Pflegebeiträge von Selbständigen absetzen
+  bereich: selbststaendige
+  vordruck:
+  - Vorsorgeaufwand
+  zielgruppe: *id001
+  laientext: Beiträge zu Kranken- und Pflegeversicherung kannst Du als Sonderausgaben absetzen. Details
+    stehen im Bereich Vorsorge.
+  wann: Eigene Beiträge zu Basisabsicherung Kranken-/Pflegeversicherung.
+  wirkung: Verweis auf vs- (Krankenversicherung/Pflege).
+  werte: []
+  belege:
+  - Beitragsbescheinigung
+  erkennung:
+    daten:
+    - frage:kv
+    skizze: kv.beitrag > 0
+  fallen: []
+  rechtsgrundlage: § 10 Abs. 1 Nr. 3, 3a EStG
+  quellen:
+  - titel: § 10 EStG
+    url: https://www.gesetze-im-internet.de/estg/__10.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-telefon-internet-fortbildung
+  titel: 'Betriebsausgaben: Telefon, Internet, Fortbildung'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Telefon, Internet, Fortbildungen und Fachliteratur für den Betrieb kannst Du als Kosten ansetzen.
+    Bei gemischter Nutzung nur den betrieblichen Teil.
+  wann: Betriebliche Veranlassung; gemischte Nutzung nach Schätzung (z. B. 50 %) oder Einzelnachweis;
+    Fortbildung mit beruflichem Zusammenhang.
+  wirkung: Volle Kosten bei rein betrieblicher Nutzung; anteilige Kosten bei gemischter Nutzung.
+  werte: []
+  belege:
+  - Rechnung
+  - Nutzungsaufstellung
+  erkennung:
+    daten:
+    - kontor:buchungen
+    skizze: buchung.konto in [telefon, internet, fortbildung]
+  fallen:
+  - Anteil nachvollziehbar belegen (Zeitraum-Stichprobe)
+  - Reine Privat-Weiterbildung nicht abziehbar
+  rechtsgrundlage: § 4 Abs. 4 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: se-reisekosten-verpflegung
+  titel: 'Geschäftsreise: Verpflegungspauschale 14/28 € und Fahrtkosten'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: 'Für Geschäftsreisen kannst Du Fahrtkosten und eine Pauschale fürs Essen absetzen: 14 € bei
+    mehr als 8 Stunden, 28 € bei ganztägiger Abwesenheit.'
+  wann: 'Abwesenheit von Wohnung und Betrieb: > 8 h 14 € (eintägig), 24 h oder An-/Abreisetag 14 €, volle
+    Tage 28 €; Pkw 0,30 € je gefahrenen km.'
+  wirkung: Pauschalen ohne Belege; Fahrten mit Pkw 0,30 €/km; Fahrten Wohnung-Betriebsstätte nur Entfernungspauschale
+    (VZ 2025 0,30 € je Entfernungs-km bis 20 km und 0,38 € ab dem 21. km, ab VZ 2026 0,38 € je Entfernungs-km ab dem 1. km).
+  werte:
+  - jahr: 2025
+    name: verpflegung_8h
+    wert: '14'
+    einheit: EUR
+  - jahr: 2025
+    name: verpflegung_24h
+    wert: '28'
+    einheit: EUR
+  - jahr: 2026
+    name: verpflegung_8h
+    wert: '14'
+    einheit: EUR
+  - jahr: 2026
+    name: verpflegung_24h
+    wert: '28'
+    einheit: EUR
+  - jahr: 2025
+    name: km_pkw
+    wert: '0.30'
+    einheit: EUR/km
+  - jahr: 2026
+    name: km_pkw
+    wert: '0.30'
+    einheit: EUR/km
+  belege:
+  - Reisekostenabrechnung
+  - Kalender
+  erkennung:
+    daten:
+    - kontor:reisen
+    skizze: reise.dauer_h > 8
+  fallen:
+  - Kürzung bei Mahlzeitgestellung
+  - 'Betriebsstätte als erste Tätigkeitsstätte: Entfernungspauschale'
+  - Unklar bei 2026-Satz Entfernung
+  rechtsgrundlage: § 4 Abs. 5 Nr. 5, § 9 Abs. 4a EStG
+  quellen:
+  - titel: § 5 BRKG (Wegstreckenentschädigung)
+    url: https://www.gesetze-im-internet.de/brkg_2005/__5.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-fahrten-betriebsstaette
+  titel: 'Fahrten zur Betriebsstätte: Entfernungspauschale statt 0,30 € je km'
+  bereich: selbststaendige
+  vordruck: *id002
+  zielgruppe: *id001
+  laientext: Für den Weg von zu Hause in Dein Büro oder Dein Geschäft setzt Du nur die Entfernungspauschale
+    an, nicht alle tatsächlichen Kosten.
+  wann: 'Betriebsstätte als regelmäßiger Arbeitsort; Fahrten zu Kunden oder wechselnden Orten: 0,30 €
+    je gefahrenem km.'
+  wirkung: 'Entfernungspauschale: einfache Strecke × 0,30 € (2025: ab 21. km 0,38 €; 2026: 0,38 € ab 1.
+    km); Fahrten zu anderen Orten: 0,30 € je km hin und zurück.'
+  werte:
+  - jahr: 2025
+    name: satz_bis20
+    wert: '0.30'
+    einheit: EUR/km
+  - jahr: 2025
+    name: satz_ab21
+    wert: '0.38'
+    einheit: EUR/km
+  - jahr: 2026
+    name: satz
+    wert: '0.38'
+    einheit: EUR/km
+  belege:
+  - Fahrtenaufstellung
+  erkennung:
+    daten:
+    - kontor:fahrten
+    skizze: fahrten.betriebsstaette > 0
+  fallen:
+  - 'Unterscheiden: Betriebsfahrten vs. Wege Wohnung-Betrieb'
+  - Brief gibt 0,30 € je km für Betriebsfahrten an (Pauschale); Normwerte in § 9 Abs. 1 Nr. 4 prüfen
+  rechtsgrundlage: § 4 Abs. 5 Nr. 6 EStG i.V.m. § 9 Abs. 1 Nr. 4 EStG
+  quellen:
+  - titel: § 4 EStG
+    url: https://www.gesetze-im-internet.de/estg/__4.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-16'
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: se-kleinbetragsrechnung-erechnung
+  titel: Kleinbetragsrechnung bis 250 € und E-Rechnung ab 2025
+  bereich: selbststaendige
+  vordruck:
+  - EÜR
+  zielgruppe: *id001
+  laientext: Kleine Rechnungen bis 250 € brauchen nur wenige Pflichtangaben. Seit 2025 musst Du E-Rechnungen
+    empfangen können.
+  wann: Rechnungsempfang im B2B ab 01.01.2025 (E-Rechnung); Ausstellung verpflichtend ab 2027 (Vorjahresumsatz
+    > 800.000 €) bzw. ab 2028 für alle; Kleinbetragsrechnung bis 250 € brutto.
+  wirkung: Vorsteuerabzug und Betriebsausgabe nur mit ordnungsgemäßer Rechnung; Verweis auf Buchhaltung
+    (kontor).
+  werte:
+  - jahr: 2025
+    name: kleinbetrag_grenze
+    wert: '250'
+    einheit: EUR
+  - jahr: 2026
+    name: kleinbetrag_grenze
+    wert: '250'
+    einheit: EUR
+  belege:
+  - Rechnung
+  erkennung:
+    daten:
+    - kontor:rechnungen
+    skizze: rechnungen.vorhanden
+  fallen:
+  - Aufbewahrung 8 Jahre Buchungsbelege, 6 Jahre Handelsbriefe (§ 147 AO, seit BEG IV)
+  - PDF zählt nicht mehr als E-Rechnung im B2B
+  rechtsgrundlage: § 14 UStG; § 33 UStDV; § 147 AO
+  quellen:
+  - titel: § 14 UStG
+    url: https://www.gesetze-im-internet.de/ustg_1980/__14.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft

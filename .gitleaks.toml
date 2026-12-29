@@ -1,0 +1,15 @@
+# `gitleaks git` looks for keys. What it finds in tests are invented ones; the names of facts in the example look like keys.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Invented keys of tests"
+paths = ['''(^|/)pakete/.*/tests/''', '''(^|/)web/e2e''', '''\.test\.tsx?$''']
+
+[[allowlists]]
+description = "Names of facts in the invented case of the start page"
+paths = ['''(^|/)web/src/landing/example\.json$''']
+
+[[allowlists]]
+description = "The public key that checks rule packages; the private one is not in the repository"
+paths = ['''(^|/)rule_package\.py$''']

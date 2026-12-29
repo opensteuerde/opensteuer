@@ -1,0 +1,46 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: loss
+parameters:
+  carryback_cap:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Cap of the carryback in total, for the first and second preceding year together (Satz 1 and 2). Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."
+  carryback_cap_joint:
+    value: "2000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Cap for spouses assessed jointly (§§ 26, 26b). Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."
+  carryback_years:
+    value: "2"
+    unit: count
+    citation: "§ 10d Abs. 1 Satz 1 und 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Immediately preceding and second preceding year. Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."
+  carryforward_threshold:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung ab VZ 2024, § 52 Abs. 18b Satz 3 EStG)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Total income up to this amount: carry-forward deducted without limit. Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."
+  carryforward_threshold_joint:
+    value: "2000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Threshold for spouses assessed jointly. Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."
+  carryforward_share_above:
+    value: "70"
+    unit: percent
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung ab VZ 2024, § 52 Abs. 18b Satz 3 EStG)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/5-Sonderausgaben-10-10g/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Share of the total income above the threshold that can be deducted (Mindestbesteuerung). Read 22.12.2026 in the EStH 2024, § 10d EStG in the version for 2024."

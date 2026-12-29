@@ -1,0 +1,1056 @@
+tipps:
+- id: vm-werbungskosten-katalog
+  titel: Werbungskosten bei Vermietung vollständig erfassen
+  bereich: vermietung
+  vordruck: &id001
+  - V
+  zielgruppe: &id002
+  - vermieter
+  laientext: 'Bei vermieteten Wohnungen kannst Du viele Kosten absetzen, nicht nur Zinsen: zum Beispiel
+    Verwaltung, Versicherung, Grundsteuer, Reparaturen, Fahrten und Kontoführung.'
+  wann: Vermietung (Anlage V); Kosten mit Bezug zur vermieteten Immobilie.
+  wirkung: 'Jede Werbungskosten mindert die Mieteinkünfte direkt. Typisch: Schuldzinsen, AfA, Erhaltungsaufwand,
+    Grundsteuer, Gebäudeversicherung, Hausverwaltung, Fahrtkosten, Kontoführung, Anwalts-/Mietersuchekosten.'
+  werte: []
+  belege:
+  - Belegsammlung je Objekt
+  - Nebenkostenabrechnung
+  erkennung:
+    daten:
+    - frage:vermietung
+    - kontor:belege
+    skizze: anlage_v.einnahmen > 0
+  fallen:
+  - 'Umlagefähige Nebenkosten: Einnahmen und Ausgaben beide erfassen'
+  - Zuordnung je Objekt
+  - Private Anteile ausscheiden
+  rechtsgrundlage: § 9 Abs. 1 EStG; § 21 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vm-afa-gebaeude
+  titel: 'Gebäude-AfA: 2 %, 2,5 % oder 3 %'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Jedes Jahr darfst Du einen Teil des Gebäudewerts (ohne Grundstück) als Kosten ansetzen. Neubauten
+    ab 2023 werden schneller abgeschrieben.
+  wann: Vermietetes Gebäude; Bemessungsgrundlage Anschaffungs-/Herstellungskosten ohne Grund und Boden.
+  wirkung: 'Linear: 3 % bei nach dem 31.12.2022 fertiggestellten Gebäuden, 2 % bei Fertigstellung 1925
+    bis 2022, 2,5 % bei Fertigstellung vor 1925 (§ 7 Abs. 4 EStG); Bemessungsgrundlage ohne Grund und
+    Boden.'
+  werte:
+  - jahr: 2025
+    name: afa_satz_standard
+    wert: '0.02'
+    einheit: Anteil
+  - jahr: 2025
+    name: afa_satz_altbau
+    wert: '0.025'
+    einheit: Anteil
+  - jahr: 2025
+    name: afa_satz_neubau
+    wert: '0.03'
+    einheit: Anteil
+  - jahr: 2026
+    name: afa_satz_standard
+    wert: '0.02'
+    einheit: Anteil
+  - jahr: 2026
+    name: afa_satz_altbau
+    wert: '0.025'
+    einheit: Anteil
+  - jahr: 2026
+    name: afa_satz_neubau
+    wert: '0.03'
+    einheit: Anteil
+  belege:
+  - Kaufvertrag
+  - Fertigstellungsnachweis
+  erkennung:
+    daten:
+    - frage:baujahr
+    - anlage_v
+    skizze: gebaeude.vermietet
+  fallen:
+  - Grundstücksanteil nicht abschreibbar
+  - Zeitanteilig im Anschaffungsjahr
+  - 3 %-Satz nur bei Fertigstellung nach 2022
+  rechtsgrundlage: § 7 Abs. 4 EStG
+  quellen:
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vm-degressive-afa-5
+  titel: Degressive AfA 5 % für neuen Wohnraum
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: 'Bei neuen Mietwohnungen kannst Du am Anfang mehr abschreiben: 5 % vom jeweiligen Restwert
+    pro Jahr statt 3 % gleichbleibend.'
+  wann: Wohngebäude in EU/EWR; Baubeginn (Datum der Baubeginnsanzeige) nach 30.09.2023 und vor 01.10.2029
+    oder rechtswirksamer Kaufvertrag in diesem Zeitraum mit Erwerb bis Ende des Fertigstellungsjahres.
+    Maßgeblich ist nicht der Bauantrag.
+  wirkung: Unveränderlich 5 % des jeweiligen Restwerts; Wechsel zur linearen AfA zulässig (dann 3 % Satz
+    nach Abs. 4 mit Restnutzungsdauer). Beim Erwerb nur, wenn der Hersteller keine degressive AfA/Sonder-AfA
+    genutzt hat.
+  werte:
+  - jahr: 2025
+    name: satz
+    wert: '0.05'
+    einheit: Anteil
+  - jahr: 2026
+    name: satz
+    wert: '0.05'
+    einheit: Anteil
+  belege:
+  - Bauantrag/Kaufvertrag
+  erkennung:
+    daten:
+    - frage:neubau_datum
+    skizze: neubau and bauantrag between 2023-10-01 and 2029-09-30
+  fallen:
+  - Wechsel zu linear möglich, zurück nicht
+  - Außergewöhnliche Abnutzung nicht zulässig
+  - Eine Verlängerung über 30.09.2029 ist nicht belegt; die Regelung stammt aus dem Wachstumschancengesetz
+    (verkündet 27.03.2024, in Kraft 28.03.2024). Ein späteres 'Wohnungsbau-Turbo'-Steuergesetz fand ich
+    nicht (Unklar)
+  - Kombination mit Sonder-AfA § 7b möglich (Haufe)
+  rechtsgrundlage: § 7 Abs. 5a EStG
+  quellen:
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: Degressive AfA beim Wohnungsbau (Haufe)
+    url: https://www.haufe.de/immobilien/wirtschaft-politik/abschreibung-in-der-steuer-degressive-afa-beim-wohnungsbau_84342_602294.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  - titel: Wachstumschancengesetz und degressive AfA (Haus & Grund)
+    url: https://www.hausundgrund.de/verein/frankfurtammain/fachwissen/2024062/Wachstumschancengesetz?page=1
+    herausgeber: Haus & Grund
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: 2029
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vm-sonder-afa-7b
+  titel: Sonderabschreibung 5 % für Mietwohnungsneubau (§ 7b)
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Für klimafreundlich gebaute Mietwohnungen kannst Du in den ersten vier Jahren zusätzlich
+    5 % pro Jahr absetzen.
+  wann: Neubau von Mietwohnungen mit Bauantrag/Bauanzeige nach 31.12.2022 und vor 01.10.2029; Effizienzhaus
+    40 mit Qualitätssiegel Nachhaltiges Gebäude; Vermietung zu Wohnzwecken im Anschaffungs-/Herstellungsjahr
+    und den folgenden 9 Jahren (10 Jahre).
+  wirkung: Bis zu 5 % jährlich im Jahr der Anschaffung/Herstellung und den 3 Folgejahren (4 Jahre) zusätzlich
+    zur normalen AfA; Bemessungsgrundlage höchstens 4.000 € je m² Wohnfläche; Baukosten dürfen 5.200 €
+    je m² nicht übersteigen.
+  werte:
+  - jahr: 2025
+    name: sonder_afa
+    wert: '0.05'
+    einheit: Anteil
+  - jahr: 2025
+    name: bemessungsgrenze_qm
+    wert: '4000'
+    einheit: EUR
+  - jahr: 2025
+    name: baukosten_grenze_qm
+    wert: '5200'
+    einheit: EUR
+  - jahr: 2026
+    name: sonder_afa
+    wert: '0.05'
+    einheit: Anteil
+  - jahr: 2026
+    name: bemessungsgrenze_qm
+    wert: '4000'
+    einheit: EUR
+  - jahr: 2026
+    name: baukosten_grenze_qm
+    wert: '5200'
+    einheit: EUR
+  belege:
+  - EH-40-Nachweis QNG
+  - Bauantrag
+  erkennung:
+    daten:
+    - frage:neubau
+    skizze: neubau and eh40_qng
+  fallen:
+  - 'Die beiden Zahlen widersprechen sich nicht: 5.200 €/m² ist die Baukosten-Obergrenze, 4.000 €/m² die
+    Bemessungsgrundlage'
+  - 10 Jahre Vermietung zu Wohnzwecken als Bedingung
+  - 'Beihilferechtliche De-minimis-Grenze: Unklar, nicht geprüft'
+  rechtsgrundlage: § 7b EStG
+  quellen:
+  - titel: § 7b EStG
+    url: https://www.gesetze-im-internet.de/estg/__7b.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: 2029
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vm-kuerzere-nutzungsdauer
+  titel: Kürzere Nutzungsdauer per Gutachten für höhere AfA
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Ist Dein Haus nicht mehr so lange nutzbar wie üblich, kannst Du es schneller abschreiben,
+    wenn Du das mit einem Gutachten belegst.
+  wann: Tatsächliche Nutzungsdauer kürzer als 33 Jahre (3-%-Gebäude), 50 Jahre (2-%-Gebäude) bzw. 40 Jahre
+    (2,5-%-Gebäude); Nachweis obliegt dem Vermieter.
+  wirkung: AfA nach der kürzeren tatsächlichen Nutzungsdauer statt Pauschalsatz. Im Gesetz steht kein
+    Gutachtenzwang; BFH IX R 14/23 (23.01.2024) lässt flexible Beweisführung zu.
+  werte: []
+  belege:
+  - Sachverständigengutachten
+  erkennung:
+    daten:
+    - frage:gutachten
+    skizze: gutachten.vorhanden
+  fallen:
+  - Das strenge BMF-Schreiben vom 22.02.2023 (Gutachten eines Sachverständigen) wurde zum 01.12.2025 aufgehoben
+    (KPMG)
+  - Reine Abbruch-/Verkaufsabsicht genügt nicht
+  - Gutachten bleibt der sicherste Nachweis; Kosten 1.000-2.000 € (Schätzung, ungeprüft)
+  rechtsgrundlage: § 7 Abs. 4 Satz 2 EStG
+  quellen:
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: BMF hebt Schreiben zur Nutzungsdauer von Gebäuden auf
+    url: https://kpmg.com/de/de/themen/2025/12/bmf-aufhebung-schreiben-nd-gebaeude.html
+    herausgeber: KPMG
+    abgerufen: '2026-12-16'
+  - titel: BFH-Urteil vom 23.01.2024 IX R 14/23
+    url: https://www.haufe.de/id/entscheidung/bfh-urteil-vom-23012024-ix-r-1423-veroeffentlicht-am-10052024-HI16257218.html
+    herausgeber: Haufe
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2023
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vm-anschaffungsnahe-hk
+  titel: 'Anschaffungsnahe Herstellungskosten: 15 %-Grenze beachten'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Renovierst Du ein frisch gekauftes Haus in den ersten drei Jahren viel, gelten die Kosten
+    nicht als sofort absetzbar, sondern müssen abgeschrieben werden.
+  wann: Erhaltungsmaßnahmen innerhalb von 3 Jahren nach Kauf; Nettokosten über 15 % der Gebäudeanschaffungskosten.
+  wirkung: Instandsetzungs-/Modernisierungsmaßnahmen innerhalb von 3 Jahren nach Anschaffung, deren Kosten
+    ohne USt 15 % der Gebäudeanschaffungskosten übersteigen, sind Herstellungskosten (nur AfA); ausgenommen
+    Erweiterungen und jährlich übliche Erhaltungsarbeiten.
+  werte:
+  - jahr: 2025
+    name: grenze
+    wert: '0.15'
+    einheit: Anteil
+  - jahr: 2026
+    name: grenze
+    wert: '0.15'
+    einheit: Anteil
+  belege:
+  - Rechnungen
+  - Kaufvertrag
+  erkennung:
+    daten:
+    - anlage_v
+    - frage:kaufdatum
+    skizze: kauf_datum_alt < 3 and renovierungskosten > 0.15 * gebaeude_ak
+  fallen:
+  - Netto ohne Umsatzsteuer
+  - Schönheitsreparaturen zählen dazu (Rechtsprechung)
+  - Zeitliche Verlagerung nach 3 Jahren
+  rechtsgrundlage: § 6 Abs. 1 Nr. 1a EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vm-erhaltungsaufwand-verteilen
+  titel: Erhaltungsaufwand auf 2-5 Jahre verteilen
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Hast Du in einem Jahr hohe Reparaturkosten, kannst Du sie auf zwei bis fünf Jahre verteilen.
+    Das lohnt sich, wenn Dein Einkommen in dem Jahr hoch ist.
+  wann: Größerer Erhaltungsaufwand bei Gebäuden im Privatvermögen, die überwiegend Wohnzwecken dienen
+    (Wohnräume mehr als die Hälfte der Nutzfläche).
+  wirkung: Gleichmäßige Verteilung auf 2 bis 5 Jahre (Wahlrecht).
+  werte: []
+  belege:
+  - Rechnungen
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: erhaltungsaufwand > 0
+  fallen:
+  - Nur Wohngebäude
+  - Bei Verkauf/Eigentümerwechsel Restbetrag im letzten Jahr
+  - 'Bindung: einmal gewählt, nicht änderbar'
+  rechtsgrundlage: § 82b EStDV
+  quellen:
+  - titel: § 82b EStDV
+    url: https://www.gesetze-im-internet.de/estdv_1955/__82b.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vm-verbilligte-vermietung
+  titel: 'Verbilligte Vermietung: 66 %- und 50 %-Grenze'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Vermietest Du günstig an Familie oder Freunde, kannst Du Deine Kosten voll absetzen, wenn
+    die Miete mindestens zwei Drittel der ortsüblichen beträgt.
+  wann: Entgelt unter ortsüblicher Miete; Verhältnis Miete zu ortsüblicher Vergleichsmiete (Kaltmiete
+    + Nebenkosten).
+  wirkung: 'Unter 50 % der ortsüblichen Marktmiete: Aufteilung in entgeltlichen und unentgeltlichen Teil
+    (Werbungskosten nur anteilig). Ab 66 % bei auf Dauer angelegter Wohnungsvermietung gilt sie als voll
+    entgeltlich. Zwischen 50 % und 66 %: Behandlung (Totalüberschussprognose) steht nicht im abgerufenen
+    Gesetzestext, nach Verwaltungsauffassung nötig: Unklar.'
+  werte:
+  - jahr: 2025
+    name: grenze_voll
+    wert: '0.66'
+    einheit: Anteil
+  - jahr: 2025
+    name: grenze_prognose
+    wert: '0.5'
+    einheit: Anteil
+  - jahr: 2026
+    name: grenze_voll
+    wert: '0.66'
+    einheit: Anteil
+  - jahr: 2026
+    name: grenze_prognose
+    wert: '0.5'
+    einheit: Anteil
+  belege:
+  - Mietvertrag
+  - Mietspiegel
+  erkennung:
+    daten:
+    - frage:miete_angehoerige
+    skizze: miete < 0.66 * ortsueblich
+  fallen:
+  - Vergleichsmaßstab ortsübliche Miete = Kaltmiete plus umlagefähige Nebenkosten
+  - Fremdvergleich bei Angehörigen
+  - Miete auf 66 % anheben rettet den vollen Abzug
+  - § 21 Abs. 2 abgerufen; Prognose-Passage nicht gefunden, daher ungeprueft
+  rechtsgrundlage: § 21 Abs. 2 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vm-ferienwohnung
+  titel: 'Ferienwohnung: Vermietungsabsicht, Selbstnutzung, 25 %-Grenze'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Bei der Ferienwohnung kannst Du Kosten absetzen, wenn Du sie überwiegend vermietest und Dich
+    an die ortsübliche Vermietungszeit hältst.
+  wann: Ferienwohnung nur zeitweise selbst genutzt oder leer; Vermietungszeit mind. 75 % der ortsüblichen
+    (25 %-Grenze für Kürzung).
+  wirkung: 'Unter 75 % ortsübliche Vermietung: Kosten werden anteilig gekürzt (Totalüberschussprognose).
+    Ausnahme bei kurzzeitiger Selbstnutzung.'
+  werte:
+  - jahr: 2025
+    name: mindestvermietungszeit
+    wert: '0.75'
+    einheit: Anteil
+  - jahr: 2026
+    name: mindestvermietungszeit
+    wert: '0.75'
+    einheit: Anteil
+  belege:
+  - Belegungskalender
+  - Vermietungsnachweise
+  erkennung:
+    daten:
+    - frage:ferienwohnung
+    skizze: ferienwohnung
+  fallen:
+  - Leerstandszeiten nur bei Nachweis der Vermietungsabsicht
+  - Selbstnutzung anteilig
+  - 'Unklar: 25 % vs. 75 % Formulierung'
+  rechtsgrundlage: § 21 EStG; R 21.3 EStR
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vm-kaufpreisaufteilung
+  titel: Kaufpreis richtig auf Grund und Gebäude aufteilen
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Beim Kauf musst Du den Preis in Grundstück und Gebäude teilen, nur das Gebäude kannst Du
+    abschreiben. Ein höherer Gebäudeanteil spart Steuern.
+  wann: Kaufvertrag ohne Aufteilung oder mit unplausibler Aufteilung.
+  wirkung: BMF-Arbeitshilfe (Stand Januar 2025, veröffentlicht 14.02.2025; BMF-Seite zuletzt aktualisiert
+    16.03.2026, Inhaltsänderung unklar) liefert Aufteilungsmaßstab. Eine vertragliche Aufteilung, die
+    die realen Verhältnisse nicht grob verfehlt, ist maßgeblich; Restwertmethode nicht zulässig.
+  werte: []
+  belege:
+  - Kaufvertrag
+  - Bodenrichtwert
+  - Gutachten
+  erkennung:
+    daten:
+    - kaufvertrag
+    skizze: gebaeude_anteil < 0.7
+  fallen:
+  - Arbeitshilfe ist kein Gesetz; Gericht kann ein Gutachten verlangen
+  - Hoher Gebäudeanteil im Kaufvertrag erhöht die AfA
+  - 'Ob 2026 eine neue Fassung gilt: Unklar, BMF-Seite prüfen'
+  rechtsgrundlage: § 7 Abs. 4 EStG; BMF-Arbeitshilfe
+  quellen:
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: Kaufpreisaufteilung Januar 2025
+    url: https://kpmg.com/de/de/themen/2025/02/kaufpreisaufteilung-januar-2025.html
+    herausgeber: KPMG
+    abgerufen: '2026-12-16'
+  - titel: Arbeitshilfe Kaufpreisaufteilung Grundstücke
+    url: https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Kaufpreisaufteilung-Grundstuecke/Kaufpreisaufteilung-Grundstuecke.html
+    herausgeber: Bundesfinanzministerium
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vm-fahrtkosten-immobilie
+  titel: 'Fahrtkosten zur Immobilie: 0,30 € je Kilometer'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Fährst Du zu Deiner vermieteten Wohnung, um nach dem Rechten zu sehen, kannst Du 0,30 € für
+    jeden gefahrenen Kilometer ansetzen, hin und zurück.
+  wann: Fahrten zum Mietobjekt (Instandhaltung, Besichtigung, Mieterwechsel); Hin- und Rückfahrt.
+  wirkung: 0,30 € je gefahrenen km (nicht Entfernungspauschale).
+  werte:
+  - jahr: 2025
+    name: satz
+    wert: '0.30'
+    einheit: EUR/km
+  - jahr: 2026
+    name: satz
+    wert: '0.30'
+    einheit: EUR/km
+  belege:
+  - Fahrtenaufstellung
+  erkennung:
+    daten:
+    - frage:fahrten_immobilie
+    skizze: fahrten > 0
+  fallen:
+  - Wer so oft und regelmäßig hinfährt, dass das Objekt zur ersten Tätigkeitsstätte wird, setzt nur die einfache
+    Strecke an (§ 9 Abs. 3 EStG)
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 und Satz 3 Nr. 4a, Abs. 3 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vm-schuldzinsen
+  titel: Schuldzinsen und Finanzierungskosten absetzen
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Zinsen für Kredite, mit denen du die vermietete Wohnung bezahlst, kannst Du absetzen. Die Tilgung
+    zählt nicht.
+  wann: Darlehen für Kauf, Bau oder Reparatur des vermieteten Objekts.
+  wirkung: Zinsen und Kosten der Finanzierung voll als Werbungskosten im Jahr der Zahlung, ebenso ein marktübliches
+    Disagio (§ 11 Abs. 2 Satz 4 EStG).
+  werte: []
+  belege:
+  - Darlehensvertrag
+  - Zinsbescheinigung
+  erkennung:
+    daten:
+    - frage:darlehen
+    skizze: darlehen.immobilie
+  fallen:
+  - Zinsen zählen nur, soweit das Darlehen für das vermietete Objekt verwendet wurde
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 1, § 11 Abs. 2 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 11 EStG
+    url: https://www.gesetze-im-internet.de/estg/__11.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vm-leerstand
+  titel: 'Leerstand: Vermietungsabsicht belegen'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Auch wenn die Wohnung leer steht, kannst Du Kosten absetzen, wenn Du ernsthaft vermieten
+    willst. Dafür brauchst Du Nachweise.
+  wann: Leerstehendes Objekt mit Vermietungsabsicht (Anzeigen, Makler, angemessene Miete).
+  wirkung: Kosten bleiben Werbungskosten; Verlust mindert andere Einkünfte.
+  werte: []
+  belege:
+  - Inserate
+  - Maklervertrag
+  erkennung:
+    daten:
+    - frage:leerstand
+    skizze: leerstand > 0
+  fallen:
+  - Sanierungsleerstand auch absetzbar bei klarer Absicht
+  - Zu hohe Miete kann Vermietungsabsicht entkräften
+  rechtsgrundlage: § 21 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-nebenkosten-zufluss
+  titel: 'Nebenkostenabrechnung: Zufluss und Vorauszahlungen'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Nachzahlungen und Erstattungen von Nebenkosten zählen im Jahr der Zahlung, nicht im Jahr
+    der Abrechnungsperiode.
+  wann: Vorauszahlungen vom Mieter und Abrechnung im Folgejahr.
+  wirkung: Einnahmen und Ausgaben im Zuflussjahr; Rückzahlungen mindern Einnahmen im Jahr der Zahlung.
+  werte: []
+  belege:
+  - Abrechnung
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: nk_nachzahlung != 0
+  fallen:
+  - Nach Abrechnung korrekt zuordnen
+  - 10-Tage-Regel § 11 für Dezember
+  rechtsgrundlage: § 11 EStG
+  quellen:
+  - titel: § 11 EStG
+    url: https://www.gesetze-im-internet.de/estg/__11.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-mietkaution
+  titel: 'Mietkaution: Zufluss und Rückzahlung'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Die Kaution gehört nicht zu Deinen Einnahmen, wenn Du sie beim Mieter hinterlegst oder anlegst.
+    Behältst Du sie ein, wird sie steuerpflichtig.
+  wann: Einbehaltene Kaution für Schäden/Mietrückstände.
+  wirkung: Einbehalt = Mieteinnahme (Zufluss), Rückzahlung nicht abziehbar.
+  werte: []
+  belege:
+  - Kautionskonto
+  - Abrechnung
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: kaution.einbehalten > 0
+  fallen:
+  - 'Zinsen auf Kautionskonto: Anlage KAP (Verweis ka-)'
+  rechtsgrundlage: § 21, § 11 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-umsatzsteuer-option
+  titel: 'Umsatzsteuer: Option und Vorsteuer'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Wohnungen vermietest Du in der Regel ohne Umsatzsteuer. Nur bei Gewerbeimmobilien kannst
+    Du freiwillig Umsatzsteuer berechnen und Vorsteuer vom Bau ziehen.
+  wann: Vermietung an Unternehmer mit Umsatzsteuerpflicht; Option nach § 9 UStG.
+  wirkung: Vorsteuerabzug aus Baukosten/Umbau; 10 Jahre Bindung (Vorsteuerberichtigung § 15a).
+  werte: []
+  belege:
+  - Mietvertrag mit USt
+  erkennung:
+    daten:
+    - frage:gewerbe_miete
+    skizze: mieter.unternehmer
+  fallen:
+  - Wohnraum nie optionsfähig
+  - Option bindet 10 Jahre
+  rechtsgrundlage: § 4 Nr. 12, § 9 UStG
+  quellen:
+  - titel: § 9 UStG
+    url: https://www.gesetze-im-internet.de/ustg_1980/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-renovierung-vor-vermietung
+  titel: 'Renovierung vor Vermietung: Sofortabzug oder AfA?'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Kosten, um die Wohnung vor dem ersten Einzug herzurichten, gehören meist zu den Werbungskosten.
+  wann: Renovierung vor erstmaliger Vermietung; Grenze anschaffungsnaher Herstellungskosten beachten.
+  wirkung: Erhaltungsaufwand sofort; bei Standardhebung/15 %-Grenze AfA.
+  werte:
+  - jahr: 2025
+    name: grenze
+    wert: '0.15'
+    einheit: Anteil
+  belege:
+  - Rechnungen
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: renovierung > 0
+  fallen:
+  - Verweis vm-anschaffungsnahe-hk
+  - Standardhebung Rechtsprechung
+  rechtsgrundlage: § 6 Abs. 1 Nr. 1a, § 9 EStG
+  quellen:
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-weg-erhaltungsruecklage
+  titel: Instandhaltungsrücklage bei Eigentümergemeinschaft
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Zahlungen in die Rücklage sind noch keine Kosten. Du kannst sie erst absetzen, wenn das Geld
+    für Reparaturen ausgegeben wird.
+  wann: Eigentümergemeinschaft mit Erhaltungsrücklage.
+  wirkung: Zufluss erst bei Verwendung (BFH); Hausgeld teilweise gleich abziehbar (ohne Rücklage).
+  werte: []
+  belege:
+  - WEG-Abrechnung
+  erkennung:
+    daten:
+    - weg_abrechnung
+    skizze: weg.hausgeld > 0
+  fallen:
+  - Rücklage gesondert in Abrechnung ausweisen
+  rechtsgrundlage: § 9, § 11 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-verwaltung-hausverwaltung
+  titel: Hausverwaltung, Verwaltungskosten und Pauschale
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Kosten für Hausverwaltung, Kontoführung, Telefon und Porto kannst Du absetzen, auch ohne
+    Einzelbeleg bis zu einem Pauschalbetrag.
+  wann: Kosten für Verwalter, Kontoführung, Porto.
+  wirkung: 'Nachweis nötig; Pauschale teils akzeptiert (Kontoführung 16 € üblich: Unklar).'
+  werte: []
+  belege:
+  - Verwaltungsrechnung
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: verwaltung.kosten > 0
+  fallen:
+  - 'Pauschale nicht gesetzlich: Unklar'
+  rechtsgrundlage: § 9 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-grundsteuer-versicherung
+  titel: Grundsteuer, Gebäudeversicherung und Wohngebäudeversicherung
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Grundsteuer, Gebäude-, Haftpflicht- und Elementarschadenversicherung für die Immobilie sind
+    absetzbar, soweit Du sie nicht auf Mieter umlegst.
+  wann: Eigentümerkosten für die vermietete Immobilie.
+  wirkung: Voll Werbungskosten; umgelegte Kosten sind Einnahmen.
+  werte: []
+  belege:
+  - Bescheide
+  - Policen
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: kosten.grundsteuer > 0
+  fallen:
+  - Selbstgenutzte Anteile ausscheiden
+  rechtsgrundlage: § 9 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-angehoerige
+  titel: 'Vermietung an Angehörige: Fremdvergleich einhalten'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Vermietest Du an Kinder oder Eltern, muss der Mietvertrag wie unter Fremden aussehen, sonst
+    streicht das Finanzamt die Absetzbarkeit.
+  wann: Mieter ist Angehöriger; Mietvertrag, Zahlungen, übliche Miete.
+  wirkung: Bei Fremdvergleich Werbungskosten; ab 66 % Miete voll (siehe vm-verbilligte-vermietung).
+  werte: []
+  belege:
+  - Mietvertrag
+  - Zahlungsnachweise
+  erkennung:
+    daten:
+    - frage:miete_angehoerige
+    skizze: mieter.angehoeriger
+  fallen:
+  - Schriftlicher Vertrag, tatsächliche Zahlung
+  rechtsgrundlage: § 21 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vm-gemischte-nutzung-arbeitszimmer
+  titel: Gemischte Nutzung und Arbeitszimmer an Arbeitgeber
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Vermietest Du einen Raum an Deinen Arbeitgeber, ist das eine Vermietung, die nur bei Arbeitgeberinteresse
+    anerkannt wird.
+  wann: Raum wird an Arbeitgeber oder Dritten vermietet; Nutzung im Interesse des Arbeitgebers.
+  wirkung: Werbungskosten aus V+V; sonst Arbeitszimmer (Verweis se-arbeitszimmer-homeoffice).
+  werte: []
+  belege:
+  - Mietvertrag mit Arbeitgeber
+  erkennung:
+    daten:
+    - frage:arbeitszimmer_miete
+    skizze: raum.vermietet_arbeitgeber
+  fallen:
+  - Aufteilung Kosten
+  - Unklar bei Betriebsprüfung
+  rechtsgrundlage: § 21 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-untervermietung
+  titel: Untervermietung
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Vermietest Du einen Teil Deiner Wohnung unter, sind die Mieten steuerpflichtig, die anteiligen
+    Kosten aber absetzbar.
+  wann: Teilvermietung der eigenen Wohnung.
+  wirkung: 'Anteilige Werbungskosten nach Fläche; Einnahmen über 520 € Freigrenze bei Untervermietung:
+    Unklar.'
+  werte: []
+  belege:
+  - Untermietvertrag
+  erkennung:
+    daten:
+    - frage:untervermietung
+    skizze: untermiete > 0
+  fallen:
+  - Freigrenze Unklar
+  rechtsgrundlage: § 21 EStG
+  quellen:
+  - titel: § 21 EStG
+    url: https://www.gesetze-im-internet.de/estg/__21.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-feststellung-miteigentum
+  titel: 'Mehrere Objekte und Miteigentum: gesonderte Feststellung'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Gehört das Haus mehreren Personen, wird der Gewinn erst gemeinsam festgestellt und dann auf
+    alle verteilt.
+  wann: Miteigentum oder Erbengemeinschaft; mehrere Objekte.
+  wirkung: Einheitliche und gesonderte Feststellung; jedes Objekt eigene Anlage V.
+  werte: []
+  belege:
+  - Feststellungserklärung
+  erkennung:
+    daten:
+    - frage:miteigentum
+    skizze: miteigentuemer > 1
+  fallen:
+  - Frist
+  - Beteiligungsquote beachten
+  rechtsgrundlage: § 180 AO
+  quellen:
+  - titel: § 180 AO
+    url: https://www.gesetze-im-internet.de/ao_1977/__180.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-verlustverrechnung
+  titel: Verluste aus Vermietung verrechnen
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Machst Du mit der Vermietung Verlust, mindert das Deine anderen Einkünfte und senkt die Steuer.
+  wann: Negative Einkünfte aus V+V bei Totalüberschussprognose.
+  wirkung: Verrechnung mit anderen Einkunftsarten; Verlustvortrag § 10d.
+  werte: []
+  belege:
+  - Prognose
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: anlage_v.ergebnis < 0
+  fallen:
+  - Prognosezeitraum 30 Jahre bei Dauervermietung
+  - Verweis se-verlust-vortrag-ruecktrag
+  rechtsgrundlage: § 21, § 10d EStG
+  quellen:
+  - titel: § 10d EStG
+    url: https://www.gesetze-im-internet.de/estg/__10d.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vm-verkauf-10-jahre
+  titel: 'Verkauf nach 10 Jahren: steuerfrei, davor Spekulationssteuer'
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Verkaufst Du eine vermietete Immobilie innerhalb von zehn Jahren, ist der Gewinn steuerpflichtig.
+  wann: Zwischen Kauf und Verkauf (jeweils Datum des Kaufvertrags) liegen nicht mehr als zehn Jahre.
+  wirkung: Steuerpflichtig ist der Verkaufspreis abzüglich Anschaffungs- und Verkaufskosten; bereits abgezogene
+    Abschreibungen erhöhen den Gewinn (§ 23 Abs. 3 Satz 4 EStG).
+  werte: []
+  belege:
+  - Kaufvertrag
+  - Verkaufsvertrag
+  erkennung:
+    daten:
+    - frage:verkauf
+    skizze: verkauf < 10_jahre
+  fallen:
+  - 'Ausnahme: seit dem Kauf durchgehend oder im Jahr des Verkaufs und den beiden Jahren davor selbst bewohnt'
+  rechtsgrundlage: § 23 Abs. 1 Satz 1 Nr. 1, Abs. 3 EStG
+  quellen:
+  - titel: § 23 EStG
+    url: https://www.gesetze-im-internet.de/estg/__23.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vm-pv-mietshaus
+  titel: Photovoltaik auf Mietshaus
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Eine Solaranlage auf Deinem Mietshaus kann steuerfrei sein, wenn sie klein genug ist. Das
+    steht genauer unter se-pv-steuerfrei-3-72.
+  wann: PV-Anlage auf Wohngebäude; höchstens 30 kWp je Wohn- oder Gewerbeeinheit, insgesamt höchstens
+    100 kWp je Steuerpflichtigem.
+  wirkung: 'Verweis se-: Einnahmen steuerfrei nach § 3 Nr. 72 EStG; 15 kWp je Einheit bei Mehrfamilienhaus
+    (Brief) ist nach geprüftem Text nicht (mehr) maßgeblich.'
+  werte:
+  - jahr: 2025
+    name: kwp_je_einheit
+    wert: '30'
+    einheit: kWp
+  - jahr: 2026
+    name: kwp_je_einheit
+    wert: '30'
+    einheit: kWp
+  - jahr: 2025
+    name: kwp_gesamt
+    wert: '100'
+    einheit: kWp
+  belege:
+  - Inbetriebnahmeprotokoll
+  erkennung:
+    daten:
+    - frage:pv_anlage
+    skizze: pv.mietshaus
+  fallen:
+  - Stromlieferung an Mieter prüfen
+  rechtsgrundlage: § 3 Nr. 72 EStG
+  quellen:
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  - titel: § 3 EStG
+    url: https://www.gesetze-im-internet.de/estg/__3.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vm-mietersuche
+  titel: Kosten für Mietersuche und Rechtsberatung
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Inserate, Makler, Schufa-Auskunft und Anwaltskosten bei Vermietung sind Werbungskosten.
+  wann: Kosten zur Vermietung/zur Durchsetzung von Mietansprüchen.
+  wirkung: Sofort absetzbar.
+  werte: []
+  belege:
+  - Rechnungen
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: mietersuche.kosten > 0
+  fallen:
+  - Kosten für Kaufberatung zählen zur Anschaffung
+  rechtsgrundlage: § 9 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
+    abgerufen: '2026-12-16'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vm-einbaukueche-inventar
+  titel: Einbauküche und Inventar abschreiben
+  bereich: vermietung
+  vordruck: *id001
+  zielgruppe: *id002
+  laientext: Möbel, Einbauküche und Geräte in der vermieteten Wohnung schreibst Du getrennt vom Haus ab.
+  wann: Möbel, Einbauküche und Geräte, die du für die vermietete Wohnung kaufst.
+  wirkung: Abschreibung über die Nutzungsdauer; selbstständig nutzbare Gegenstände bis 800 € ohne Umsatzsteuer
+    sofort.
+  werte:
+  - jahr: 2025
+    name: gwg_grenze
+    wert: '800'
+    einheit: EUR
+  - jahr: 2026
+    name: gwg_grenze
+    wert: '800'
+    einheit: EUR
+  belege:
+  - Rechnung
+  erkennung:
+    daten:
+    - anlage_v
+    skizze: inventar.kosten > 0
+  fallen:
+  - Die Einbauküche ist ein einheitliches Wirtschaftsgut mit zehn Jahren Nutzungsdauer (BFH vom 03.08.2016, IX
+    R 14/15), nicht einzelne Geräte
+  rechtsgrundlage: § 9 Abs. 1 Satz 3 Nr. 7, § 7 Abs. 1, § 6 Abs. 2 EStG
+  quellen:
+  - titel: § 9 EStG
+    url: https://www.gesetze-im-internet.de/estg/__9.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 7 EStG
+    url: https://www.gesetze-im-internet.de/estg/__7.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  - titel: § 6 EStG
+    url: https://www.gesetze-im-internet.de/estg/__6.html
+    herausgeber: Gesetze im Internet (BMJ)
+    abgerufen: '2026-12-22'
+  gueltig_ab: null
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft

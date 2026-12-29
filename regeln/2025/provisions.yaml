@@ -1,0 +1,88 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: provisions
+parameters:
+  pension_contributions_max:
+    value: "29344"
+    unit: EUR
+    citation: "§ 10 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Derived: 118,800 (BBG miners' pension insurance 2025, § 4 Abs. 1 Nr. 2 SVBezGrV 2025) x 24.7 % (contribution rate of the miners' pension insurance 2025) = 29,343.60, rounded up to full euro (§ 10 Abs. 3 Satz 1) = 29,344. Doubled for spouses assessed jointly (Satz 2). Neither the 2025 ordinance nor the rate announcement was read. Verified 16.12.2026: section 10 Abs. 3 Satz 1 (maximum contribution to the miners' pension insurance, rounded up) read; 118,800 x 24.7 % = 29,343.60 -> 29,344 with SVBezGrV 2025 and RVBeitrSBek 2025."
+  miners_pension_assessment_ceiling:
+    value: "118800"
+    unit: EUR
+    citation: "§ 4 Abs. 1 Nr. 2 SVBezGrV 2025 (Sozialversicherungsrechengrößen-Verordnung 2025)"
+    source: "https://www.gesetze-im-internet.de/svbezgrv_2025/SVBezGrV_2025.pdf"
+    checked: true
+    note: "Annual figure; monthly 10,400. Verified 16.12.2026: section 4 Abs. 1 Nr. 2 SVBezGrV 2025 (BGBl. 2024 I Nr. 365) reads 118 800 Euro per year, monthly 9 900."
+  miners_pension_contribution_rate:
+    value: "24.7"
+    unit: percent
+    citation: "Bekanntmachung der Beitragssätze in der allgemeinen und der knappschaftlichen Rentenversicherung für 2025 (RVBeitrSBek 2025), BGBl. 2024 I (2025 announcement, number not checked)"
+    source: "https://www.gesetze-im-internet.de/rvbeitrsbek_2025/RVBeitrSBek_2025.pdf"
+    checked: true
+    note: "Verified 16.12.2026: RVBeitrSBek 2025 (BGBl. 2024 I Nr. 368) reads 18,6 Prozent general and 24,7 Prozent miners' pension insurance for 2025."
+  pension_assessment_ceiling:
+    value: "96600"
+    unit: EUR
+    citation: "§ 4 Abs. 1 Nr. 1 SVBezGrV 2025"
+    source: "https://www.gesetze-im-internet.de/svbezgrv_2025/SVBezGrV_2025.pdf"
+    checked: true
+    note: "Annual figure; monthly 8,450. Verified 16.12.2026: section 4 Abs. 1 Nr. 1 SVBezGrV 2025 (BGBl. 2024 I Nr. 365) reads 96 600 Euro per year, monthly 8 050."
+  pension_contribution_rate:
+    value: "18.6"
+    unit: percent
+    citation: "RVBeitrSBek 2025, BGBl. 2024 I (2025 announcement, number not checked)"
+    source: "https://www.gesetze-im-internet.de/rvbeitrsbek_2025/RVBeitrSBek_2025.pdf"
+    checked: true
+    note: "General pension insurance; used for the fictitious contribution under § 10 Abs. 3 Satz 3 EStG. Verified 16.12.2026: RVBeitrSBek 2025 (BGBl. 2024 I Nr. 368) reads 18,6 Prozent general and 24,7 Prozent miners' pension insurance for 2025."
+  other_provisions_cap_reduced:
+    value: "1900"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  other_provisions_cap_full:
+    value: "2800"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  health_insurance_sick_pay_reduction:
+    value: "4"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 3 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 10 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amendment effective 01.01.2025."
+  health_sick_pay_reduction_rounding:
+    value: "0"
+    unit: count
+    citation: "Administrative practice, observed in assessment notices (no statutory rounding rule)"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: false
+    note: "Decimal places kept in the 4 % reduction of the health contributions (§ 10 Abs. 1 Nr. 3 Satz 4): 0 = reduction rounded down to a full euro (in the taxpayer's favour), 2 = cents. Administrative practice: the reduction is rounded down to full euro in the taxpayer's favour; not stated in the statute; verify against an official source before release."
+  prepayment_limit_factor:
+    value: "3"
+    unit: count
+    citation: "§ 10 Abs. 1 Nr. 3 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Contributions for later years above three times the contributions of the year count in the year they are paid for. Read 22.12.2026; last change of § 10 in force since 01.01.2025, so the same for 2025 and 2026."
+  old_endowment_rate:
+    value: "88"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 3a EStG with § 10 Abs. 1 Nr. 2 Buchst. b Satz 2 EStG as of 31.12.2004"
+    source: "https://esth.bundesfinanzministerium.de/esth/2020/C-Anhaenge/Anhang-22/IV/inhalt.html"
+    checked: true
+    note: "Share of the contributions to pension insurance with a lump sum option and to endowment insurance (Doppelbuchst. cc and dd) that began before 2005. The text of 2004 was read 22.12.2026; § 10 Abs. 1 Nr. 3a keeps applying it."
+  health_bonus_exempt:
+    value: "150"
+    unit: EUR
+    citation: "§ 10 Abs. 2b Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Bonus payments of a statutory health insurance up to this amount per person and year are no refund. Only shown in the help text. Read 22.12.2026; in force since 01.01.2025."

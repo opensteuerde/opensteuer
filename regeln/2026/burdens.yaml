@@ -1,0 +1,149 @@
+year: 2026
+topic: burdens
+parameters:
+  reasonable_burden_income_thresholds:
+    value: ["15340", "51130"]
+    unit: table
+    citation: "§ 33 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Upper limits of the first and second Gesamtbetrag-der-Einkünfte band; the third band is above 51,130."
+  reasonable_burden_rates:
+    value:
+      no_children_basic: ["5", "6", "7"]
+      no_children_splitting: ["4", "5", "6"]
+      one_or_two_children: ["2", "3", "4"]
+      three_or_more_children: ["1", "1", "2"]
+    unit: table
+    citation: "§ 33 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Percent of the Gesamtbetrag der Einkünfte; list order matches the three income bands above. Basic = tariff of § 32a Abs. 1, splitting = § 32a Abs. 5 or 6. Children are those for whom the § 32 Abs. 6 allowance or Kindergeld can be claimed."
+  support_max:
+    value: "12348"
+    unit: EUR
+    citation: "§ 33a Abs. 1 Satz 1 EStG i. V. m. § 32a Abs. 1 Satz 2 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33a.html"
+    checked: true
+    note: "The law ties the cap to the basic allowance (12,348 for 2026, read in regeln/2026/tarif-est.yaml); increased by health and care insurance contributions of the supported person."
+  support_own_income_allowance:
+    value: "624"
+    unit: EUR
+    citation: "§ 33a Abs. 1 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33a.html"
+    checked: true
+  training_allowance:
+    value: "1200"
+    unit: EUR
+    citation: "§ 33a Abs. 2 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33a.html"
+    checked: true
+  disability_lump_sums:
+    value:
+      "20": "384"
+      "30": "620"
+      "40": "860"
+      "50": "1140"
+      "60": "1440"
+      "70": "1780"
+      "80": "2120"
+      "90": "2460"
+      "100": "2840"
+    unit: table
+    citation: "§ 33b Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: true
+    note: "Key is the degree of disability (GdB), value the lump sum in EUR."
+  disability_lump_sum_helpless_blind:
+    value: "7400"
+    unit: EUR
+    citation: "§ 33b Abs. 3 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: true
+  disability_travel_lump_sum:
+    value: "900"
+    unit: EUR
+    citation: "§ 33 Abs. 2a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "GdB at least 80, or GdB at least 70 with Merkzeichen G."
+  disability_travel_lump_sum_severe:
+    value: "4500"
+    unit: EUR
+    citation: "§ 33 Abs. 2a Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Merkzeichen aG, Bl, TBl or H; not combinable with the 900 EUR lump sum."
+  disability_travel_min_degree:
+    value: "80"
+    unit: count
+    citation: "§ 33 Abs. 2a Satz 2 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Minimum GdB for the 900 EUR travel lump sum (read in the statute text)."
+  disability_travel_min_degree_with_mark_g:
+    value: "70"
+    unit: count
+    citation: "§ 33 Abs. 2a Satz 2 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Minimum GdB with Merkzeichen G for the 900 EUR travel lump sum (read in the statute text)."
+  reasonable_burden_many_children_count:
+    value: "3"
+    unit: count
+    citation: "§ 33 Abs. 3 Satz 1 Nr. 2 Buchst. b EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33.html"
+    checked: true
+    note: "Number of children from which the row 'three or more children' of the reasonable burden applies."
+  survivors_lump_sum:
+    value: "370"
+    unit: EUR
+    citation: "§ 33b Abs. 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: true
+  care_lump_sums:
+    value:
+      "2": "600"
+      "3": "1100"
+      "4": "1800"
+      "5": "1800"
+    unit: table
+    citation: "§ 33b Abs. 6 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: true
+    note: "Key is the Pflegegrad. 1,800 also applies to persons who are hilflos under § 33b Abs. 3 Satz 4. Divided among several carers."
+  care_lump_sum_helpless:
+    value: "1800"
+    unit: EUR
+    citation: "§ 33b Abs. 6 Satz 3 Nr. 3, Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__33b.html"
+    checked: true
+    note: "Lump sum for caring for a helpless person (Merkzeichen H), whatever the care grade; not in addition to the amounts by grade. Statute text read on 22.12.2026; the amendment history (buzer.de) shows no change of this value for 2025 or 2026."
+  household_saving_days_per_year:
+    value: "360"
+    unit: days
+    citation: "R 33.3 Abs. 2 Satz 2, 3 EStR; H 33.1 - H 33.4 EStH (Haushaltsersparnis)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Saving of a person who gave up the own household for a care home: 1/12 of burdens.support_max per month, 1/360 per day."
+  sacrifice_limit:
+    value:
+      step: "500"
+      max_percent: "50"
+      family_percent: "5"
+      family_max_percent: "25"
+    unit: table
+    citation: "BMF 15.10.2025, IV C 3 - S 2285/00031/001/025, Rn. 23; § 33a Abs. 1 EStG"
+    source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-10-15-allgemeine-hinweise-unterhaltsaufw.pdf?__blob=publicationFile&v=2"
+    checked: true
+    note: "One percent per full step (EUR) of the net income, at most max_percent; less family_percent for the spouse and for each child (by month), together at most family_max_percent. The letter applies from VZ 2025 and replaces the letter of 06.04.2022 (BStBl I 2022 S. 617). Read on 22.12.2026."
+  minimum_child_maintenance:
+    value:
+      "0": "486"
+      "6": "558"
+      "12": "653"
+    unit: table
+    citation: "§ 1 MinUhV, § 1612a BGB; BMF 15.10.2025 (IV C 3 - S 2285/00031/001/025), Rn. 25 bis 27"
+    source: "https://www.gesetze-im-internet.de/minuhv/__1.html"
+    checked: true
+    note: "EUR per month, key = completed years of age from which the step applies; the new step counts from the month of the birthday on (§ 1612a Abs. 3 BGB, example 3 of the letter). Read on 22.12.2026."

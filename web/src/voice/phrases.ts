@@ -1,0 +1,76 @@
+// Everything Batzi says between the questions, as fixed lists: "du", short, no praise, no slogans. Nothing here states a tax
+// rule. Several entries of one kind take turns (script.ts).
+
+export const phrases = {
+  greeting: 'Hallo, ich bin Batzi, ein Programm. Ich ersetze keine Beratung. Wir machen jetzt zusammen deine Steuererklärung.',
+  way: 'Mit dem Knopf unterbrichst du mich. Und wenn ich dich falsch verstehe, sag einfach „falsch“.',
+  greetingBack: 'Hallo, hier ist wieder Batzi, ein Programm und keine Beratung.',
+  place: (name: string) => `Wir waren bei: ${name}.`,
+  stored: ['Gut.', 'Ist notiert.', 'Alles klar.', 'Okay.', 'Hab ich.', 'Danke.'],
+  /** The value that was taken, in front of the next question. */
+  took: ['{}, gut.', '{}, alles klar.', 'Okay, {}.', '{}, ist notiert.'],
+  areas: {
+    about: ['Kurz zu dir.', 'Erst ein paar Angaben zu dir.'],
+    children: ['Jetzt zu deinen Kindern.', 'Weiter geht es mit den Kindern.'],
+    job: ['Jetzt geht es um deine Arbeit.', 'Kommen wir zu deiner Arbeit.'],
+    family: ['Als Nächstes die Familie.', 'Weiter mit der Familie.'],
+    home: ['Jetzt zu deiner Wohnung.', 'Dann schauen wir aufs Wohnen.'],
+    health: ['Jetzt geht es um die Gesundheit.', 'Weiter mit der Gesundheit.'],
+    provision: ['Nun zu Rente und Spenden.', 'Als Nächstes Rente und Spenden.'],
+    money: ['Kommen wir zu anderem Geld.', 'Weiter mit anderem Geld.'],
+    capital: ['Jetzt zu deinen Geldanlagen.', 'Weiter mit den Geldanlagen.'],
+    rental: ['Jetzt zu deiner Vermietung.', 'Weiter mit der Vermietung.'],
+    farm: ['Jetzt zu deinem Hof.', 'Weiter mit dem Hof.'],
+    business: ['Jetzt zu deinem Betrieb.', 'Weiter mit dem Betrieb.'],
+    special: ['Noch ein paar seltene Fälle.', 'Bleiben die seltenen Fälle.'],
+    abroad: ['Jetzt geht es ums Ausland.', 'Weiter mit dem Ausland.'],
+  } as Record<string, string[]>,
+  about: (name: string) => (name.startsWith('Bei ') ? `Es geht um deine Arbeit bei ${name.slice(4)}.` : `Es geht um ${name}.`),
+  /** An open beginning by screen; what was not told is asked afterwards. */
+  invitations: {
+    commute: 'Erzähl mir kurz von deinem Weg zur Arbeit.',
+    home_office: 'Erzähl mir kurz, wie oft du zu Hause gearbeitet hast.',
+    work_costs: 'Erzähl mir kurz, was du für die Arbeit bezahlt hast.',
+    travel: 'Erzähl mir kurz von deinen Dienstreisen.',
+    dhh: 'Erzähl mir kurz von deiner zweiten Wohnung am Arbeitsort.',
+    childcare: 'Erzähl mir kurz, was du für Betreuung und Schule bezahlt hast.',
+    other_insurance: 'Erzähl mir kurz, was du für Versicherungen bezahlt hast.',
+    services: 'Erzähl mir kurz, wer dir zu Hause geholfen hat.',
+    donations: 'Erzähl mir kurz, was du gespendet hast.',
+    benefits: 'Erzähl mir kurz, welches Geld du vom Amt oder von der Kasse bekommen hast.',
+    rental_income: 'Erzähl mir kurz, was du mit der Vermietung eingenommen hast.',
+    rental_finance: 'Erzähl mir kurz, was dich die vermietete Wohnung gekostet hat.',
+    rental_costs: 'Erzähl mir kurz, was du für die vermietete Wohnung bezahlt hast.',
+  } as Record<string, string>,
+  invitation: (title: string) => `Erzähl mir kurz etwas dazu: ${title}.`,
+  helps: (names: string) => `Das hilft: ${names}.`,
+  /** Nothing was understood of a free answer. */
+  oneByOne: 'Gut, dann frage ich einzeln.',
+  tip: (text: string) => `Ein Tipp: ${text}`,
+  /** Around the value that was understood. */
+  one: ['{}, richtig?', '{}, stimmt das?', 'Also {}?', '{}, ja?'],
+  /** Around a yes, a no or "none of it". */
+  plain: ['Also {}, richtig?', 'Du sagst {}. Stimmt das?', '{}, habe ich das richtig verstanden?'],
+  many: ['{}. Stimmt das so?', '{}. Ist das richtig?', '{}. Passt das?'],
+  /** For names a service outside must not get. */
+  onScreen: 'Steht es so richtig da?',
+  back: ['Zurück zur Frage.', 'Also noch mal die Frage.', 'Und jetzt wieder du.'],
+  typeIt: ['Tipp das bitte kurz ein.', 'Das tippst du am besten ein.', 'Gib das bitte unten ein.'],
+  photo: 'Mach am besten ein Foto davon, oder nimm die Datei. Dann musst du kaum etwas tippen.',
+  photoOnly: 'Nimm am besten die Datei davon. Dann musst du kaum etwas tippen.',
+  filled: 'Das meiste ist hier schon ausgefüllt. Ergänze, was fehlt, und tipp dann auf „Weiter“.',
+  read: (count: number, first: string) => `Ich habe ${count} Angaben gelesen, zum Beispiel ${first}. Vergleiche sie mit dem Papier und tipp dann auf „Übernehmen“.`,
+  byHand: 'Das hier geht schneller mit der Hand. Danach reden wir weiter.',
+  check: 'Schau hier kurz drüber, ob alles noch stimmt. Danach reden wir weiter.',
+  saving: 'Hier siehst du, was dir noch Geld sparen kann. Danach kommt dein Ergebnis.',
+  end: {
+    refund: (amount: string) => `Wir sind durch. Voraussichtlich bekommst du ${amount} zurück.`,
+    payment: (amount: string) => `Wir sind durch. Voraussichtlich musst du ${amount} nachzahlen.`,
+    zero: 'Wir sind durch. Voraussichtlich bekommst du nichts zurück und zahlst auch nichts nach.',
+    preliminary: 'Das ist noch vorläufig, weil geschätzte Angaben dabei sind.',
+    open: (names: string) => `Fertig sind wir noch nicht. Offen ist noch: ${names}.`,
+    blocked: 'Ein Ergebnis kann ich dir hier noch nicht nennen. Woran es liegt, steht auf dem Bildschirm.',
+  },
+  more: 'Mehr dazu steht unter „Frag Batzi“.',
+  askThere: 'Das frag am besten schriftlich. Tipp oben auf „Frag Batzi“.',
+};

@@ -1,0 +1,74 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: children
+parameters:
+  child_allowance_per_parent:
+    value: "3336"
+    unit: EUR
+    citation: "§ 32 Abs. 6 Satz 1 EStG"
+    source: "https://www.recht.bund.de/bgbl/1/2024/449/regelungstext.pdf?__blob=publicationFile&v=1"
+    checked: true
+    note: "Kinderfreibetrag for the child's material minimum subsistence, per child and per parent (6,672 for a couple, Satz 2). Value of 2025 from knowledge of the law; the 2025 statutory text was not read. Verified 16.12.2026: BGBl. 2024 I Nr. 449 Art. 1 Nr. 1 raises section 32 Abs. 6 Satz 1 from 3,306 to 3,336 EUR for VZ 2025 (Art. 2 raises it to 3,414 from VZ 2026)."
+  care_education_allowance_per_parent:
+    value: "1464"
+    unit: EUR
+    citation: "§ 32 Abs. 6 Satz 1 EStG"
+    source: "https://www.recht.bund.de/bgbl/1/2024/449/regelungstext.pdf?__blob=publicationFile&v=1"
+    checked: true
+    note: "BEA-Freibetrag per child and parent (2,928 for a couple); same amounts in 2025 and 2026. 2025 text not read. Verified 16.12.2026: BGBl. 2024 I Nr. 449 Art. 1 and Art. 2 change only the Kinderfreibetrag amount in section 32 Abs. 6 Satz 1, the 1,464 EUR amount is untouched; current text reads 1,464."
+  child_benefit_per_month:
+    value: "255"
+    unit: EUR
+    citation: "§ 66 Abs. 1 EStG"
+    source: "https://www.recht.bund.de/bgbl/1/2024/449/regelungstext.pdf?__blob=publicationFile&v=1"
+    checked: true
+    note: "255 EUR for 2025 (2026: 259); the 2025 text was not read verbatim. Verified 16.12.2026: BGBl. 2024 I Nr. 449 Art. 1 Nr. 4 raises section 66 Abs. 1 from 250 to 255 EUR for 2025 (Art. 2: 259 from 2026)."
+  child_age_limit_general:
+    value: "18"
+    unit: years
+    citation: "§ 32 Abs. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 32 Abs. 3 and 4 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today."
+  child_age_limit_education:
+    value: "25"
+    unit: years
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32.html"
+    checked: true
+    note: "Also: job-seeking children up to age 21 (Nr. 1); disability arisen before age 25 (Nr. 3). Verified 16.12.2026: current official text of section 32 Abs. 3 and 4 EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today."
+  single_parent_relief:
+    value: "4260"
+    unit: EUR
+    citation: "§ 24b Abs. 2 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__24b.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 24b EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amended 01.01.2023."
+  single_parent_relief_per_additional_child:
+    value: "240"
+    unit: EUR
+    citation: "§ 24b Abs. 2 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__24b.html"
+    checked: true
+    note: "Verified 16.12.2026: current official text of section 24b EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: last amended 01.01.2023."
+  child_age_limit_job_seeking:
+    value: "21"
+    unit: years
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32.html"
+    checked: true
+    note: "Child without a job and registered as seeking work. Statute text read on 22.12.2026; the amendment history (buzer.de) shows no change of this value for 2025 or 2026."
+  child_transition_max_months:
+    value: "4"
+    unit: months
+    citation: "§ 32 Abs. 4 Satz 1 Nr. 2 Buchst. b EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32.html"
+    checked: true
+    note: "Full calendar months between two sections of training or service, not counted to the day (R 32.6 EStR, DA-KG A 16, https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32/inhalt.html). Statute text read on 22.12.2026; the amendment history (buzer.de) shows no change of this value for 2025 or 2026."
+  child_max_weekly_hours:
+    value: "20"
+    unit: count
+    citation: "§ 32 Abs. 4 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32.html"
+    checked: true
+    note: "Regular weekly working time that does no harm after a completed first training. The app only names it in the question. Statute text read on 22.12.2026; the amendment history (buzer.de) shows no change of this value for 2025 or 2026."

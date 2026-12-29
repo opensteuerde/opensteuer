@@ -1,0 +1,1122 @@
+tipps:
+- id: vf-abgabefristen-2025-2026
+  titel: Abgabefristen für die Steuererklärung 2025 und 2026
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: &id001
+  - alle
+  laientext: Für die Steuererklärung 2025 war die Frist ohne Berater der 31. Juli 2026, mit Steuerberater
+    oder Lohnsteuerhilfeverein ist sie der 1. März 2027. Für 2026 gilt der 2. August 2027 (ohne Berater)
+    bzw. der 29. Februar 2028 (mit Berater).
+  wann: 'Pflichtabgabe: Frist 7 Monate nach Jahresende (ohne Berater) bzw. letzter Februartag des übernächsten
+    Jahres (mit Berater). Fällt das Fristende auf ein Wochenende, verschiebt es sich auf den nächsten
+    Werktag (§ 108 Abs. 3 AO).'
+  wirkung: 'VZ 2024: 31.07.2025 (ohne Berater), 30.04.2026 (mit Berater; laut Presse zu EGAO-Übergang).
+    VZ 2025: 31.07.2026 bzw. 28.02.2027, Fristende Montag 01.03.2027. VZ 2026: 31.07.2027 (Samstag) also
+    Montag 02.08.2027, mit Berater 29.02.2028. Bei Vorabanforderung nach § 149 Abs. 4 AO gilt eine kürzere
+    Frist (mind. 4 Monate nach Aufforderung).'
+  werte:
+  - jahr: 2025
+    name: frist_ohne_berater
+    wert: '2026-07-31'
+    einheit: Datum
+  - jahr: 2025
+    name: frist_mit_berater
+    wert: '2027-03-01'
+    einheit: Datum
+  - jahr: 2026
+    name: frist_ohne_berater
+    wert: '2027-08-02'
+    einheit: Datum
+  - jahr: 2026
+    name: frist_mit_berater
+    wert: '2028-02-29'
+    einheit: Datum
+  belege:
+  - Fristbescheid / Aufforderungsschreiben des Finanzamts
+  erkennung:
+    daten:
+    - frage:pflichtveranlagung
+    - frage:berater
+    skizze: abgabefrist = fristende(vz, mit_berater) and heute > abgabefrist
+  fallen:
+  - Aufforderung des Finanzamts mit eigener Frist geht vor der gesetzlichen Frist.
+  - 'Presse nennt für VZ 2025 mit Berater teils den 28.02.2027 oder 02.03.2027; maßgeblich ist der Werktag
+    nach § 108 AO (28.02.2027 ist ein Sonntag, also 01.03.2027). Unklar: genaue Übergangsfrist für VZ
+    2024 mit Berater (30.04.2026 laut Presse).'
+  - Die Berater-Frist gilt nur, wenn ein Steuerberater/Lohnsteuerhilfeverein die Erklärung wirklich erstellt.
+  rechtsgrundlage: § 149 Abs. 2 und 3 AO; § 108 Abs. 3 AO
+  quellen:
+  - titel: § 149 AO - Abgabe der Steuererklärungen
+    url: https://www.gesetze-im-internet.de/ao_1977/__149.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - &id002
+    titel: 'Steuererklärung Frist: Abgabefristen 2025/2026'
+    url: https://www.finanztip.de/steuererklaerung/steuererklaerung-frist/
+    herausgeber: Finanztip
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2017
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vf-antragsveranlagung-vier-jahre
+  titel: 'Freiwillige Steuererklärung: bis zu vier Jahre rückwirkend'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Auch wenn du keine Erklärung abgeben musst, kannst du bis zu vier Jahre rückwirkend Geld
+    vom Finanzamt zurückholen. Für 2022 läuft die Frist am 31. Dezember 2026 ab, also in wenigen Tagen.
+  wann: Du hattest Arbeitslohn mit Lohnsteuerabzug und musstest nicht abgeben (Antragsveranlagung nach
+    § 46 Abs. 2 Nr. 8 EStG), z. B. Arbeitnehmer, Rentner mit Abzügen, Studierende mit Nebenjob.
+  wirkung: 'Festsetzungsfrist 4 Jahre ab Ende des Entstehungsjahres: VZ 2022 bis 31.12.2026, VZ 2023 bis
+    31.12.2027, VZ 2024 bis 31.12.2028, VZ 2025 bis 31.12.2029, VZ 2026 bis 31.12.2030. Eingang bei Finanzamt
+    zählt; ELSTER-Übermittlung genügt.'
+  werte:
+  - jahr: 2025
+    name: frist_antragsveranlagung_vz2022
+    wert: '2026-12-31'
+    einheit: Datum
+  - jahr: 2026
+    name: frist_antragsveranlagung_vz2025
+    wert: '2029-12-31'
+    einheit: Datum
+  belege:
+  - Lohnsteuerbescheinigungen
+  - Belege zu Werbungskosten und Sonderausgaben
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - frage:letzte_erklaerung
+    skizze: antragsveranlagung_moeglich and vz >= heute.jahr - 4
+  fallen:
+  - Ohne Pflicht zur Abgabe läuft die Frist ab Ende des Entstehungsjahres der Steuer, nicht ab Abgabe.
+  - Wer abgabepflichtig ist, hat dafür eine längere Frist (Anlaufhemmung drei Jahre, siehe vf-festsetzungsverjaehrung).
+  - Nach Bescheid verbleibt nur der Einspruch; eine zweite Erklärung für dasselbe Jahr ist nicht möglich.
+  rechtsgrundlage: § 46 Abs. 2 Nr. 8 EStG; § 169 Abs. 2, § 170 Abs. 1 AO
+  quellen:
+  - titel: § 46 EStG - Veranlagung bei Arbeitslohn
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - *id002
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vf-abgabepflicht-faelle-pruefen
+  titel: 'Wann du abgeben musst: Fallen, in denen Pflicht entsteht'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Auch wenn du nur Lohn hattest, musst du in bestimmten Fällen abgeben, zum Beispiel bei Steuerklasse
+    V oder wenn du Lohnersatz wie Arbeitslosengeld bezogen hast. Wer die Pflicht übersieht, riskiert Zuschläge
+    und Schätzung.
+  wann: 'Pflichtveranlagung u. a. bei: Nebeneinkünften oder Lohnersatzleistungen über 410 € (Nr. 1), mehreren
+    Arbeitgebern (Nr. 2), Beitragserstattungen über 410 € (Nr. 3), Steuerklasse V/VI oder Faktorverfahren
+    (Nr. 3a), Freibetrag im Lohnsteuerabzug (Nr. 4), Heirat mit Wechsel in Klasse IV (Nr. 6).'
+  wirkung: Abgabefrist ohne Berater 31.07. des Folgejahres; Verspätungszuschlag min. 25 € je Monat möglich.
+    Prüfung der Pflicht per Checkliste.
+  werte:
+  - jahr: 2025
+    name: grenze_nebeneinkuenfte
+    wert: '410'
+    einheit: EUR
+  - jahr: 2026
+    name: grenze_nebeneinkuenfte
+    wert: '410'
+    einheit: EUR
+  belege:
+  - Lohnsteuerbescheinigung
+  - Bescheide über Lohnersatzleistungen
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    - lohnersatzleistungen
+    - frage:steuerklasse
+    skizze: nebeneinkuenfte_oder_lohnersatz > 410 or steuerklasse in [5,6] or mehrere_arbeitgeber
+  fallen:
+  - Lohnersatzleistungen (Arbeitslosengeld, Elterngeld, Krankengeld, Kurzarbeitergeld) zählen mit der
+    Summe in die 410-€-Grenze (Progressionsvorbehalt).
+  - Elterngeld und Arbeitslosengeld erhöhen den Steuersatz auf das übrige Einkommen (Nachzahlung möglich).
+  - 'Steuerklasse III/V Paare: Pflicht nur bei Klasse V oder Faktor.'
+  rechtsgrundlage: § 46 Abs. 2 EStG
+  quellen:
+  - titel: § 46 EStG - Veranlagung bei Arbeitslohn
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vf-verspaetungszuschlag
+  titel: Verspätungszuschlag vermeiden oder abwehren
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Gibst du zu spät ab, kann das Finanzamt pro Monat 25 € oder 0,25 % der Steuer verlangen.
+    Bei einer Erstattung entfällt der Zuschlag meist; sonst kannst du Einspruch einlegen oder eine Entschuldigung
+    vortragen.
+  wann: 'Abgabe nach Fristende ohne Verlängerung. Pflichtzuschlag bei Abgabe mehr als 14 Monate nach Jahresende
+    (für VZ 2025: nach 28.02.2027).'
+  wirkung: 0,25 % der festgesetzten Steuer (nach Abzug von Vorauszahlungen und Abzugsteuern) pro angefangenem
+    Monat, mindestens 25 € pro Monat (Erklärungen für Kalenderjahre); Obergrenze 25.000 € insgesamt. Bei
+    Steuer 0 € oder Erstattung entfällt der automatische Zuschlag (§ 152 Abs. 3 Nr. 2, 3 AO); nach Ermessen (Abs. 1) bleibt er möglich.
+  werte:
+  - jahr: 2025
+    name: satz_pro_monat
+    wert: '0.25'
+    einheit: Prozent
+  - jahr: 2025
+    name: mindestbetrag_pro_monat
+    wert: '25'
+    einheit: EUR
+  - jahr: 2025
+    name: hoechstbetrag
+    wert: '25000'
+    einheit: EUR
+  belege:
+  - Schriftverkehr mit dem Finanzamt
+  - Nachweis der Verhinderung (Krankheit, Unfall)
+  erkennung:
+    daten:
+    - bescheid_verspaetungszuschlag
+    skizze: abgabe_datum > frist and festsetzung_verspaetungszuschlag
+  fallen:
+  - Eine Entschuldigung kann den Zuschlag entfallen lassen (Verhinderung glaubhaft); Verschulden von Beratern
+    wird zugerechnet.
+  - Bei Zusammenveranlagung kann das Finanzamt einen oder beide Ehepartner heranziehen (Gesamtschuld).
+  - 'Zuschlag ist ein eigener Bescheid: dagegen Einspruch einlegen (1 Monat).'
+  rechtsgrundlage: § 152 AO
+  quellen:
+  - titel: § 152 AO - Verspätungszuschlag
+    url: https://www.gesetze-im-internet.de/ao_1977/__152.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: 'Verspätungszuschlag: Steuererklärung zu spät?'
+    url: https://www.finanztip.de/verspaetungszuschlag/
+    herausgeber: Finanztip
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vf-fristverlaengerung
+  titel: Fristverlängerung beantragen
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Brauchst du mehr Zeit, beantrage rechtzeitig eine Verlängerung beim Finanzamt, am besten
+    mit Begründung. Das ist formlos möglich, auch in ELSTER.
+  wann: Du hast die Frist noch nicht verpasst und kannst die Unterlagen nicht rechtzeitig beschaffen (Belege
+    fehlen, Krankheit).
+  wirkung: Verlängerung auf Antrag nach § 109 AO; bei Verlängerung entfällt der Pflichtverspätungszuschlag
+    (§ 152 Abs. 3 AO).
+  werte: []
+  belege:
+  - E-Mail oder Elster-Nachricht mit Begründung
+  erkennung:
+    daten:
+    - frage:frist_einhalten
+    skizze: abgabe_noch_nicht_erfolgt and frist_in_naher_zukunft
+  fallen:
+  - Antrag vor Fristablauf stellen; keine automatische Verlängerung.
+  - Mit Berater gilt bereits die längere Berater-Frist, Antrag meist nicht nötig.
+  rechtsgrundlage: § 109 AO
+  quellen:
+  - titel: § 109 AO - Verlängerung von Fristen
+    url: https://www.gesetze-im-internet.de/ao_1977/__109.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 152 AO
+    url: https://www.gesetze-im-internet.de/ao_1977/__152.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-einspruch
+  titel: 'Einspruch gegen den Steuerbescheid: Frist, Form und Kosten'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Stimmt dein Bescheid nicht, kannst du innerhalb eines Monats nach Bekanntgabe Einspruch einlegen.
+    Das kostet nichts. Du musst nur einen Mangel nennen.
+  wann: Bescheid fehlerhaft oder Beträge nicht anerkannt; Frist beginnt mit Bekanntgabe (4. Tag nach Aufgabe
+    zur Post bzw. Bereitstellung in ELSTER).
+  wirkung: Frist 1 Monat ab Bekanntgabe; Einspruch per ELSTER, Brief, Fax; keine Gebühren. Das Finanzamt
+    prüft den ganzen Bescheid neu (Verböserung möglich).
+  werte:
+  - jahr: 2025
+    name: einspruchsfrist
+    wert: '1'
+    einheit: Monat
+  belege:
+  - Bescheid
+  - Begründung mit Belegen
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: bescheid_zugegangen and abweichung_von_erklaerung and tage_seit_bekanntgabe <= 30
+  fallen:
+  - Das Finanzamt kann zu deinem Nachteil ändern (Verböserung), wenn es vorher darauf hingewiesen hat
+    und du den Einspruch nicht zurücknimmst.
+  - Bei Änderungen zugunsten gibt es teils den einfacheren Änderungsantrag (siehe vf-aenderungsantrag-172).
+  - Einspruch ohne Begründung ist zulässig, aber Begründung beschleunigt.
+  rechtsgrundlage: § 347, § 355, § 367 AO
+  quellen:
+  - titel: § 355 AO - Einspruchsfrist
+    url: https://www.gesetze-im-internet.de/ao_1977/__355.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 122a AO - Bekanntgabe durch Datenabruf
+    url: https://www.gesetze-im-internet.de/ao_1977/__122a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: hoch
+  status: gegen_gesetz_geprueft
+- id: vf-bekanntgabe-viertagesfrist
+  titel: 'Bekanntgabe des Bescheids: Der Bescheid gilt am 4. Tag als zugegangen'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Ein Steuerbescheid gilt am vierten Tag nach Absenden als bei dir angekommen, auch wenn er
+    später im Briefkasten liegt. Das ist wichtig für die Einspruchsfrist. Bei ELSTER-Postfach zählt der
+    Tag der Bereitstellung.
+  wann: Bescheid per Post oder ELSTER-Datenabruf; Einspruchsfrist beginnt mit der Bekanntgabe.
+  wirkung: 'Post: 4. Tag nach Aufgabe (Inland); ELSTER-Bereitstellung: 4. Tag nach Bereitstellung. Spätere
+    Zustellung kann nachgewiesen werden.'
+  werte:
+  - jahr: 2026
+    name: bekanntgabe_tag
+    wert: '4'
+    einheit: Tage
+  belege:
+  - Briefumschlag mit Datum
+  - ELSTER-Benachrichtigung
+  erkennung:
+    daten:
+    - steuerbescheid_datum
+    skizze: tage_seit_bescheid <= 30
+  fallen:
+  - 'Unklar: Die vor 2025 geltende Dreitagesfrist wurde auf 4 Tage umgestellt; ältere Ratgeber nennen
+    3 Tage.'
+  - Fällt das Fristende auf Wochenende, verschiebt es sich auf den nächsten Werktag.
+  rechtsgrundlage: § 122 Abs. 2, § 122a Abs. 4 AO
+  quellen:
+  - titel: § 122 AO - Bekanntgabe
+    url: https://www.gesetze-im-internet.de/ao_1977/__122.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 122a AO - Bekanntgabe durch Datenabruf
+    url: https://www.gesetze-im-internet.de/ao_1977/__122a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2025
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vf-einspruch-ruhen-lassen
+  titel: 'Einspruch ruhen lassen: bei Verfahren vor BFH und BVerfG'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Wenn ein Gericht gerade deinen Fall klärt, kannst du Einspruch einlegen und das Verfahren
+    ruhen lassen. Du verlierst nichts, weil der Bescheid offen bleibt.
+  wann: Eine Frage in deinem Bescheid ist bei BFH oder BVerfG anhängig (Musterverfahren); der Bescheid
+    ist nicht ohnehin vorläufig.
+  wirkung: Einspruch wird per Allgemeinverfügung/Antrag zum Ruhen gebracht; nach Entscheidung wird der
+    Bescheid angepasst. Kostenlos.
+  werte: []
+  belege:
+  - Einspruchsschreiben mit Hinweis auf Aktenzeichen
+  erkennung:
+    daten:
+    - steuerbescheid
+    - frage:streitpunkt
+    skizze: streitfrage_in_musterverfahren and nicht_vorlaeufig
+  fallen:
+  - Das Finanzamt lässt ruhende Einsprüche nach einem BFH-Urteil nicht immer zu deinen Gunsten enden.
+  - 'Unklar: Aktuelle Liste anhängiger Musterverfahren. Hier nicht belegt; BMF-Seite und BFH-Verfahrensliste
+    prüfen.'
+  rechtsgrundlage: § 363 Abs. 2 AO
+  quellen:
+  - titel: § 363 AO - Aussetzung und Ruhen des Verfahrens
+    url: https://www.gesetze-im-internet.de/ao_1977/__363.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-vorlaeufigkeitsvermerk
+  titel: Vorläufigkeitsvermerke im Bescheid beachten
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Steht im Bescheid ein Vorläufigkeitsvermerk, kann sich der Bescheid später zu deinen Gunsten
+    ändern, wenn ein Gericht entscheidet. Du musst nicht dafür Einspruch einlegen.
+  wann: Bescheid enthält Vermerk nach § 165 Abs. 1 AO, z. B. zur Verfassungsmäßigkeit des Solidaritätszuschlags
+    (2020er Jahre) oder zur Besteuerung von Leibrenten.
+  wirkung: Bescheid wird ohne Antrag angepasst, wenn die Frage entschieden ist; kein Einspruch nötig (Fristen
+    laufen nicht).
+  werte: []
+  belege:
+  - Bescheid mit Vermerk
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: bescheid_hat_vorlaeufigkeitsvermerk
+  fallen:
+  - BVerfG hat den Soli 2020/2021 am 26.03.2025 als verfassungsgemäß bestätigt (2 BvR 1505/20); Vermerke
+    dazu können weiter erscheinen (BMF-Schreiben 26.05.2025 für VZ ab 2023).
+  - 'Unklar: Aktueller Umfang der Vorläufigkeitsliste Ende 2026 (Leibrenten-Vermerk, Kapitalverluste ab
+    2009). BMF-Schreiben prüfen.'
+  rechtsgrundlage: § 165 Abs. 1 AO
+  quellen:
+  - titel: § 165 AO - Vorläufige Steuerfestsetzung
+    url: https://www.gesetze-im-internet.de/ao_1977/__165.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: BVerfG, Urteil vom 26. März 2025 (2 BvR 1505/20)
+    url: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2025/03/rs20250326_2bvr150520.html
+    herausgeber: Bundesverfassungsgericht
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2018
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-aenderungsantrag-172
+  titel: Schlichte Änderung zugunsten innerhalb der Einspruchsfrist
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Hast du einen Fehler im Bescheid, kannst du ohne Einspruch eine Änderung beantragen. Das
+    geht bis zum Ende der Einspruchsfrist; danach nur mit Gründen.
+  wann: Der Bescheid ist nicht vorläufig; du willst etwas ändern, dass das Finanzamt übersehen hat.
+  wirkung: Änderung auf Antrag nach § 172 Abs. 1 Nr. 2 Buchst. a AO, soweit dem Antrag der Sache nach
+    entsprochen wird; zugunsten nur, wenn vor Ablauf der Einspruchsfrist beantragt.
+  werte: []
+  belege:
+  - Antragsschreiben mit Beleg
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: fehler_im_bescheid and tage_seit_bekanntgabe <= 30
+  fallen:
+  - Nach Ablauf der Einspruchsfrist nur noch bei neuen Tatsachen (§ 173) oder offenbarer Unrichtigkeit
+    (§ 129).
+  - Der Antrag verlängert die Einspruchsfrist nicht.
+  rechtsgrundlage: § 172 Abs. 1 Nr. 2 Buchst. a AO
+  quellen:
+  - titel: § 172 AO - Aufhebung und Änderung von Steuerbescheiden
+    url: https://www.gesetze-im-internet.de/ao_1977/__172.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vf-offenbare-unrichtigkeit-129
+  titel: Offenbare Unrichtigkeit im Bescheid berichtigen lassen
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Hat das Finanzamt einen Schreib- oder Rechenfehler gemacht, kannst du jederzeit eine Berichtigung
+    verlangen. Das gilt auch, wenn der Bescheid schon bestandskräftig ist.
+  wann: Mechanische Fehler des Finanzamts, z. B. Zahlendreher, falsch übernommene Zahlen aus der Erklärung.
+  wirkung: Berichtigung bis zum Ablauf der Festsetzungsfrist möglich, ohne Bindung an Einspruchsfrist.
+  werte: []
+  belege:
+  - Erklärung und Bescheid im Vergleich
+  erkennung:
+    daten:
+    - steuerbescheid
+    - steuererklaerung
+    skizze: abweichung_bescheid_erklaerung_ohne_begruendung
+  fallen:
+  - Gilt nicht für eigene Fehler in deiner Erklärung (Flüchtigkeitsfehler des Steuerpflichtigen) außer
+    wenn offenbar.
+  - 'Unklar: Abgrenzung offenbare Unrichtigkeit/Rechtsfehler im Einzelfall.'
+  rechtsgrundlage: § 129 AO
+  quellen:
+  - titel: § 129 AO - Offenbare Unrichtigkeiten beim Erlass eines Verwaltungsakts
+    url: https://www.gesetze-im-internet.de/ao_1977/__129.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-neue-tatsachen-173
+  titel: Änderung bei neuen Tatsachen oder Beweismitteln
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Findest du nach Bescheid noch Belege, die zu mehr Steuererstattung führen, kannst du eine
+    Änderung beantragen. Ein grobes Verschulden schadet nur, wenn du die Belege schon kanntest.
+  wann: Bescheid bestandskräftig; neue Tatsachen, die zu niedrigerer Steuer führen.
+  wirkung: Änderung bei neuen Tatsachen zugunsten möglich, wenn dich kein grobes Verschulden trifft; zu
+    Lasten ohne Verschulden-Erfordernis, soweit zu höherer Steuer.
+  werte: []
+  belege:
+  - neue Belege
+  erkennung:
+    daten:
+    - steuerbescheid
+    - neue_belege
+    skizze: neue_belege and bescheid_bestandskraeftig
+  fallen:
+  - 'Grobes Verschulden: Belege waren bekannt, wurden nicht angegeben.'
+  - Beim Rückwirkenden Ereignis § 175 AO gelten eigene Regeln.
+  rechtsgrundlage: § 173 Abs. 1 Nr. 2 AO
+  quellen:
+  - titel: § 173 AO - Aufhebung oder Änderung von Steuerbescheiden wegen neuer Tatsachen
+    url: https://www.gesetze-im-internet.de/ao_1977/__173.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-rueckwirkendes-ereignis-175
+  titel: 'Rückwirkendes Ereignis: Bescheid später änderbar'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Ändert sich später ein Sachverhalt rückwirkend (z. B. Rentennachzahlung, Rückzahlung von
+    Einnahmen), kannst du eine Änderung des alten Bescheids verlangen.
+  wann: Ereignis mit Rückwirkung auf einen früheren Zeitraum nach Bescheid (z. B. Wegfall Unterhaltsverpflichtung,
+    Rückzahlung von Arbeitslohn).
+  wirkung: 'Änderung nach § 175 Abs. 1 Nr. 2 AO; Frist: vier Jahre ab Ende des Jahres, in dem das Ereignis
+    eintrat.'
+  werte: []
+  belege:
+  - Nachweis des Ereignisses
+  erkennung:
+    daten:
+    - steuerbescheid
+    - frage:rueckwirkendes_ereignis
+    skizze: rueckwirkendes_ereignis_nach_bescheid
+  fallen:
+  - 'Unklar: Abgrenzung zu neuen Tatsachen; Verweis re-rentennachzahlung für Nachzahlung.'
+  rechtsgrundlage: § 175 Abs. 1 Nr. 2 AO
+  quellen:
+  - titel: § 175 AO - Änderung von Steuerbescheiden
+    url: https://www.gesetze-im-internet.de/ao_1977/__175.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-erstattungszinsen
+  titel: 'Erstattungszinsen: 0,15 % pro Monat, aber erst nach 15 Monaten'
+  bereich: verfahren
+  vordruck:
+  - KAP
+  zielgruppe:
+  - alle
+  laientext: Wenn das Finanzamt dir Steuern spät erstattet, bekommst du Zinsen, 1,8 % im Jahr. Diese Zinsen
+    musst du als Kapitalerträge versteuern. Nachzahlungszinsen sind nicht absetzbar.
+  wann: Erstattung aus Veranlagung, wenn die Steuer erst nach dem Zinslauf festgesetzt wird (ab 1. April
+    des zweiten Folgejahres, d. h. 15 Monate nach Ende des Entstehungsjahres).
+  wirkung: Zinssatz 0,15 % pro Monat (1,8 % pro Jahr) für Zinslauf ab 2019. Für VZ 2025 beginnt der Zinslauf
+    am 01.04.2027, für VZ 2026 am 01.04.2028.
+  werte:
+  - jahr: 2025
+    name: zinssatz_monat
+    wert: '0.15'
+    einheit: Prozent
+  - jahr: 2026
+    name: zinssatz_monat
+    wert: '0.15'
+    einheit: Prozent
+  belege:
+  - Zinsbescheid des Finanzamts
+  erkennung:
+    daten:
+    - bescheid_zinsen
+    skizze: zinsbescheid_erstattung > 0
+  fallen:
+  - 'Erstattungszinsen sind steuerpflichtige Einnahmen (Kapitalerträge, § 20 Abs. 1 Nr. 7 EStG). Unklar:
+    aktuelle BFH-Rechtsprechung zur Steuerpflicht.'
+  - Nachzahlungszinsen sind keine Sonderausgaben (§ 12 Nr. 3 EStG).
+  - Zinsen werden nur bis zur Höhe der tatsächlichen Erstattung berechnet; Zinsbescheid zeitgleich mit
+    Steuerbescheid.
+  rechtsgrundlage: § 233a, § 238 Abs. 1a AO
+  quellen:
+  - titel: § 233a AO - Verzinsung von Steuernachforderungen und Steuererstattungen
+    url: https://www.gesetze-im-internet.de/ao_1977/__233a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 238 AO - Höhe und Berechnung der Zinsen
+    url: https://www.gesetze-im-internet.de/ao_1977/__238.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vf-nachzahlungszinsen-vorauszahlungen
+  titel: 'Nachzahlungszinsen vermeiden: Vorauszahlungen anpassen'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Ist absehbar, dass du nachzahlen musst, helfen freiwillige Zahlungen oder angepasste Vorauszahlungen.
+    Die Zinsen laufen bei Nachforderungen erst nach 15 Monaten, kosten aber 1,8 % im Jahr.
+  wann: Selbstständige, Rentner und Vermieter mit voraussichtlicher Nachzahlung; Vorauszahlungen zu niedrig
+    oder gar nicht festgesetzt.
+  wirkung: Zinsen 0,15 % pro Monat (1,8 %/Jahr) ab dem 16. Monat nach Jahresende. Vorauszahlungsherabsetzung
+    bis 15 Monate nach Jahresende auf Antrag; Mindestbetrag 400 € pro Jahr.
+  werte:
+  - jahr: 2025
+    name: zinssatz_monat
+    wert: '0.15'
+    einheit: Prozent
+  - jahr: 2025
+    name: vorauszahlung_mindest
+    wert: '400'
+    einheit: EUR
+  belege:
+  - Vorauszahlungsbescheid
+  - Prognose der Steuer
+  erkennung:
+    daten:
+    - vorauszahlungsbescheid
+    - bescheid_zinsen
+    skizze: erwartete_nachzahlung > vorauszahlung
+  fallen:
+  - Freiwillige Zahlung an das Finanzamt (mit Verwendungszweck Steuernummer/Jahr) vor Zinslaufbeginn spart
+    Zinsen.
+  - Vorauszahlungen werden nicht festgesetzt unter 400 € pro Jahr bzw. 100 € je Termin.
+  rechtsgrundlage: § 37 EStG; § 233a AO
+  quellen:
+  - titel: § 37 EStG - Einkommensteuer-Vorauszahlung
+    url: https://www.gesetze-im-internet.de/estg/__37.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 233a AO
+    url: https://www.gesetze-im-internet.de/ao_1977/__233a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2019
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vf-belegabruf-vorausgefuellt
+  titel: Vorausgefüllte Steuererklärung und Belegabruf in ELSTER nutzen
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: In ELSTER kannst du die Daten abrufen, die Arbeitgeber, Rentenversicherung und Krankenkasse
+    dem Finanzamt melden. Das spart Zeit und verhindert Fehler. Prüfe sie trotzdem.
+  wann: Du nutzt ELSTER und hast Lohnsteuerbescheinigung, Rentenbezugsmitteilung, Versicherungsbeiträge
+    elektronisch gemeldet.
+  wirkung: Datenübernahme per Belegabruf; fehlerhafte Meldungen müssen beim Melder korrigiert werden (Arbeitgeber,
+    Rentenversicherung).
+  werte: []
+  belege:
+  - ELSTER-Zugang
+  erkennung:
+    daten:
+    - frage:elster_zugang
+    skizze: elster_nutzer
+  fallen:
+  - Abgerufene Daten sind nicht automatisch richtig.
+  - Nicht jede Zeile ist abrufbar (Werbungskosten, Spenden nur teilweise).
+  rechtsgrundlage: § 150 Abs. 7 AO; § 10 Abs. 2a EStG
+  quellen:
+  - titel: Steuererklärung für Rentner
+    url: https://www.test.de/thema/steuern-fuer-rentner/
+    herausgeber: Stiftung Warentest
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2017
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-bescheid-pruefen-checkliste
+  titel: 'Steuerbescheid prüfen: Checkliste'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Vergleiche deinen Bescheid mit deiner Erklärung. Stimmen Einkünfte, Abzüge und Datum nicht,
+    lege Einspruch ein oder beantrage eine Berichtigung.
+  wann: Immer nach Erhalt des Bescheids.
+  wirkung: 'Prüfe: 1) Einkünfte und Abzüge wie erklärt, 2) Erläuterungen zu Abweichungen, 3) Vorläufigkeitsvermerk,
+    4) Zinsen, 5) Zahlungsfrist, 6) Einspruchsfrist.'
+  werte: []
+  belege:
+  - Bescheid
+  - Erklärung
+  erkennung:
+    daten:
+    - steuerbescheid
+    - steuererklaerung
+    skizze: bescheid_vorhanden
+  fallen:
+  - Abweichungen stehen im Erläuterungsteil des Bescheids.
+  - Zahlung fällig einen Monat nach Bekanntgabe.
+  rechtsgrundlage: § 155 AO
+  quellen:
+  - titel: § 155 AO - Steuerfestsetzung
+    url: https://www.gesetze-im-internet.de/ao_1977/__155.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vf-belege-aufbewahren
+  titel: 'Belege aufbewahren: nur auf Anforderung einreichen'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Seit 2017 musst du Belege nicht mehr mitschicken. Hebe sie bis zum Ablauf der Fristen auf,
+    falls das Finanzamt sie verlangt.
+  wann: Immer für abgesetzte Ausgaben; Handwerkerrechnungen zwei Jahre.
+  wirkung: 'Belege bis Ablauf der Festsetzungsfrist behalten (in der Regel 4 Jahre nach Abgabejahr, besser
+    bis zu 7 Jahre). Für Handwerkerleistungen im Privathaushalt: 2 Jahre Aufbewahrungspflicht.'
+  werte:
+  - jahr: 2026
+    name: aufbewahrung_handwerker
+    wert: '2'
+    einheit: Jahre
+  belege:
+  - Rechnungen
+  - Kontoauszüge
+  erkennung:
+    daten:
+    - frage:belege
+    skizze: abzuege_geltend_gemacht
+  fallen:
+  - 'Unklar: Aufbewahrungsdauer für Privatleute; Pflicht nur für Handwerker (2 Jahre) und bei hohen Einkünften
+    (6 Jahre ab 500.000 €).'
+  - Das Finanzamt kann Belege jederzeit anfordern (Belegvorlage).
+  rechtsgrundlage: § 150 Abs. 7 AO; § 147a AO; § 14b UStG
+  quellen:
+  - titel: § 147a AO - Besondere Aufbewahrungspflichten
+    url: https://www.gesetze-im-internet.de/ao_1977/__147a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2017
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-verlustfeststellung-10d
+  titel: 'Verluste feststellen lassen: Vortrag und Rücktrag nutzen'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - selbststaendige
+  - vermieter
+  - anleger
+  - arbeitnehmer
+  laientext: Hattest du ein Verlustjahr, lass den Verlust feststellen. Er mindert dann in späteren Jahren
+    deine Steuer. Ohne Feststellung kann er verfallen.
+  wann: Negative Einkünfte, die nicht ausgeglichen werden konnten (Vermietung, Selbstständigkeit, Studium
+    als Zweitausbildung).
+  wirkung: Verlustvortrag bis 1 Mio. € (Verheiratete 2 Mio. €) unbeschränkt, darüber 70 %. Feststellung
+    des verbleibenden Verlustvortrags jährlich automatisch.
+  werte: []
+  belege:
+  - Erklärung mit Verlusten
+  erkennung:
+    daten:
+    - verlust_vorjahr
+    skizze: negative_einkuenfte_summe < 0
+  fallen:
+  - Der Rücktrag kann auf Antrag ausgeschlossen werden (Wahlrecht).
+  - 'Unklar: Rücktragsbeträge 2025/2026; Wortlaut nennt 1 Mio./2 Mio.'
+  rechtsgrundlage: § 10d EStG
+  quellen:
+  - titel: § 10d EStG - Verlustabzug
+    url: https://www.gesetze-im-internet.de/estg/__10d.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1958
+  gueltig_bis: null
+  prioritaet: mittel
+  status: gegen_gesetz_geprueft
+- id: vf-freiwillige-abgabe-lohnt
+  titel: Freiwillige Abgabe lohnt sich oft
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Die meisten Arbeitnehmer bekommen mit einer freiwilligen Steuererklärung Geld zurück. Das
+    lohnt sich besonders bei Werbungskosten über 1.230 €, Haushaltsnahen Leistungen oder Spenden.
+  wann: Keine Pflicht zur Abgabe; Abzüge über den Pauschalen.
+  wirkung: 'Antragsveranlagung bis 4 Jahre rückwirkend, Frist für VZ 2025: 31.12.2029.'
+  werte: []
+  belege:
+  - Belege
+  erkennung:
+    daten:
+    - lohnsteuerbescheinigung
+    skizze: keine_abgabepflicht and abzuege > pauschalen
+  fallen:
+  - Kosten und Aufwand abwägen; kostenlose ELSTER-Variante genügt oft.
+  rechtsgrundlage: § 46 Abs. 2 Nr. 8 EStG
+  quellen:
+  - titel: § 46 EStG
+    url: https://www.gesetze-im-internet.de/estg/__46.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - *id002
+  gueltig_ab: 2008
+  gueltig_bis: null
+  prioritaet: hoch
+  status: ungeprueft
+- id: vf-erben-verstorbene
+  titel: 'Steuererklärung für Verstorbene: Erben müssen abgeben'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Stirbt jemand, müssen die Erben die Steuererklärung für ihn und das Sterbejahr abgeben. Das
+    zählt zur Pflicht des Verstorbenen.
+  wann: Todesfall; offene Steuerpflicht für Verstorbene; Erben als Rechtsnachfolger.
+  wirkung: Frist wie reguläre Abgabe; Zusammenveranlagung im Todesjahr und Folgejahr für den Ehepartner.
+  werte: []
+  belege:
+  - Erbschein
+  - Sterbeurkunde
+  erkennung:
+    daten:
+    - sterbeurkunde
+    skizze: verstorben_in_jahr
+  fallen:
+  - Erben haften für Steuerschulden des Erblassers (§ 45 AO).
+  rechtsgrundlage: § 45 AO
+  quellen:
+  - titel: § 45 AO - Gesamtrechtsnachfolge
+    url: https://www.gesetze-im-internet.de/ao_1977/__45.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: mittel
+  status: ungeprueft
+- id: vf-steuer-id-bank-zustellung
+  titel: Steuer-ID, Bankverbindung und Zustellung des Bescheids
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Gib deine Steuer-ID und die richtige Bankverbindung an. Sonst verzögert sich die Erstattung.
+    Du kannst den Bescheid per Post oder im ELSTER-Postfach bekommen.
+  wann: Immer bei Erstattung.
+  wirkung: Erstattung nach Bearbeitung auf angegebenes Konto; Bescheid im ELSTER-Postfach gilt am 4. Tag
+    als bekanntgegeben.
+  werte: []
+  belege:
+  - Steuer-ID
+  - IBAN
+  erkennung:
+    daten:
+    - frage:iban
+    skizze: erstattung_erwartet
+  fallen:
+  - IBAN muss auf dein Konto lauten; Dritte nur mit Vollmacht.
+  - Zustellung per ELSTER kann auf Post umgestellt werden (§ 122a Abs. 2).
+  rechtsgrundlage: § 122a AO
+  quellen:
+  - titel: § 122a AO
+    url: https://www.gesetze-im-internet.de/ao_1977/__122a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2017
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vf-berichtigung-153-hinweis
+  titel: 'Fehler in alter Erklärung entdeckt: Berichtigung nach § 153 AO'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Merkst du später, dass du zu wenig Steuer erklärt hast, musst du das unverzüglich dem Finanzamt
+    anzeigen. Das ist eine Pflicht; in schweren Fällen lohnt vorher Beratung.
+  wann: Du erkennst nachträglich unrichtige Angaben, die zu zu niedriger Steuer führten.
+  wirkung: Anzeige- und Berichtigungspflicht; bei Vorsatz kann Selbstanzeige nach § 371 AO Strafbefreiung
+    bringen.
+  werte: []
+  belege:
+  - geänderte Erklärung
+  erkennung:
+    daten:
+    - frage:fehler_entdeckt
+    skizze: fehler_zu_niedrige_steuer_entdeckt
+  fallen:
+  - Dies ist nur ein Hinweis, keine Rechtsberatung.
+  - Bei Vorsatz Selbstanzeige nur mit Beratung.
+  rechtsgrundlage: § 153, § 371 AO
+  quellen:
+  - titel: § 153 AO - Berichtigung von Erklärungen
+    url: https://www.gesetze-im-internet.de/ao_1977/__153.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-stundung-erlass
+  titel: Stundung, Erlass und Vollstreckungsaufschub bei Zahlungsproblemen
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Kannst du eine Nachzahlung nicht auf einmal zahlen, beantrage Stundung oder Ratenzahlung.
+    Melde dich vor der Fälligkeit beim Finanzamt.
+  wann: Nachzahlung belastet erheblich; kurzfristige Engpässe.
+  wirkung: Stundung nach § 222 AO gegen Zinsen (0,5 % pro Monat); Erlass nur bei Unbilligkeit (§ 227);
+    Vollstreckungsaufschub (§ 258).
+  werte:
+  - jahr: 2026
+    name: stundungszins_monat
+    wert: '0.5'
+    einheit: Prozent
+  belege:
+  - Antrag mit Begründung
+  - Nachweis der Einkommenslage
+  erkennung:
+    daten:
+    - bescheid_nachzahlung
+    skizze: nachzahlung_gross and liquiditaet_knapp
+  fallen:
+  - 'Unklar: Stundungszins 0,5 % pro Monat (§ 238 Abs. 1 Satz 1 AO); Zinsen auch bei Bewilligung.'
+  rechtsgrundlage: § 222, § 227, § 258, § 234 AO
+  quellen:
+  - titel: § 222 AO - Stundung
+    url: https://www.gesetze-im-internet.de/ao_1977/__222.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-verbindliche-auskunft
+  titel: 'Verbindliche Auskunft: Rechtssicherheit vom Finanzamt'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - selbststaendige
+  - vermieter
+  laientext: Willst du vor einer großen Entscheidung wissen, wie das Finanzamt sie steuerlich bewertet,
+    kannst du eine verbindliche Auskunft beantragen. Sie kann Gebühren kosten.
+  wann: Geplante Gestaltung mit hohem Steuereffekt.
+  wirkung: Bindung des Finanzamts bei vollständiger Sachverhaltsdarstellung; Gebühr bei Gegenstandswert
+    über 10.000 €.
+  werte: []
+  belege:
+  - Sachverhaltsschilderung
+  erkennung:
+    daten:
+    - frage:geplante_gestaltung
+    skizze: gestaltung_mit_hohem_volumen
+  fallen:
+  - 'Unklar: Gebührenhöhe 2026.'
+  rechtsgrundlage: § 89 AO
+  quellen:
+  - titel: § 89 AO - Verbindliche Auskunft
+    url: https://www.gesetze-im-internet.de/ao_1977/__89.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-aussetzung-vollziehung
+  titel: 'Aussetzung der Vollziehung: Nachzahlung bis zur Entscheidung aufschieben'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Hast du Einspruch eingelegt, kannst du beantragen, dass du die Nachzahlung vorerst nicht
+    zahlen musst. Verlierst du, werden Zinsen fällig.
+  wann: Einspruch mit ernsthaften Zweifeln an der Rechtmäßigkeit oder unbilliger Härte.
+  wirkung: AdV nach § 361 AO; bei Erfolglosigkeit Aussetzungszinsen 0,5 % pro Monat (6 % pro Jahr) auf
+    den ausgesetzten Betrag (§ 237 AO i. V. m. § 238).
+  werte:
+  - jahr: 2026
+    name: aussetzungszins_monat
+    wert: '0.5'
+    einheit: Prozent
+  belege:
+  - Antrag auf AdV
+  erkennung:
+    daten:
+    - steuerbescheid
+    - einspruch
+    skizze: einspruch_eingelegt and nachzahlung
+  fallen:
+  - 'Unklar: Verfassungsmäßigkeit des Satzes 0,5 % für Aussetzungszinsen nach der BVerfG-Entscheidung
+    zu § 233a; § 238 Abs. 1a gilt nur für § 233a.'
+  - Antrag formlos, aber Einspruch zuvor einlegen.
+  rechtsgrundlage: § 361 AO; § 237 AO
+  quellen:
+  - titel: § 237 AO - Zinsen bei Aussetzung der Vollziehung
+    url: https://www.gesetze-im-internet.de/ao_1977/__237.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 238 AO
+    url: https://www.gesetze-im-internet.de/ao_1977/__238.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: vf-beratungskosten-hinweis
+  titel: 'Beratungskosten: nur in Sonderfällen absetzbar'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Steuerberaterkosten für die private Steuererklärung sind seit 2006 nicht mehr absetzbar.
+    Absetzbar sind nur Teile, die einer Einkunftsart zuzuordnen sind.
+  wann: Du zahlst für Steuerberatung oder Lohnsteuerhilfeverein.
+  wirkung: 'Verweis wk-/se-: Beiträge zu Lohnsteuerhilfevereinen anteilig als Werbungskosten; Berater
+    für Gewerbe als Betriebsausgabe.'
+  werte: []
+  belege:
+  - Rechnung
+  erkennung:
+    daten:
+    - rechnung_steuerberater
+    skizze: steuerberatungskosten > 0
+  fallen:
+  - 'Unklar: Aufteilung; Vorgaben in den wk- und se-Tipps.'
+  rechtsgrundlage: § 12 Nr. 5 EStG
+  quellen:
+  - titel: § 12 EStG - Nicht abzugsfähige Ausgaben
+    url: https://www.gesetze-im-internet.de/estg/__12.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2006
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-gesamtschuld-aufteilung
+  titel: 'Zusammenveranlagung: Gesamtschuld und Aufteilung'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - paare
+  laientext: Bei gemeinsamer Veranlagung haftet jeder Partner für die ganze Steuer. Willst du nur deinen
+    Teil zahlen, kannst du die Aufteilung der Schuld beantragen.
+  wann: Verheiratete mit Nachzahlung; Trennung, Scheidung.
+  wirkung: Antrag auf Aufteilung nach § 268 ff. AO, damit jeder nur seinen Anteil zahlt.
+  werte: []
+  belege:
+  - Antrag
+  erkennung:
+    daten:
+    - frage:trennung
+    skizze: zusammenveranlagung and nachzahlung and trennung
+  fallen:
+  - Aufteilung gilt nur für rückständige Steuern.
+  rechtsgrundlage: § 44, § 268 ff. AO
+  quellen:
+  - titel: § 268 AO - Antrag auf Aufteilung
+    url: https://www.gesetze-im-internet.de/ao_1977/__268.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-festsetzungsverjaehrung
+  titel: 'Verjährung: vier Jahre Festsetzungsfrist und Anlaufhemmung'
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe: *id001
+  laientext: Das Finanzamt darf Bescheide nur innerhalb von vier Jahren ändern; bei abgabepflichtigen
+    Erklärungen beginnt die Frist erst später. Ein Einspruch hemmt den Ablauf.
+  wann: 'Alle Bescheide; Pflichtveranlagte: Frist beginnt spätestens drei Jahre nach dem Veranlagungsjahr.'
+  wirkung: 'Festsetzungsfrist 4 Jahre (§ 169). Pflichtveranlagte: Beginn mit Ablauf des Abgabejahres,
+    spätestens nach 3 Jahren (Anlaufhemmung). Ein Einspruch verlängert die Frist bis zur Entscheidung
+    (§ 171 Abs. 3a).'
+  werte: []
+  belege:
+  - Bescheid
+  - Abgabedatum
+  erkennung:
+    daten:
+    - steuerbescheid
+    skizze: bescheid_vorhanden
+  fallen:
+  - Bei hinterzogener Steuer 10 Jahre, bei leichtfertiger Verkürzung 5 Jahre (§ 169 Abs. 2 Satz 2).
+  - 'Antragsveranlagung: Frist beginnt mit Ende des Entstehungsjahres.'
+  rechtsgrundlage: § 169, § 170, § 171 AO
+  quellen:
+  - titel: § 171 AO - Ablaufhemmung
+    url: https://www.gesetze-im-internet.de/ao_1977/__171.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  - titel: § 169 AO - Festsetzungsfrist
+    url: https://www.gesetze-im-internet.de/ao_1977/__169.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 1977
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft
+- id: vf-rentenbezugsmitteilung-abgleich
+  titel: Meldungen an das Finanzamt abgleichen
+  bereich: verfahren
+  vordruck:
+  - Hauptvordruck
+  zielgruppe:
+  - rentner
+  - arbeitnehmer
+  laientext: Das Finanzamt bekommt Renten, Löhne und Beiträge von dritter Seite. Prüfe, ob sie in deiner
+    Erklärung stehen, sonst gibt es Rückfragen.
+  wann: Rentner und Arbeitnehmer mit Mitteilungen von Dritten.
+  wirkung: Abweichungen führen zu Rückfragen oder Schätzung.
+  werte: []
+  belege:
+  - Mitteilungen
+  erkennung:
+    daten:
+    - rentenbezugsmitteilung
+    - lohnsteuerbescheinigung
+    skizze: mitteilung_nicht_in_erklaerung
+  fallen:
+  - Bei Abweichung Mitteilung korrigieren lassen.
+  rechtsgrundlage: § 22a EStG; § 93c AO
+  quellen:
+  - titel: § 22a EStG
+    url: https://www.gesetze-im-internet.de/estg/__22a.html
+    herausgeber: Bundesministerium der Justiz
+    abgerufen: '2026-12-16'
+  gueltig_ab: 2005
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: ungeprueft

@@ -1,0 +1,83 @@
+year: 2026
+topic: provisions
+parameters:
+  pension_contributions_max:
+    value: "30826"
+    unit: EUR
+    citation: "§ 10 Abs. 3 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: false
+    note: "Derived: 124,800 (BBG miners' pension insurance 2026, read in § 4 Abs. 1 Nr. 2 SVBezGrV 2026) x 24.7 % (contribution rate of the miners' pension insurance, NOT read: § 158 SGB VI only sets the mechanism and the rate comes from a separate announcement) = 30,825.60, rounded up to full euro (§ 10 Abs. 3 Satz 1: 'aufgerundet auf einen vollen Betrag in Euro', read) = 30,826. Doubled for spouses assessed jointly (Satz 2). 100 % deductible from 2023. Set to true once the 24.7 % rate or the BMF-published figure is read."
+  miners_pension_assessment_ceiling:
+    value: "124800"
+    unit: EUR
+    citation: "§ 4 Abs. 1 Nr. 2 SVBezGrV 2026 (Sozialversicherungsrechengrößen-Verordnung 2026)"
+    source: "https://www.gesetze-im-internet.de/svbezgrv_2026/__4.html"
+    checked: true
+    note: "Annual figure; monthly 10,400."
+  miners_pension_contribution_rate:
+    value: "24.7"
+    unit: percent
+    citation: "Bekanntmachung der Beitragssätze in der allgemeinen und der knappschaftlichen Rentenversicherung für 2026 (RVBeitrSBek 2026), BGBl. 2025 I Nr. 291"
+    source: "https://www.gesetze-im-internet.de/rvbeitrsbek_2026/BJNR1230A0025.html"
+    checked: true
+  pension_assessment_ceiling:
+    value: "101400"
+    unit: EUR
+    citation: "§ 4 Abs. 1 Nr. 1 SVBezGrV 2026"
+    source: "https://www.gesetze-im-internet.de/svbezgrv_2026/__4.html"
+    checked: true
+    note: "Annual figure; monthly 8,450."
+  pension_contribution_rate:
+    value: "18.6"
+    unit: percent
+    citation: "RVBeitrSBek 2026, BGBl. 2025 I Nr. 291"
+    source: "https://www.gesetze-im-internet.de/rvbeitrsbek_2026/BJNR1230A0025.html"
+    checked: true
+    note: "General pension insurance; used for the fictitious contribution under § 10 Abs. 3 Satz 3 EStG."
+  other_provisions_cap_reduced:
+    value: "1900"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+  other_provisions_cap_full:
+    value: "2800"
+    unit: EUR
+    citation: "§ 10 Abs. 4 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+  health_insurance_sick_pay_reduction:
+    value: "4"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 3 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+  health_sick_pay_reduction_rounding:
+    value: "0"
+    unit: count
+    citation: "Administrative practice, observed in assessment notices (no statutory rounding rule)"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: false
+    note: "Decimal places kept in the 4 % reduction of the health contributions (§ 10 Abs. 1 Nr. 3 Satz 4): 0 = reduction rounded down to a full euro (in the taxpayer's favour), 2 = cents. Administrative practice: the reduction is rounded down to full euro in the taxpayer's favour; not stated in the statute; verify against an official source before release."
+  prepayment_limit_factor:
+    value: "3"
+    unit: count
+    citation: "§ 10 Abs. 1 Nr. 3 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Contributions for later years above three times the contributions of the year count in the year they are paid for. Read 22.12.2026; last change of § 10 in force since 01.01.2025, so the same for 2025 and 2026."
+  old_endowment_rate:
+    value: "88"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 3a EStG with § 10 Abs. 1 Nr. 2 Buchst. b Satz 2 EStG as of 31.12.2004"
+    source: "https://esth.bundesfinanzministerium.de/esth/2020/C-Anhaenge/Anhang-22/IV/inhalt.html"
+    checked: true
+    note: "Share of the contributions to pension insurance with a lump sum option and to endowment insurance (Doppelbuchst. cc and dd) that began before 2005. The text of 2004 was read 22.12.2026; § 10 Abs. 1 Nr. 3a keeps applying it."
+  health_bonus_exempt:
+    value: "150"
+    unit: EUR
+    citation: "§ 10 Abs. 2b Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Bonus payments of a statutory health insurance up to this amount per person and year are no refund. Only shown in the help text. Read 22.12.2026; in force since 01.01.2025."

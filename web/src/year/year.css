@@ -1,0 +1,102 @@
+/* The page that asks for the whole year at once. */
+.year-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.year-list + .year-list {
+  margin-top: 1.5rem;
+}
+.year-list > h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+.year-more {
+  display: grid;
+  gap: 0.625rem;
+}
+.year-more > details > summary {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 1rem 0.625rem 0.625rem;
+  cursor: pointer;
+  list-style: none;
+}
+.year-more > details > summary::-webkit-details-marker {
+  display: none;
+}
+.year-more > details > summary > .thing {
+  padding: 0.25rem;
+  border-radius: var(--radius-control);
+  background: var(--tab-soft);
+}
+.year-more > details > summary > span {
+  min-width: 0;
+}
+.year-more > details > summary > span > * {
+  display: block;
+}
+.year-more > details > summary > span > span {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.year-more > details > summary > .ui-icon {
+  transition: rotate var(--speed) ease-out;
+}
+.year-more > details[open] > summary > .ui-icon {
+  rotate: 180deg;
+}
+.year-more > details > .ui-choices {
+  padding: 0.25rem 0.75rem 0.75rem;
+}
+.year-each {
+  justify-self: start;
+  align-self: start;
+}
+/* On a phone two tiles stand side by side: the whole year fits on two screens. */
+@media (max-width: 639px) {
+  .year .ui-choices--tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .year .ui-choices--tiles > .ui-choice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 0;
+    padding: 0 0 0.75rem;
+  }
+  .year .ui-choices--tiles .thing {
+    grid-row: 1;
+    margin-bottom: 0.625rem;
+  }
+  .year .ui-choices--tiles .thing svg {
+    width: auto;
+    height: 4.25rem;
+    margin-inline: auto;
+  }
+  .year .ui-choices--tiles .ui-choice-label {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding-inline: 0.75rem;
+    font-size: var(--text-ui);
+    line-height: 1.25;
+  }
+  .year .ui-choices--tiles .ui-choice-hint {
+    display: none;
+  }
+  .year .ui-choices--tiles > .ui-choice > .ui-mark {
+    top: 0.5rem;
+    right: 0.5rem;
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year-more > details > summary > .ui-icon {
+    transition: none;
+  }
+}

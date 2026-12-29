@@ -1,0 +1,382 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: employment
+parameters:
+  employee_lump_sum:
+    value: "1230"
+    unit: EUR
+    citation: "§ 9a Satz 1 Nr. 1 Buchst. a EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 9a EStG in the version for 2023."
+  commuting_allowance_tiers:
+    value:
+      "1": "0.30"
+      "21": "0.38"
+    unit: table
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Rate per full kilometre by tier (key = first kilometre of the tier); 0.38 EUR for the years 2022 to 2026. Read 22.12.2026 in the EStH 2023."
+  commuting_allowance_cap:
+    value: "4500"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Cap per calendar year; does not apply if the employee uses their own or a provided car. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  home_office_daily_rate:
+    value: "6"
+    unit: EUR
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6c EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 4 EStG in the version for 2023."
+  home_office_max_days:
+    value: "210"
+    unit: days
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6c EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Derived: the law caps the flat rate at 1,260 EUR per year (1,260 / 6 = 210 days). Read 22.12.2026 in the EStH 2023."
+  hardship_relief_threshold:
+    value: "410"
+    unit: EUR
+    citation: "§ 46 Abs. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 46 EStG in the version for 2023."
+  hardship_relief_upper_threshold:
+    value: "820"
+    unit: EUR
+    citation: "§ 70 EStDV"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "Relief amount = 820 minus the side income (reduced by § 24a and § 13 Abs. 3 amounts), applicable only between 410 and 820 EUR. Read 22.12.2026 in the EStH 2023, § 70 EStDV in the version for 2023."
+  mandatory_assessment_side_income_threshold:
+    value: "410"
+    unit: EUR
+    citation: "§ 46 Abs. 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 46 EStG in the version for 2023."
+  mandatory_assessment_refund_threshold:
+    value: "0"
+    unit: EUR
+    citation: "§ 46 Abs. 2 Nr. 3 EStG in the version until 31.12.2025 (§ 52 Abs. 36 Satz 3 EStG)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "The assessment is mandatory if the wage tax counted more health contributions than are deductible; every refund makes the deductible ones smaller, so there is no minimum. Read 22.12.2026 in the EStH 2023."
+  mandatory_assessment_wage_threshold_single:
+    value: "12174"
+    unit: EUR
+    citation: "§ 46 Abs. 2 Nr. 3 und Nr. 4 EStG i. V. m. § 32a Abs. 1 Satz 2 Nr. 1, § 9a Satz 1 Nr. 1 Buchst. a, § 10c Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "Derived: basic allowance 10,908 + employee lump sum 1,230 + special-expenses lump sum 36. Read 22.12.2026 in the EStH 2023."
+  mandatory_assessment_wage_threshold_joint:
+    value: "23118"
+    unit: EUR
+    citation: "§ 46 Abs. 2 Nr. 3 und Nr. 4 EStG i. V. m. § 32a Abs. 1 Satz 2 Nr. 1, § 9a, § 10c Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/4-Veranlagung-von-Steuerpflichtigen-mit-steuerabzugspflichtigen-Einkuenften/Paragraf-46/inhalt.html"
+    checked: true
+    note: "Derived for spouses under § 26 Abs. 1: 2 x 10,908 + 1,230 (counted once) + 2 x 36. Read 22.12.2026 in the EStH 2023."
+  low_value_asset_limit_net:
+    value: "800"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 7 Satz 2 i. V. m. § 6 Abs. 2 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-6/inhalt.html"
+    checked: true
+    note: "Net limit (acquisition cost minus the VAT contained in it) for the immediate deduction of a low-value asset. Employees cannot deduct input VAT, so the limit is compared with the price they paid (800 EUR net = 952 EUR gross at 19 percent), as the tax administration does. Read 22.12.2026 in the EStH 2023, § 6 EStG in the version for 2023."
+  vat_rates:
+    value:
+      standard: "19"
+      reduced: "7"
+      none: "0"
+    unit: table
+    citation: "§ 12 Abs. 1 und 2 UStG"
+    source: "https://www.buzer.de/12_UStG.htm"
+    checked: true
+    note: "Read 22.12.2026: the amendments of § 12 UStG since 2021 leave both rates unchanged."
+  computer_useful_life_years:
+    value: "1"
+    unit: years
+    citation: "BMF letter of 22.02.2022 (useful life of computer hardware and software), administrative regulation"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/C-Anhaenge/Anhang-01/V/inhalt.html"
+    checked: true
+    note: "Administrative rule, not statute: hardware and software may be written off in the year of purchase. Read 22.12.2026 in the EStH 2023."
+  home_office_room_lump_sum:
+    value: "1260"
+    unit: EUR
+    citation: "§ 4 Abs. 5 Satz 1 Nr. 6b Satz 3 und 4 EStG, § 9 Abs. 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-4/inhalt.html"
+    checked: true
+    note: "Annual lump sum for a home office room that is the centre of the whole activity; reduced by one twelfth for each full calendar month without that condition. Read 22.12.2026 in the EStH 2023, § 4 EStG in the version for 2023."
+  union_fees_beside_lump_sum:
+    value: "0"
+    unit: count
+    citation: "§ 9a Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9a/inhalt.html"
+    checked: true
+    note: "0: union fees only count as part of the actual expenses; beside the lump sum from 2026 on. Read 22.12.2026 in the EStH 2023."
+  business_travel_car_rate:
+    value: "0.30"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 2 BRKG"
+    source: "https://www.buzer.de/5_BRKG.htm"
+    checked: true
+    note: "EUR per kilometre on business trips. Read 22.12.2026: § 5 BRKG has not been amended; the guide to Anlage N 2023 names both rates."
+  motorcycle_travel_rate:
+    value: "0.20"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 1 Satz 2 BRKG"
+    source: "https://www.buzer.de/5_BRKG.htm"
+    checked: true
+    note: "EUR per kilometre on business trips. Read 22.12.2026: § 5 BRKG has not been amended; the guide to Anlage N 2023 names both rates."
+  driver_night_lump_sum:
+    value: "8"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 5b Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Per calendar day with a meal allowance and a night in the vehicle; 9 EUR from 2024. Read 22.12.2026 in the EStH 2023."
+  actual_travel_costs_disability_degree:
+    value: "70"
+    unit: count
+    citation: "§ 9 Abs. 2 Satz 3 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Degree of disability from which actual costs may replace the distance allowance. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  actual_travel_costs_disability_degree_mark_g:
+    value: "50"
+    unit: count
+    citation: "§ 9 Abs. 2 Satz 3 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Degree of disability from which mark G (considerable impairment in road traffic) is enough. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  meal_allowance_full_day:
+    value: "28"
+    unit: EUR
+    citation: "§ 9 Abs. 4a Satz 3 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Domestic daily rate for 24 hours of absence. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  meal_allowance_partial_day:
+    value: "14"
+    unit: EUR
+    citation: "§ 9 Abs. 4a Satz 3 Nr. 2 und 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Domestic rate for arrival and departure days and for days with more than 8 hours of absence. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  meal_reduction_breakfast:
+    value: "20"
+    unit: percent
+    citation: "§ 9 Abs. 4a Satz 8 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Reduction of the full-day rate (28 EUR) for a breakfast provided by the employer. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  meal_reduction_main_meal:
+    value: "40"
+    unit: percent
+    citation: "§ 9 Abs. 4a Satz 8 Nr. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Reduction of the full-day rate (28 EUR) for each lunch or dinner provided by the employer. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  double_household_accommodation_cap:
+    value: "1000"
+    unit: EUR
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 5 Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Cap per month for the accommodation of a double household in Germany. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  double_household_trip_tiers:
+    value:
+      "1": "0.30"
+      "21": "0.38"
+    unit: table
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 5 Satz 6, 9 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Rate per full kilometre by tier (key = first kilometre of the tier) for one family trip per week. Read 22.12.2026 in the EStH 2023, § 9 EStG in the version for 2023."
+  double_household_meal_max_days:
+    value: "92"
+    unit: days
+    citation: "§ 9 Abs. 4a Satz 6 und 12 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/4-Ueberschuss-der-Einnahmen-ueber-die-Werbungskosten/Paragraf-9/inhalt.html"
+    checked: true
+    note: "Derived: the meal allowance of a double household only applies in the first three months, which are at most 92 days. Read 22.12.2026 in the EStH 2023."
+  work_phone_share:
+    value: "20"
+    unit: percent
+    citation: "R 9.1 Abs. 5 LStR 2023 (administrative practice)"
+    source: "https://datenbank.nwb.de/Dokument/1000289_9___1/"
+    checked: true
+    note: "Without proof of the actual work share. Read 22.12.2026 in a reprint of the LStR in the version of 05.12.2022, which apply from 2023."
+  work_phone_monthly_cap:
+    value: "20"
+    unit: EUR
+    citation: "R 9.1 Abs. 5 LStR 2023 (administrative practice)"
+    source: "https://datenbank.nwb.de/Dokument/1000289_9___1/"
+    checked: true
+    note: "Without proof of the actual work share. Read 22.12.2026 in a reprint of the LStR in the version of 05.12.2022, which apply from 2023."
+  account_fee_flat:
+    value: "16"
+    unit: EUR
+    citation: "Guide to Anlage N 2023 (account fees), basis § 9 Abs. 1 Satz 1 EStG"
+    source: "https://www.smartsteuer.de/online/steuerformulare-2023-2022-2021-2020/?file=54991"
+    checked: true
+    note: "Accepted without proof. Official guide to Anlage N 2023, copy read 22.12.2026."
+  mobility_premium_first_km:
+    value: "21"
+    unit: count
+    citation: "§ 101 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/XIII-Mobilitaetspraemie/Paragraf-101/inhalt.html"
+    checked: true
+    note: "First full kilometre whose distance allowance counts. Read 22.12.2026 in the EStH 2023, § 101 EStG in the version for 2023."
+  mobility_premium_rate:
+    value: "14"
+    unit: percent
+    citation: "§ 101 Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/XIII-Mobilitaetspraemie/Paragraf-101/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 101 EStG in the version for 2023."
+  mobility_premium_minimum:
+    value: "10"
+    unit: EUR
+    citation: "§ 105 Abs. 1 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/XIII-Mobilitaetspraemie/Paragraf-105/inhalt.html"
+    checked: true
+    note: "Below this amount the premium is not set. Read 22.12.2026 in the EStH 2023, § 105 EStG in the version for 2023."
+  savings_bonus_funds_max:
+    value: "400"
+    unit: EUR
+    citation: "§ 13 Abs. 2 5. VermBG"
+    source: "https://www.buzer.de/13_5.VermBG.htm"
+    checked: true
+    note: "§ 13 Abs. 2 5. VermBG; rate and maximum are the same before and after the change of 2024. Read 22.12.2026."
+  savings_bonus_funds_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 13 Abs. 2 5. VermBG"
+    source: "https://www.buzer.de/13_5.VermBG.htm"
+    checked: true
+    note: "§ 13 Abs. 2 5. VermBG; rate and maximum are the same before and after the change of 2024. Read 22.12.2026."
+  savings_bonus_building_max:
+    value: "470"
+    unit: EUR
+    citation: "§ 13 Abs. 2 5. VermBG"
+    source: "https://www.buzer.de/13_5.VermBG.htm"
+    checked: true
+    note: "§ 13 Abs. 2 5. VermBG; rate and maximum are the same before and after the change of 2024. Read 22.12.2026."
+  savings_bonus_building_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 13 Abs. 2 5. VermBG"
+    source: "https://www.buzer.de/13_5.VermBG.htm"
+    checked: true
+    note: "§ 13 Abs. 2 5. VermBG; rate and maximum are the same before and after the change of 2024. Read 22.12.2026."
+  savings_bonus_income_limit:
+    value: "20000"
+    unit: EUR
+    citation: "§ 13 Abs. 1 Satz 1 Nr. 1 5. VermBG"
+    source: "https://www.buzer.de/gesetz/2176/al190258-0.htm"
+    checked: true
+    note: "Taxable income for shares, funds and other participations; doubled for joint assessment. 40,000 EUR for savings after 31.12.2023. Read 22.12.2026."
+  savings_bonus_building_income_limit:
+    value: "17900"
+    unit: EUR
+    citation: "§ 13 Abs. 1 Satz 1 Nr. 2 5. VermBG"
+    source: "https://www.buzer.de/gesetz/2176/al190258-0.htm"
+    checked: true
+    note: "Taxable income for building savings and housing; doubled for joint assessment. Read 22.12.2026."
+  active_pension_monthly:
+    value: "0"
+    unit: EUR
+    citation: "§ 3 Nr. 21 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/2-Steuerfreie-Einnahmen/Paragraf-3/inhalt.html"
+    checked: true
+    note: "0: wages after the standard retirement age are only tax-free from 2026 on. Read 22.12.2026 in the EStH 2023."
+  standard_retirement_age_months:
+    value:
+      "1947": "781"
+      "1948": "782"
+      "1949": "783"
+      "1950": "784"
+      "1951": "785"
+      "1952": "786"
+      "1953": "787"
+      "1954": "788"
+      "1955": "789"
+      "1956": "790"
+      "1957": "791"
+      "1958": "792"
+      "1959": "794"
+      "1960": "796"
+      "1961": "798"
+      "1962": "800"
+      "1963": "802"
+    unit: table
+    citation: "§ 235 Abs. 2 SGB VI"
+    source: "https://www.buzer.de/235_SGB_VI.htm"
+    checked: true
+    note: "Standard retirement age in months by year of birth. Read 22.12.2026: not amended since 2008."
+  standard_retirement_age_months_default:
+    value: "804"
+    unit: months
+    citation: "§ 35 Satz 2 SGB VI"
+    source: "https://www.buzer.de/35_SGB_VI.htm"
+    checked: true
+    note: "67 years, born 1964 or later. Read 22.12.2026: not amended since 2008."
+  moving_amounts:
+    value:
+      "2022_04_01": {entitled: "886", other_person: "590", without_dwelling: "177", tuition: "1181"}
+    unit: table
+    citation: "§ 9 Abs. 2, § 10 Abs. 1 und 2 BUKG; BMF 21.07.2021, IV C 5 - S 2353/20/10004 :002, BStBl I 2021 S. 1021"
+    source: "https://files.vogel.de/infodienste/smfiledata/1/7/1/3/6/7/223718.pdf"
+    checked: true
+    note: "EUR by the first day of validity; the day before the goods are loaded decides. Copy of the letter read 22.12.2026."
+  moving_frequency_supplement:
+    value: "50"
+    unit: percent
+    citation: "§ 10 Abs. 5 BUKG"
+    source: "https://www.buzer.de/10_BUKG.htm"
+    checked: true
+    note: "Supplement to the lump sum if another such move took place within five years. Read 22.12.2026: in force since 1 June 2020."
+  reduced_wages_in_gross:
+    value: "0"
+    unit: count
+    citation: "BMF 08.09.2022, IV C 5 - S 2533/19/10030 :004, BStBl I 2022 S. 1397"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/2-Steuerabzug-vom-Arbeitslohn-Lohnsteuer/Paragraf-41b/inhalt.html"
+    checked: true
+    note: "1: the gross wage of the certificate (Nr. 3) contains severance and wages for several years; 0: they stand beside it in Nr. 9 and 10, because the employer still taxed them at the reduced rate (§ 39b Abs. 3 Satz 9 EStG of 2023). Template of the year read 22.12.2026."
+  minimum_health_allowance:
+    value:
+      percent: "12"
+      other_class: "1900"
+      class_3: "3000"
+    unit: table
+    citation: "§ 39b Abs. 2 Satz 5 Nr. 3, § 46 Abs. 2 Nr. 3 EStG in the versions until 31.12.2025 (§ 52 Abs. 36 Satz 3 EStG)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/VI-Steuererhebung/2-Steuerabzug-vom-Arbeitslohn-Lohnsteuer/Paragraf-39b/inhalt.html"
+    checked: true
+    note: "Minimum for health and care contributions in the wage tax: percent of the wage, at most the amount of the tax class. If more was counted than is deductible, the assessment is mandatory. Read 22.12.2026 in the EStH 2023; the new version applies from 2026."
+  company_car_commute_percent:
+    value: "0.03"
+    unit: percent
+    citation: "§ 8 Abs. 2 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__8.html"
+    checked: true
+    note: "Of the list price, per calendar month and full kilometre between home and first place of work. Text read 23.12.2026."
+  company_car_trip_percent:
+    value: "0.002"
+    unit: percent
+    citation: "§ 8 Abs. 2 Satz 3 EStG; BMF 03.03.2022, Rn. 13"
+    source: "https://files.vogel.de/infodienste/smfiledata/1/7/9/6/0/7/228043.pdf"
+    checked: true
+    note: "Of the list price, per full kilometre and day with such a trip, instead of the monthly rate; one method for all cars and the whole year. BMF letter IV C 5 - S 2334/21/10004 :001 (BStBl I 2022 S. 232), valid in all open cases; read 23.12.2026 in a copy of a publisher, the ministry's server refused automated access. The guide to Anlage N refers to the same letter."
+  company_car_max_trips:
+    value: "180"
+    unit: count
+    citation: "BMF 03.03.2022, Rn. 13"
+    source: "https://files.vogel.de/infodienste/smfiledata/1/7/9/6/0/7/228043.pdf"
+    checked: true
+    note: "Days with a trip per year over all cars; the first ones in the order of the calendar count (Rn. 13 Buchst. c, examples 1 and 2). Read 23.12.2026."

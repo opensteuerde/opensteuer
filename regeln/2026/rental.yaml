@@ -1,0 +1,227 @@
+year: 2026
+topic: rental
+parameters:
+  completion_new_from_year:
+    value: "2023"
+    unit: count
+    citation: "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. a und b EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Buildings completed after 31 December 2022 use the new rate."
+  completion_old_before_year:
+    value: "1925"
+    unit: count
+    citation: "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Buildings completed before 1 January 1925 use the old-building rate."
+  rate_new:
+    value: "3"
+    unit: percent
+    citation: "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. a EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Completed after 2022."
+  rate_standard:
+    value: "2"
+    unit: percent
+    citation: "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. b EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Completed 1925 to 2022."
+  rate_old:
+    value: "2.5"
+    unit: percent
+    citation: "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Completed before 1925."
+  short_life_limit_new:
+    value: "33"
+    unit: years
+    citation: "§ 7 Abs. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "A shorter proven useful life may be used below this many years (new buildings)."
+  short_life_limit_standard:
+    value: "50"
+    unit: years
+    citation: "§ 7 Abs. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Same for completion 1925 to 2022."
+  short_life_limit_old:
+    value: "40"
+    unit: years
+    citation: "§ 7 Abs. 4 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Same for completion before 1925."
+  declining_rate:
+    value: "5"
+    unit: percent
+    citation: "§ 7 Abs. 5a Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Percentage of the remaining book value."
+  declining_start_after:
+    value: "20230930"
+    unit: count
+    citation: "§ 7 Abs. 5a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Date as YYYYMMDD: construction start or contract after this day."
+  declining_start_before:
+    value: "20291001"
+    unit: count
+    citation: "§ 7 Abs. 5a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7.html"
+    checked: true
+    note: "Date as YYYYMMDD: construction start or contract before this day."
+  special_rate:
+    value: "5"
+    unit: percent
+    citation: "§ 7b Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Up to this share of the base per year."
+  special_years_after:
+    value: "3"
+    unit: years
+    citation: "§ 7b Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Year of acquisition and this many following years."
+  special_old_application_after:
+    value: "20180831"
+    unit: count
+    citation: "§ 7b Abs. 2 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Date as YYYYMMDD: building application after this day (first window)."
+  special_old_application_before:
+    value: "20220101"
+    unit: count
+    citation: "§ 7b Abs. 2 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Date as YYYYMMDD: and before this day."
+  special_new_application_after:
+    value: "20221231"
+    unit: count
+    citation: "§ 7b Abs. 2 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Date as YYYYMMDD: second window."
+  special_new_application_before:
+    value: "20291001"
+    unit: count
+    citation: "§ 7b Abs. 2 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Date as YYYYMMDD: end of the second window."
+  special_old_cost_limit_sqm:
+    value: "3000"
+    unit: EUR
+    citation: "§ 7b Abs. 2 Satz 2 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Cost per square metre above this excludes the special depreciation."
+  special_new_cost_limit_sqm:
+    value: "5200"
+    unit: EUR
+    citation: "§ 7b Abs. 2 Satz 2 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Same for the second window."
+  special_old_base_cap_sqm:
+    value: "2000"
+    unit: EUR
+    citation: "§ 7b Abs. 3 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Cap of the assessment base per square metre."
+  special_new_base_cap_sqm:
+    value: "4000"
+    unit: EUR
+    citation: "§ 7b Abs. 3 Nr. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__7b.html"
+    checked: true
+    note: "Same for the second window."
+  special_old_last_year:
+    value: "2026"
+    unit: count
+    citation: "§ 52 Abs. 15a Satz 1 und 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__52.html"
+    checked: true
+    note: "Last assessment year for the first window, even if the four years are not over."
+  near_acquisition_percent:
+    value: "15"
+    unit: percent
+    citation: "§ 6 Abs. 1 Nr. 1a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__6.html"
+    checked: true
+    note: "Works without VAT above this share of the building acquisition cost become building cost (strictly above)."
+  spread_min_years:
+    value: "2"
+    unit: years
+    citation: "§ 82b Abs. 1 Satz 1 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__82b.html"
+    checked: true
+    note: "Shortest spread of larger maintenance."
+  spread_max_years:
+    value: "5"
+    unit: years
+    citation: "§ 82b Abs. 1 Satz 1 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__82b.html"
+    checked: true
+    note: "Longest spread."
+  reduced_rent_split_below:
+    value: "50"
+    unit: percent
+    citation: "§ 21 Abs. 2 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__21.html"
+    checked: true
+    note: "Rent below this share of the local rent: costs are split."
+  reduced_rent_full_from:
+    value: "66"
+    unit: percent
+    citation: "§ 21 Abs. 2 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__21.html"
+    checked: true
+    note: "Rent from this share of the local rent counts as fully paid."
+  pv_limit_per_unit:
+    value: "30"
+    unit: count
+    citation: "§ 3 Nr. 72 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3.html"
+    checked: true
+    note: "kWp per residential or commercial unit; systems bought, started or extended after 2024 (§ 52 Abs. 4 EStG)."
+  pv_old_limit_per_unit:
+    value: "15"
+    unit: count
+    citation: "§ 3 Nr. 72 Satz 1 Buchst. b EStG (Fassung JStG 2022, § 52 Abs. 4 EStG)"
+    source: "https://www.buzer.de/gesetz/4499/al0-208555.htm"
+    checked: true
+    note: "kWp per unit for older systems on buildings other than single-family or non-residential ones; previous wording read in the amendment comparison."
+  pv_new_rules_from_year:
+    value: "2025"
+    unit: count
+    citation: "§ 52 Abs. 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__52.html"
+    checked: true
+    note: "First commissioning year of the uniform 30 kWp limit."
+  pv_limit_total:
+    value: "100"
+    unit: count
+    citation: "§ 3 Nr. 72 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3.html"
+    checked: true
+    note: "kWp per taxpayer in total."
+  private_sale_years:
+    value: "10"
+    unit: years
+    citation: "§ 23 Abs. 1 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__23.html"
+    checked: true
+    note: "A sale of property within this many years is taxable."

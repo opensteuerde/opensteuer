@@ -1,0 +1,88 @@
+# Texts of the way to the tax office: documents by the ids of regeln/<year>/documents.yaml, and the PDF.
+paper_forms:
+  2023: "https://www.formulare-bfinv.de/ffw/action/invoke.do?id=est23"
+  2024: "https://www.formulare-bfinv.de/ffw/action/invoke.do?id=est24"
+  2025: "https://www.formulare-bfinv.de/ffw/action/invoke.do?id=est25"
+documents:
+  disability_proof:
+    label: "Nachweis der Behinderung"
+    when: "Nur beim ersten Mal oder wenn sich etwas geändert hat."
+  survivor_proof:
+    label: "Bescheid über die Hinterbliebenenrente"
+    when: "Nur beim ersten Mal."
+  energy_certificate:
+    label: "Bescheinigung der Firma über die energetische Sanierung"
+  bank_certificate:
+    label: "Steuerbescheinigung deiner Bank"
+  eu_certificate:
+    label: "Bescheinigung der ausländischen Steuerbehörde über dein Einkommen"
+  foreign_proof:
+    label: "Nachweise über Einkommen und Steuern im Ausland"
+  building_costs:
+    label: "Aufstellung der Kosten für das vermietete Gebäude"
+    when: "Nur wenn du das Gebäude zum ersten Mal angibst."
+  services_list:
+    label: "Aufstellung der Einnahmen aus Staking, Lending oder anderen Leistungen"
+  job_receipts:
+    label: "Belege zu deinen Ausgaben für den Job"
+  donation_receipts:
+    label: "Spendenbescheinigungen"
+    when: "Mindestens ein Jahr nach dem Bescheid."
+  household_invoices:
+    label: "Rechnungen für Handwerker und Hilfe im Haushalt, dazu die Überweisungen"
+  childcare_invoices:
+    label: "Rechnungen und Überweisungen für die Kinderbetreuung"
+  burden_receipts:
+    label: "Rechnungen und Verordnungen vom Arzt"
+  support_transfers:
+    label: "Überweisungen an die Person, die du unterstützt"
+  rental_receipts:
+    label: "Mietverträge, Rechnungen und Kontoauszüge zur Vermietung"
+  business_records:
+    label: "Rechnungen, Belege und Aufzeichnungen zu deinem Betrieb"
+    when: "Je nach Art sechs bis zehn Jahre."
+pdf:
+  title: "Meine Steuererklärung {year}"
+  notice: "Ausfüllhilfe, nicht das amtliche Formular"
+  page: "Seite {page} von {pages}"
+  refund: "Du bekommst voraussichtlich zurück"
+  payment: "Du zahlst voraussichtlich nach"
+  even: "Du zahlst nichts nach und bekommst nichts zurück"
+  no_result: "Das Ergebnis fehlt noch. Öffne die Steuererklärung und ergänze die offenen Angaben."
+  estimate: "Verbindlich ist der Bescheid vom Finanzamt."
+  steps_title: "So gehst du vor"
+  steps_online:
+    - "Melde dich bei elster.de an."
+    - "Öffne die Einkommensteuererklärung für {year}."
+    - "Übertrage die Werte aus diesem Heft. Hake jede Zeile ab."
+    - "Lass alles prüfen und schick es ab."
+    - "Speichere die Bestätigung."
+  steps_paper:
+    - "Hol dir die amtlichen Formulare für {year}."
+    - "Übertrage die Werte aus diesem Heft. Hake jede Zeile ab."
+    - "{signature}"
+    - "{attachments}"
+    - "Schick alles an dein Finanzamt."
+  signature_one: "Unterschreib von Hand auf dem Hauptformular."
+  signature_both: "Unterschreibt beide von Hand auf dem Hauptformular."
+  attachments: "Leg Kopien der Belege dazu. Welche, steht hinten in diesem Heft."
+  deadline: "Abgabe bis {date}"
+  forms_title: "Diese Formulare brauchst du"
+  lines_one: "1 Zeile"
+  lines: "{count} Zeilen"
+  form_position: "Formular {index} von {count}"
+  columns: ["Fertig", "Zeile", "Was", "Wert"]
+  kz: "Feld {kz}"
+  missing: "Fehlt noch"
+  missing_answer: "Diese Antwort fehlt noch: {text}"
+  documents_title: "Belege"
+  send_title: "Das schickst du mit"
+  send_none: "Keine Belege nötig."
+  copies: "Immer als Kopie, nie im Original."
+  keep_title: "Das hebst du auf"
+  keep_hint: "Das Finanzamt fragt nur danach, wenn es etwas prüfen will."
+  calculation_title: "So ist gerechnet"
+  blocks:
+    income: "Einkommen"
+    tax: "Steuer"
+    balance: "Ergebnis"

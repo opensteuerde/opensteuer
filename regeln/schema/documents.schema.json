@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Documents of an income tax return",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "year",
+    "topic",
+    "documents"
+  ],
+  "properties": {
+    "year": {
+      "type": "integer",
+      "minimum": 2020,
+      "maximum": 2100
+    },
+    "topic": {
+      "const": "documents"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "action",
+          "when",
+          "citation",
+          "source",
+          "checked",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "action": {
+            "enum": [
+              "send",
+              "keep"
+            ]
+          },
+          "when": {
+            "description": "One of these forms belongs to the return; with kz, one of these fields has a value.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "form"
+              ],
+              "properties": {
+                "form": {
+                  "type": "string"
+                },
+                "kz": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "citation": {
+            "type": "string",
+            "pattern": "§"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "checked": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

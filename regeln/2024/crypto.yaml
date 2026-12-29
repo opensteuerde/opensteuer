@@ -1,0 +1,11 @@
+# Year 2024: crypto assets held privately. Spec: docs/engine/e5a-crypto.md.
+year: 2024
+topic: crypto
+parameters:
+  private_sale_period:
+    value: "1"
+    unit: years
+    citation: "§ 23 Abs. 1 Satz 1 Nr. 2 Satz 1 EStG"
+    source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html"
+    checked: true
+    note: "A sale counts if no more than this time lies between purchase and sale. Read 22.12.2026: § 23 EStG (current text) and BMF 06.03.2025, IV C 1 - S 2256/00042/064/043, Rn. 53 (names the period for the years up to 2023 and from 2024) and Rn. 106 (applies to all open cases). No extension to ten years after staking or lending (Rn. 63). The exemption limits are in other-income.yaml."

@@ -1,0 +1,125 @@
+year: 2026
+topic: capital
+parameters:
+  flat_rate:
+    value: "25"
+    unit: percent
+    citation: "§ 32d Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32d.html"
+    checked: true
+    note: "Special tax rate on capital income. The church tax reduction formula (e - 4q) / (4 + k) of Satz 4 is evaluated as rate x e / (1 + rate x k), which is the same for 25 %; q (foreign tax) is not supported."
+  saver_allowance:
+    value: "1000"
+    unit: EUR
+    citation: "§ 20 Abs. 9 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+    note: "Sparer-Pauschbetrag per person; doubled for spouses assessed jointly (Satz 2); not above the positive capital income."
+  saver_allowance_joint:
+    value: "2000"
+    unit: EUR
+    citation: "§ 20 Abs. 9 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+  fund_exemption:
+    value:
+      "equity": "30"
+      "mixed": "15"
+      "real_estate": "60"
+      "foreign_real_estate": "80"
+      "other": "0"
+    unit: table
+    citation: "§ 20 Abs. 1 bis 3 InvStG"
+    source: "https://www.gesetze-im-internet.de/invstg_2018/__20.html"
+    checked: true
+    note: "Teilfreistellung in percent by fund type for private investors: equity funds 30, mixed funds half of that (15), real estate funds 60, foreign real estate funds 80. Key other: no partial exemption (e.g. bond funds). Applied to the pre-exemption figure of the bank certificate."
+  partial_income_exempt_share:
+    value: "40"
+    unit: percent
+    citation: "§ 3 Nr. 40 Satz 1 Buchst. d EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3.html"
+    checked: true
+    note: "Share of dividends that is tax free in the partial income method. Current text read 21.12.2026."
+  partial_income_deductible_share:
+    value: "60"
+    unit: percent
+    citation: "§ 3c Abs. 2 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__3c.html"
+    checked: true
+    note: "Share of related expenses that stays deductible. Current text read 21.12.2026; no amendment listed for 2025 or 2026."
+  foreign_tax_credit_cap:
+    value: "25"
+    unit: percent
+    citation: "§ 32d Abs. 5 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__32d.html"
+    checked: true
+    note: "Maximum foreign tax credited per capital income item. Current text read 21.12.2026."
+  advance_lump_sum_rate_share:
+    value: "70"
+    unit: percent
+    citation: "§ 18 Abs. 1 Satz 2 InvStG"
+    source: "https://www.gesetze-im-internet.de/invstg_2018/__18.html"
+    checked: true
+    note: "Basisertrag = redemption price at the start of the year x 70 % of the base rate. Current text read 21.12.2026."
+  advance_lump_sum_base_rate_previous_year:
+    value: "2.53"
+    unit: percent
+    citation: "§ 18 Abs. 3, 4 InvStG"
+    source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Investmentsteuer/2025-01-10-basiszins-vorabpauschale-zum-2-1-2025.pdf"
+    checked: true
+    note: "Base rate of the calendar year 2025: the advance lump sum of that year counts as received on the first working day of 2026. BMF letter read 21.12.2026 (GZ IV C 1 - S 1980/00230/009/002)."
+  insurance_new_law_contract_year:
+    value: "2005"
+    unit: count
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 1, § 52 Abs. 28 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+    note: "First year of contracts under the current law (concluded after 31.12.2004)."
+  insurance_min_years:
+    value: "12"
+    unit: years
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+    note: "Years since the contract before half of the difference counts."
+  insurance_age:
+    value: "60"
+    unit: years
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+    note: "Completed age at the payout."
+  insurance_age_later:
+    value: "62"
+    unit: years
+    citation: "§ 52 Abs. 28 Satz 7 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__52.html"
+    checked: true
+    note: "Completed age at the payout for contracts after 31.12.2011."
+  insurance_age_later_contract_year:
+    value: "2012"
+    unit: count
+    citation: "§ 52 Abs. 28 Satz 7 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__52.html"
+    checked: true
+    note: "First year of contracts with the higher age."
+  insurance_half_share:
+    value: "50"
+    unit: percent
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+  insurance_fund_exemption:
+    value: "15"
+    unit: percent
+    citation: "§ 20 Abs. 1 Nr. 6 Satz 9 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__20.html"
+    checked: true
+    note: "Exempt share of the investment income of a unit-linked policy."
+  old_fund_allowance:
+    value: "100000"
+    unit: EUR
+    citation: "§ 56 Abs. 6 Satz 1 Nr. 2 InvStG"
+    source: "https://www.gesetze-im-internet.de/invstg_2018/__56.html"
+    checked: true
+    note: "Per person, once for all years."

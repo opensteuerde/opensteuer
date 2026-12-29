@@ -1,0 +1,18 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: other-income
+parameters:
+  other_services_limit:
+    value: "256"
+    unit: EUR
+    citation: "§ 22 Nr. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-22/inhalt.html"
+    checked: true
+    note: "Freigrenze: income of the year below this amount is not taxable (all or nothing). Read 22.12.2026 in the EStH 2024, § 22 EStG in the version for 2024."
+  private_sales_limit:
+    value: "1000"
+    unit: EUR
+    citation: "§ 23 Abs. 3 Satz 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/g-Sonstige-Einkuenfte-22-23/Paragraf-23/inhalt.html"
+    checked: true
+    note: "Freigrenze: the total gain of the calendar year below this amount stays tax-free (all or nothing). Read 22.12.2026 in the EStH 2024, § 23 EStG in the version for 2024."

@@ -1,0 +1,91 @@
+# Year 2023: accepted estimates for washing work clothes at home. No statute sets them; the courts estimate with them (§ 162 AO).
+year: 2023
+topic: laundry
+parameters:
+  boil_wash:
+    value:
+      "1": "0.77"
+      "2": "0.50"
+      "3": "0.43"
+      "4": "0.37"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for washing at 95 degrees, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. The judgment prints the column for two people except the condenser dryer; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  colour_wash:
+    value:
+      "1": "0.76"
+      "2": "0.48"
+      "3": "0.41"
+      "4": "0.35"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for washing at 60 degrees, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. The judgment prints the column for two people except the condenser dryer; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  easy_care_wash:
+    value:
+      "1": "0.88"
+      "2": "0.60"
+      "3": "0.53"
+      "4": "0.47"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for washing easy-care clothes at 30 or 40 degrees, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. The judgment prints the column for two people except the condenser dryer; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  vented_dryer:
+    value:
+      "1": "0.41"
+      "2": "0.26"
+      "3": "0.23"
+      "4": "0.19"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for drying with an exhaust hose, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. The judgment prints the column for two people except the condenser dryer; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  condenser_dryer:
+    value:
+      "1": "0.55"
+      "2": "0.34"
+      "3": "0.29"
+      "4": "0.24"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for drying without an exhaust hose, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. Not printed in the judgment; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  ironing:
+    value:
+      "1": "0.07"
+      "2": "0.05"
+      "3": "0.05"
+      "4": "0.05"
+    unit: EUR
+    citation: "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)"
+    source: "https://www.iww.de/quellenmaterial/id/71808"
+    checked: false
+    note: "EUR per kilogram for ironing, by people in the household (4: four or more), Verbraucherzentrale Bundesverband, December 2002. The judgment prints the column for two people except the condenser dryer; the other values were read only in a reprint of the table (https://www.lohnsteuer-kompakt.de/fag/2020/311/wie_kann_ich_berufskleidung_als_arbeitsmittel_absetzen_)."
+  load_few:
+    value: "1.5"
+    unit: count
+    citation: "Assumption of the app, 5 kg for a full drum as the tax offices take it"
+    source: "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html"
+    checked: false
+    note: "Kilograms for a few pieces. The person sees the kilograms."
+  load_half:
+    value: "2.5"
+    unit: count
+    citation: "Assumption of the app, 5 kg for a full drum as the tax offices take it"
+    source: "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html"
+    checked: false
+    note: "Kilograms for half a drum, delicates. The person sees the kilograms."
+  load_full:
+    value: "5"
+    unit: count
+    citation: "Assumption of the app, 5 kg for a full drum as the tax offices take it"
+    source: "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html"
+    checked: false
+    note: "Kilograms for a full drum of coloureds. The person sees the kilograms."

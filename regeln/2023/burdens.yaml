@@ -1,0 +1,154 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: burdens
+parameters:
+  reasonable_burden_income_thresholds:
+    value: ["15340", "51130"]
+    unit: table
+    citation: "§ 33 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Upper limits of the first and second Gesamtbetrag-der-Einkünfte band; the third band is above 51,130. Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  reasonable_burden_rates:
+    value:
+      no_children_basic: ["5", "6", "7"]
+      no_children_splitting: ["4", "5", "6"]
+      one_or_two_children: ["2", "3", "4"]
+      three_or_more_children: ["1", "1", "2"]
+    unit: table
+    citation: "§ 33 Abs. 3 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Percent of the Gesamtbetrag der Einkünfte; list order matches the three income bands above. Basic = tariff of § 32a Abs. 1, splitting = § 32a Abs. 5 or 6. Children are those for whom the § 32 Abs. 6 allowance or Kindergeld can be claimed. Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  support_max:
+    value: "10908"
+    unit: EUR
+    citation: "§ 33a Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33a/inhalt.html"
+    checked: true
+    note: "Increased by health and care insurance contributions of the supported person. Read 22.12.2026 in the EStH 2023."
+  support_own_income_allowance:
+    value: "624"
+    unit: EUR
+    citation: "§ 33a Abs. 1 Satz 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 33a EStG in the version for 2023."
+  training_allowance:
+    value: "1200"
+    unit: EUR
+    citation: "§ 33a Abs. 2 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 33a EStG in the version for 2023."
+  disability_lump_sums:
+    value:
+      "20": "384"
+      "30": "620"
+      "40": "860"
+      "50": "1140"
+      "60": "1440"
+      "70": "1780"
+      "80": "2120"
+      "90": "2460"
+      "100": "2840"
+    unit: table
+    citation: "§ 33b Abs. 3 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33b/inhalt.html"
+    checked: true
+    note: "Key is the degree of disability (GdB), value the lump sum in EUR. Read 22.12.2026 in the EStH 2023, § 33b EStG in the version for 2023."
+  disability_lump_sum_helpless_blind:
+    value: "7400"
+    unit: EUR
+    citation: "§ 33b Abs. 3 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 33b EStG in the version for 2023."
+  disability_travel_lump_sum:
+    value: "900"
+    unit: EUR
+    citation: "§ 33 Abs. 2a Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "GdB at least 80, or GdB at least 70 with Merkzeichen G. Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  disability_travel_lump_sum_severe:
+    value: "4500"
+    unit: EUR
+    citation: "§ 33 Abs. 2a Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Merkzeichen aG, Bl, TBl or H; not combinable with the 900 EUR lump sum. Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  disability_travel_min_degree:
+    value: "80"
+    unit: count
+    citation: "§ 33 Abs. 2a Satz 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Minimum GdB for the 900 EUR travel lump sum (read in the statute text). Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  disability_travel_min_degree_with_mark_g:
+    value: "70"
+    unit: count
+    citation: "§ 33 Abs. 2a Satz 2 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Minimum GdB with Merkzeichen G for the 900 EUR travel lump sum (read in the statute text). Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  reasonable_burden_many_children_count:
+    value: "3"
+    unit: count
+    citation: "§ 33 Abs. 3 Satz 1 Nr. 2 Buchst. b EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Number of children from which the row 'three or more children' of the reasonable burden applies. Read 22.12.2026 in the EStH 2023, § 33 EStG in the version for 2023."
+  survivors_lump_sum:
+    value: "370"
+    unit: EUR
+    citation: "§ 33b Abs. 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 33b EStG in the version for 2023."
+  care_lump_sums:
+    value:
+      "2": "600"
+      "3": "1100"
+      "4": "1800"
+      "5": "1800"
+    unit: table
+    citation: "§ 33b Abs. 6 Satz 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33b/inhalt.html"
+    checked: true
+    note: "Key is the Pflegegrad. 1,800 also applies to persons who are hilflos under § 33b Abs. 3 Satz 4. Divided among several carers. Read 22.12.2026 in the EStH 2023, § 33b EStG in the version for 2023."
+  care_lump_sum_helpless:
+    value: "1800"
+    unit: EUR
+    citation: "§ 33b Abs. 6 Satz 3 Nr. 3, Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33b/inhalt.html"
+    checked: true
+    note: "Lump sum for caring for a helpless person (Merkzeichen H), whatever the care grade; not in addition to the amounts by grade. Read 22.12.2026 in the EStH 2023, § 33b EStG in the version for 2023."
+  household_saving_days_per_year:
+    value: "360"
+    unit: days
+    citation: "R 33.3 Abs. 2 Satz 2, 3 EStR; H 33.1 - H 33.4 EStH (Haushaltsersparnis)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/IV-Tarif/Paragraf-33/inhalt.html"
+    checked: true
+    note: "Saving of a person who gave up the own household for a care home: 1/12 of burdens.support_max per month, 1/360 per day. Read 22.12.2026 in the EStH 2023."
+  sacrifice_limit:
+    value:
+      step: "500"
+      max_percent: "50"
+      family_percent: "5"
+      family_max_percent: "25"
+    unit: table
+    citation: "BMF 06.04.2022, IV C 8 - S 2285/19/10003 :001, BStBl I 2022 S. 617, Rn. 16 bis 28; § 33a Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/C-Anhaenge/Anhang-03/II/inhalt.html"
+    checked: true
+    note: "One percent per full step (EUR) of the net income, at most max_percent; less family_percent for the spouse and for each child (by month), together at most family_max_percent. Read 22.12.2026 in the EStH 2023."
+  minimum_child_maintenance:
+    value:
+      "0": "437"
+      "6": "502"
+      "12": "588"
+    unit: table
+    citation: "§ 1 MinUhV in der Fassung der Fünften Verordnung zur Änderung der Mindestunterhaltsverordnung, § 1612a BGB"
+    source: "https://www.buzer.de/gesetz/11821/al190367-0.htm"
+    checked: true
+    note: "EUR per month in 2023, key = completed years of the child. Read 22.12.2026."

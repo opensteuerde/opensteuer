@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensteuer.de/tipps/schema.json",
+  "title": "Tippkatalog (abgeleitet aus tipps/SCHEMA.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tipps"
+  ],
+  "properties": {
+    "tipps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titel",
+          "bereich",
+          "vordruck",
+          "zielgruppe",
+          "laientext",
+          "wann",
+          "wirkung",
+          "belege",
+          "erkennung",
+          "fallen",
+          "rechtsgrundlage",
+          "quellen",
+          "prioritaet",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
+          },
+          "titel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bereich": {
+            "enum": [
+              "werbungskosten",
+              "arbeitnehmer-sonstiges",
+              "sonderausgaben",
+              "vorsorge",
+              "haushaltsnahe",
+              "belastungen",
+              "familie",
+              "kapital",
+              "selbststaendige",
+              "vermietung",
+              "rente",
+              "sonstige-einkuenfte",
+              "verfahren"
+            ]
+          },
+          "vordruck": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "zielgruppe": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "arbeitnehmer",
+                "selbststaendige",
+                "rentner",
+                "eltern",
+                "studierende",
+                "vermieter",
+                "anleger",
+                "alle",
+                "paare"
+              ]
+            }
+          },
+          "laientext": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wann": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wirkung": {
+            "type": "string",
+            "minLength": 1
+          },
+          "werte": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "jahr",
+                "name",
+                "wert",
+                "einheit"
+              ],
+              "properties": {
+                "jahr": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "wert": {
+                  "type": "string",
+                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                },
+                "einheit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "belege": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "erkennung": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "daten",
+              "skizze"
+            ],
+            "properties": {
+              "daten": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "skizze": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "fallen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rechtsgrundlage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quellen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "titel",
+                "url",
+                "herausgeber",
+                "abgerufen"
+              ],
+              "properties": {
+                "titel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "herausgeber": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "abgerufen": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            }
+          },
+          "gueltig_ab": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gueltig_bis": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "prioritaet": {
+            "enum": [
+              "hoch",
+              "mittel",
+              "niedrig"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ungeprueft",
+              "gegen_gesetz_geprueft"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "werbungskosten"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^wk-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "arbeitnehmer-sonstiges"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^an-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "sonderausgaben"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^sa-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "vorsorge"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^vs-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "haushaltsnahe"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^hh-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "belastungen"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^ab-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "familie"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^fa-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "kapital"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^ka-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "selbststaendige"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^se-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "vermietung"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^vm-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "rente"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^re-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "sonstige-einkuenfte"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^so-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bereich": {
+                  "const": "verfahren"
+                }
+              },
+              "required": [
+                "bereich"
+              ]
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "pattern": "^vf-"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

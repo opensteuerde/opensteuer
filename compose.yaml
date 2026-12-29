@@ -1,0 +1,23 @@
+# `docker compose up -d`, then open http://localhost:8000
+name: opensteuer
+
+services:
+  opensteuer:
+    build: .
+    image: opensteuer
+    restart: unless-stopped
+    ports:
+      # Only this computer. For the network at home: "8000:8000"; the program asks for its password either way.
+      - "127.0.0.1:${OPENSTEUER_PORT:-8000}:8000"
+    volumes:
+      - data:/data
+    environment:
+      OPENSTEUER_RULES_URL: ${OPENSTEUER_RULES_URL:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

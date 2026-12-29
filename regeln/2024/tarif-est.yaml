@@ -1,0 +1,24 @@
+# Einkommensteuertarif und Solidaritätszuschlag 2024. Alle Zahlen als Zeichenketten (Decimal).
+# geprueft: true nur, wenn der Wert gegen die Primärquelle (Bundesgesetzblatt, gesetze-im-internet.de) gelesen wurde (QUELLE.md).
+jahr: 2024
+einkommensteuer:
+  fundstelle: "§ 32a Abs. 1 EStG in der Fassung des Art. 1 Nr. 2 des Gesetzes zur steuerlichen Freistellung des Existenzminimums 2024 (BGBl. 2024 I Nr. 386), Tarif für den Veranlagungszeitraum 2024"
+  geprueft: true
+  # Zone mit bis (einschließlich, volle Euro) und Formel: quadratisch (a·y + b)·y + c mit
+  # y = (zvE − basis) / 10.000, linear satz·zvE − abzug; ohne Formel: 0 €
+  zonen:
+    - {bis: "11784"}
+    - {bis: "17005", formel: quadratisch, basis: "11784", a: "954.80", b: "1400", c: "0"}
+    - {bis: "66760", formel: quadratisch, basis: "17005", a: "181.19", b: "2397", c: "991.21"}
+    - {bis: "277825", formel: linear, satz: "0.42", abzug: "10636.31"}
+    - {formel: linear, satz: "0.45", abzug: "18971.06"}
+  rundung: "zvE und Steuer auf volle Euro abrunden (§ 32a Abs. 1 Satz 1 und 6 EStG)"
+  splitting_fundstelle: "§ 32a Abs. 5 und 6 EStG (Splitting: doppelte Steuer auf die Hälfte des gemeinsamen zvE)"
+solidaritaetszuschlag:
+  satz_prozent: "5.5"
+  freigrenze: "18130"
+  freigrenze_zusammen: "36260"
+  milderung_prozent: "11.9"
+  rundung: "Bruchteile eines Cents bleiben außer Ansatz (§ 4 Satz 3 SolzG 1995)"
+  fundstelle: "§ 3 Abs. 3 Satz 1 SolzG 1995 in der Fassung des Art. 5 des Inflationsausgleichsgesetzes (BGBl. 2022 I S. 2230), anzuwenden im Veranlagungszeitraum 2024; die Werte nennt als zu ersetzende Angaben Art. 3 Nr. 1 Buchst. a des Steuerfortentwicklungsgesetzes (BGBl. 2024 I Nr. 449)"
+  geprueft: true

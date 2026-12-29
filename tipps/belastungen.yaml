@@ -1,0 +1,881 @@
+# Tippkatalog außergewöhnliche Belastungen (Präfix ab-)
+tipps:
+  - id: ab-zumutbare-belastung-stufen
+    titel: "Zumutbare Belastung stufenweise berechnen (BFH-Methode)"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Krankheits- und Pflegekosten wirken nur, soweit sie einen Eigenanteil übersteigen. Dieser Eigenanteil wird stufenweise berechnet, nicht pauschal auf deine gesamten Einkünfte. Das ist günstiger, als es früher gerechnet wurde.
+    wann: >
+      Immer, wenn außergewöhnliche Belastungen nach § 33 EStG angesetzt werden (Krankheit, Pflege, Bestattung u. a.).
+    wirkung: >
+      Zumutbare Belastung in Prozent vom Gesamtbetrag der Einkünfte, gestaffelt (bis 15.340 €, bis 51.130 €, darüber), je Stufe nur auf den jeweiligen Teilbetrag. Ohne Kinder Grundtarif 5/6/7 %, Splittingtarif 4/5/6 %; mit 1-2 Kindern 2/3/4 %; mit 3 und mehr Kindern 1/1/2 %. Beispiel: Alleinstehend ohne Kind, Einkünfte 40.000 €: 5 % x 15.340 + 6 % x 24.660 = 2.246,60 € statt 6 % x 40.000 = 2.400 €.
+    werte:
+      - {jahr: 2025, name: stufe_1_grenze, wert: "15340", einheit: EUR}
+      - {jahr: 2025, name: stufe_2_grenze, wert: "51130", einheit: EUR}
+      - {jahr: 2025, name: satz_grundtarif_ohne_kind, wert: "0.05 / 0.06 / 0.07", einheit: Anteil je Stufe}
+      - {jahr: 2025, name: satz_splitting_ohne_kind, wert: "0.04 / 0.05 / 0.06", einheit: Anteil je Stufe}
+      - {jahr: 2025, name: satz_1_2_kinder, wert: "0.02 / 0.03 / 0.04", einheit: Anteil je Stufe}
+      - {jahr: 2025, name: satz_3plus_kinder, wert: "0.01 / 0.01 / 0.02", einheit: Anteil je Stufe}
+      - {jahr: 2026, name: stufe_1_grenze, wert: "15340", einheit: EUR}
+      - {jahr: 2026, name: stufe_2_grenze, wert: "51130", einheit: EUR}
+      - {jahr: 2026, name: satz_grundtarif_ohne_kind, wert: "0.05 / 0.06 / 0.07", einheit: Anteil je Stufe}
+      - {jahr: 2026, name: satz_splitting_ohne_kind, wert: "0.04 / 0.05 / 0.06", einheit: Anteil je Stufe}
+      - {jahr: 2026, name: satz_1_2_kinder, wert: "0.02 / 0.03 / 0.04", einheit: Anteil je Stufe}
+      - {jahr: 2026, name: satz_3plus_kinder, wert: "0.01 / 0.01 / 0.02", einheit: Anteil je Stufe}
+    belege: ["Steuerbescheid / Berechnung des Gesamtbetrags der Einkünfte"]
+    erkennung:
+      daten: ["berechnung:gesamtbetrag_der_einkuenfte", "kinder_kindergeld"]
+      skizze: "zumutbare_belastung = stufenweise(gdE, familienstand, kinderzahl)"
+    fallen:
+      - "Als Kinder zählen nur Kinder mit Freibetrag nach § 32 Abs. 6 oder Kindergeld (nicht nur Kinder im Haushalt)."
+      - "Die Stufenberechnung seit BFH VI R 75/14 (19.01.2017) ist amtlich übernommen; ältere Online-Tabellen nutzen noch die Gesamtsatz-Methode."
+      - "Kosten, die die Schwelle nicht überschreiten, bringen nichts: dann Bündeln (ab-kosten-in-einem-jahr-buendeln)."
+    rechtsgrundlage: "§ 33 Abs. 3 EStG; BFH-Urteil vom 19.01.2017 VI R 75/14"
+    quellen:
+      - {titel: "§ 33 EStG - Außergewöhnliche Belastungen", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "Zumutbare Belastung", url: "https://www.steuertipps.de/lexikon/z/zumutbare-belastung", herausgeber: "steuertipps.de", abgerufen: "2026-12-16"}
+    gueltig_ab: 2017
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-krankheitskosten-absetzen
+    titel: "Krankheitskosten absetzen: Was zählt und was nicht"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Arzt, Zahnarzt, Medikamente, Brille, Hörgerät, Krankenhaus, Physiotherapie und Zuzahlungen kannst du als außergewöhnliche Belastung angeben. Ob es sich auswirkt, hängt davon ab, ob die Summe deinen Eigenanteil übersteigt.
+    wann: >
+      Krankheitskosten, die du selbst getragen hast (nicht von Krankenkasse oder Beihilfe erstattet), medizinisch notwendig und vom Arzt verordnet. Eigene Zahlungen für Ehepartner und Kinder (mit Kindergeldanspruch) zählen auch.
+    wirkung: >
+      Abzug des Teils, der die zumutbare Belastung übersteigt (ab-zumutbare-belastung-stufen); typisch bei Familien mit hohen Zuzahlungen oder Zahnersatz.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Rechnungen und Zahlungsnachweise", "Rezepte/Verordnungen", "Erstattungsnachweise der Krankenkasse (abziehen)"]
+    erkennung:
+      daten: ["frage:krankheitskosten", "kontor:arztrechnungen", "kontor:apotheke"]
+      skizze: "sum(krankheitskosten_selbst_getragen) - erstattungen > zumutbare_belastung"
+    fallen:
+      - "Erstattungen von Krankenkasse, Beihilfe und privater Zusatzversicherung sind abzuziehen."
+      - "Nicht abziehbar: Vorsorge im Sinne allgemeiner Gesundheitsförderung ohne ärztliche Verordnung (Fitnessstudio, Nahrungsergänzungsmittel, Diätverpflegung)."
+      - "Prüfe zuerst, ob Pauschbeträge (ab-behinderten-pauschbetrag) oder Beitragsrückerstattungen (siehe vs-) eine bessere Lösung geben."
+    rechtsgrundlage: "§ 33 EStG; § 64 EStDV"
+    quellen:
+      - {titel: "Krankheitskosten: So setzt Du Deine Krankheitskosten in der Steuererklärung ab", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-kosten-in-einem-jahr-buendeln
+    titel: "Krankheitskosten in einem Jahr bündeln"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Weil nur der Betrag über deinem Eigenanteil zählt, lohnt es sich, geplante Ausgaben (Zahnersatz, Brille, Hörgerät, Kur) in ein Jahr zu legen, statt sie auf zwei Jahre zu verteilen. So überschreitest du die Schwelle in einem Jahr und nutzt sie nicht zweimal vergeblich.
+    wann: >
+      Geplante, aufschiebbare Gesundheitsausgaben; Zahlung im Dezember oder Januar steuerbar; Kosten im Jahr der Zahlung (Abflussprinzip).
+    wirkung: >
+      Statt zweimal die zumutbare Belastung abzuziehen, einmal: Beispiel Eigenanteil 2.000 €, Kosten 1.500 € + 1.500 €: verteilt auf zwei Jahre kein Abzug, gebündelt 3.000 € - 2.000 € = 1.000 € abziehbar.
+    werte:
+      - {jahr: 2025, name: abfluss_stichtag, wert: "2025-12-31", einheit: Datum}
+      - {jahr: 2026, name: abfluss_stichtag, wert: "2026-12-31", einheit: Datum}
+    belege: ["Zahlungsdatum auf Kontoauszug/Beleg"]
+    erkennung:
+      daten: ["kontor:arztrechnungen", "berechnung:zumutbare_belastung"]
+      skizze: "krankheitskosten_jahr < zumutbare_belastung and geplante_krankheitskosten > 0"
+    fallen:
+      - "Ratenzahlung: Zählt das Jahr der Zahlung jeder Rate."
+      - "Kosten nicht allein für Steuerzwecke vorziehen, wenn sie noch nicht ärztlich notwendig sind."
+      - "Auch Zahlungen vom Ehepartner zusammenrechnen: Zusammenveranlagung bündelt automatisch."
+    rechtsgrundlage: "§ 33 EStG i. V. m. § 11 Abs. 2 EStG (Abflussprinzip)"
+    quellen:
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Gesetze im Internet (BMJ)", abgerufen: "2026-12-16"}
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-brille-und-hilfsmittel
+    titel: "Brille, Kontaktlinsen, Hörgerät: Verordnung einholen"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: Eine Brille oder ein Hörgerät kannst du absetzen, wenn ein Arzt es verordnet hat. Für spätere Brillen
+      genügt die Sehschärfenbestimmung vom Optiker.
+    wann: >
+      Brille, Kontaktlinsen, Hörgerät, Rollstuhl, Gehhilfe, Prothese u. Ä. mit ärztlicher Verordnung; Eigenanteil (nach Abzug der Kassenzuschüsse).
+    wirkung: >
+      Eigenanteil zählt zu den Krankheitskosten (ab-krankheitskosten-absetzen).
+    werte: []
+    belege:
+    - Verordnung vom Arzt oder Heilpraktiker
+    - Rechnung des Optikers oder Akustikers
+    - Erstattung der Kasse
+    erkennung:
+      daten: ["kontor:arztrechnungen", "frage:brille_hilfsmittel"]
+      skizze: "hilfsmittel_eigenanteil > 0"
+    fallen:
+    - Ohne Verordnung kein Abzug (§ 64 Abs. 1 Nr. 1 EStDV)
+    - Hilfsmittel, die auch Gesunde benutzen, brauchen vor dem Kauf ein amtsärztliches Gutachten oder eine Bescheinigung
+      des Medizinischen Dienstes (§ 64 Abs. 1 Nr. 2 Buchst. e EStDV)
+    rechtsgrundlage: § 33 EStG; § 64 Abs. 1 Nr. 1 EStDV; R 33.4 Abs. 1 EStR
+    quellen:
+    - titel: § 64 EStDV
+      url: https://www.gesetze-im-internet.de/estdv_1955/__64.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: R 33.4 EStR (Amtliches Einkommensteuer-Handbuch 2025)
+      url: https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html
+      herausgeber: BMF
+      abgerufen: '2026-12-22'
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: ab-zahnersatz-und-zuzahlungen
+    titel: "Zahnersatz, Implantate und Zuzahlungen angeben"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Kronen, Brücken, Implantate und Zahnbehandlung sind klassische absetzbare Krankheitskosten. Denk auch an Zuzahlungen für Medikamente, Heilmittel und Krankenhausaufenthalt.
+    wann: >
+      Medizinisch notwendige Zahnbehandlung und Zahnersatz mit Eigenanteil (auch Mehrkosten über der Regelversorgung, soweit medizinisch notwendig); Zuzahlungen zu Rezepten, Heilmitteln und Klinikaufenthalt.
+    wirkung: >
+      Eigenanteil abzüglich Erstattung zählt zu den Krankheitskosten (ab-krankheitskosten-absetzen). Bündeln lohnt, weil Zahnersatz hohe Beträge erreicht (ab-kosten-in-einem-jahr-buendeln).
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Zahnarztrechnungen und Heil- und Kostenplan", "Kassenabrechnung/Bonusheft", "Zuzahlungsbelege der Apotheke"]
+    erkennung:
+      daten: ["kontor:arztrechnungen", "frage:zahnersatz"]
+      skizze: "zahnarzt_eigenanteil > 0"
+    fallen:
+      - "Bleaching, Kosmetik und rein ästhetische Maßnahmen zählen nicht (Unklar: Abgrenzung bei Implantaten ohne Krankheitswert nicht geprüft)."
+      - "Erstattungen der Zusatzversicherung abziehen."
+    rechtsgrundlage: "§ 33 EStG"
+    quellen:
+      - {titel: "Krankheitskosten absetzen für Brille, Zahnarzt und Medikamente", url: "https://www.smartsteuer.de/online/blog/krankheitskosten-absetzen-fuer-brille-zahnarzt-und-medikamente/", herausgeber: "smartsteuer", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-fahrten-zum-arzt
+    titel: "Fahrten zum Arzt, zur Therapie und ins Krankenhaus: 0,30 € je km"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Für Fahrten zum Arzt, zur Reha oder ins Krankenhaus kannst du 0,30 € je gefahrenen Kilometer ansetzen (mit dem eigenen Auto), oder die Fahrkarten, wenn du Bus und Bahn nutzt.
+    wann: >
+      Krankheitsbedingte Fahrten, auch für Besuche bei einem stationär behandelten Kind oder Partner (Eigene Fahrten zum Krankenhaus bei Besuchen sind nur eingeschränkt anerkannt). Bei Behinderung: Pauschale statt Einzelnachweis (ab-fahrtkostenpauschale-behinderung).
+    wirkung: >
+      0,30 € je gefahrenen Kilometer (Hin- und Rückfahrt zählen), mit Taxi die tatsächlichen Kosten. Teil der Krankheitskosten.
+    werte:
+      - {jahr: 2025, name: km_satz_pkw, wert: "0.30", einheit: EUR/km}
+      - {jahr: 2026, name: km_satz_pkw, wert: "0.30", einheit: EUR/km}
+    belege: ["Fahrtenaufstellung (Datum, Ziel, km)", "Terminbescheinigungen, Kontoauszüge"]
+    erkennung:
+      daten: ["frage:arztfahrten", "kontor:fahrtenbuch"]
+      skizze: "arztfahrten_km * 0.30 > 0"
+    fallen:
+      - "Hin- und Rückfahrt zählen (nicht nur die einfache Strecke wie bei der Entfernungspauschale)."
+      - "Wer die Behinderten-Fahrtpauschale ansetzt, kann nicht zusätzlich einzelne behinderungsbedingte Fahrten abrechnen."
+      - "Unklar: Genaue Anerkennung von Besuchsfahrten im Krankenhaus nicht geprüft."
+    rechtsgrundlage: "§ 33 EStG; H 33.1-33.4 EStH (Fahrtkosten)"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-kur-und-rehabilitation
+    titel: "Kur und Reha: Amtsärztliches Gutachten vor Antritt"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Kosten für eine Kur oder Heilbehandlung kannst du absetzen, wenn ein Amtsarzt oder der Medizinische Dienst die Notwendigkeit vor Beginn bescheinigt. Ohne dieses Gutachten vor Beginn gibt es meistens nichts.
+    wann: >
+      Bade- oder Heilkur, Klimakur oder Reha, die nicht von der Kasse bezahlt wird; ärztliche Verordnung plus vorher eingeholte amtsärztliche Bescheinigung (§ 64 EStDV).
+    wirkung: >
+      Kosten für Unterkunft, Behandlung, Anreise; Verpflegung nur bei Mehrkosten nach Haushaltsersparnis. Wirkt über Eigenanteil.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Amtsärztliches Zeugnis oder MDK-Gutachten (vor Kurbeginn)", "Kurkosten-Rechnungen", "Fahrtnachweise"]
+    erkennung:
+      daten: ["frage:kur_reha", "kontor:arztrechnungen"]
+      skizze: "kur_kosten > 0 and attest_vor_beginn"
+    fallen:
+      - "Attest muss vor Beginn der Kur vorliegen; Nachreichen reicht nicht."
+      - "Klimakuren: Attest muss Kurort und Dauer nennen."
+      - "Kosten von der Krankenkasse oder Rentenversicherung abziehen."
+    rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 2 EStDV"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-medikamente-und-verordnung
+    titel: "Medikamente und Heilmittel: Rezept bewahren"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Verschreibungspflichtige Medikamente und ärztlich verordnete Heilmittel (z. B. Physiotherapie) kannst du angeben. Rezepte und Quittungen aufheben.
+    wann: >
+      Medikamente und Heilmittel auf Rezept bzw. Verordnung; auch nicht verschreibungspflichtige Arzneimittel, wenn der Arzt sie verordnet hat.
+    wirkung: >
+      Eigenanteil zählt zu den Krankheitskosten.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Rezept/Verordnung", "Apothekenbeleg", "Rechnung Physiotherapie"]
+    erkennung:
+      daten: ["kontor:apotheke", "frage:medikamente"]
+      skizze: "medikamente_eigenanteil > 0"
+    fallen:
+      - "Vitamin- und Nahrungsergänzungspräparate, Kosmetik, Hygieneartikel ohne Verordnung zählen nicht."
+      - "Mit Kassenrezept der Kasse bereits erstattete Anteile abziehen."
+    rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 1 EStDV"
+    quellen:
+      - {titel: "Krankheitskosten absetzen für Brille, Zahnarzt und Medikamente", url: "https://www.smartsteuer.de/online/blog/krankheitskosten-absetzen-fuer-brille-zahnarzt-und-medikamente/", herausgeber: "smartsteuer", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-wahlleistungen-heilpraktiker-alternativ
+    titel: "Heilpraktiker, Alternativmedizin und Wahlleistungen: Attest vorher"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Bei Heilpraktiker, Akupunktur, Homöopathie, Chefarztbehandlung und Einbettzimmer akzeptiert das Finanzamt die Kosten oft nur, wenn du vor Beginn ein Attest hast.
+    wann: >
+      Behandlungen durch Heilpraktiker oder wissenschaftlich nicht anerkannte Methoden, Wahlleistungen im Krankenhaus, Chefarztbehandlung, Unterbringung im Ein- oder Zweibettzimmer.
+    wirkung: >
+      Kosten zählen zu den Krankheitskosten bei vorliegendem Nachweis. Wahlleistungen bei Privatversicherten sind regelmäßig durch die Versicherung erstattet.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Amtsärztliches Attest oder MDK-Bescheinigung vor Beginn", "Verordnung", "Rechnung des Heilpraktikers"]
+    erkennung:
+      daten: ["frage:heilpraktiker", "kontor:arztrechnungen"]
+      skizze: "alternative_behandlung_kosten > 0"
+    fallen:
+      - "Wissenschaftlich nicht anerkannte Behandlungsmethoden erfordern vor Beginn ein amtsärztliches Gutachten (§ 64 Abs. 1 Nr. 2 EStDV)."
+      - "Unklar: BFH VI R 39/20 (23.3.2023) zu Attesten nicht geprüft, Sachverhalt abgleichen."
+    rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 2 EStDV"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-kuenstliche-befruchtung
+    titel: "Künstliche Befruchtung und Kinderwunschbehandlung"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [paare]
+    laientext: >
+      Kosten für Kinderwunschbehandlung (IVF, ICSI, Insemination) kannst du als Krankheitskosten angeben, soweit die Kasse nichts zahlt.
+    wann: >
+      Behandlung nach den Richtlinien der Ärzte (Richtlinien zur künstlichen Befruchtung), bei Verheirateten mit Samen des Partners; Eigenanteil nach Kassenzuschuss.
+    wirkung: >
+      Eigenanteil zählt zu den Krankheitskosten; bei hohen Kosten oft über der Schwelle.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Ärztliche Bescheinigung der Notwendigkeit", "Rechnungen der Praxis", "Kostenerstattung der Kasse"]
+    erkennung:
+      daten: ["frage:kinderwunschbehandlung", "kontor:arztrechnungen"]
+      skizze: "kinderwunsch_kosten > 0"
+    fallen:
+      - "Unklar: Für unverheiratete Paare und Fremdsamen gelten strengere Maßstäbe; Rechtsprechung nicht geprüft."
+      - "Reisekosten zu Praxen im Ausland: Einzelfall."
+    rechtsgrundlage: "§ 33 EStG"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-erstattungen-und-beitragsrueckerstattung
+    titel: "Erstattungen gegenrechnen und Beitragsrückerstattung der Krankenkasse beachten"
+    bereich: belastungen
+    vordruck: [AgB, Vorsorgeaufwand]
+    zielgruppe: [alle]
+    laientext: >
+      Was dir Kasse, Beihilfe oder Zusatzversicherung erstattet, ziehst du von den Kosten ab. Eine Beitragsrückerstattung deiner privaten Krankenversicherung ist kein Zuschuss zu den Arztrechnungen und verändert deine Beiträge, nicht deine Krankheitskosten.
+    wann: >
+      Du hast Erstattungen für Arztrechnungen erhalten oder bekommst Beitragsrückerstattung von der Krankenversicherung.
+    wirkung: >
+      Nur der selbst getragene Teil zählt. Beitragsrückerstattungen sind bei den Vorsorgeaufwendungen zu berücksichtigen (siehe vs-), nicht bei den Krankheitskosten.
+    werte: []
+    belege: ["Erstattungsbescheide der Kasse/Beihilfe", "Abrechnungen der Zusatzversicherung"]
+    erkennung:
+      daten: ["kontor:krankenkasse_erstattung", "frage:beitragsrueckerstattung"]
+      skizze: "erstattung_krankenkasse > 0"
+    fallen:
+      - "Erstattungen im Folgejahr mindern die Kosten des Zahlungsjahres (bei Streit: Nachfragen)."
+      - "Unklar: Behandlung von Beitragsrückerstattungen und Selbstbehalten ist unter vs- geregelt; hier nur Verweis."
+    rechtsgrundlage: "§ 33 EStG; § 10 Abs. 4b EStG"
+    quellen:
+      - {titel: "Krankheitskosten und die Steuer", url: "https://www.buhl.de/steuer/ratgeber/krankheit-kosten-steuer-absetzen/", herausgeber: "Buhl (WISO Steuer)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-krankheitsbedingte-umbauten
+    titel: "Treppenlift, barrierefreies Bad, Rampe: Umbau wegen Krankheit"
+    bereich: belastungen
+    vordruck: [AgB, Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Baust du wegen Krankheit oder Behinderung dein Bad um, installierst einen Treppenlift oder eine Rampe, kannst du die Kosten als außergewöhnliche Belastung angeben. Lass dir vorher ein ärztliches Gutachten ausstellen.
+    wann: >
+      Umbau, der medizinisch zwingend ist (Gutachten vor Beginn); Kosten abzüglich Erstattungen der Pflegekasse (Wohnumfeldverbesserung bis 4.180 € je Maßnahme).
+    wirkung: >
+      Eigenanteil zählt zu den Krankheitskosten (ab-krankheitskosten-absetzen). Alternativ Handwerkerleistung nach § 35a (20 % der Arbeitskosten), je nach Ersparnis günstiger.
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
+    belege: ["Amtsärztliches Gutachten/MDK-Gutachten vor Beginn", "Rechnungen", "Bescheid der Pflegekasse"]
+    erkennung:
+      daten: ["frage:barrierefreier_umbau", "kontor:rechnungen_handwerker"]
+      skizze: "krankheitsbedingter_umbau_kosten > 0"
+    fallen:
+      - "Gutachten vor Beginn ist Pflicht."
+      - "Unklar: Zuschuss der Pflegekasse (4.180 € je Maßnahme) nicht gegen Gesetz geprüft."
+      - "Entweder § 33 oder § 35a für dieselben Kosten (hh-kein-doppelabzug-agb-und-35a)."
+    rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 2 EStDV; § 35a Abs. 3 EStG"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-behinderten-pauschbetrag
+    titel: "Behinderten-Pauschbetrag ab Grad der Behinderung 20 beantragen"
+    bereich: belastungen
+    vordruck: [Hauptvordruck, AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Hast du einen Schwerbehindertenausweis oder einen Bescheid mit einem Grad der Behinderung ab 20, steht dir ein fester Betrag ohne Einzelnachweis zu. Er hängt vom Grad der Behinderung ab und liegt zwischen 384 € und 2.840 €, bei Blindheit oder Hilflosigkeit bei 7.400 €.
+    wann: >
+      Grad der Behinderung (GdB) mindestens 20 oder Hilflosigkeit, Blindheit, Taubblindheit; Nachweis durch Ausweis oder Bescheid. Wirkt als Abzug vom Einkommen, ohne zumutbare Belastung.
+    wirkung: >
+      Pauschbeträge je GdB: 20 = 384 €, 30 = 620 €, 40 = 860 €, 50 = 1.140 €, 60 = 1.440 €, 70 = 1.780 €, 80 = 2.120 €, 90 = 2.460 €, 100 = 2.840 €; Merkzeichen H, Bl, TBl = 7.400 €. Werte unverändert seit 2021, gelten 2025 und 2026. Weitere behinderungsbedingte Kosten, die nicht typisch sind, bleiben extra abziehbar (z. B. Operationen).
+    werte:
+      - {jahr: 2025, name: pauschbetrag_gdb_20, wert: "384", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_30, wert: "620", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_40, wert: "860", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_50, wert: "1140", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_60, wert: "1440", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_70, wert: "1780", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_80, wert: "2120", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_90, wert: "2460", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_gdb_100, wert: "2840", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_hilflos_blind, wert: "7400", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_20, wert: "384", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_30, wert: "620", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_40, wert: "860", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_50, wert: "1140", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_60, wert: "1440", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_70, wert: "1780", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_80, wert: "2120", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_90, wert: "2460", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_100, wert: "2840", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_hilflos_blind, wert: "7400", einheit: EUR}
+    belege: ["Schwerbehindertenausweis oder Feststellungsbescheid des Versorgungsamts", "ggf. Bescheinigung Hilflosigkeit"]
+    erkennung:
+      daten: ["frage:grad_der_behinderung", "frage:merkzeichen"]
+      skizze: "gdb >= 20 or merkzeichen in ('H','Bl','TBl')"
+    fallen:
+      - "Unklar: Behandlung bei Beginn/Wegfall oder Änderung des GdB im Jahr (Verwaltung: höchster festgestellter Grad, keine Zwölftelung) nicht gegen die Quelle geprüft."
+      - "Typische Krankheitskosten (Medikamente, Hilfsmittel) sind mit dem Pauschbetrag abgegolten; nur außergewöhnliche, nicht typische Kosten einzeln."
+      - "Unklar: Rückwirkung eines neu festgestellten GdB auf frühere Veranlagungsjahre (Änderung alter Bescheide) nicht geprüft."
+    rechtsgrundlage: "§ 33b Abs. 1-3 EStG"
+    quellen:
+      - {titel: "§ 33b EStG - Pauschbeträge für Menschen mit Behinderungen, Hinterbliebene und Pflegepersonen", url: "https://www.gesetze-im-internet.de/estg/__33b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-pauschbetrag-behindertes-kind-uebertragen
+    titel: "Pauschbetrag des behinderten Kindes auf die Eltern übertragen"
+    bereich: belastungen
+    vordruck: [AgB, Kind]
+    zielgruppe: [eltern]
+    laientext: >
+      Hat dein Kind eine Behinderung und verdient nichts oder wenig, kannst du seinen Pauschbetrag in deine Steuererklärung übernehmen. Meist teilt ihr ihn zur Hälfte zwischen den Eltern.
+    wann: >
+      Du erhältst Kindergeld oder Kinderfreibetrag für das Kind und das Kind nutzt den Pauschbetrag nicht selbst. Kind-ID angeben.
+    wirkung: >
+      Pauschbetrag des Kindes (384 bis 2.840 €, bzw. 7.400 €) wird auf Antrag übertragen; je Elternteil 50 %, anderes Verhältnis auf gemeinsamen Antrag möglich. Fahrtkostenpauschale (900/4.500) gilt auch bei Übertragung.
+    werte:
+      - {jahr: 2025, name: pauschbetrag_gdb_100, wert: "2840", einheit: EUR}
+      - {jahr: 2025, name: pauschbetrag_hilflos_blind, wert: "7400", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_gdb_100, wert: "2840", einheit: EUR}
+      - {jahr: 2026, name: pauschbetrag_hilflos_blind, wert: "7400", einheit: EUR}
+    belege: ["Schwerbehindertenausweis/Bescheid des Kindes", "Identifikationsnummer des Kindes"]
+    erkennung:
+      daten: ["kinder:gdb", "kinder:kindergeld"]
+      skizze: "kind.kindergeld and kind.gdb >= 20"
+    fallen:
+      - "Verteilung bei getrennt lebenden Eltern ist auf die Hälfte voreingestellt; anders nur auf gemeinsamen Antrag."
+      - "Übertragen heißt: Das Kind selbst hat keinen Abzug mehr (Gesamtvorteil prüfen)."
+      - "Für diese Kosten dann keine Einzelnachweise nach § 33."
+    rechtsgrundlage: "§ 33b Abs. 5 EStG"
+    quellen:
+      - {titel: "§ 33b EStG", url: "https://www.gesetze-im-internet.de/estg/__33b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: ab-fahrtkostenpauschale-behinderung
+    titel: "Behinderungsbedingte Fahrtkosten: Pauschale 900 € oder 4.500 €"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Bei einer erheblichen Behinderung brauchst du keine einzelnen Fahrten nachzuweisen: Je nach Merkzeichen gibt es 900 € oder 4.500 € pauschal, zusätzlich zum Pauschbetrag.
+    wann: >
+      GdB mindestens 80, oder GdB mindestens 70 mit Merkzeichen G: 900 €. Merkzeichen aG, Bl, TBl oder H: 4.500 €. Beide schließen sich aus.
+    wirkung: >
+      Pauschale zählt zu den außergewöhnlichen Belastungen und unterliegt der zumutbaren Belastung (siehe ab-zumutbare-belastung-stufen).
+    werte:
+      - {jahr: 2025, name: fahrtpauschale_gdb_80_oder_70g, wert: "900", einheit: EUR}
+      - {jahr: 2025, name: fahrtpauschale_ag_bl_tbl_h, wert: "4500", einheit: EUR}
+      - {jahr: 2026, name: fahrtpauschale_gdb_80_oder_70g, wert: "900", einheit: EUR}
+      - {jahr: 2026, name: fahrtpauschale_ag_bl_tbl_h, wert: "4500", einheit: EUR}
+    belege: ["Schwerbehindertenausweis mit Merkzeichen"]
+    erkennung:
+      daten: ["frage:grad_der_behinderung", "frage:merkzeichen"]
+      skizze: "gdb >= 80 or (gdb >= 70 and 'G' in merkzeichen) or merkzeichen & {'aG','Bl','TBl','H'}"
+    fallen:
+      - "Weitere behinderungsbedingte Fahrtkosten sind mit der Pauschale abgegolten."
+      - "Anders als die Pauschbeträge wirkt die Fahrtkostenpauschale nur oberhalb der zumutbaren Belastung."
+    rechtsgrundlage: "§ 33 Abs. 2a EStG"
+    quellen:
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: ab-pflege-pauschbetrag
+    titel: "Pflege-Pauschbetrag für die Pflege Angehöriger zu Hause"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Pflegst du einen Angehörigen persönlich zu Hause und bekommst dafür kein Geld, steht dir ein fester Betrag zu: 600 € bei Pflegegrad 2, 1.100 € bei Pflegegrad 3, 1.800 € bei Pflegegrad 4 oder 5.
+    wann: >
+      Du pflegst eine Person mit Pflegegrad 2 bis 5 persönlich in deiner oder ihrer Wohnung in der EU/im EWR; du erhältst für die Pflege keine Einnahmen (Pflegegeld, das Eltern für ihr behindertes Kind erhalten, zählt nicht dagegen). Bei Hilflosigkeit der gepflegten Person gilt der Betrag für Pflegegrad 4/5.
+    wirkung: >
+      Pauschbeträge: Pflegegrad 2 = 600 €, 3 = 1.100 €, 4 oder 5 = 1.800 €; ohne Mindestbelastung, ohne Einzelnachweis. Mehrere Pflegepersonen teilen den Betrag. Gilt 2025 und 2026.
+    werte:
+      - {jahr: 2025, name: pflege_pauschbetrag_pg2, wert: "600", einheit: EUR}
+      - {jahr: 2025, name: pflege_pauschbetrag_pg3, wert: "1100", einheit: EUR}
+      - {jahr: 2025, name: pflege_pauschbetrag_pg4_5, wert: "1800", einheit: EUR}
+      - {jahr: 2026, name: pflege_pauschbetrag_pg2, wert: "600", einheit: EUR}
+      - {jahr: 2026, name: pflege_pauschbetrag_pg3, wert: "1100", einheit: EUR}
+      - {jahr: 2026, name: pflege_pauschbetrag_pg4_5, wert: "1800", einheit: EUR}
+    belege: ["Bescheid über den Pflegegrad", "Angabe der Identifikationsnummer der gepflegten Person"]
+    erkennung:
+      daten: ["frage:pflege_angehoeriger", "frage:pflegegrad"]
+      skizze: "pflegegrad >= 2 and pflege_persoenlich_in_wohnung and keine_einnahmen_aus_pflege"
+    fallen:
+      - "Pflegegrad 1 ergibt keinen Pflege-Pauschbetrag."
+      - "Teilen sich mehrere Pflegepersonen die Pflege, wird der Pauschbetrag geteilt."
+      - "Unklar: Weiterleitung von Pflegegeld an die Pflegeperson (Einnahme?) nicht geprüft."
+      - "Kosten eines Pflegedienstes sind stattdessen oder zusätzlich als Krankheitskosten möglich, aber nicht doppelt für dieselben Kosten."
+    rechtsgrundlage: "§ 33b Abs. 6 EStG"
+    quellen:
+      - {titel: "§ 33b EStG", url: "https://www.gesetze-im-internet.de/estg/__33b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-hinterbliebenen-pauschbetrag
+    titel: "Hinterbliebenen-Pauschbetrag 370 €"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [rentner, alle]
+    laientext: >
+      Bekommst du laufende Hinterbliebenenbezüge zum Beispiel aus der Unfallversicherung oder Beamtenversorgung, kannst du 370 € ohne Nachweis von Kosten absetzen.
+    wann: >
+      Empfänger laufender Hinterbliebenenbezüge nach SGB XIV, aus gesetzlicher Unfallversicherung, Beamtenrecht, BEG oder SVG (nicht aus der gesetzlichen Rentenversicherung).
+    wirkung: >
+      370 € Pauschbetrag pro Jahr auf Antrag.
+    werte:
+      - {jahr: 2025, name: hinterbliebenen_pauschbetrag, wert: "370", einheit: EUR}
+      - {jahr: 2026, name: hinterbliebenen_pauschbetrag, wert: "370", einheit: EUR}
+    belege: ["Bescheid über Hinterbliebenenbezüge"]
+    erkennung:
+      daten: ["frage:hinterbliebenenbezuege"]
+      skizze: "hinterbliebenenbezuege_laufend"
+    fallen:
+      - "Unklar: Anspruch auf gesetzliche Witwenrente begründet keinen Pauschbetrag (Verweis re-)."
+    rechtsgrundlage: "§ 33b Abs. 4 EStG"
+    quellen:
+      - {titel: "§ 33b EStG", url: "https://www.gesetze-im-internet.de/estg/__33b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: ab-pflegekosten-statt-pflegepauschbetrag
+    titel: "Pflegeheim und Pflegedienst: Kosten einzeln oder Pauschbetrag?"
+    bereich: belastungen
+    vordruck: [AgB, Haushaltsnahe]
+    zielgruppe: [alle]
+    laientext: >
+      Zahlst du für dich oder Angehörige Pflegeheim oder Pflegedienst selbst, kannst du die Kosten als außergewöhnliche Belastung angeben. Bei der Heimunterbringung wird ein Betrag für die ersparten Haushaltskosten abgezogen.
+    wann: >
+      Heim- oder Pflegekosten, die nicht von Pflegekasse und Sozialamt gedeckt sind; Unterbringung wegen Krankheit/Pflegebedürftigkeit; bei Eltern mit Unterhaltspflicht des Kindes: das Kind kann die Aufwendungen angeben.
+    wirkung: >
+      Kosten abzüglich Pflegekassenleistungen, abzüglich der Haushaltsersparnis bei Heimunterbringung (Unklar: Höhe der Haushaltsersparnis in der Praxis ca. Grundfreibetrag / 365 je Tag, 2025: 12.096 € / 365 = 33,14 €; hier nicht gegen BMF/BFH geprüft), dann abzüglich zumutbare Belastung. Wirkt oft stärker als der Pflege-Pauschbetrag.
+    werte:
+      - {jahr: 2025, name: haushaltsersparnis_grundlage, wert: "12096", einheit: EUR/Jahr}
+      - {jahr: 2026, name: haushaltsersparnis_grundlage, wert: "12348", einheit: EUR/Jahr}
+    belege: ["Heimrechnung mit Aufteilung", "Bescheid der Pflegekasse", "Pflegegradbescheid", "Nachweis über Zahlung"]
+    erkennung:
+      daten: ["kontor:heimrechnung", "frage:pflegegrad", "kontor:rechnungen_pflegedienst"]
+      skizze: "pflegekosten_eigenanteil > pflegepauschbetrag"
+    fallen:
+      - "Kostenanteil für Haushaltsleistungen (siehe hh-heimunterbringung) wird nicht doppelt berücksichtigt; § 35a oder § 33."
+      - "Den Pflege-Pauschbetrag erhält nur, wer selbst persönlich pflegt, nicht der Heimbewohner."
+      - "Pflege-Pauschbetrag und Einzelkosten desselben Pflegefalls schließen sich teilweise aus."
+    rechtsgrundlage: "§ 33 EStG; § 35a Abs. 5 EStG"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-unterhalt-beduerftige-angehoerige
+    titel: "Unterhalt für bedürftige Angehörige absetzen (§ 33a)"
+    bereich: belastungen
+    vordruck: [Unterhalt]
+    zielgruppe: [alle]
+    laientext: >
+      Unterstützt du Eltern, Großeltern, ein volljähriges Kind ohne Kindergeld oder andere Personen, denen du gesetzlich Unterhalt schuldest, kannst du bis zu einem Höchstbetrag Unterhalt absetzen. Überweise den Unterhalt auf das Konto der Person.
+    wann: >
+      Die unterhaltene Person ist gesetzlich unterhaltsberechtigt, hat kein oder nur geringes Vermögen und es besteht kein Kindergeld/Kinderfreibetrag für sie. Zahlung per Überweisung, ihre Identifikationsnummer in der Steuererklärung.
+    wirkung: >
+      Höchstbetrag = Grundfreibetrag (2025: 12.096 €, 2026: 12.348 €) zuzüglich der von dir getragenen Beiträge zu Kranken- und Pflegeversicherung der Person. Er mindert sich um eigene Einkünfte und Bezüge der Person, soweit sie 624 € übersteigen. Keine zumutbare Belastung.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_grundfreibetrag, wert: "12096", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_grundfreibetrag, wert: "12348", einheit: EUR}
+      - {jahr: 2025, name: schongrenze_eigene_einkuenfte, wert: "624", einheit: EUR}
+      - {jahr: 2026, name: schongrenze_eigene_einkuenfte, wert: "624", einheit: EUR}
+    belege: ["Überweisungsbelege", "Einkommens- und Vermögensnachweise der unterstützten Person (Rentenbescheid, Kontoauszüge)", "Identifikationsnummer der Person", "Nachweis der Kranken-/Pflegeversicherungsbeiträge"]
+    erkennung:
+      daten: ["frage:unterhalt_angehoerige", "kontor:ueberweisungen_unterhalt"]
+      skizze: "unterhalt_gezahlt > 0 and unterhaltene_person.gesetzlich_berechtigt and not kindergeld_fuer_person"
+    fallen:
+      - "Vermögen der Person darf nicht mehr als geringes Vermögen betragen (Verwaltungspraxis: 15.500 €; Unklar: Wert nicht gegen BMF/EStH geprüft)."
+      - "Eigene Einkünfte und Bezüge der Person (auch steuerfreie Renten, Wohngeld) mindern den Abzug über 624 € hinaus."
+      - "Barzahlung ist ausgeschlossen; Überweisung Pflicht."
+      - "Bei Auslandsfällen gelten Ländergruppen (siehe ab-unterhalt-ausland-kuerzung)."
+      - "Mehrere Unterhaltsleistende teilen sich den Höchstbetrag nach ihrem Anteil."
+    rechtsgrundlage: "§ 33a Abs. 1 EStG"
+    quellen:
+      - {titel: "§ 33a EStG - Außergewöhnliche Belastung in besonderen Fällen", url: "https://www.gesetze-im-internet.de/estg/__33a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: hoch
+    status: gegen_gesetz_geprueft
+
+  - id: ab-unterhalt-eigene-einkuenfte-anrechnung
+    titel: "Unterhalt: Eigene Einkünfte der unterstützten Person nutzen und Vermögen prüfen"
+    bereich: belastungen
+    vordruck: [Unterhalt]
+    zielgruppe: [alle]
+    laientext: >
+      Bei Unterhalt an Angehörige zählen deren Rente, Mini-Einkünfte und Bezüge mit. Bis zu einer kleinen Grenze bleiben sie unbeachtet. Prüf vor der Zahlung, ob die Person die Vermögensgrenze einhält.
+    wann: >
+      Unterhaltene Person hat eigene Einkünfte oder Bezüge (Rente, Wohngeld, Zuschüsse, Ausbildungshilfen) oder Vermögen nahe der Grenze.
+    wirkung: >
+      Höchstbetrag mindert sich um eigene Einkünfte und Bezüge über 624 €. Beispiel 2025: Höchstbetrag 12.096 € plus KV-Beiträge, eigene Rente (Ertragsanteil 3.000 € + Bezüge 0 €): 3.000 - 624 = 2.376 € Kürzung. Vermögen: Grenze nach Verwaltung 15.500 € (nicht gegen Quelle geprüft).
+    werte:
+      - {jahr: 2025, name: schongrenze_eigene_einkuenfte, wert: "624", einheit: EUR}
+      - {jahr: 2026, name: schongrenze_eigene_einkuenfte, wert: "624", einheit: EUR}
+      - {jahr: 2025, name: schonvermoegen_verwaltung, wert: "15500", einheit: EUR}
+      - {jahr: 2026, name: schonvermoegen_verwaltung, wert: "15500", einheit: EUR}
+    belege: ["Rentenbescheid, Einkommensnachweise der Person", "Vermögensübersicht (Kontoauszüge, Depot)"]
+    erkennung:
+      daten: ["frage:unterhalt_angehoerige", "frage:eigene_einkuenfte_angehoeriger"]
+      skizze: "hoechstbetrag - max(0, eigene_einkuenfte_und_bezuege - 624)"
+    fallen:
+      - "Auch steuerfreie Bezüge (z. B. Wohngeld, Grundsicherung, Pflegegeld bei Eigenverwendung) gehören zu den Bezügen."
+      - "Bezüge werden um Kostenpauschale gekürzt (Unklar: 180 € laut Verwaltungsanweisung, nicht geprüft)."
+      - "Übersteigt das Vermögen die Grenze, entfällt der gesamte Abzug."
+    rechtsgrundlage: "§ 33a Abs. 1 Satz 5 EStG; R 33a.1 EStR"
+    quellen:
+      - {titel: "§ 33a EStG", url: "https://www.gesetze-im-internet.de/estg/__33a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-unterhalt-ausland-kuerzung
+    titel: "Unterhalt an Angehörige im Ausland: Höchstbetrag nach Lebenshaltungskosten"
+    bereich: belastungen
+    vordruck: [Unterhalt]
+    zielgruppe: [alle]
+    laientext: >
+      Unterstützt du Verwandte im Ausland, kannst du Unterhalt absetzen, aber der Höchstbetrag richtet sich nach den Lebenshaltungskosten im Wohnland. Je niedriger die Kosten dort, desto kleiner der Betrag.
+    wann: >
+      Unterhaltene Person lebt im Ausland; gesetzliche Unterhaltspflicht nach deutschem Maßstab; notwendig und angemessen nach den Verhältnissen des Wohnsitzstaates.
+    wirkung: >
+      Höchstbetrag mit der Ländergruppeneinteilung des BMF auf 1/4, 1/2 oder 3/4 gekürzt (Unklar: Einteilung für 2025/2026 nicht geprüft). Fremdwährung: EZB-Referenzkurs von Ende September des Vorjahres.
+    werte:
+      - {jahr: 2025, name: hoechstbetrag_basis, wert: "12096", einheit: EUR}
+      - {jahr: 2026, name: hoechstbetrag_basis, wert: "12348", einheit: EUR}
+    belege: ["Überweisungs- oder Geldtransferbelege", "Bescheinigung über Einkünfte und Familienstand der Person (amtlich)", "Identifikationsnummer"]
+    erkennung:
+      daten: ["frage:unterhalt_ausland", "kontor:ueberweisungen_unterhalt"]
+      skizze: "unterhaltene_person.wohnsitz_ausland and unterhalt_gezahlt > 0"
+    fallen:
+      - "Barzahlung oder Mitnahme von Bargeld bei Besuch wird nicht anerkannt."
+      - "Behördliche Nachweise aus dem Heimatland nötig; Übersetzung."
+    rechtsgrundlage: "§ 33a Abs. 1 Sätze 6-7 EStG; BMF-Schreiben zur Ländergruppeneinteilung"
+    quellen:
+      - {titel: "§ 33a EStG", url: "https://www.gesetze-im-internet.de/estg/__33a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-ausbildungsfreibetrag
+    titel: "Ausbildungsfreibetrag 1.200 € für auswärts wohnendes volljähriges Kind"
+    bereich: belastungen
+    vordruck: [Kind, AgB]
+    zielgruppe: [eltern]
+    laientext: >
+      Studiert oder lernt dein volljähriges Kind in einer anderen Stadt und wohnt dort, bekommst du pro Jahr einen Steuerfreibetrag von 1.200 € zusätzlich. Es muss Anspruch auf Kindergeld bestehen.
+    wann: >
+      Kind ist volljährig, in Berufsausbildung, wohnt auswärts (eigener Haushalt oder Wohnheim), Kindergeld/Freibetrag für das Kind besteht; Zwölftelung bei nicht ganzjähriger Voraussetzung.
+    wirkung: >
+      Freibetrag 1.200 € je Kalenderjahr; je Elternteil die Hälfte (600 €), andere Aufteilung auf gemeinsamen Antrag. Gilt 2025 und 2026.
+    werte:
+      - {jahr: 2025, name: ausbildungsfreibetrag, wert: "1200", einheit: EUR}
+      - {jahr: 2026, name: ausbildungsfreibetrag, wert: "1200", einheit: EUR}
+    belege: ["Studienbescheinigung / Ausbildungsvertrag", "Mietvertrag oder Meldebescheinigung des Kindes (auswärtige Unterbringung)"]
+    erkennung:
+      daten: ["kinder:alter", "kinder:ausbildung", "kinder:auswaertige_unterbringung", "kinder:kindergeld"]
+      skizze: "kind.alter >= 18 and kind.ausbildung and kind.auswaertig_untergebracht and kind.kindergeld"
+    fallen:
+      - "Nur für volljährige Kinder und nur bei auswärtiger Unterbringung."
+      - "Pro Kalenderjahr voller Betrag, bei nicht ganzjähriger Voraussetzung Zwölftelung."
+      - "Eigene Einkünfte des Kindes sind nach dem Gesetzestext keine Kürzung (Wortlaut von § 33a Abs. 2 geprüft)."
+    rechtsgrundlage: "§ 33a Abs. 2 EStG"
+    quellen:
+      - {titel: "§ 33a EStG", url: "https://www.gesetze-im-internet.de/estg/__33a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2023
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: ab-bestattungskosten
+    titel: "Bestattungskosten: Nur soweit der Nachlass sie nicht deckt"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: Die Beerdigung eines nahen Angehörigen kannst du absetzen, soweit das Erbe und Leistungen aus Versicherungen
+      die Kosten nicht decken.
+    wann: Du trägst als Angehöriger die Kosten der Beerdigung, der Nachlass reicht nicht aus. Steuerfreie
+      Ersatzleistungen und Leistungen aus einer Sterbegeld- oder Lebensversicherung werden abgezogen, steuerpflichtiges
+      Sterbegeld nicht.
+    wirkung: Kosten abzüglich Nachlass und Ersatzleistungen, davon wirkt der Teil über der zumutbaren Belastung.
+    werte: []
+    belege: ["Bestattungsrechnung", "Nachlassaufstellung", "Erbschein oder Testament", "Nachweis Sterbegeld/Versicherungsleistung"]
+    erkennung:
+      daten: ["frage:todesfall", "kontor:bestattungsrechnung"]
+      skizze: "bestattungskosten > nachlasswert + leistungen"
+    fallen:
+    - Deckt der Nachlass die Kosten, bleibt kein Abzug
+    - Nur Kosten, die unmittelbar mit der Bestattung zusammenhängen; Bewirtung der Trauergäste und Trauerkleidung
+      zählen nicht
+    rechtsgrundlage: § 33 EStG; H 33.1–33.4 EStH „Bestattungskosten“
+    quellen:
+    - titel: § 33 EStG
+      url: https://www.gesetze-im-internet.de/estg/__33.html
+      herausgeber: Gesetze im Internet (BMJ)
+      abgerufen: '2026-12-22'
+    - titel: H 33.1–33.4 EStH (Amtliches Einkommensteuer-Handbuch 2025)
+      url: https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html
+      herausgeber: BMF
+      abgerufen: '2026-12-22'
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: gegen_gesetz_geprueft
+
+  - id: ab-prozesskosten-scheidung
+    titel: "Prozess- und Scheidungskosten: Nur noch bei Existenzgefährdung"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Gerichts- und Anwaltskosten kannst du kaum noch absetzen, auch nicht für die Scheidung. Nur wenn ohne den Prozess deine Existenzgrundlage oder lebensnotwendige Bedürfnisse gefährdet wären, geht es.
+    wann: >
+      Zivilprozess, Scheidungsverfahren, Sorgerechtsstreit; Ausnahmefall Existenzgefährdung.
+    wirkung: >
+      In der Regel kein Abzug. Der Gesetzgeber hat die Abziehbarkeit von Prozesskosten ab 2013 eingeschränkt; Scheidungskosten sind nach BFH-Rechtsprechung (2017) nicht mehr abziehbar. Strafverfahrenskosten und Rechtsanwaltskosten für Berufsfragen können Werbungskosten/Betriebsausgaben sein (wk-, se-).
+    werte:
+      - {jahr: 2025, name: abzug, wert: "grundsätzlich nein", einheit: Regel}
+      - {jahr: 2026, name: abzug, wert: "grundsätzlich nein", einheit: Regel}
+    belege: ["Gerichts- und Anwaltsrechnungen", "Nachweis der Existenzgefährdung"]
+    erkennung:
+      daten: ["frage:prozess", "frage:scheidung"]
+      skizze: "prozesskosten > 0"
+    fallen:
+      - "Anwaltliche Beratung und berufliche Rechtsstreitigkeiten sind anders einzuordnen (wk-/se-)."
+      - "Unklar: Genauer Fundort der BFH-Entscheidung zur Scheidung (2017) in den Quellen nicht abgerufen."
+      - "Nicht in Verfahren, die aus Erbschaft oder Vermietung entstehen (vm-)."
+    rechtsgrundlage: "§ 33 Abs. 2 Satz 4 EStG; BFH-Rechtsprechung zu Scheidungskosten"
+    quellen:
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2013
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: gegen_gesetz_geprueft
+
+  - id: ab-katastrophe-wiederbeschaffung
+    titel: "Hochwasser, Brand, Sturm: Wiederbeschaffung von Hausrat und Kleidung"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Verlierst du durch Brand, Hochwasser, Sturm oder Diebstahl Hausrat und Kleidung, kannst du die Wiederbeschaffungskosten oft absetzen, soweit keine Versicherung zahlt.
+    wann: >
+      Unvorhersehbares Ereignis, Schaden am existenziell notwendigen Hausrat und Kleidung oder selbstgenutztem Eigenheim; keine zumutbare Versicherungsmöglichkeit oder Versicherung zahlt nicht; Nachweis des Schadens.
+    wirkung: >
+      Aufwendungen für die Wiederbeschaffung abzüglich Versicherungsleistung und Spenden, dann abzüglich zumutbare Belastung. Bei Eigenheimen ist der Abzug eingeschränkt, wenn eine Elementarschadenversicherung zumutbar war (Unklar: Rechtsprechung nicht geprüft).
+    werte:
+      - {jahr: 2025, name: abzug, wert: "Kosten minus Erstattung minus zumutbare Belastung", einheit: Formel}
+      - {jahr: 2026, name: abzug, wert: "Kosten minus Erstattung minus zumutbare Belastung", einheit: Formel}
+    belege: ["Schadensmeldung/Polizeibericht", "Versicherungsbescheid", "Rechnungen der Ersatzbeschaffung", "Fotos"]
+    erkennung:
+      daten: ["frage:schadensfall"]
+      skizze: "schadensfall and wiederbeschaffung_kosten > erstattung"
+    fallen:
+      - "Hausrat nur in angemessenem Umfang; Luxusgüter nicht."
+      - "Unklar: Versicherungsobliegenheit bei Gebäudeschäden (Elementarschadenversicherung)."
+    rechtsgrundlage: "§ 33 EStG"
+    quellen:
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-nachweise-vor-beginn
+    titel: "Nachweise richtig und rechtzeitig beschaffen (Attest, Verordnung, Gutachten)"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Bei Krankheitskosten verlangt das Finanzamt für viele Ausgaben einen Nachweis, der vor der Behandlung oder dem Kauf ausgestellt sein muss. Hol dir das Attest also vor Beginn, nicht erst bei der Steuererklärung.
+    wann: >
+      Kur, psychotherapeutische Behandlung, Hilfsmittel, wissenschaftlich nicht anerkannte Behandlungsmethoden, auswärtige Unterbringung eines Kindes, behindertengerechter Umbau; für Medikamente und Heilmittel genügt ärztliche Verordnung.
+    wirkung: >
+      Ohne den vorher ausgestellten Nachweis: kein Abzug. Mit Nachweis zählen die Kosten voll zur außergewöhnlichen Belastung.
+    werte: []
+    belege: ["amtsärztliches Gutachten/MDK-Bescheinigung vor Beginn", "ärztliche Verordnung", "Gutachten zur Notwendigkeit"]
+    erkennung:
+      daten: ["frage:kur_reha", "frage:hilfsmittel", "frage:barrierefreier_umbau"]
+      skizze: "kosten_art in ('kur','psychotherapie','hilfsmittel','umbau') and nachweis_datum <= beginn"
+    fallen:
+      - "Nachträgliche Atteste heilen den Mangel meist nicht."
+      - "Unklar: § 64 EStDV Wortlaut nicht abgerufen; Aufzählung aus Fachquellen (Finanztip, Buhl)."
+    rechtsgrundlage: "§ 33 Abs. 4 EStG; § 64 EStDV"
+    quellen:
+      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "Krankheitskosten und die Steuer", url: "https://www.buhl.de/steuer/ratgeber/krankheit-kosten-steuer-absetzen/", herausgeber: "Buhl (WISO Steuer)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: mittel
+    status: ungeprueft
+
+  - id: ab-pauschbetrag-plus-einzelkosten
+    titel: "Pauschbetrag und nicht typische Kosten kombinieren"
+    bereich: belastungen
+    vordruck: [AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Der Behinderten-Pauschbetrag gilt für typische Mehrkosten. Operationen, Behandlungen oder Kosten, die nicht jeder mit dieser Behinderung hat, kannst du zusätzlich einzeln angeben, soweit sie deinen Eigenanteil übersteigen.
+    wann: >
+      Du hast Behinderten-Pauschbetrag und zusätzlich Krankheitskosten, die nicht durch die Behinderung typisch sind (Zahnersatz, Operation).
+    wirkung: >
+      Pauschbetrag wirkt ohne Eigenanteil; Einzelkosten nur über der zumutbaren Belastung. Beide nebeneinander möglich.
+    werte: []
+    belege: ["Rechnungen und Belege der Einzelkosten", "Ausweis/Bescheid"]
+    erkennung:
+      daten: ["frage:grad_der_behinderung", "kontor:arztrechnungen"]
+      skizze: "gdb >= 20 and krankheitskosten_nicht_typisch > 0"
+    fallen:
+      - "Kosten, die mit dem Pauschbetrag abgegolten sind (typische Hilfsmittel, Pflege), kann man nicht zusätzlich einzeln abziehen."
+      - "Unklar: Abgrenzung zwischen typischen und nicht typischen Kosten Einzelfall."
+    rechtsgrundlage: "§ 33b Abs. 1 EStG; § 33 EStG"
+    quellen:
+      - {titel: "§ 33b EStG", url: "https://www.gesetze-im-internet.de/estg/__33b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 2021
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft
+
+  - id: ab-kein-doppelabzug-unterhalt-agb
+    titel: "Unterhalt (§ 33a) und Krankheitskosten nicht doppelt ansetzen"
+    bereich: belastungen
+    vordruck: [Unterhalt, AgB]
+    zielgruppe: [alle]
+    laientext: >
+      Zahlst du Unterhalt an einen Angehörigen und trägst seine Krankheitskosten, zählt beides zusammen nicht doppelt. Der Unterhalt hat einen eigenen Höchstbetrag; Krankheitskosten der Person können du zusätzlich als eigene Belastung geltend machen.
+    wann: >
+      Du unterstützt eine bedürftige Person und übernimmst für sie Arzt-, Pflege- oder Heimkosten.
+    wirkung: >
+      § 33a Abs. 4: Für Aufwendungen, die unter § 33a fallen, ist keine Ermäßigung nach § 33 möglich. Krankheitskosten (z. B. Pflegeheim) sind grundsätzlich nach § 33 zu behandeln und zusätzlich zum Unterhalt abziehbar (Unklar: Abgrenzung zwischen Unterhalt und Krankheitskosten im Einzelfall nicht abschließend geprüft).
+    werte: []
+    belege: ["Aufstellung der Unterhaltszahlungen", "Rechnungen für Krankheitskosten"]
+    erkennung:
+      daten: ["frage:unterhalt_angehoerige", "kontor:arztrechnungen"]
+      skizze: "unterhalt_gezahlt > 0 and krankheitskosten_fuer_unterhaltsberechtigte > 0"
+    fallen:
+      - "Kosten, die schon im Unterhalts-Höchstbetrag enthalten sind (Lebensunterhalt), dürfen nicht nochmals nach § 33 angesetzt werden."
+    rechtsgrundlage: "§ 33a Abs. 4 EStG"
+    quellen:
+      - {titel: "§ 33a EStG", url: "https://www.gesetze-im-internet.de/estg/__33a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+    gueltig_ab: 1990
+    gueltig_bis: null
+    prioritaet: niedrig
+    status: ungeprueft

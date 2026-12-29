@@ -1,0 +1,80 @@
+year: 2026
+topic: retirement-savings
+parameters:
+  basic_allowance:
+    value: "175"
+    unit: EUR
+    citation: "§ 84 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__84.html"
+    checked: true
+    note: "Grundzulage per year from the contribution year 2018. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  youth_bonus:
+    value: "200"
+    unit: EUR
+    citation: "§ 84 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__84.html"
+    checked: true
+    note: "One-time increase of the Grundzulage for entitled persons who had not completed the 25th year at the start of the contribution year, for the first contribution year after 31.12.2007 for which an allowance is applied for (Satz 3). Disregarded in the Guenstigerpruefung (section 10a Abs. 1 Satz 5, section 2 Abs. 6 Satz 2). Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  youth_bonus_age:
+    value: "25"
+    unit: years
+    citation: "§ 84 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__84.html"
+    checked: true
+    note: "Age limit of the youth bonus (not completed at the start of the contribution year). Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  child_allowance:
+    value: "185"
+    unit: EUR
+    citation: "§ 85 Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__85.html"
+    checked: true
+    note: "Kinderzulage per child with child benefit, per year. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  child_allowance_new:
+    value: "300"
+    unit: EUR
+    citation: "§ 85 Abs. 1 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__85.html"
+    checked: true
+    note: "Kinderzulage for a child born after 31.12.2007. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  child_allowance_new_birth_year:
+    value: "2008"
+    unit: count
+    citation: "§ 85 Abs. 1 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__85.html"
+    checked: true
+    note: "First birth year of the higher Kinderzulage (born after 31 December 2007). Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  max_deduction:
+    value: "2100"
+    unit: EUR
+    citation: "§ 10a Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10a.html"
+    checked: true
+    note: "Maximum of contributions plus allowance deductible as special expenses, per entitled person. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  spouse_extra_deduction:
+    value: "60"
+    unit: EUR
+    citation: "§ 10a Abs. 3 Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10a.html"
+    checked: true
+    note: "Increase of the maximum if only one spouse is directly entitled and the other is entitled to the allowance under section 79 Satz 2 (Abs. 3 Satz 2). Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  indirect_min_contribution:
+    value: "60"
+    unit: EUR
+    citation: "§ 79 Satz 2 Nr. 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__79.html"
+    checked: true
+    note: "Minimum contribution of the indirectly entitled spouse to the contract in his or her own name. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  min_own_contribution_percent:
+    value: "4"
+    unit: percent
+    citation: "§ 86 Abs. 1 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__86.html"
+    checked: true
+    note: "Minimum own contribution: 4 percent of the income of the previous year, at most the maximum of section 10a Abs. 1 Satz 1, minus the allowance. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."
+  min_own_contribution_floor:
+    value: "60"
+    unit: EUR
+    citation: "§ 86 Abs. 1 Satz 4 und 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__86.html"
+    checked: true
+    note: "Sockelbetrag: if higher than the minimum own contribution it is the minimum own contribution. Text read on gesetze-im-internet.de (21.12.2026); the buzer.de amendment lists show no change of this value since before VZ 2025."

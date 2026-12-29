@@ -1,0 +1,53 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: rare-reductions
+parameters:
+  monument_first_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 7i EStG in the version for 2023."
+  monument_first_years:
+    value: "8"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 7i EStG in the version for 2023."
+  monument_second_rate:
+    value: "7"
+    unit: percent
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 7i EStG in the version for 2023."
+  monument_second_years:
+    value: "4"
+    unit: years
+    citation: "§ 7h Abs. 1 Satz 1, § 7i Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/3-Gewinn/Paragraf-7i/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 7i EStG in the version for 2023."
+  own_use_rate:
+    value: "9"
+    unit: percent
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10f/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 10f EStG in the version for 2023."
+  own_use_years:
+    value: "10"
+    unit: years
+    citation: "§ 10f Abs. 1 und 2, § 10g Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10f/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 10f EStG in the version for 2023."
+  inheritance_previous_years:
+    value: "4"
+    unit: years
+    citation: "§ 35b Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/V-Steuerermaessigungen/5-Steuerermaessigung-bei-Belastung-mit-Erbschaftsteuer/Paragraf-35b/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2023, § 35b EStG in the version for 2023."

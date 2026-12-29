@@ -1,0 +1,180 @@
+# Year 2025: values read against the official statute text applicable to VZ 2025; see regeln/QUELLE.md (Verification of 2025 rule files). Entries still unverified keep checked: false with a note.
+year: 2025
+topic: income
+parameters:
+  old_age_relief_age:
+    value: "64"
+    unit: years
+    citation: "§ 24a Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__24a.html"
+    checked: true
+    note: "Age completed before the start of the calendar year from which on the old-age relief applies (Satz 3: the 64th year of life completed before the start of the calendar year). Relief amount and percentage depend on the year of the first calendar year after that age and are not part of E1a. Verified 16.12.2026: current official text of section 24a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: table lists 2025 as 13.2 % / 627 EUR; all rows compared programmatically."
+  old_age_relief_table:
+    value:
+      "2005":
+        percent: "40.0"
+        max: "1900"
+      "2006":
+        percent: "38.4"
+        max: "1824"
+      "2007":
+        percent: "36.8"
+        max: "1748"
+      "2008":
+        percent: "35.2"
+        max: "1672"
+      "2009":
+        percent: "33.6"
+        max: "1596"
+      "2010":
+        percent: "32.0"
+        max: "1520"
+      "2011":
+        percent: "30.4"
+        max: "1444"
+      "2012":
+        percent: "28.8"
+        max: "1368"
+      "2013":
+        percent: "27.2"
+        max: "1292"
+      "2014":
+        percent: "25.6"
+        max: "1216"
+      "2015":
+        percent: "24.0"
+        max: "1140"
+      "2016":
+        percent: "22.4"
+        max: "1064"
+      "2017":
+        percent: "20.8"
+        max: "988"
+      "2018":
+        percent: "19.2"
+        max: "912"
+      "2019":
+        percent: "17.6"
+        max: "836"
+      "2020":
+        percent: "16.0"
+        max: "760"
+      "2021":
+        percent: "15.2"
+        max: "722"
+      "2022":
+        percent: "14.4"
+        max: "684"
+      "2023":
+        percent: "14.0"
+        max: "665"
+      "2024":
+        percent: "13.6"
+        max: "646"
+      "2025":
+        percent: "13.2"
+        max: "627"
+      "2026":
+        percent: "12.8"
+        max: "608"
+      "2027":
+        percent: "12.4"
+        max: "589"
+      "2028":
+        percent: "12.0"
+        max: "570"
+      "2029":
+        percent: "11.6"
+        max: "551"
+      "2030":
+        percent: "11.2"
+        max: "532"
+      "2031":
+        percent: "10.8"
+        max: "513"
+      "2032":
+        percent: "10.4"
+        max: "494"
+      "2033":
+        percent: "10.0"
+        max: "475"
+      "2034":
+        percent: "9.6"
+        max: "456"
+      "2035":
+        percent: "9.2"
+        max: "437"
+      "2036":
+        percent: "8.8"
+        max: "418"
+      "2037":
+        percent: "8.4"
+        max: "399"
+      "2038":
+        percent: "8.0"
+        max: "380"
+      "2039":
+        percent: "7.6"
+        max: "361"
+      "2040":
+        percent: "7.2"
+        max: "342"
+      "2041":
+        percent: "6.8"
+        max: "323"
+      "2042":
+        percent: "6.4"
+        max: "304"
+      "2043":
+        percent: "6.0"
+        max: "285"
+      "2044":
+        percent: "5.6"
+        max: "266"
+      "2045":
+        percent: "5.2"
+        max: "247"
+      "2046":
+        percent: "4.8"
+        max: "228"
+      "2047":
+        percent: "4.4"
+        max: "209"
+      "2048":
+        percent: "4.0"
+        max: "190"
+      "2049":
+        percent: "3.6"
+        max: "171"
+      "2050":
+        percent: "3.2"
+        max: "152"
+      "2051":
+        percent: "2.8"
+        max: "133"
+      "2052":
+        percent: "2.4"
+        max: "114"
+      "2053":
+        percent: "2.0"
+        max: "95"
+      "2054":
+        percent: "1.6"
+        max: "76"
+      "2055":
+        percent: "1.2"
+        max: "57"
+      "2056":
+        percent: "0.8"
+        max: "38"
+      "2057":
+        percent: "0.4"
+        max: "19"
+      "2058":
+        percent: "0.0"
+        max: "0"
+    unit: table
+    citation: "§ 24a Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__24a.html"
+    checked: true
+    note: "Key = calendar year after the 64th year of life was completed (first year of the relief); percent of the base and maximum in EUR. Years before 2005 use the 2005 row (the earliest taxpayer eligible in the supported years was born in 1960 or later). Verified 16.12.2026: current official text of section 24a EStG read; amendment history (buzer.de list of amending laws, section 52) shows no change of this value between VZ 2025 and today: table lists 2025 as 13.2 % / 627 EUR; all rows compared programmatically."

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensteuer.de/regeln/schema/tarif-est.schema.json",
+  "title": "Einkommensteuertarif und Solidaritätszuschlag eines Jahres",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jahr", "einkommensteuer", "solidaritaetszuschlag"],
+  "$defs": {
+    "decimal": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+    "ganzzahl": {"type": "string", "pattern": "^[0-9]+$"},
+    "text": {"type": "string", "minLength": 1},
+    "zone_null": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bis"],
+      "properties": {"bis": {"$ref": "#/$defs/ganzzahl"}}
+    },
+    "zone_quadratisch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bis", "formel", "basis", "a", "b", "c"],
+      "properties": {
+        "bis": {"$ref": "#/$defs/ganzzahl"},
+        "formel": {"const": "quadratisch"},
+        "basis": {"$ref": "#/$defs/ganzzahl"},
+        "a": {"$ref": "#/$defs/decimal"},
+        "b": {"$ref": "#/$defs/decimal"},
+        "c": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "zone_linear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formel", "satz", "abzug"],
+      "properties": {
+        "bis": {"$ref": "#/$defs/ganzzahl"},
+        "formel": {"const": "linear"},
+        "satz": {"$ref": "#/$defs/decimal"},
+        "abzug": {"$ref": "#/$defs/decimal"}
+      }
+    }
+  },
+  "properties": {
+    "jahr": {"type": "integer", "minimum": 2000, "maximum": 2100},
+    "einkommensteuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fundstelle", "geprueft", "zonen", "rundung", "splitting_fundstelle"],
+      "properties": {
+        "fundstelle": {"$ref": "#/$defs/text"},
+        "geprueft": {"type": "boolean"},
+        "zonen": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "oneOf": [
+              {"$ref": "#/$defs/zone_null"},
+              {"$ref": "#/$defs/zone_quadratisch"},
+              {"$ref": "#/$defs/zone_linear"}
+            ]
+          }
+        },
+        "rundung": {"$ref": "#/$defs/text"},
+        "splitting_fundstelle": {"$ref": "#/$defs/text"}
+      }
+    },
+    "solidaritaetszuschlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "satz_prozent", "freigrenze", "freigrenze_zusammen", "milderung_prozent",
+        "rundung", "fundstelle", "geprueft"
+      ],
+      "properties": {
+        "satz_prozent": {"$ref": "#/$defs/decimal"},
+        "freigrenze": {"$ref": "#/$defs/ganzzahl"},
+        "freigrenze_zusammen": {"$ref": "#/$defs/ganzzahl"},
+        "milderung_prozent": {"$ref": "#/$defs/decimal"},
+        "rundung": {"$ref": "#/$defs/text"},
+        "fundstelle": {"$ref": "#/$defs/text"},
+        "geprueft": {"type": "boolean"}
+      }
+    }
+  }
+}

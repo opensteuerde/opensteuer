@@ -1,0 +1,46 @@
+# Year 2023: entries with "checked: true" were read in an official text as it applied to 2023; the others say why not. See regeln/QUELLE.md.
+year: 2023
+topic: loss
+parameters:
+  carryback_cap:
+    value: "10000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Raised for 2020 to 2023; 1,000,000 EUR from 2024. Read 22.12.2026 in the EStH 2023."
+  carryback_cap_joint:
+    value: "20000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Raised for 2020 to 2023; 2,000,000 EUR from 2024. Read 22.12.2026 in the EStH 2023."
+  carryback_years:
+    value: "2"
+    unit: count
+    citation: "§ 10d Abs. 1 Satz 1 und 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Immediately preceding and second preceding year. Read 22.12.2026 in the EStH 2023, § 10d EStG in the version for 2023."
+  carryforward_threshold:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung bis VZ 2023)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Total income up to this amount: carry-forward deducted without limit. Read 22.12.2026 in the EStH 2023, § 10d EStG in the version for 2023."
+  carryforward_threshold_joint:
+    value: "2000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Threshold for spouses assessed jointly. Read 22.12.2026 in the EStH 2023, § 10d EStG in the version for 2023."
+  carryforward_share_above:
+    value: "60"
+    unit: percent
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung bis VZ 2023)"
+    source: "https://esth.bundesfinanzministerium.de/esth/2023/A-Einkommensteuergesetz/II-Einkommen/5-Sonderausgaben/Paragraf-10d/inhalt.html"
+    checked: true
+    note: "Share of the total income above the threshold that can be deducted (Mindestbesteuerung). Read 22.12.2026 in the EStH 2023, § 10d EStG in the version for 2023."

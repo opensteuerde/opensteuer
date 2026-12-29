@@ -1,0 +1,95 @@
+# Year 2024: entries with "checked: true" were read in an official text as it applied to 2024; the others say why not. See regeln/QUELLE.md.
+year: 2024
+topic: reductions
+parameters:
+  household_reduction_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 35a Abs. 1 bis 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/4-Steuerermaessigung-bei-Aufwendungen-fuer-haushaltsnahe-Beschaeftigungsverhaeltnisse/Paragraf-35a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 35a EStG in the version for 2024."
+  household_minijob_cap:
+    value: "510"
+    unit: EUR
+    citation: "§ 35a Abs. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/4-Steuerermaessigung-bei-Aufwendungen-fuer-haushaltsnahe-Beschaeftigungsverhaeltnisse/Paragraf-35a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 35a EStG in the version for 2024."
+  household_services_cap:
+    value: "4000"
+    unit: EUR
+    citation: "§ 35a Abs. 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/4-Steuerermaessigung-bei-Aufwendungen-fuer-haushaltsnahe-Beschaeftigungsverhaeltnisse/Paragraf-35a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 35a EStG in the version for 2024."
+  craftsmen_cap:
+    value: "1200"
+    unit: EUR
+    citation: "§ 35a Abs. 3 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/4-Steuerermaessigung-bei-Aufwendungen-fuer-haushaltsnahe-Beschaeftigungsverhaeltnisse/Paragraf-35a/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 35a EStG in the version for 2024."
+  party_donation_reduction_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 34g Satz 1 Nr. 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/2b-Steuerermaessigung-bei-Zuwendungen-an-politische-Parteien-und-an-unabhaengige-Waehlervereinigungen/Paragraf-34g/inhalt.html"
+    checked: true
+    note: "Read 22.12.2026 in the EStH 2024, § 34g EStG in the version for 2024."
+  party_donation_reduction_cap:
+    value: "825"
+    unit: EUR
+    citation: "§ 34g Satz 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/2b-Steuerermaessigung-bei-Zuwendungen-an-politische-Parteien-und-an-unabhaengige-Waehlervereinigungen/Paragraf-34g/inhalt.html"
+    checked: true
+    note: "Per person; doubled for joint assessment. Read 22.12.2026 in the EStH 2024."
+  trade_tax_factor:
+    value: "4"
+    unit: count
+    citation: "§ 35 Abs. 1 Satz 1 Nr. 1 und 2 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/3-Steuererm.-bei-Eink-aus-Gewerbebetrieb_35/Paragraf-35/inhalt.html"
+    checked: true
+    note: "Multiple of the trade tax base amount (Vierfache), Read 22.12.2026 in the EStH 2024, § 35 EStG in the version for 2024."
+  energy_rate_first_years:
+    value: "7"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Reduction in the year the measure is completed and in the following year, percent of the taxpayer's costs. Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."
+  energy_cap_first_years:
+    value: "14000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Maximum reduction in each of the two first years, per object. Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."
+  energy_rate_third_year:
+    value: "6"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Reduction in the second year after completion, percent of the taxpayer's costs. Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."
+  energy_cap_third_year:
+    value: "12000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Maximum reduction in the second year after completion, per object. Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."
+  energy_cap_total:
+    value: "40000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 5 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Maximum total reduction per object over all years, including the energy consultant costs. Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."
+  energy_audit_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 4 EStG"
+    source: "https://esth.bundesfinanzministerium.de/esth/2024/A-Einkommensteuergesetz/V-Steuerermaessigungen-34c-35c/6-Steuererm.-fuer-energetische-Massnahmen-35c/Paragraf-35c/inhalt.html"
+    checked: true
+    note: "Reduction for the costs of the energy consultant (not limited by the yearly caps). Read 22.12.2026 in the EStH 2024, § 35c EStG in the version for 2024."

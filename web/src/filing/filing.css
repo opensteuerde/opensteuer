@@ -1,0 +1,451 @@
+/* The way to the tax office: narrow screens with one thing to do, see docs/app/e5d-filing.md. */
+.filing.page {
+  max-width: 46rem;
+}
+.filing h1:focus {
+  outline: none;
+}
+.filing section,
+.filing-group {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+.filing section > * {
+  max-width: 100%;
+}
+.filing p {
+  max-width: 38rem;
+}
+.filing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.filing-head > div {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.filing-head > .thing {
+  flex: none;
+  width: 6rem;
+}
+.filing .thing {
+  padding: 0.5rem;
+  border-radius: var(--radius-control);
+  background: var(--tab-soft);
+}
+@media (min-width: 768px) {
+  .filing-head > .thing {
+    width: 9rem;
+  }
+}
+.filing-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.filing-num {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- The choice ---- */
+.filing-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--text-title);
+}
+.filing-result > .marked {
+  color: var(--on-marker);
+  font-weight: 750;
+}
+.filing-until {
+  font-weight: 600;
+}
+.filing-ways {
+  display: grid;
+  gap: 0.75rem;
+}
+.filing-way {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  border: 2px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--speed);
+}
+.filing-way:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.filing-way > span:nth-of-type(2) {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+.filing-way strong {
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+.filing-way > span > span:last-child {
+  color: var(--ink-soft);
+}
+.filing-badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: 99rem;
+  background: var(--marker);
+  color: var(--on-marker);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .filing-way {
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .filing-way--first {
+    padding-block: 2rem;
+  }
+}
+.filing-more section {
+  padding-top: 0.5rem;
+}
+.filing-more summary {
+  width: fit-content;
+  padding-block: 0.625rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.filing-pdf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.875rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.filing-pdf:hover {
+  background: var(--surface-strong);
+  text-decoration: none;
+}
+.filing-pdf > span {
+  display: grid;
+}
+
+/* ---- Steps and lists ---- */
+.filing-steps {
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
+}
+.filing-steps > li {
+  position: relative;
+  min-height: 2.25rem;
+  padding: 0.25rem 0 0 3.25rem;
+  counter-increment: step;
+}
+.filing-steps .ui-button {
+  margin-top: 0.75rem;
+}
+.filing-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+}
+.filing-names {
+  width: 100%;
+}
+.filing-names li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+}
+.filing-names li + li {
+  border-top: 1px solid var(--line);
+}
+.filing-names li > span {
+  display: grid;
+}
+.filing-names .ui-icon {
+  color: var(--ink-soft);
+}
+.filing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filing-tabs a {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.filing-tabs a:hover {
+  background: var(--surface-strong);
+}
+.filing-tabs a[aria-current] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.filing-tabs a[aria-current] .ui-icon {
+  color: inherit;
+}
+.filing .form-annexes {
+  justify-items: stretch;
+  gap: 0.75rem;
+}
+.filing-sent {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+}
+.filing-sent .ui-field {
+  width: 100%;
+}
+
+/* ---- Sent ---- */
+.filing-done {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+.filing-done .filing-amount {
+  max-width: none;
+}
+.filing-check {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.75rem;
+  fill: none;
+  stroke: var(--on-marker);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filing-done--fresh {
+    animation: filing-open 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .filing-done--fresh .filing-check > * {
+    stroke-dasharray: 190;
+    animation: filing-draw 700ms 260ms ease-out both;
+  }
+  .filing-done--fresh .filing-check > path {
+    animation-delay: 620ms;
+  }
+  .filing-done--fresh .filing-amount {
+    animation: filing-rise 480ms 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes filing-open {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-sheet));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-sheet));
+  }
+}
+@keyframes filing-draw {
+  from {
+    stroke-dashoffset: 190;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes filing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.filing-changed {
+  display: grid;
+  padding: 1.25rem;
+}
+.filing-line {
+  display: grid;
+}
+.filing-line li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+.filing-line li:last-child {
+  padding-bottom: 0;
+}
+.filing-line li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: calc(1rem - 1px);
+  width: 2px;
+  background: var(--line-button);
+}
+.filing-dot {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid var(--line-control);
+  border-radius: 50%;
+}
+.filing-line [data-state='done'] > .filing-dot {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+.filing-line [data-state='now'] > .filing-dot {
+  border-color: var(--on-marker);
+  background: var(--marker);
+}
+.filing-line li > div {
+  padding-top: 0.2rem;
+}
+.filing-foot {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-button);
+}
+.filing-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+/* ---- Notice ---- */
+.filing-notice {
+  display: grid;
+  gap: 1.5rem;
+}
+.filing-notice > .ui-field {
+  width: 100%;
+}
+.filing-compare > li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+.filing-compare > li + li {
+  border-top: 1px solid var(--line);
+}
+.filing .filing-compare h2 {
+  font-size: var(--text-ui);
+}
+.filing-compare dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.filing-compare dt {
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.filing-compare dd {
+  font-size: var(--text-title);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.filing-compare [data-same='false'] dl > :first-child span {
+  padding-inline: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: var(--marker);
+  color: var(--on-marker);
+}
+.filing-equal {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--good);
+}
+.filing-ours {
+  width: 100%;
+  padding: 0.5rem 1.25rem;
+}
+.filing-ours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+}
+.filing-ours li + li {
+  border-top: 1px solid var(--line);
+}
+.filing-ours [data-total] {
+  font-weight: 700;
+}
+
+/* ---- On the case page ---- */
+.filing-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.25rem;
+}
+.filing-hint > :first-child {
+  flex: 1 1 20rem;
+}
+.filing-hint h2 {
+  font-weight: 700;
+}
+.filing-hint p {
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+.filing-hint > :last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.db-sent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.form-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

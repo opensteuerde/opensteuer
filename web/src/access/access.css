@@ -1,0 +1,93 @@
+.door {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+}
+.door-side {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--tab);
+  color: var(--on-tab);
+}
+.door-side .question {
+  margin-top: 1.5rem;
+}
+.door-side .thing {
+  width: 9rem;
+}
+.door-form {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1.75rem 1.25rem;
+}
+.door-form > .ui-button {
+  justify-self: start;
+}
+/* A phone: the way on lies where the thumb is, as wide as the screen. */
+@media (max-width: 899px) {
+  .door-side .thing {
+    width: 8rem;
+    margin-inline: -0.75rem auto;
+  }
+  .door-form {
+    align-content: stretch;
+    grid-auto-rows: min-content;
+    max-width: none;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  .disclaimer-form {
+    grid-template-rows: 1fr;
+  }
+  .door-form > .ui-button--primary {
+    justify-self: stretch;
+    min-height: 3.5rem;
+    font-size: var(--text-body);
+  }
+}
+.door-show {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.door-show input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--ink);
+}
+.door-forgotten summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .door {
+    grid-template-columns: 39% 1fr;
+    grid-template-rows: none;
+  }
+  .door-side {
+    align-content: stretch;
+    grid-template-rows: auto auto auto 1fr;
+    padding: 2rem 2rem 3rem;
+  }
+  .door-side .question {
+    margin-top: 5rem;
+  }
+  .door-side .thing {
+    align-self: end;
+    width: min(20rem, 80%);
+  }
+  .door-form {
+    align-self: center;
+    margin-left: clamp(2rem, 8vw, 7rem);
+  }
+}

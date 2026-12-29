@@ -1,0 +1,9 @@
+{
+  "name": "opensteuer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/opensteuerde/opensteuer",
+  "packageManager": "pnpm@12.18.0",
+  "engines": { "node": ">=24" }
+}

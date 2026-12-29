@@ -1,0 +1,89 @@
+year: 2026
+topic: reductions
+parameters:
+  household_reduction_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 35a Abs. 1 bis 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+  household_minijob_cap:
+    value: "510"
+    unit: EUR
+    citation: "§ 35a Abs. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+  household_services_cap:
+    value: "4000"
+    unit: EUR
+    citation: "§ 35a Abs. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+  craftsmen_cap:
+    value: "1200"
+    unit: EUR
+    citation: "§ 35a Abs. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35a.html"
+    checked: true
+  party_donation_reduction_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 34g Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34g.html"
+    checked: true
+  party_donation_reduction_cap:
+    value: "1650"
+    unit: EUR
+    citation: "§ 34g Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34g.html"
+    checked: true
+    note: "Single assessment; 3,300 EUR for spouses assessed jointly. The cap applies separately to parties (Nr. 1) and to voter associations (Nr. 2)."
+  trade_tax_factor:
+    value: "4"
+    unit: count
+    citation: "§ 35 Abs. 1 Satz 1 Nr. 1 und 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35.html"
+    checked: true
+    note: "Multiple of the trade tax base amount (Vierfache), read in the current text. For 2025 not read in the 2025 version."
+  energy_rate_first_years:
+    value: "7"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction in the year the measure is completed and in the following year, percent of the taxpayer's costs. Read 21.12.2026 in the current text of section 35c EStG."
+  energy_cap_first_years:
+    value: "14000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum reduction in each of the two first years, per object. Read 21.12.2026 in the current text of section 35c EStG."
+  energy_rate_third_year:
+    value: "6"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction in the second year after completion, percent of the taxpayer's costs. Read 21.12.2026 in the current text of section 35c EStG."
+  energy_cap_third_year:
+    value: "12000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum reduction in the second year after completion, per object. Read 21.12.2026 in the current text of section 35c EStG."
+  energy_cap_total:
+    value: "40000"
+    unit: EUR
+    citation: "§ 35c Abs. 1 Satz 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Maximum total reduction per object over all years, including the energy consultant costs. Read 21.12.2026 in the current text of section 35c EStG."
+  energy_audit_rate:
+    value: "50"
+    unit: percent
+    citation: "§ 35c Abs. 1 Satz 4 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__35c.html"
+    checked: true
+    note: "Reduction for the costs of the energy consultant (not limited by the yearly caps). Read 21.12.2026 in the current text of section 35c EStG."

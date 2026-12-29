@@ -1,0 +1,36 @@
+.tell {
+  position: relative;
+}
+.tell .ui-input {
+  padding-right: 3.75rem;
+}
+.tell > label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+.tell > p {
+  margin-top: 0.375rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.tell > p:empty {
+  display: none;
+}
+/* In the field, like in the chat. */
+.tell-row {
+  position: relative;
+}
+.tell-row > .ui-button {
+  position: absolute;
+  top: 50%;
+  right: 0.4375rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0;
+  translate: 0 -50%;
+}
+.tell-row > .ui-button:disabled {
+  visibility: hidden;
+}

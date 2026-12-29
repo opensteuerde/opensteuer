@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensteuer.de/regeln/schema/parameters.schema.json",
+  "title": "Tax parameters of one year and topic",
+  "description": "Every statutory number lives here with its citation. Numbers are strings with a decimal point and are loaded as Decimal. Used by all files regeln/<year>/<topic>.yaml except tarif-est.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "topic", "parameters"],
+  "properties": {
+    "year": {"type": "integer", "minimum": 2020, "maximum": 2100},
+    "topic": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "parameters": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {"$ref": "#/$defs/parameter"}
+    }
+  },
+  "$defs": {
+    "number": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$"},
+    "value": {
+      "oneOf": [
+        {"$ref": "#/$defs/number"},
+        {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/value"}},
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[A-Za-z0-9_]+$"},
+          "additionalProperties": {"$ref": "#/$defs/value"}
+        }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "citation", "source", "checked"],
+      "properties": {
+        "value": {"$ref": "#/$defs/value"},
+        "unit": {"enum": ["EUR", "percent", "count", "days", "km", "months", "years", "table"]},
+        "citation": {"type": "string", "minLength": 5},
+        "source": {"type": "string", "pattern": "^https://"},
+        "checked": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

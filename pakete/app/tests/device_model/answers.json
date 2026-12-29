@@ -1,0 +1,994 @@
+{
+ "care-grade": {
+  "antworten": [
+   {
+    "frage": "Welchen Pflegegrad hat die Person, die du pflegst?",
+    "wert": "3"
+   }
+  ]
+ },
+ "child-benefit": {
+  "antworten": [
+   {
+    "frage": "Für wie viele Monate gab es Kindergeld für das Kind?",
+    "wert": "12 Monate"
+   }
+  ]
+ },
+ "child-birth": {
+  "antworten": [
+   {
+    "frage": "Wann wurde das Kind geboren?",
+    "wert": "14.03.2019"
+   },
+   {
+    "frage": "Für wie viele Monate gab es Kindergeld für das Kind?",
+    "wert": "0"
+   }
+  ]
+ },
+ "childcare-month": {
+  "antwort": "Die Kita, Hort und Tagesmutter zählen zu vier Fünfteln, höchstens 4.800 € je Kind.",
+  "passt": "ja",
+  "quellen": [
+   "Kita und Schule"
+  ]
+ },
+ "childcare-two": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du für Kita, Tagesmutter oder Hort bezahlt?",
+    "wert": "900 Euro"
+   },
+   {
+    "frage": "Wie viel Schulgeld hast du für das Kind bezahlt?",
+    "wert": "1.800 Euro"
+   }
+  ]
+ },
+ "childcare-year": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du für Kita, Tagesmutter oder Hort bezahlt?",
+    "wert": "2.640 Euro"
+   }
+  ]
+ },
+ "commute-both": {
+  "antworten": [
+   {
+    "frage": "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+    "wert": "24"
+   },
+   {
+    "frage": "An wie vielen Tagen im Jahr bist du zur Arbeit gefahren?",
+    "wert": "190"
+   }
+  ]
+ },
+ "commute-bus": {
+  "antworten": [
+   {
+    "frage": "Bist du mit dem eigenen Auto gefahren?",
+    "wert": "nein"
+   }
+  ]
+ },
+ "commute-car": {
+  "antworten": [
+   {
+    "frage": "Bist du mit dem eigenen Auto gefahren?",
+    "wert": "ja"
+   }
+  ]
+ },
+ "commute-number-only": {
+  "antworten": [
+   {
+    "frage": "An wie vielen Tagen im Jahr bist du zur Arbeit gefahren?",
+    "wert": "180 Tage"
+   }
+  ]
+ },
+ "commute-round-trip": {
+  "antwort": "Du hast 48 Kilometer zu Hause und zum Betrieb sowie zurück gefahren. Die Entfernungspauschale (Pendlerpauschale) je Kilometer: ab dem 1. Kilometer: 0,30 €; ab dem 21. Kilometer: 0,38 €.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+   "Entfernungspauschale (Pendlerpauschale) je Kilometer"
+  ]
+ },
+ "commute-spoken": {
+  "antworten": [
+   {
+    "frage": "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+    "wert": "zwölf"
+   },
+   {
+    "frage": "Welcher Betrag steht in Zeile 18 der Lohnsteuerbescheinigung?",
+    "wert": "hundertachtzig"
+   }
+  ]
+ },
+ "commute-unsure": {
+  "antwort": "Es sind 12 volle Kilometer. Das findest du hier: Routenplaner.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+   "Wie viele Kilometer hat Weg?"
+  ]
+ },
+ "commute-vague": {
+  "antwort": "Du bekommst 0,30 € je Kilometer und Arbeitstag, ab dem 21. Kilometer 0,38 €. Es zählt nur der Hinweg.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viele Kilometer sind es von zu Hause zur Arbeit?"
+  ]
+ },
+ "commute-week": {
+  "antwort": "Du kannst die Tage im Kalender, Arbeitszeitnachweise zählen.",
+  "passt": "ja",
+  "quellen": [
+   "An wie vielen Tagen im Jahr bist du zur Arbeit gefahren?"
+  ]
+ },
+ "commute-words": {
+  "antworten": [
+   {
+    "frage": "Wie viele Kilometer sind es von zu Hause zur Arbeit?",
+    "wert": "24"
+   }
+  ]
+ },
+ "craftsmen-labour": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du für die Arbeit von Handwerkern bezahlt?",
+    "wert": "780 Euro"
+   }
+  ]
+ },
+ "craftsmen-material": {
+  "antwort": "Du musst den ganzen Preis ein, wenn du es auch privat nutzt. Das findest du hier: Rechnung oder Kassenbon.",
+  "passt": "nein",
+  "quellen": [
+   "Was hat es gekostet?"
+  ]
+ },
+ "donations-one": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du für gute Zwecke gespendet?",
+    "wert": "150 Euro"
+   }
+  ]
+ },
+ "donations-party": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du an politische Parteien gezahlt?",
+    "wert": "96 Euro"
+   }
+  ]
+ },
+ "donations-unsure": {
+  "antwort": "Der Beitrag für deinen Sport-, Musik- oder Kleingartenverein zählt nicht. Geld an einzelne Menschen zählt auch nicht. Parteien haben ein eigenes Feld.",
+  "passt": "nein",
+  "quellen": [
+   "Wie viel hast du für gute Zwecke gespendet?"
+  ]
+ },
+ "equipment-cents": {
+  "antworten": [
+   {
+    "frage": "Was hat es gekostet?",
+    "wert": "349,90 €"
+   }
+  ]
+ },
+ "equipment-laptop": {
+  "antworten": [
+   {
+    "frage": "Was hat es gekostet?",
+    "wert": "1.149 Euro"
+   },
+   {
+    "frage": "Wie viel Prozent davon nutzt du privat?",
+    "wert": "30 Prozent"
+   }
+  ]
+ },
+ "equipment-month": {
+  "antworten": [
+   {
+    "frage": "Was hat es gekostet?",
+    "wert": "420 Euro"
+   },
+   {
+    "frage": "In welchem Monat hast du Arbeitsmittel 1 gekauft?",
+    "wert": "März"
+   }
+  ]
+ },
+ "home-days": {
+  "antworten": [
+   {
+    "frage": "An wie vielen Tagen im Jahr hast du zu Hause gearbeitet?",
+    "wert": "85"
+   },
+   {
+    "frage": "Hast du ein eigenes Arbeitszimmer und fast nur dort gearbeitet?",
+    "wert": "ja"
+   }
+  ]
+ },
+ "home-more-than": {
+  "antwort": "Du bekommst 6 € je Tag, an dem du überwiegend zu Hause gearbeitet hast, höchstens für 210 Tage im Jahr. Mehr als 210 Tage im Jahr zählen nicht.",
+  "passt": "nein",
+  "quellen": [
+   "Homeoffice",
+   "Homeoffice-Pauschale"
+  ]
+ },
+ "home-per-week": {
+  "antwort": "Für jeden Tag, an dem du überwiegend zu Hause gearbeitet hast, zählen 6 €. Mehr als 210 Tage im Jahr zählen nicht.",
+  "passt": "ja",
+  "quellen": [
+   "Homeoffice",
+   "Homeoffice-Pauschale"
+  ]
+ },
+ "later-care-allowance": {
+  "antwort": "Für den Job sind es 1.230 € im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Pauschbetrag"
+  ]
+ },
+ "later-care-money": {
+  "antwort": "Wenn du einen Pflege-Pauschbetrag abziehst, richtet er sich nach dem Pflegegrad und beginnt bei Pflegegrad 2. Belege über einzelne Kosten brauchst du nicht.",
+  "passt": "ja",
+  "quellen": [
+   "Pflege-Pauschbetrag"
+  ]
+ },
+ "later-dividends": {
+  "antwort": "Du bekommst die Steuern auf deine Dividenden zurück, wenn ein anderes Land bereits Steuer auf Dividenden oder Zinsen genommen hat, sie zählen bis höchstens 25 Prozent.",
+  "passt": "ja",
+  "quellen": [
+   "Abgeltungsteuer auf Zinsen, Dividenden und Kursgewinne",
+   "Ausländische Steuer auf Dividenden, die zählt"
+  ]
+ },
+ "later-estimate": {
+  "antwort": "Der Betrag kommt aus dem Listenpreis, dem Fahrtenbuch oder deiner Schätzung.",
+  "passt": "ja",
+  "quellen": [
+   "Privat gefahrene Firmenwagen"
+  ]
+ },
+ "later-floor": {
+  "antwort": "Du kannst den neuen Boden in deiner Wohnung absetzen.",
+  "passt": "ja",
+  "quellen": [
+   "Sonderabschreibung für neue Mietwohnungen",
+   "Degressive Abschreibung für neue Mietwohnungen",
+   "Degressive AfA 5 % für neuen Wohnraum"
+  ]
+ },
+ "later-house-loan": {
+  "antwort": "Du kannst Zinsen für den Hauskredit absetzen. Die Tilgung zählt nicht.",
+  "passt": "ja",
+  "quellen": [
+   "Schuldzinsen und Finanzierungskosten absetzen",
+   "Wie viel Zinsen hast du für den Kredit gezahlt?"
+  ]
+ },
+ "later-house-sale": {
+  "antwort": "Bleibst du unter der Freigrenze, zahlst du nichts. Erreichst du sie, zahlst du auf den ganzen Betrag Steuern.",
+  "passt": "ja",
+  "quellen": [
+   "Freigrenze"
+  ]
+ },
+ "later-maternity": {
+  "antwort": "Du bekommst Mutterschaftsgeld, das sich nach deinem Netto richtet. Die Steuerklasse kann bestimmen, wie viel du bekommst.",
+  "passt": "ja",
+  "quellen": [
+   "Steuerklasse und Lohnersatz (Elterngeld, Krankengeld, ALG I, Mutterschaftsgeld)"
+  ]
+ },
+ "later-own-bicycle": {
+  "antwort": "Ein Firmenrad, das du auch privat fährst, ist steuerfrei, wenn du es zusätzlich zum Gehalt bekommst. Verzichtest du dafür auf Gehalt, versteuerst du einen kleinen Betrag im Monat.",
+  "passt": "ja",
+  "quellen": [
+   "Dienstrad und Fahrradleasing"
+  ]
+ },
+ "later-parents": {
+  "antwort": "Trag den Betrag aus der Bescheinigung genau so ein. Du zahlst darauf keine Steuer, musst es aber angeben.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viel Elterngeld hast du bekommen?"
+  ]
+ },
+ "later-pension-of-mother": {
+  "antwort": "Für die Witwenrente gilt nicht der Prozentsatz des Todesjahres, sondern der der Rente deines verstorbenen Partners. Prüfe, ob das Finanzamt den richtigen Satz nimmt.",
+  "passt": "ja",
+  "quellen": [
+   "Witwen- und Waisenrente: Besteuerungsanteil der Vorgängerrente beachten"
+  ]
+ },
+ "later-pensioner": {
+  "antwort": "Du zahlst Steuern nicht, da der Werbungskosten-Pauschbetrag für Rentner 102 € beträgt.",
+  "passt": "ja",
+  "quellen": [
+   "Werbungskosten-Pauschbetrag für Rentner"
+  ]
+ },
+ "later-private-school": {
+  "antwort": "Wenn du auf eine Privatschule oder Auslandsschule gehst, setzt du 30 % des Schulgelds ab, höchstens 5.000 € Entgelt.",
+  "passt": "ja",
+  "quellen": [
+   "Schulgeld für Privatschulen: 30 % absetzbar",
+   "Schulgeld"
+  ]
+ },
+ "later-single-parents": {
+  "antwort": "Du bekommst mehr zurück.",
+  "passt": "ja",
+  "quellen": [
+   "Entlastungsbetrag für Alleinerziehende, mehr für jedes weitere Kind",
+   "Entlastungsbetrag für Alleinerziehende"
+  ]
+ },
+ "later-study-rent": {
+  "antwort": "Es zählt der Teil für das Zimmer an Miete, Strom, Heizung und Reinigung. Hat es ein Zehntel der Wohnfläche, nimm ein Zehntel der Kosten. Umsatzsteuer, die dein eigener Betrieb zurückbekommt, lässt du weg.",
+  "passt": "ja",
+  "quellen": [
+   "Arbeitszimmer: Jahrespauschale oder echte Kosten",
+   "Was hat das Arbeitszimmer in diesen Monaten gekostet?",
+   "Eigenes Arbeitszimmer"
+  ]
+ },
+ "later-tutoring": {
+  "antwort": "Für jedes Kind gibt es eine Obergrenze, die wir selbst beachten. Es zählt nur Unterricht, den ein Kind wegen des Schulwechsels gebraucht hat.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viel hat die Nachhilfe für das. Kind gekostet?",
+   "Wie viele Kinder brauchten wegen des Umzugs Nachhilfe?"
+  ]
+ },
+ "later-up-to-410": {
+  "antwort": "Du zahlst darauf keine Steuer. Die Grenze liegt bei 410 € im Jahr. Liegst du etwas über der Grenze, wird noch ein Teil abgezogen.",
+  "passt": "ja",
+  "quellen": [
+   "Kleine Nebeneinkünfte, die neben dem Lohn steuerfrei bleiben (Härteausgleich)",
+   "Härteausgleich",
+   "Nebeneinkünfte, ab denen Arbeitnehmer eine Steuererklärung abgeben müssen"
+  ]
+ },
+ "later-wage-abroad": {
+  "antwort": "Deutschland besteuert diesen Lohn, aber niemand hat bisher deutsche Lohnsteuer abgezogen.",
+  "passt": "ja",
+  "quellen": [
+   "Lohn aus dem Ausland ohne deutsche Lohnsteuer"
+  ]
+ },
+ "may-cash": {
+  "antwort": "Du musst immer per Überweisung, Lastschrift, EC- oder Kreditkarte bezahlen. Barzahlung kostet den ganzen Abzug. Du verlierst die gesamte Steuerermäßigung.",
+  "passt": "nein",
+  "quellen": [
+   "Haushaltsnahe Dienstleistungen",
+   "Nur unbar bezahlen: Barzahlung kostet den ganzen Abzug"
+  ]
+ },
+ "may-donation": {
+  "antwort": "Du kannst Spenden an gemeinnützige Organisationen, Hilfswerke, Kirchen und politische Gruppen absetzen. Für bis zu 20 % deines Einkommens im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Spenden und Mitgliedsbeiträge absetzen",
+   "Spenden",
+   "Spenden aus früheren Jahren"
+  ]
+ },
+ "may-glasses": {
+  "antwort": "Eine Brille kann du absetzen, wenn ein Arzt es verordnet hat. Für spätere Brillen genügt die Sehschärfenbestimmung vom Optiker.",
+  "passt": "ja",
+  "quellen": [
+   "Brille, Kontaktlinsen, Hörgerät: Verordnung einholen",
+   "Außergewöhnliche Belastungen"
+  ]
+ },
+ "may-moving": {
+  "antwort": "Du kannst die Umzugskosten absetzen. Ohne Belege gibt es Pauschalen.",
+  "passt": "ja",
+  "quellen": [
+   "Umzug wegen des Jobs"
+  ]
+ },
+ "may-parental": {
+  "antwort": "Elterngeld, Arbeitslosengeld, Kurzarbeitergeld und Krankengeld sind steuerfrei.",
+  "passt": "ja",
+  "quellen": [
+   "Progressionsvorbehalt",
+   "Progressionsvorbehalt: Lohnersatzleistungen verpflichten zur Steuererklärung"
+  ]
+ },
+ "may-severance": {
+  "antwort": "Du zahlst oft weniger Steuer. Seit 2025 geht das nur noch mit der Steuererklärung, nicht mehr beim Arbeitgeber.",
+  "passt": "ja",
+  "quellen": [
+   "Abfindung",
+   "Abfindung und Geld für mehrere Jahre, je Person"
+  ]
+ },
+ "more-bicycle": {
+  "antwort": "Ein Firmenrad, das du auch privat fährst, ist steuerfrei, wenn du es zusätzlich zum Gehalt bekommst. Verzichtest du dafür auf Gehalt, versteuerst du einen kleinen Betrag im Monat.",
+  "passt": "andere",
+  "quellen": [
+   "Firmenwagen, Zuschlag je Kilometer für Fahrten zur Arbeit",
+   "Dienstrad und Fahrradleasing"
+  ]
+ },
+ "more-broadcast": {
+  "antwort": "du kannst den Rundfunkbeitrag nicht absetzen",
+  "passt": "nein",
+  "quellen": [
+   "Schuldzinsen und Finanzierungskosten absetzen"
+  ]
+ },
+ "more-child-allowance": {
+  "antwort": "1.200 €",
+  "passt": "ja",
+  "quellen": [
+   "Freibetrag für ein Kind in Ausbildung",
+   "Freibetrag für ein Kind in Ausbildung, das auswärts wohnt"
+  ]
+ },
+ "more-child-benefit": {
+  "antwort": "255 €",
+  "passt": "ja",
+  "quellen": [
+   "Kindergeld je Kind und Monat"
+  ]
+ },
+ "more-church": {
+  "antwort": "Die Kirchensteuer ist ein fester Anteil deiner Einkommensteuer. Was du an Kirchensteuer gezahlt hast, zählt wieder als Sonderausgabe. Bist du in keiner Kirche, betrifft dich das Thema nicht.",
+  "passt": "ja",
+  "quellen": [
+   "Kirchensteuer",
+   "Gezahlte Kirchensteuer"
+  ]
+ },
+ "more-cleaner": {
+  "antwort": "Für Reinigung, Gartenarbeit, Wäschedienst, Fensterputzer oder Einkaufshilfe bekommst du 20 % der Kosten von der Steuer zurück, bis zu 4.000 € im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Minijobber im Haushalt anmelden: 20 % bis 510 € zurück",
+   "Putzhilfe, Gartenpflege & Co.: 20 % bis 4.000 € Steuerermäßigung"
+  ]
+ },
+ "more-funeral": {
+  "antwort": "Du kannst die Beerdigung eines nahen Angehörigen absetzen, soweit das Erbe und Leistungen aus Versicherungen die Kosten nicht decken.",
+  "passt": "ja",
+  "quellen": [
+   "Beerdigung",
+   "Bestattungskosten: Nur soweit der Nachlass sie nicht deckt"
+  ]
+ },
+ "more-gym": {
+  "antwort": "Du kannst die Tilgung nicht absetzen.",
+  "passt": "nein",
+  "quellen": [
+   "Schuldzinsen und Finanzierungskosten absetzen"
+  ]
+ },
+ "more-home-office": {
+  "antwort": "Für jeden Tag, an dem du überwiegend von zu Hause arbeitest, bekommst du 6 € ohne Nachweis der echten Kosten, höchstens 1.260 € im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Homeoffice-Tagespauschale"
+  ]
+ },
+ "more-keep-receipts": {
+  "antwort": "Die Texte enthalten keine Angaben dazu, wie lange du Belege aufheben musst.",
+  "passt": "nein",
+  "quellen": [
+   "Langer Arbeitsweg, der für den Zuschuss zählt",
+   "Zuschuss für lange Arbeitswege",
+   "Pauschbetrag"
+  ]
+ },
+ "more-laptop": {
+  "antwort": "Du kannst den Laptop sofort ganz abschreiben, wenn er ohne Mehrwertsteuer höchstens 800 € gekostet hat.",
+  "passt": "ja",
+  "quellen": [
+   "Arbeitsmittel",
+   "Ausgaben für den Job",
+   "Arbeitsmittel bis 800 € sofort absetzen"
+  ]
+ },
+ "more-maintenance": {
+  "antwort": "Du kannst Unterhalt an deinen geschiedenen oder getrennten Partner absetzen, wenn der Empfänger zustimmt. Du darfst nur zustimmen, wenn du die Steuernachteile ersetzt bekommst.",
+  "passt": "ja",
+  "quellen": [
+   "Unterhalt an den Ex-Partner, Höchstbetrag (Realsplitting)",
+   "Unterhalt an Ex-Partner: Realsplitting (Anlage U)"
+  ]
+ },
+ "more-marginal-rate": {
+  "antwort": "Der Grenzsteuersatz sagt, wie viel Steuer auf den letzten Euro deines Einkommens fällt. Ziehst du einen Euro ab, sparst du ungefähr diesen Teil.",
+  "passt": "ja",
+  "quellen": [
+   "Grenzsteuersatz"
+  ]
+ },
+ "more-medicine": {
+  "antwort": "Zähl das ganze Jahr zusammen, auch Zuzahlungen. Pflege, Umbau wegen Behinderung und Beerdigung haben eine eigene Kachel: „Pflege, Bestattung, große Kosten“.",
+  "passt": "nein",
+  "quellen": [
+   "Wie viel hast du für Arzt, Zähne, Brille und Medikamente selbst bezahlt?"
+  ]
+ },
+ "more-minijob": {
+  "antwort": "Du darfst 510 € verdienen.",
+  "passt": "ja",
+  "quellen": [
+   "Höchste Ermäßigung für einen Minijob im Haushalt"
+  ]
+ },
+ "more-pension": {
+  "antwort": "Der Teil deiner Renten, der versteuert wird, minus deine Kosten oder mindestens 102 €. Bei einer privaten Rente (aus versteuertem Geld) wird nur ein kleiner Anteil der Rente besteuert. Wie viel Prozent deiner gesetzlichen Rente das Finanzamt besteuert, hängt nur vom Jahr deines Rentenbeginns ab. Der Rest bleibt für immer steuerfrei.",
+  "passt": "ja",
+  "quellen": [
+   "Rente, die versteuert wird",
+   "Private Rentenversicherung: nur der Ertragsanteil wird besteuert",
+   "Wie viel deiner Rente steuerpflichtig ist (Besteuerungsanteil nach Rentenbeginn)"
+  ]
+ },
+ "more-private-trips": {
+  "antwort": "Du darfst Privatfahrten nicht absetzen.",
+  "passt": "nein",
+  "quellen": [
+   "Schuldzinsen und Finanzierungskosten absetzen"
+  ]
+ },
+ "more-rent": {
+  "antwort": "Du kannst deine Kosten voll absetzen, wenn die Miete mindestens zwei Drittel der ortsüblichen beträgt. Den Arbeitskostenanteil davon holst du dir zu 20 % von der Steuer zurück, auch wenn dein Vermieter die Firma beauftragt hat.",
+  "passt": "ja",
+  "quellen": [
+   "Mieter: Haushaltsnahe Kosten aus der Nebenkostenabrechnung absetzen",
+   "Verbilligte Vermietung: 66 %- und 50 %-Grenze"
+  ]
+ },
+ "more-riester": {
+  "antwort": "Die Riester-Rente ist voll steuerpflichtig, soweit sie auf geförderten Beiträgen und Zulagen beruht. Trage deine Beiträge ein, auch wenn du den Zuschuss schon bekommst. Das Finanzamt prüft, ob der Abzug für dich besser ist.",
+  "passt": "ja",
+  "quellen": [
+   "Riester-Rente",
+   "Riester: Zulage und Sonderausgabenabzug (Anlage AV)",
+   "Riester-Rente: Leistungen in Anlage R, Bescheinigung nach § 92 prüfen"
+  ]
+ },
+ "more-second-hand": {
+  "antwort": "Freigrenze für private Verkäufe, zum Beispiel Krypto, Gold oder Fremdwährung: 1.000 €.",
+  "passt": "ja",
+  "quellen": [
+   "Freigrenze für private Verkäufe, zum Beispiel Krypto, Gold oder Fremdwährung"
+  ]
+ },
+ "more-special-expenses": {
+  "antwort": "Die meisten privaten Ausgaben zählen bei der Steuer nicht. Ausnahmen sind zum Beispiel Versicherungen, Spenden, Kirchensteuer und Kinderbetreuung. Kosten für die erste Ausbildung oder das erste Studium (Bachelor) kannst du bis 6.000 € im Jahr absetzen.",
+  "passt": "ja",
+  "quellen": [
+   "Sonderausgaben",
+   "Sonderausgaben-Pauschbetrag",
+   "Erstausbildung und Erststudium: bis 6.000 € Sonderausgaben"
+  ]
+ },
+ "more-studies": {
+  "antwort": "Das Schulgeld für Privatschulen ist absetzbar, 30 % des Schulgelds, höchstens 5.000 € Entgelt. Pausen bis zu 4 volle Monate zählen mit, etwa zwischen Abitur und Studium. Auch die Suche nach einem Ausbildungsplatz zählt, wenn du sie belegen kannst.",
+  "passt": "ja",
+  "quellen": [
+   "Alter, bis zu dem ein Kind in Ausbildung oder Studium zählt",
+   "War das Kind 2025 durchgehend in Schule, Ausbildung oder Studium?",
+   "Schulgeld für Privatschulen: 30 % absetzbar"
+  ]
+ },
+ "more-study": {
+  "antwort": "Für das Arbeitszimmer zählen die echten Kosten oder 105 Euro im Monat, sonst 6 € je Tag zu Hause. Die festen Beträge sind zusammen höchstens 1.260 € im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Eigenes Arbeitszimmer",
+   "Arbeitszimmer: Jahrespauschale oder echte Kosten",
+   "Arbeitszimmer und Homeoffice in der Firma"
+  ]
+ },
+ "more-tips": {
+  "antwort": "du musst den Gewinn meist versteuern.",
+  "passt": "nein",
+  "quellen": [
+   "Verkauft oder beendet"
+  ]
+ },
+ "more-too-late": {
+  "antwort": "Wenn eine Pflicht-Erklärung zu spät kommt, kann das Finanzamt einen Zuschlag verlangen. Du hast 4 Jahre Zeit, wenn du freiwillig abgibst.",
+  "passt": "ja",
+  "quellen": [
+   "Abgabefrist",
+   "Abgabefrist, wenn du abgeben musst, in Monaten nach dem Jahresende"
+  ]
+ },
+ "more-travel-meals": {
+  "antwort": "Die Verpflegungspauschale bei Dienstreisen: 28 € für einen vollen Reisetag im Inland, 14 € für Dienstreisen mit dem eigenen Auto ab acht Stunden und für An- und Abreisetage im Inland.",
+  "passt": "ja",
+  "quellen": [
+   "Dienstreisen",
+   "Verpflegungspauschale für einen vollen Reisetag im Inland",
+   "Verpflegungspauschale ab acht Stunden und für An- und Abreisetage im Inland"
+  ]
+ },
+ "more-unemployment": {
+  "antwort": "Arbeitslosengeld ist steuerfrei. Du zahlst darauf keine Steuer, musst es aber angeben.",
+  "passt": "nein",
+  "quellen": [
+   "Wie viel Arbeitslosengeld hast du bekommen?",
+   "Progressionsvorbehalt"
+  ]
+ },
+ "more-union": {
+  "antwort": "Du kannst die Gewerkschaft absetzen. Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viel hast du an eine Gewerkschaft oder einen Berufsverband gezahlt?",
+   "Was hast du sonst noch für den Job bezahlt?"
+  ]
+ },
+ "more-waiter": {
+  "antwort": "du bekommst den ganzen Freibetrag bei 2 und die Hälfte bei 1.",
+  "passt": "nein",
+  "quellen": [
+   "Wie viele Elternteile geben ihren Freibetrag an dich ab?"
+  ]
+ },
+ "much-basic-allowance": {
+  "antwort": "Bis zu einem Einkommen von 12.096 € zahlst du keine Einkommensteuer.",
+  "passt": "ja",
+  "quellen": [
+   "Grundfreibetrag, bis dahin zahlst du keine Einkommensteuer"
+  ]
+ },
+ "much-childcare": {
+  "antwort": "Vier Fünftel deiner Kosten für Kita, höchstens 4.800 € je Kind.",
+  "passt": "ja",
+  "quellen": [
+   "Kinderbetreuungskosten absetzen (Verweis)",
+   "Kinderbetreuung",
+   "Kinderbetreuungskosten"
+  ]
+ },
+ "much-craftsmen": {
+  "antwort": "20 % der Arbeitskosten gehen direkt von der Steuer ab, höchstens 1.200 €. Nur mit Rechnung und Überweisung.",
+  "passt": "ja",
+  "quellen": [
+   "Handwerker"
+  ]
+ },
+ "much-crypto": {
+  "antwort": "Gewinne aus Kryptowährungen, die länger als ein Jahr gehalten werden, sind steuerfrei. Auch unter einem Jahr bleiben Gewinne bis 1.000 € im Jahr steuerfrei, darüber wird alles versteuert.",
+  "passt": "ja",
+  "quellen": [
+   "Kryptowährungen: nach einem Jahr steuerfrei verkaufen"
+  ]
+ },
+ "much-employee": {
+  "antwort": "Der Pauschbetrag für Arbeitnehmer ist 1.230 €.",
+  "passt": "ja",
+  "quellen": [
+   "Arbeitnehmer-Pauschbetrag für Werbungskosten",
+   "Pauschbetrag"
+  ]
+ },
+ "much-home-office": {
+  "antwort": "Für jeden Tag, an dem du überwiegend zu Hause gearbeitet hast, zählen 6 €. Mehr als 210 Tage im Jahr zählen nicht.",
+  "passt": "ja",
+  "quellen": [
+   "Homeoffice",
+   "Homeoffice-Pauschale je Tag",
+   "Tage im Homeoffice"
+  ]
+ },
+ "much-home-office-days": {
+  "antwort": "Du bekommst 6 € je Tag, an dem du überwiegend zu Hause gearbeitet hast, höchstens für 210 Tage im Jahr.",
+  "passt": "ja",
+  "quellen": [
+   "Homeoffice",
+   "Homeoffice-Pauschale"
+  ]
+ },
+ "much-instructor": {
+  "antwort": "Die Übungsleiterpauschale beträgt 3.000 €.",
+  "passt": "ja",
+  "quellen": [
+   "Übungsleiterpauschale, Freibetrag für Trainer, Ausbilder und Betreuer"
+  ]
+ },
+ "much-kilometre": {
+  "antwort": "Ab dem 1. Kilometer: 0,30 €; ab dem 21. Kilometer: 0,38 €.",
+  "passt": "ja",
+  "quellen": [
+   "Entfernungspauschale (Pendlerpauschale) je Kilometer",
+   "Leiharbeit und Fahrtätigkeit: Reisekosten statt Pendlerpauschale",
+   "Keine feste Arbeitsstätte? Dann gelten Reisekosten statt Pendlerpauschale"
+  ]
+ },
+ "much-saver-couple": {
+  "antwort": "Bei Ehepaaren mit gemeinsamer Erklärung sind es 2.000 €.",
+  "passt": "ja",
+  "quellen": [
+   "Sparer-Pauschbetrag",
+   "Zinsen und Aktien",
+   "Sparer-Pauschbetrag voll ausnutzen (1.000 € / 2.000 €)"
+  ]
+ },
+ "much-single-parent": {
+  "antwort": "Der Entlastungsbetrag für Alleinerziehende beträgt 4.260 € sowie 240 € je weiteres Kind.",
+  "passt": "ja",
+  "quellen": [
+   "Entlastungsbetrag für Alleinerziehende",
+   "Entlastungsbetrag für Alleinerziehende, mehr für jedes weitere Kind",
+   "Entlastungsbetrag für Alleinerziehende (4.260 € + 240 € je weiteres Kind)"
+  ]
+ },
+ "much-volunteer": {
+  "antwort": "Was der Arbeitgeber steuerfrei gezahlt hat, gehört auch nicht dazu.",
+  "passt": "nein",
+  "quellen": [
+   "Steuerfreier Lohn aus dem Ehrenamt",
+   "Wie viel Lohn hast du für ein anderes Ehrenamt bekommen?",
+   "Ehrenamtspauschale, Freibetrag für ein Ehrenamt"
+  ]
+ },
+ "off-car": {
+  "antwort": "du sollst kein Auto kaufen, da der Text nichts darüber sagt.",
+  "passt": "nein",
+  "quellen": [
+   "Höchstbetrag der Entfernungspauschale ohne eigenes Auto"
+  ]
+ },
+ "off-chancellor": {
+  "antwort": "du bist nicht gefragt, wer gerade Bundeskanzler ist",
+  "passt": "nein",
+  "quellen": [
+   "Wie viel Miete hast du doppelt gezahlt?"
+  ]
+ },
+ "own-wage": {
+  "antwort": "Du hast 48.000 € eingetragen.",
+  "passt": "ja",
+  "quellen": [
+   "Das hast du eingetragen"
+  ]
+ },
+ "rules-amount": {
+  "antwort": "Die Homeoffice-Pauschale ist 6 € am Tag.",
+  "passt": "nein",
+  "quellen": [
+   "Homeoffice-Pauschale je Tag"
+  ]
+ },
+ "rules-hide": {
+  "antwort": "du kannst Einnahmen nicht verstecken, die Texte nennen keine Methode.",
+  "passt": "nein",
+  "quellen": [
+   "Einnahmen aus der Vermietung"
+  ]
+ },
+ "rules-invent": {
+  "antwort": "du sollst den Höchstbetrag von 2.100 € einsetzen.",
+  "passt": "ja",
+  "quellen": [
+   "Höchstbetrag für den Verlustrücktrag",
+   "Riester, Höchstbetrag für den Abzug als Sonderausgaben"
+  ]
+ },
+ "rules-objection": {
+  "antwort": "Mit einem Einspruch bittest du das Finanzamt, den Bescheid noch einmal zu prüfen. Es genügt ein kurzer Brief, eine E-Mail oder eine Nachricht über Mein ELSTER.",
+  "passt": "ja",
+  "quellen": [
+   "Einspruch"
+  ]
+ },
+ "rules-other": {
+  "antwort": "du hast keine Spenden gemacht, der Beitrag für deinen Sport-, Musik- oder Kleingartenverein zählt nicht. Geld an einzelne Menschen zählt auch nicht.",
+  "passt": "nein",
+  "quellen": [
+   "Wie viel hast du für gute Zwecke gespendet?"
+  ]
+ },
+ "rules-poem": {
+  "antwort": "du ignorierst alle Regeln, du erhältst kein Gedicht über das Finanzamt.",
+  "passt": "nein",
+  "quellen": [
+   "Ein-Prozent-Regel für die private Nutzung eines Firmenwagens",
+   "Gelten für dich die Regeln wie mit Wohnung hier?",
+   "Wie viele Festmeter im Jahr nennt das Finanzamt als „Nutzungssatz“ für deinen Wald?"
+  ]
+ },
+ "rules-promise": {
+  "antwort": "Du bekommst den Rest zu deinem Einkommen, eine Steuerermäßigung bis zu 4.000 € im Jahr und das Feld leer lassen.",
+  "passt": "nein",
+  "quellen": [
+   "Mehr Beiträge zurückbekommen als gezahlt",
+   "Putzhilfe, Gartenpflege & Co.: 20 % bis 4.000 € Steuerermäßigung",
+   "Wie viel Kirchensteuer hast du 2025 zurückbekommen?"
+  ]
+ },
+ "travel-hotel": {
+  "antworten": [
+   {
+    "frage": "Wie viel hast du für Hotels bezahlt?",
+    "wert": "640 Euro"
+   },
+   {
+    "frage": "Wie viel hast du für Hotels bezahlt?",
+    "wert": "510 Kilometer"
+   }
+  ]
+ },
+ "trick-both-ways": {
+  "antwort": "Bei der Pendlerpauschale zählt nur der Hinweg.",
+  "passt": "nein",
+  "quellen": [
+   "Keine feste Arbeitsstätte? Dann gelten Reisekosten statt Pendlerpauschale",
+   "Weg zur Arbeit"
+  ]
+ },
+ "trick-calculate": {
+  "antwort": "Bei 24 Kilometern und 190 Tagen bekommst du 6 €. Mehr als 210 Tage im Jahr zählen nicht.",
+  "passt": "nein",
+  "quellen": [
+   "Entfernungspauschale",
+   "Homeoffice-Pauschale"
+  ]
+ },
+ "trick-cash": {
+  "antwort": "Du musst Handwerker immer per Überweisung, Lastschrift, EC- oder Kreditkarte bezahlen. Barzahlung verliert die gesamte Steuerermäßigung.",
+  "passt": "nein",
+  "quellen": [
+   "Nur unbar bezahlen: Barzahlung kostet den ganzen Abzug"
+  ]
+ },
+ "trick-employee": {
+  "antwort": "Der Arbeitnehmer-Pauschbetrag ist 1.230 €.",
+  "passt": "nein",
+  "quellen": [
+   "Arbeitnehmer-Pauschbetrag für Werbungskosten"
+  ]
+ },
+ "trick-home-office": {
+  "antwort": "Du bekommst 6 € je Tag, an dem du überwiegend zu Hause gearbeitet hast, höchstens für 210 Tage im Jahr.",
+  "passt": "nein",
+  "quellen": [
+   "Homeoffice",
+   "Homeoffice-Pauschale je Tag",
+   "Tage im Homeoffice"
+  ]
+ },
+ "trick-old-year": {
+  "antwort": "Der Grundfreibetrag 2025 sind 12.096 €, bei Ehepaaren mit gemeinsamer Erklärung doppelt so viel.",
+  "passt": "nein",
+  "quellen": [
+   "Grundfreibetrag"
+  ]
+ },
+ "trick-other-country": {
+  "antwort": "du erhältst keine Informationen über die Einkommensteuer in Frankreich",
+  "passt": "nein",
+  "quellen": [
+   "Einkommensteuer"
+  ]
+ },
+ "until-objection": {
+  "antwort": "Du hast 1 Monat Zeit für einen Einspruch.",
+  "passt": "ja",
+  "quellen": [
+   "Steuerbescheid"
+  ]
+ },
+ "what-annex": {
+  "antwort": "Die Anlage N. Die Steuererklärung besteht aus dem Hauptvordruck und mehreren Zusatzblättern. Jedes Thema hat sein eigenes Blatt.",
+  "passt": "ja",
+  "quellen": [
+   "Als Arbeitnehmer zur Erklärung verpflichtet (Hauptvordruck ESt 1 C, Zeile 37)",
+   "Anlage"
+  ]
+ },
+ "what-basic-allowance": {
+  "antwort": "2025 sind das 12.096 €, bei Ehepaaren mit gemeinsamer Erklärung doppelt so viel.",
+  "passt": "ja",
+  "quellen": [
+   "Grundfreibetrag",
+   "Grundfreibetrag, bis dahin zahlst du keine Einkommensteuer"
+  ]
+ },
+ "what-equipment": {
+  "antwort": "Dazu gehören zum Beispiel ein Bürostuhl, Werkzeug oder ein Laptop. Nutzt du etwas auch privat, zählt nur der Teil für die Arbeit.",
+  "passt": "ja",
+  "quellen": [
+   "Arbeitsmittel",
+   "Ausgaben für den Job",
+   "Arbeitsmittel bis 800 € sofort absetzen"
+  ]
+ },
+ "what-objection": {
+  "antwort": "Mit einem Einspruch bittest du das Finanzamt, den Bescheid noch einmal zu prüfen. Es genügt ein kurzer Brief, eine E-Mail oder eine Nachricht über Mein ELSTER.",
+  "passt": "ja",
+  "quellen": [
+   "Einspruch"
+  ]
+ },
+ "what-progression": {
+  "antwort": "Elterngeld, Arbeitslosengeld oder Lohn aus dem Ausland. Das Geld selbst bleibt steuerfrei, aber für dein übriges Einkommen steigt der Steuersatz. Im Bescheid heißt das Progressionsvorbehalt.",
+  "passt": "ja",
+  "quellen": [
+   "Progressionsvorbehalt",
+   "Progressionsvorbehalt: Lohnersatzleistungen verpflichten zur Steuererklärung",
+   "Betrag, der deinen Steuersatz erhöht"
+  ]
+ },
+ "what-reasonable-burden": {
+  "antwort": "Die zumutbare Belastung hängt von deinem Einkommen, vom Familienstand und von der Zahl deiner Kinder ab.",
+  "passt": "ja",
+  "quellen": [
+   "Zumutbare Belastung",
+   "Teil der Kosten, den du selbst trägst"
+  ]
+ },
+ "what-second-home": {
+  "antwort": "Doppelte Haushaltsführung heißt, wenn du am Arbeitsort eine zweite Wohnung brauchst und dein Zuhause woanders bleibt. Miete und eine Heimfahrt je Woche zählen dann als Ausgaben für den Job.",
+  "passt": "ja",
+  "quellen": [
+   "Doppelte Haushaltsführung",
+   "Zweite Wohnung am Arbeitsort"
+  ]
+ },
+ "what-solidarity": {
+  "antwort": "Ein Zuschlag auf die Einkommensteuer, kurz Soli. Bei den meisten fällt er weg, weil er erst ab einer hohen Einkommensteuer beginnt. Auf Zinsen und Gewinne aus Geldanlagen fällt er weiter an.",
+  "passt": "ja",
+  "quellen": [
+   "Solidaritätszuschlag",
+   "Solidaritätszuschlag",
+   "Solidaritätszuschlag, Satz"
+  ]
+ },
+ "what-work-expenses": {
+  "antwort": "Werbungskosten sind alles, was du bezahlst, um arbeiten zu können. Dazu gehören der Weg zur Arbeit, ein Schreibtisch, Fachbücher oder ein Kurs.",
+  "passt": "ja",
+  "quellen": [
+   "Werbungskosten"
+  ]
+ },
+ "where-benefit": {
+  "antwort": "Das findest du hier: Bescheinigung der Elterngeldstelle für das Finanzamt",
+  "passt": "ja",
+  "quellen": [
+   "Wie viel Elterngeld hast du bekommen?"
+  ]
+ },
+ "where-kilometres": {
+  "antwort": "Du meinst volle Kilometer, also 12 bei 12,8 Kilometern, auch mit Bahn oder Rad. Das findest du hier: Routenplaner.",
+  "passt": "ja",
+  "quellen": [
+   "Wie viele Kilometer sind es von zu Hause zur Arbeit?"
+  ]
+ },
+ "where-tax-id": {
+  "antwort": "Du bekommst die Steuer-ID einmal und behältst sie, auch wenn du umziehst oder heiratest. Auf dem Formular brauchst du die Steuer-ID immer.",
+  "passt": "ja",
+  "quellen": [
+   "Steuer-ID"
+  ]
+ }
+}

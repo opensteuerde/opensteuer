@@ -1,0 +1,73 @@
+year: 2025
+topic: foreign
+parameters:
+  unlimited_liability_income_share:
+    value: "90"
+    unit: percent
+    citation: "§ 1 Abs. 3 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__1.html"
+    checked: true
+    note: "Share of the income that must be subject to German income tax. Current text read 22.12.2026; the version is in force since 2016 (buzer.de)."
+  country_group_shares:
+    value: {"1": "100", "2": "75", "3": "50", "4": "25"}
+    unit: table
+    citation: "§ 1 Abs. 3 Satz 2, § 32 Abs. 6 Satz 4, § 33a Abs. 1 Satz 6, Abs. 2 Satz 2 EStG; columns of the country group list of the BMF"
+    source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-12-02-beruecks-auslaendischer-verhaeltnisse.pdf"
+    checked: true
+    note: "Share of the German amount per group: in full, three quarters, one half, one quarter. Original PDF read 22.12.2026."
+  double_household_abroad_capped:
+    value: "0"
+    unit: count
+    citation: "§ 9 Abs. 1 Satz 3 Nr. 5 Satz 4 EStG (from 2026: Art. 2 Steueraenderungsgesetz 2025, BGBl. 2025 I Nr. 363)"
+    source: "https://www.buzer.de/9_EStG.htm"
+    checked: true
+    note: "1: a statutory monthly cap applies to accommodation abroad (from 2026); 0: no statutory cap (2025, necessary costs only). Old and new wording compared on buzer.de 22.12.2026."
+  swiss_border_withholding_max:
+    value: "4.5"
+    unit: percent
+    citation: "Art. 15a Abs. 1 Satz 3 DBA Switzerland (Germany - Swiss Confederation, 11.08.1971, as amended 21.12.1992)"
+    source: "https://datenbank.nwb.de/Dokument/95072_vz1992_15a/"
+    checked: false
+    note: "Treaty text read in a reprint (NWB), not in an official publication. Highest tax of the work state on the gross wages of a border commuter with a residence certificate. Treaty text in the current version read 22.12.2026; unchanged for 2025 and 2026 (Anlage N-Gre 2025, line 25: at most 4.5 %)."
+  border_days_away_max:
+    value: {"schweiz": "60", "frankreich": "45", "oesterreich": "45"}
+    unit: table
+    citation: "Art. 15a Abs. 2 DBA Switzerland; Art. 13 Abs. 5 DBA France with BMF 28.12.2021 (consultation agreement); Art. 15 Abs. 6 DBA Austria with the consultation agreement of 18/19.12.2023"
+    source: "https://datenbank.nwb.de/Dokument/95072_vz1992_15a/"
+    checked: false
+    note: "Treaty text read in a reprint (NWB), not in an official publication. Working days of a whole year after which the border commuter did not return home (Switzerland) or worked outside the border zone (France, Austria). Treaties and both agreements read 22.12.2026."
+  border_days_away_share:
+    value: "20"
+    unit: percent
+    citation: "BMF 28.12.2021 (consultation agreement with France); Art. 15 Abs. 6 DBA Austria with the consultation agreement of 18/19.12.2023, BMF-AV 155/2023"
+    source: "https://findok.bmf.gv.at/findok/iwg/82/82421/82421.1.pdf"
+    checked: true
+    note: "France: for work that did not last the whole year or on fewer than five days a week. Austria: always, rounded up to whole days; not tested for a whole year on five days a week (simplification of the agreement). Read 22.12.2026."
+  border_share_rounded_up:
+    value: "1"
+    unit: count
+    citation: "Consultation agreement of 18/19.12.2023 on Art. 15 Abs. 6 DBA Austria, Rn. 24 (example 4), BMF-AV 155/2023"
+    source: "https://findok.bmf.gv.at/findok/iwg/82/82421/82421.1.pdf"
+    checked: true
+    note: "1: 20 percent of the work days are rounded up to whole days (31.2 is 32). Read 22.12.2026."
+  swiss_border_reference_days:
+    value: "250"
+    unit: days
+    citation: "§ 9 Abs. 2 KonsVerCHEV"
+    source: "https://www.gesetze-im-internet.de/konsverchev/__9.html"
+    checked: true
+    note: "Working days of a full year with five days a week: with fewer days in the contract the limit of 60 days is shortened in proportion. Read 22.12.2026."
+  states_with_rent_credited:
+    value: {"schweiz": "1", "spanien": "1"}
+    unit: table
+    citation: "Art. 24 Abs. 1 DBA Switzerland; Art. 22 Abs. 2 Buchst. b DBA Spain (03.02.2011)"
+    source: "https://datenbank.nwb.de/Dokument/95072_24/"
+    checked: false
+    note: "Treaty text read in a reprint (NWB), not in an official publication. States whose treaty leaves rent from property there taxable in Germany and credits the tax of the state. Only treaties whose text was read (22.12.2026) are listed; most other treaties exempt the rent."
+  states_without_treaty:
+    value: {"aequatorialguinea": "1", "aethiopien": "1", "afghanistan": "1", "andorra": "1", "angola": "1", "antigua_und_barbuda": "1", "bahamas": "1", "bahrain": "1", "barbados": "1", "belarus": "1", "belize": "1", "benin": "1", "bhutan": "1", "botsuana": "1", "brasilien": "1", "brunei_darussalam": "1", "burkina_faso": "1", "burundi": "1", "cabo_verde": "1", "chile": "1", "dominica": "1", "dominikanische_republik": "1", "dschibuti": "1", "el_salvador": "1", "eritrea": "1", "eswatini": "1", "fidschi": "1", "gabun": "1", "gambia": "1", "grenada": "1", "guatemala": "1", "guinea": "1", "guinea_bissau": "1", "guyana": "1", "haiti": "1", "honduras": "1", "hongkong": "1", "irak": "1", "jemen": "1", "jordanien": "1", "kambodscha": "1", "kamerun": "1", "katar": "1", "kiribati": "1", "kolumbien": "1", "komoren": "1", "kongo": "1", "kongo_demokratische_republik": "1", "korea_demokratische_volksrepublik": "1", "kuba": "1", "laos_demokratische_volksrepublik": "1", "lesotho": "1", "libanon": "1", "libyen": "1", "macau": "1", "madagaskar": "1", "malawi": "1", "malediven": "1", "mali": "1", "marshallinseln": "1", "mauretanien": "1", "mikronesien_foederierte_staaten_von": "1", "monaco": "1", "mosambik": "1", "myanmar": "1", "nauru": "1", "nepal": "1", "nicaragua": "1", "niger": "1", "nigeria": "1", "oman": "1", "palau": "1", "panama": "1", "papua_neuguinea": "1", "paraguay": "1", "peru": "1", "ruanda": "1", "salomonen": "1", "samoa": "1", "san_marino": "1", "sao_tome_und_principe": "1", "saudi_arabien": "1", "senegal": "1", "seychellen": "1", "sierra_leone": "1", "somalia": "1", "st_kitts_und_nevis": "1", "st_lucia": "1", "st_vincent_und_die_grenadinen": "1", "sudan": "1", "suedsudan": "1", "suriname": "1", "tansania_vereinigte_republik": "1", "timor_leste": "1", "togo": "1", "tonga": "1", "tschad": "1", "tuvalu": "1", "uganda": "1", "vanuatu": "1", "vatikanstadt": "1", "vereinigte_arabische_emirate": "1", "zentralafrikanische_republik": "1"}
+    unit: table
+    citation: "§ 34c Abs. 1 und 6 EStG; BMF 20.01.2025, IV B 2 - S 1301/01499/004/003, Stand der Doppelbesteuerungsabkommen am 1. Januar 2025, Abschnitt I Nr. 1"
+    source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Internationales_Steuerrecht/Allgemeine_Informationen/2025-01-20-stand-DBA-1-januar-2025.pdf?__blob=publicationFile&v=3"
+    checked: true
+    note: "States of the country group list for which the letter names no treaty on income in force (1: no treaty), among them Belarus (suspended from 01.01.2025), the United Arab Emirates (ended on 31.12.2021), Hongkong and Macau (the treaty with China does not apply there). Left out, so nothing is derived for them: overseas and dependent territories, the Palestinian territories and Taiwan (own agreement). Original PDF read 22.12.2026, names extracted with a script."

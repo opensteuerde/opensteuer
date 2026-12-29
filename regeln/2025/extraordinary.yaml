@@ -1,0 +1,11 @@
+# Year 2025: § 34 EStG. Current text read 21.12.2026; no amendment listed for 2025 or 2026.
+year: 2025
+topic: extraordinary
+parameters:
+  spread_years:
+    value: "5"
+    unit: count
+    citation: "§ 34 Abs. 1 Satz 2 und 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__34.html"
+    checked: true
+    note: "Five-year rule: one fifth of the extraordinary income is added, the tax difference is taken five times."

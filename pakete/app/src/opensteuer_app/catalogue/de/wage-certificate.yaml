@@ -1,0 +1,118 @@
+# Lines of the "Ausdruck der elektronischen Lohnsteuerbescheinigung" (docs/app/e4a-certificate-import.md).
+# Labels are the printed ones of the official templates 2025 (BMF 20.02.2025), 2026 (BMF 29.08.2025),
+# 2024 (BMF 08.09.2023) and 2023 (BMF 08.09.2022).
+# `label`: the printed text, by which a line is recognised together with its number. `long`: another wording.
+# `kind`: how the box is read (default amount). `suffix`: last part of `src.{source}.<suffix>`.
+# `usual`: filled on most certificates, so an empty box on a picture is worth a look. `short`: its name in the list of what to type.
+# `note`: what the app says about a line it does not ask for. `years`: what differs in a year.
+lines:
+  "1": {label: "Bescheinigungszeitraum", kind: period}
+  "2": {label: "Zeiträume ohne Anspruch auf Arbeitslohn", kind: count, note: "Zeiträume ohne Anspruch auf Arbeitslohn (Buchstabe U). Danach fragt das Programm nicht."}
+  "2 ": {label: "Großbuchstaben (S, M, F, FR)", kind: letters, note: "Hinweis des Arbeitgebers. Danach fragt das Programm nicht."}
+  "3": {label: "Bruttoarbeitslohn einschl. Sachbezüge", suffix: gross_wage, usual: true, short: "Bruttolohn"}
+  "4": {label: "Einbehaltene Lohnsteuer von 3.", suffix: wage_tax, usual: true, short: "Lohnsteuer"}
+  "5": {label: "Einbehaltener Solidaritätszuschlag von 3.", suffix: solidarity_withheld, usual: true, short: "Solidaritätszuschlag"}
+  "6": {label: "Einbehaltene Kirchensteuer des Arbeitnehmers von 3.", suffix: church_tax_withheld, usual: true, short: "Kirchensteuer"}
+  "7": {label: "Einbehaltene Kirchensteuer des Ehegatten/Lebenspartners von 3. (nur bei Konfessionsverschiedenheit)", note: "Kirchensteuer deines Ehegatten oder Lebenspartners. Danach fragt das Programm noch nicht."}
+  "8": {label: "In 3. enthaltene Versorgungsbezüge", suffix: service_pension_gross}
+  "9": {label: "Versorgungsbezüge für mehrere Kalenderjahre (in 3. enthalten)", suffix: service_pension_multi_year}
+  "10": {label: "Arbeitslohn für mehrere Kalenderjahre, Entschädigungen, z.B. Abfindungen (in 3. enthalten, ohne 9.)", note: "Abfindung oder Lohn für mehrere Jahre. Was davon zutrifft, steht nicht auf der Bescheinigung. Trag den Betrag selbst unter Abfindung oder Lohn für mehrere Jahre ein."}
+  "11": {label: "unbesetzt", kind: unused}
+  "12": {label: "unbesetzt", kind: unused}
+  "13": {label: "- 14. unbesetzt", kind: unused}
+  "15": {label: "Leistungen, die dem Progressionsvorbehalt unterliegen (z.B.Lohnersatzleistungen)", suffix: benefit_employer}
+  "15a": {label: "(Saison-)Kurzarbeitergeld in 15. enthalten", note: "Kurzarbeitergeld. Es ist schon in Nr. 15 enthalten, du musst es nicht noch einmal eintragen."}
+  "16a": {label: "Doppelbesteuerungsabkommen (DBA)", marked: true, note: "Steuerfreier Lohn nach einem Doppelbesteuerungsabkommen. Trag ihn unter Einkünfte aus dem Ausland ein."}
+  "16b": {label: "Auslandstätigkeitserlass", marked: true, note: "Steuerfreier Lohn nach dem Auslandstätigkeitserlass. Trag ihn unter Einkünfte aus dem Ausland ein."}
+  "17": {label: "Steuerfreie Arbeitgeberleistungen, die auf die Entfernungspauschale anzurechnen sind", suffix: commuting_tax_free_reimbursement}
+  "18": {label: "Pauschal mit 15 % besteuerte Arbeitgeberleistungen für Fahrten zwischen Wohnung und erster Tätigkeitsstätte", suffix: commuting_flat_taxed_reimbursement}
+  "19": {label: "unbesetzt", kind: unused}
+  "20": {label: "Steuerfreie Verpflegungszuschüsse bei Auswärtstätigkeit", note: "Erstattete Verpflegung auf Dienstreisen. Trag sie zusammen mit erstatteten Fahrt- und Übernachtungskosten bei den Dienstreisen unter Steuerfrei erstattet ein."}
+  "21": {label: "Steuerfreie Arbeitgeberleistungen bei doppelter Haushaltsführung", suffix: dhh_reimbursement}
+  "22a": {label: "zur gesetzlichen Rentenversicherung", long: "Arbeitgeberanteil zur gesetzlichen Rentenversicherung", marked: true, suffix: pension_employer, usual: true, short: "Rentenversicherung, Anteil des Arbeitgebers"}
+  "22b": {label: "an berufsständische Versorgungseinrichtungen", long: "Arbeitgeberanteil an berufsständische Versorgungseinrichtungen", marked: true, suffix: pension_employer}
+  "23a": {label: "zur gesetzlichen Rentenversicherung", long: "Arbeitnehmeranteil zur gesetzlichen Rentenversicherung", marked: true, suffix: pension_employee, usual: true, short: "Rentenversicherung, dein Anteil"}
+  "23b": {label: "an berufsständische Versorgungseinrichtungen", long: "Arbeitnehmeranteil an berufsständische Versorgungseinrichtungen", marked: true, suffix: pension_employee}
+  "24a": {label: "zur gesetzlichen Krankenversicherung", long: "Steuerfreie Arbeitgeberzuschüsse zur gesetzlichen Krankenversicherung", marked: true, suffix: employer_subsidy_statutory}
+  "24b": {label: "zur privaten Krankenversicherung", long: "Steuerfreie Arbeitgeberzuschüsse zur privaten Krankenversicherung", marked: true, suffix: employer_subsidy_private}
+  "24c": {label: "zur gesetzlichen Pflegeversicherung", long: "Steuerfreie Arbeitgeberzuschüsse zur gesetzlichen Pflegeversicherung", marked: true, suffix: employer_subsidy_care}
+  "25": {label: "Arbeitnehmerbeiträge zur gesetzlichen Krankenversicherung", suffix: health_employee, usual: true, short: "Krankenversicherung"}
+  "26": {label: "Arbeitnehmerbeiträge zur sozialen Pflegeversicherung", suffix: care_employee, usual: true, short: "Pflegeversicherung"}
+  "27": {label: "Arbeitnehmerbeiträge zur Arbeitslosenversicherung", suffix: unemployment_employee, usual: true, short: "Arbeitslosenversicherung"}
+  "28": {label: "unbesetzt", kind: unused}
+  "29": {label: "Bemessungsgrundlage für den Versorgungsfreibetrag zu 8.", suffix: service_pension_base}
+  "30": {label: "Maßgebendes Kalenderjahr des Versorgungsbeginns zu 8. und/oder 9.", kind: start_year}
+  "31": {label: "Zu 8. bei unterjähriger Zahlung: Erster und letzter Monat, für den Versorgungsbezüge gezahlt wurden", kind: months, suffix: service_pension_gap_months}
+  "32": {label: "Sterbegeld; Kapitalauszahlungen/Abfindungen und Nachzahlungen von Versorgungsbezügen - in 3. und 8. enthalten", suffix: service_pension_special}
+  "33": {label: "unbesetzt", kind: unused}
+  "34": {label: "Freibetrag DBA Türkei", note: "Freibetrag nach dem Abkommen mit der Türkei. Danach fragt das Programm noch nicht."}
+  # Extra line of 2026 with a prescribed name (BMF FAQ Aktivrente); it has no number.
+  "aktivrente": {label: "SteuerfreibetragAktivrente", suffix: active_pension_tax_free, note: "Steuerfreier Lohn (Aktivrente)."}
+years:
+  2025:
+    "28": {label: "Beiträge zur privaten Kranken- und Pflege-Pflichtversicherung oder Mindestvorsorgepauschale", note: "Beiträge zur privaten Kranken- und Pflegeversicherung oder eine Pauschale. Trag die Beiträge aus der Bescheinigung deiner Versicherung ein."}
+  2024:
+    "3": {label: "Bruttoarbeitslohn einschl. Sachbezüge ohne 9. und 10.", suffix: gross_wage, usual: true, short: "Bruttolohn"}
+    "9": {label: "Ermäßigt besteuerte Versorgungsbezüge für mehrere Kalenderjahre", suffix: service_pension_multi_year}
+    "10": {label: "Ermäßigt besteuerter Arbeitslohn für mehrere Kalenderjahre (ohne 9.) und ermäßigt besteuerte Entschädigungen", suffix: reduced_wages}
+    "11": {label: "Einbehaltene Lohnsteuer von 9. und 10.", suffix: reduced_wage_tax}
+    "12": {label: "Einbehaltener Solidaritätszuschlag von 9. und 10.", suffix: reduced_solidarity_withheld}
+    "13": {label: "Einbehaltene Kirchensteuer des Arbeitnehmers von 9. und 10.", suffix: reduced_church_tax_withheld}
+    "14": {label: "Einbehaltene Kirchensteuer des Ehegatten/Lebenspartners von 9. und 10. (nur bei Konfessionsverschiedenheit)", note: "Kirchensteuer deines Ehegatten oder Lebenspartners. Danach fragt das Programm noch nicht."}
+    "15": {label: "(Saison-)Kurzarbeitergeld, Zuschuss zum Mutterschaftsgeld, Verdienstausfallentschädigung (Infektionsschutzgesetz), Aufstockungsbetrag und Altersteilzeitzuschlag", suffix: benefit_employer}
+    "15a": {label: "unbesetzt", kind: unused}
+    "19": {label: "Steuerpflichtige Entschädigungen und Arbeitslohn für mehrere Kalenderjahre, die nicht ermäßigt besteuert wurden - in 3. enthalten", note: "Abfindung oder Lohn für mehrere Jahre. Was davon zutrifft, steht nicht auf der Bescheinigung. Trag den Betrag selbst unter Abfindung oder Lohn für mehrere Jahre ein."}
+    "28": {label: "Beiträge zur privaten Kranken- und Pflege-Pflichtversicherung oder Mindestvorsorgepauschale", note: "Beiträge zur privaten Kranken- und Pflegeversicherung oder eine Pauschale. Trag die Beiträge aus der Bescheinigung deiner Versicherung ein."}
+  2023:
+    "3": {label: "Bruttoarbeitslohn einschl. Sachbezüge ohne 9. und 10.", suffix: gross_wage, usual: true, short: "Bruttolohn"}
+    "9": {label: "Ermäßigt besteuerte Versorgungsbezüge für mehrere Kalenderjahre", suffix: service_pension_multi_year}
+    "10": {label: "Ermäßigt besteuerter Arbeitslohn für mehrere Kalenderjahre (ohne 9.) und ermäßigt besteuerte Entschädigungen", suffix: reduced_wages}
+    "11": {label: "Einbehaltene Lohnsteuer von 9. und 10.", suffix: reduced_wage_tax}
+    "12": {label: "Einbehaltener Solidaritätszuschlag von 9. und 10.", suffix: reduced_solidarity_withheld}
+    "13": {label: "Einbehaltene Kirchensteuer des Arbeitnehmers von 9. und 10.", suffix: reduced_church_tax_withheld}
+    "14": {label: "Einbehaltene Kirchensteuer des Ehegatten/Lebenspartners von 9. und 10. (nur bei Konfessionsverschiedenheit)", note: "Kirchensteuer deines Ehegatten oder Lebenspartners. Danach fragt das Programm noch nicht."}
+    "15": {label: "(Saison-)Kurzarbeitergeld, Zuschuss zum Mutterschaftsgeld, Verdienstausfallentschädigung (Infektionsschutzgesetz), Aufstockungsbetrag und Altersteilzeitzuschlag", suffix: benefit_employer}
+    "15a": {label: "unbesetzt", kind: unused}
+    "19": {label: "Steuerpflichtige Entschädigungen und Arbeitslohn für mehrere Kalenderjahre, die nicht ermäßigt besteuert wurden - in 3. enthalten", note: "Abfindung oder Lohn für mehrere Jahre. Was davon zutrifft, steht nicht auf der Bescheinigung. Trag den Betrag selbst unter Abfindung oder Lohn für mehrere Jahre ein."}
+    "28": {label: "Beiträge zur privaten Kranken- und Pflege-Pflichtversicherung oder Mindestvorsorgepauschale", note: "Beiträge zur privaten Kranken- und Pflegeversicherung oder eine Pauschale. Trag die Beiträge aus der Bescheinigung deiner Versicherung ein."}
+    "33": {label: "Ausgezahltes Kindergeld", note: "Kindergeld, das der Arbeitgeber ausgezahlt hat. Danach fragt das Programm nicht."}
+# Boxes outside the numbered lines; the value stands right of the label or below it.
+boxes:
+  tax_class: {label: "Steuerklasse/Faktor"}
+  children: {label: "Zahl der Kinderfreibeträge"}
+  allowance: {label: "Steuerfreier Jahresbetrag"}
+  addition: {label: "Jahreshinzurechnungsbetrag", note: "Hinzurechnungsbetrag für den Lohnsteuerabzug. Danach fragt das Programm nicht."}
+  church: {label: "Kirchensteuermerkmale"}
+  private_health: {label: "Beiträge zur privaten Kranken- und Pflege-Pflichtversicherung (§ 39 Abs. 4 Nr. 4 Buchst.a EStG)", note: "Beiträge zur privaten Kranken- und Pflegeversicherung. Trag sie aus der Bescheinigung deiner Versicherung ein."}
+  private_basic: {label: "Beiträge zur privaten Basiskranken- und Pflege-Pflichtversicherung (§ 39 Abs. 4 Nr. 4 Buchst.b EStG)", note: "Beiträge zur privaten Basisabsicherung. Trag sie aus der Bescheinigung deiner Versicherung ein."}
+  employer: {label: "Anschrift und Steuernummer des Arbeitgebers:"}
+  cancelled: {label: "Stornierung:"}
+  cancelled_2025: {label: "Korrektur/Stornierung"}
+  corrected: {label: "Korrektur:"}
+  date: {label: "Datum:"}
+  tax_id: {label: "Identifikationsnummer:"}
+  staff_number: {label: "Personalnummer:"}
+  birth_date: {label: "Geburtsdatum:"}
+  ticket: {label: "Transferticket:"}
+letters:
+  S: "S: Lohnsteuer auf eine Sonderzahlung, ohne deinen Lohn bei früheren Arbeitgebern zu berücksichtigen."
+  M: "M: Der Arbeitgeber hat dir auf Dienstreisen Mahlzeiten gestellt. Das kürzt deine Verpflegungspauschalen."
+  F: "F: Der Arbeitgeber hat dich kostenlos zur Arbeit befördert. Für diese Fahrten gibt es keine Entfernungspauschale."
+  FR: "FR: Du arbeitest als Grenzgänger zu Frankreich."
+messages:
+  line: "Nr. {line}: {label}"
+  seems_empty: "Nr. {line}: {label}, vielleicht leer"
+  contradiction: "Nr. {lines}: Die gelesenen Beträge passen nicht zusammen."
+  pension_groups: "Nr. 22 und 23: Arbeitgeberanteil und Arbeitnehmeranteil waren nicht sicher zu unterscheiden."
+  stray: "Ein Betrag neben den Zeilen war keiner Nummer sicher zuzuordnen."
+  extra: "{text}: {amount} €"
+  amount: "{note} Betrag: {amount} €"
+  count: "{note} Anzahl: {amount}"
+  box: "{label}"
+  tax_class: "Steuerklasse/Faktor"
+  allowance: "Steuerfreier Jahresbetrag"
+  cancelled: "Die Bescheinigung ist als storniert gekennzeichnet. Nimm die berichtigte Fassung."
+  year: "Das Jahr der Bescheinigung war nicht sicher zu lesen."
+  other_layout: "Die Bescheinigung ist für {year}. Beträge daraus werden nur für {years} gelesen."
+  several: "Die Datei enthält mehrere Bescheinigungen. Gelesen ist nur die erste."
+  distorted: "Das Foto ist zu stark verzerrt, um die Beträge den Zeilen sicher zuzuordnen. Fotografiere das Blatt gerade von oben."

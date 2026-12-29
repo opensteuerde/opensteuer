@@ -1,0 +1,46 @@
+# Year 2025: values identical to 2026; the 2025 validity follows from § 52 Abs. 18b EStG (read verbatim), so checked is true.
+year: 2025
+topic: loss
+parameters:
+  carryback_cap:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Cap of the carryback in total, for the first and second preceding year together (Satz 1 and 2)."
+  carryback_cap_joint:
+    value: "2000000"
+    unit: EUR
+    citation: "§ 10d Abs. 1 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Cap for spouses assessed jointly (§§ 26, 26b)."
+  carryback_years:
+    value: "2"
+    unit: count
+    citation: "§ 10d Abs. 1 Satz 1 und 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Immediately preceding and second preceding year."
+  carryforward_threshold:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung ab VZ 2024, § 52 Abs. 18b Satz 3 EStG)"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Total income up to this amount: carry-forward deducted without limit."
+  carryforward_threshold_joint:
+    value: "2000000"
+    unit: EUR
+    citation: "§ 10d Abs. 2 Satz 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Threshold for spouses assessed jointly."
+  carryforward_share_above:
+    value: "70"
+    unit: percent
+    citation: "§ 10d Abs. 2 Satz 1 EStG (Fassung ab VZ 2024, § 52 Abs. 18b Satz 3 EStG)"
+    source: "https://www.gesetze-im-internet.de/estg/__10d.html"
+    checked: true
+    note: "Share of the total income above the threshold that can be deducted (Mindestbesteuerung)."

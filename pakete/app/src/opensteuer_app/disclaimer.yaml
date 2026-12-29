@@ -1,0 +1,12 @@
+# The one disclaimer of the program: result, hand-in, PDF, saved file and the first start show it.
+# Not reviewed by a lawyer. It says nothing about liability on purpose:
+# liability for intent and gross negligence cannot be excluded. Raise `version` when the meaning changes; everybody
+# is asked once more then.
+version: 1
+text: "opensteuer kann Fehler enthalten und ersetzt keine Steuerberatung. Prüfe die Werte, bevor du sie abgibst. Verantwortlich für deine Steuererklärung bist du selbst."
+# The same in short lines for the first start, each with an icon of web/src/ui/Icon.tsx.
+points:
+  - {icon: alert, text: "Das Programm kann Fehler enthalten."}
+  - {icon: people, text: "Es ersetzt keine Steuerberatung."}
+  - {icon: find, text: "Prüfe die Werte, bevor du sie abgibst."}
+  - {icon: form, text: "Verantwortlich für deine Erklärung bist du selbst."}

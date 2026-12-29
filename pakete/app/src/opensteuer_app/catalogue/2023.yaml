@@ -1,0 +1,46 @@
+# What differs from base.yaml in 2023 (sections and the operations add, change, remove: docs/app/e3i-years.md).
+always_asked:
+  add: ["src.{source}.reduced_wages"]
+entries:
+  remove:
+    # Aktivrente: § 3 Nr. 21 EStG applies from 2026.
+    - "src.{source}.active_pension_tax_free"
+    - "src.{source}.active_pension_missed"
+    - "src.{source}.active_pension_full_health"
+    - "tp.{taxpayer}.active_pension_months"
+    # The exception from the monthly cap abroad; the cap itself applies from 2026 (§ 9 Abs. 1 Satz 3 Nr. 5 EStG).
+    - "src.{source}.dhh_service_housing"
+    # Every system of this year is under the limits before 2025 (§ 52 Abs. 4 Satz 28 EStG).
+    - "src.{source}.rental_pv_before_2025"
+    # The base rate of 3 January 2022 is negative, so there is no advance lump sum for 2022 (BMF 07.01.2022).
+    - "tp.{taxpayer}.fund_items"
+    - "tp.{taxpayer}.fund_{n}_type"
+    - "tp.{taxpayer}.fund_{n}_value_start"
+    - "tp.{taxpayer}.fund_{n}_value_end"
+    - "tp.{taxpayer}.fund_{n}_distributions"
+    - "tp.{taxpayer}.fund_{n}_months_before"
+  change:
+    # Children who are 18 to 24 (and for seeking work 18 to 20) in a part of 2023.
+    "child.{child}.training_all_year":
+      required: {when: birth_date, before: "2005-12-02", since: "1998-01-02"}
+    "child.{child}.training_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2005-12-02", since: "1998-01-02"}, optional: true}
+    "child.{child}.first_training_done":
+      required: {when: birth_date, before: "2005-12-02", since: "1998-01-02"}
+    "child.{child}.job_seeking_from":
+      required: {when: training_all_year, equals: false, also: {when: birth_date, before: "2005-12-02", since: "2002-01-02"}, optional: true}
+    "src.{source}.rental_pv_single_family":
+      required: {when: rental_pv, equals: true}
+    # The 75 percent for electric cars apply to purchases from July 2025 on (§ 7 Abs. 2a EStG).
+    "src.{source}.eur_asset_{n}_method":
+      options: [immediate, digital, pool, straight, declining, switched]
+  add:
+    # Nr. 10 to 13 of the wage tax certificate: taxed at the reduced rate and not contained in Nr. 3.
+    - {key: "src.{source}.reduced_wages", type: amount, section: work, entity: source, required: false, default: "0", ask: always, screen: cert_a}
+    - {key: "src.{source}.reduced_wage_tax", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, topic: employment, screen: cert_a}
+    - {key: "src.{source}.reduced_solidarity_withheld", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, topic: employment, screen: cert_a}
+    - {key: "src.{source}.reduced_church_tax_withheld", type: amount, section: work, entity: source, required: {when: reduced_wages, above: "0", either: {when: service_pension_multi_year, above: "0"}}, only_with: church, topic: employment, screen: cert_a}
+    # The energy lump sum of pensioners, if it was paid in 2023 and not in 2022 (§ 22 Nr. 1 Satz 3 Buchst. c EStG).
+    - {key: "src.{source}.pension_energy_payment", type: amount, section: pension, entity: source, required: {when: pension_kind, equals: statutory}, topic: pension_received, screen: pension}
+screens:
+  remove: [active_pension, fund_item]

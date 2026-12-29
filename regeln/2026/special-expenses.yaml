@@ -1,0 +1,85 @@
+year: 2026
+topic: special-expenses
+parameters:
+  special_expenses_lump_sum:
+    value: "36"
+    unit: EUR
+    citation: "§ 10c Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10c.html"
+    checked: true
+    note: "Doubles to 72 EUR for spouses assessed jointly (Satz 2)."
+  childcare_share:
+    value: {numerator: "4", denominator: "5"}
+    unit: table
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+  childcare_cap_per_child:
+    value: "4800"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Cap on the deductible amount: 80 % of the expenses, at most 4,800 EUR per child (i.e. expenses up to 6,000 EUR are fully used)."
+  childcare_age_limit:
+    value: "14"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Child must not have completed the 14th year."
+  childcare_disability_age_limit:
+    value: "25"
+    unit: years
+    citation: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Disability must have arisen before completing the 25th year."
+  school_fee_rate:
+    value: "30"
+    unit: percent
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+  school_fee_cap_per_child:
+    value: "5000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Cap on the deductible amount (30 % of the fee, at most 5,000 EUR), once per child per parent pair."
+  donations_cap_rate:
+    value: "20"
+    unit: percent
+    citation: "§ 10b Abs. 1 Satz 1 Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10b.html"
+    checked: true
+    note: "Percent of the Gesamtbetrag der Einkünfte. Alternative Nr. 2: 4 per mille of turnover plus wages."
+  party_donations_cap:
+    value: "3300"
+    unit: EUR
+    citation: "§ 10b Abs. 2 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10b.html"
+    checked: true
+    note: "Single assessment; 6,600 EUR for spouses assessed jointly. Only the part not used for the § 34g reduction."
+  maintenance_payments_cap:
+    value: "13805"
+    unit: EUR
+    citation: "§ 10 Abs. 1a Nr. 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Increased by health and care insurance contributions paid for the recipient (§ 10 Abs. 1 Nr. 3)."
+  vocational_training_cap:
+    value: "6000"
+    unit: EUR
+    citation: "§ 10 Abs. 1 Nr. 7 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10.html"
+    checked: true
+    note: "Own vocational training, per person; each spouse has the cap (Satz 2). Read 21.12.2026 in the current text of section 10 EStG."
+  foundation_donations_max:
+    value: "1000000"
+    unit: EUR
+    citation: "§ 10b Abs. 1a Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__10b.html"
+    checked: true
+    note: "Total of ten years; doubled for joint assessment."

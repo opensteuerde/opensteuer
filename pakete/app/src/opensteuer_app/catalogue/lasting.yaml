@@ -1,0 +1,225 @@
+# What a case for another year takes over from this one (docs/app/e4p-persons-and-years.md).
+#
+# lasting: a person, thing or contract and what stays true about it. Taken over and shown once to be checked.
+#          Everything that is not listed belongs to its year and is asked again; an amount of the year is only
+#          shown as a reminder beside the empty field.
+# opening: balances at the start of a year. The value of the year before is wrong by definition, so it is never a
+#          reminder; with names, their sum of the year before is the new balance and is offered instead.
+# ends:    an answer that says that the thing is gone, so that it does not come along to a later year.
+# refers_to: the value is the number of an entry in this other list.
+# events:  topics about something that happened once; they are not chosen in advance.
+lasting:
+  # People
+  - "tp.{taxpayer}.birth_date"
+  - "tp.{taxpayer}.church_member"
+  - "tp.{taxpayer}.state"
+  - "tp.{taxpayer}.church_denomination"
+  - "tp.{taxpayer}.eu_eea_national"
+  - "tp.{taxpayer}.civil_servant"
+  - "tp.{taxpayer}.pension_exempt"
+  - "tp.{taxpayer}.pension_from_job"
+  - "tp.{taxpayer}.health_cost_support"
+  - "tp.{taxpayer}.statutory_sick_pay"
+  - "tp.{taxpayer}.riester_status"
+  - "tp.{taxpayer}.old_life_insurance"
+  - "tp.{taxpayer}.maintenance_receives"
+  - "tp.{taxpayer}.survivors_pension"
+  - "tp.{taxpayer}.disability_degree"
+  - "tp.{taxpayer}.disability_helpless_or_blind"
+  - "tp.{taxpayer}.disability_mark_ag"
+  - "tp.{taxpayer}.disability_mark_g"
+  - "tp.{taxpayer}.care_grade"
+  - "tp.{taxpayer}.care_persons_sharing"
+  - "tp.{taxpayer}.care_mark_h"
+  - "child.{child}.birth_date"
+  - "child.{child}.disability_degree"
+  - "child.{child}.disability_helpless_or_blind"
+  - "child.{child}.disability_mark_ag"
+  - "child.{child}.disability_mark_g"
+  - "child.{child}.disability_before_25"
+  # Work
+  - "src.{source}.health_sick_pay"
+  - "src.{source}.commuting_km"
+  - "src.{source}.commuting_own_car"
+  - "src.{source}.commuting_routes"
+  - "src.{source}.route_{n}_km"
+  - "src.{source}.route_{n}_own_car"
+  - "src.{source}.dhh_abroad"
+  - "src.{source}.dhh_state"
+  - "src.{source}.dhh_trip_km"
+  - "src.{source}.equipment_items"
+  - "src.{source}.equipment_{n}_price"
+  - "src.{source}.equipment_{n}_month"
+  - "src.{source}.equipment_{n}_year"
+  - "src.{source}.equipment_{n}_life_years"
+  - "src.{source}.equipment_{n}_computer"
+  - "src.{source}.equipment_{n}_vat"
+  - "src.{source}.equipment_{n}_private_share"
+  # Pensions
+  - "src.{source}.service_pension_start_year"
+  - "src.{source}.service_pension_base"
+  - "src.{source}.pension_kind"
+  - "src.{source}.pension_start_year"
+  - "src.{source}.pension_start_age"
+  - "src.{source}.pension_reference_annual"
+  - "src.{source}.pension_exempt_amount"
+  - "src.{source}.pension_changed_annual"
+  - "src.{source}.pension_follow_up"
+  - "src.{source}.pension_previous_years"
+  - "src.{source}.pension_term_years"
+  - "src.{source}.pension_fund_base"
+  - "src.{source}.pension_opening_clause"
+  - "src.{source}.pension_opening_share"
+  - "src.{source}.pension_opening_term_years"
+  - "src.{source}.pension_abroad"
+  - "src.{source}.pension_abroad_state"
+  - "src.{source}.pension_abroad_method"
+  - "src.{source}.pension_foreign_currency"
+  # Home and family
+  - "hh.support_persons"
+  - "hh.support_{n}_relation"
+  - "hh.support_{n}_abroad"
+  - "hh.support_{n}_state"
+  - "hh.energy_objects"
+  - "hh.energy_{n}_completion_year"
+  - "hh.energy_{n}_costs"
+  - "hh.energy_{n}_audit_costs"
+  - "hh.energy_{n}_certificate"
+  - "hh.energy_{n}_co_owned"
+  - "hh.energy_{n}_share_own"
+  - "hh.energy_{n}_share_whole"
+  - "hh.energy_{n}_other_support"
+  - "hh.energy_{n}_total_area"
+  - "hh.monuments"
+  - "hh.monument_{n}_kind"
+  - "hh.monument_{n}_cost"
+  - "hh.monument_{n}_completion_year"
+  - "hh.inheritance_relief"
+  - "hh.inheritance_death_date"
+  - "hh.inheritance_prior_gifts"
+  - "hh.inheritance_tax"
+  - "hh.inheritance_taxable"
+  - "hh.inheritance_allowances"
+  # Rental
+  - "src.{source}.rental_property_type"
+  - "src.{source}.rental_abroad"
+  - "src.{source}.rental_abroad_state"
+  - "src.{source}.rental_abroad_method"
+  - "src.{source}.rental_abroad_eu_eea"
+  - "src.{source}.rental_ownership_percent"
+  - "src.{source}.rental_area_total"
+  - "src.{source}.rental_holiday_flat"
+  - "src.{source}.rental_vat"
+  - "src.{source}.rental_completion_date"
+  - "src.{source}.rental_acquired_date"
+  - "src.{source}.rental_cost_total"
+  - "src.{source}.rental_land_cost"
+  - "src.{source}.rental_useful_life_years"
+  - "src.{source}.rental_declining"
+  - "src.{source}.rental_declining_start_date"
+  - "src.{source}.rental_declining_switched"
+  - "src.{source}.rental_special"
+  - "src.{source}.rental_special_application_date"
+  - "src.{source}.rental_special_living_area"
+  - "src.{source}.rental_special_conditions_met"
+  - "src.{source}.rental_mainly_residential"
+  - "src.{source}.rental_spread_count"
+  - "src.{source}.rental_spread_certified"
+  - "src.{source}.rental_spread_{n}_amount"
+  - "src.{source}.rental_spread_{n}_years"
+  - "src.{source}.rental_spread_{n}_year"
+  - "src.{source}.rental_spread_{n}_near_acquisition"
+  - "src.{source}.rental_monument_works"
+  - "src.{source}.rental_monument_conditions_met"
+  - "src.{source}.rental_monument_{n}_cost"
+  - "src.{source}.rental_monument_{n}_completion_year"
+  - "src.{source}.rental_furniture_count"
+  - "src.{source}.rental_furniture_{n}_cost"
+  - "src.{source}.rental_furniture_{n}_years"
+  - "src.{source}.rental_furniture_{n}_date"
+  - "src.{source}.rental_pv"
+  - "src.{source}.rental_pv_kwp"
+  - "src.{source}.rental_pv_units"
+  - "src.{source}.rental_pv_before_2025"
+  - "src.{source}.rental_pv_single_family"
+  # Business and farm
+  - "src.{source}.cash_accounting"
+  - "src.{source}.eur_vehicle"
+  - "src.{source}.eur_commute_km"
+  - "src.{source}.eur_commute_own_car"
+  - "src.{source}.eur_assets"
+  - "src.{source}.eur_asset_{n}_kind"
+  - "src.{source}.eur_asset_{n}_building_class"
+  - "src.{source}.eur_asset_{n}_net_price"
+  - "src.{source}.eur_asset_{n}_vat"
+  - "src.{source}.eur_asset_{n}_year"
+  - "src.{source}.eur_asset_{n}_month"
+  - "src.{source}.eur_asset_{n}_life_years"
+  - "src.{source}.eur_asset_{n}_method"
+  - "src.{source}.eur_asset_{n}_private_share"
+  # Lowers the cost in all later years as well (§ 7g Abs. 2 EStG).
+  - "src.{source}.eur_asset_{n}_iab_reduction"
+  - "src.{source}.eur_asset_{n}_from_private"
+  - "src.{source}.eur_asset_{n}_original_cost"
+  - "src.{source}.eur_asset_{n}_prior_depreciation"
+  - "src.{source}.eur_asset_{n}_used_for_income"
+  - "src.{source}.eur_asset_{n}_within_three_years"
+  - "src.{source}.eur_cars"
+  - "src.{source}.eur_car_{n}_asset"
+  - "src.{source}.eur_car_{n}_list_price"
+  - "src.{source}.eur_car_{n}_fuel"
+  - "src.{source}.eur_car_{n}_acquired"
+  - "src.{source}.eur_car_{n}_electric_range"
+  - "src.{source}.eur_car_{n}_co2"
+  - "src.{source}.eur_car_{n}_battery_kwh"
+  - "src.{source}.eur_car_{n}_registration_year"
+  - "src.{source}.farm_average_rate"
+  - "src.{source}.farm_financial_year"
+  # Participations, funds and income abroad
+  - "tp.{taxpayer}.participations"
+  - "tp.{taxpayer}.participation_{n}_type"
+  - "tp.{taxpayer}.participation_{n}_kind"
+  - "tp.{taxpayer}.fund_items"
+  - "tp.{taxpayer}.fund_{n}_type"
+  - "tp.{taxpayer}.abroad_items"
+  - "tp.{taxpayer}.abroad_{n}_state"
+  - "tp.{taxpayer}.abroad_{n}_type"
+  - "tp.{taxpayer}.abroad_{n}_method"
+  - "tp.{taxpayer}.abroad_{n}_border_commuter"
+  - "tp.{taxpayer}.abroad_{n}_eu_eea"
+
+opening:
+  "tp.{taxpayer}.riester_prior_year_income": []
+  "tp.{taxpayer}.loss_carried_back": []
+  "tp.{taxpayer}.old_fund_allowance_left": []
+  "tp.{taxpayer}.fund_{n}_value_start": [value_end]
+  "hh.loss_carryback_received": []
+  "hh.foundation_carried": []
+  "hh.foundation_used_nine_years": []
+  "hh.energy_{n}_prior_claims": []
+  "src.{source}.rental_depreciation_before": []
+  "src.{source}.rental_previous_december_paid_in_january": [rental_december_paid_in_january]
+  "src.{source}.eur_iab_open_prior": []
+  "src.{source}.eur_iab_expiring": []
+  "src.{source}.eur_over_withdrawals_prior": []
+  "src.{source}.eur_withdrawals_prior": [eur_withdrawals_prior, eur_withdrawals]
+  "src.{source}.eur_contributions_prior": [eur_contributions_prior, eur_contributions]
+  "src.{source}.eur_asset_{n}_book_value": []
+  "src.{source}.eur_asset_{n}_special": []
+  "src.{source}.eur_asset_{n}_special_prior": [special_prior, special]
+  "src.{source}.eur_asset_{n}_prior_profit": []
+  "src.{source}.eur_asset_{n}_iab_addition": []
+
+ends:
+  "src.{source}.rental_end_date": {}
+  "src.{source}.rental_sold": {}
+  "src.{source}.disposal": {}
+  # A fifth of the collective item is deducted in every year, also after the asset has left (§ 6 Abs. 2a EStG).
+  "src.{source}.eur_asset_{n}_disposal_month": {unless: {method: pool}}
+  "tp.{taxpayer}.participation_{n}_disposal": {}
+
+refers_to:
+  "src.{source}.eur_car_{n}_asset": eur_assets
+
+events: [marriage, severance, moving_costs, retirement_payout_special, private_sales, insurance_payout, share_sale,
+  capital_special, rental_sale, damaged_wood, church_change, business_special]
