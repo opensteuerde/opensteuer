@@ -4,6 +4,8 @@
 # Eine Teststufe, in der kein Test läuft (oder einer übersprungen wird), meldet nicht grün.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# The summaries of the test runners are read below, and colour codes would hide the numbers.
+export NO_COLOR=1
 
 arbeit="$(mktemp -d)"
 trap 'rm -rf "$arbeit"' EXIT

@@ -64,13 +64,13 @@ test('one sentence answers every area, and only what was chosen is asked', async
     await page.locator('.primary').click();
     await page.waitForTimeout(400);
   }
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Holen wir noch mehr raus?');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Hattest du auch so etwas?');
   await expect(page.getByText('Noch 6 Tipps')).toBeVisible();
   await page.getByRole('button', { name: 'Passt nicht' }).click();
   await expect(page.getByText('Noch 5 Tipps')).toBeVisible();
   await expectAccessible(page);
   await page.getByRole('link', { name: 'Zum Ergebnis' }).click();
-  const receipt = page.getByRole('region', { name: 'Das hast du rausgeholt' });
+  const receipt = page.getByRole('region', { name: 'Das bringen deine Ausgaben' });
   const earned = (await (await request.get(`/api/assessments/${id}/earned`)).json()) as { total: string; parts: unknown[] };
   expect(earned.parts).toHaveLength(1);
   await expect(receipt).toContainText(formatMoney(earned.total));

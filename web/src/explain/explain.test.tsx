@@ -104,7 +104,7 @@ describe('page of the terms', () => {
     renderApp('/begriffe?wort=work');
     fireEvent.click(await screen.findByRole('button', { name: 'Pauschbetrag' }));
     expect(await screen.findByRole('heading', { name: 'Pauschbetrag' })).toHaveFocus();
-    expect(screen.getByRole('link', { name: 'Alle Begriffe' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Alle Begriffe' })).toBeInTheDocument();
   });
 
   it('says what is deducted at each place of the slider', async () => {

@@ -155,7 +155,7 @@ test('an own key of Fish Audio listens and reads aloud, and stays on the device'
   fake.heard = 'sechzig Tage';
   await answered(page);
   // The page of the year has asked for the family already, so the tips come next.
-  await expect(page.locator('h1')).toHaveText('Holen wir noch mehr raus?');
+  await expect(page.locator('h1')).toHaveText('Hattest du auch so etwas?');
   expect(recorded()).toHaveLength(2);
   const [check] = fake.asked;
   expect([check!.method, check!.path]).toEqual(['GET', '/apikey/self']);

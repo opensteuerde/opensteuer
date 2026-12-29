@@ -1,28 +1,32 @@
 # opensteuer
 
-**The German income tax return, one question at a time. Free, open source, and your data stays on your device.**
+A free program for the German income tax return. It runs on your own computer.
 
 [Deutsch](README.de.md) · [Install](#install) · [What it covers](docs/ABDECKUNG.md) · [Contribute](CONTRIBUTING.md)
 
 ![Four screens: tiles to tick what applies, the wage certificate read from a photo, the way to work, the refund](docs/images/overview.png)
 
-opensteuer asks in plain German, calculates while you answer and shows where every amount comes from. In the end you get
-all lines of the official forms, ready for Mein ELSTER or for paper.
+Most German tax returns are not that hard. The hard part is knowing what belongs in which field, and the forms do not tell
+you. opensteuer asks about things you can answer instead: how far it is to work, whom you paid for repairs. It calculates your
+tax from that and shows which value goes into which line of Mein ELSTER, the website of the tax offices. The interface is in
+German.
 
-> **Not finished.** This is a test version. It can contain errors, does not replace a tax adviser, and nobody
-> independent has audited it. Check every value before you file.
+> **This is a test version.** Nobody outside the project has checked the calculation yet. Compare the result with the one Mein
+> ELSTER shows before you file. The program does not replace a tax adviser.
 
-## What it does
+## What works
 
-- **Tax years 2023 to 2026**: employees, families, pensions, capital income, rent, business, crypto, foreign income
-- **Shows its work**: every amount opens into its inputs and the section of the law
-- **Never guesses**: a case it cannot calculate is named and gives no amount
-- **Reads papers for you**: wage certificate and bank certificate as PDF or photo, calendar, crypto exports
-- **Finds deductions**: more than 100 tips with condition and source
-- **Next year is quicker**: takes over what stays the same
-- **An assistant if you want one**: on your device, on your own server or with your own API key. Off by default
+You can prepare returns for 2023 to 2026. Wages, children, pensions, rent, shares and crypto are covered, so is self-employment
+with cash accounting, and many cases with income from abroad. [docs/ABDECKUNG.md](docs/ABDECKUNG.md) has the full list and says
+what is missing. If the program cannot calculate a case, it says so and shows no result.
 
-What it does not do: send anything to the tax office. You file with your own ELSTER access, or on paper if you may.
+You can photograph the wage tax certificate or upload the PDF, and the tax certificate of your bank as well. Every amount opens
+into the entries it comes from and the section of the law. Next year you take over whatever has not changed.
+
+A language model can answer questions if you want one. It is off at first. You decide whether it runs on your own device or
+whether you enter a key for OpenAI, Anthropic or IONOS.
+
+opensteuer cannot file the return yet. You do that with your own ELSTER account, or on paper if you are allowed to.
 
 ## Install
 
@@ -55,9 +59,9 @@ uv run opensteuer-app serve --web web/dist --database sqlite:///opensteuer.db
 
 ## Your data
 
-- Everything lies in one file on your computer, or in the browser or app you use. There is no account and no analytics.
-- The program goes online only when you ask it to: way to work, new tax rules, a language model or speech service you set up.
-- Backups are up to you: "Fall als Datei speichern" in the app, or the whole database.
+Your entries are in one file on your computer, or in the browser or app you use. We do not get them, and we do not measure how
+you use the program. It goes online only for things that need it, such as calculating the way to work when you ask for that.
+There is no copy on our side, so backups are up to you: "Als Datei sichern" in the app, or a copy of the database.
 
 What leaves the device, and when: [docs/PRIVACY.md](docs/PRIVACY.md).
 
@@ -80,12 +84,13 @@ Finance, the rest with invented cases for every rule and official examples. Ever
 
 ## Contribute
 
-You do not need to write code. A wrong amount, a question nobody understands or a missing case helps just as much:
-[CONTRIBUTING.md](CONTRIBUTING.md). **Never post real tax data.** Security problems go [here](SECURITY.md).
+The most useful thing you can do is enter your last return again and compare it with the tax notice. If something differs, or a
+question makes no sense to you, open an issue. **Use invented numbers, never your real ones.** Code is welcome too, see
+[CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [here](SECURITY.md).
 
 ## Licence
 
 App and calculation: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) with a [permission for ERiC](ERIC-AUSNAHME.md).
 Rule files: CC0-1.0. Tips: CC-BY-SA-4.0. Material of others: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-opensteuer is a project of QAD Soft. It is not connected with ELSTER or the tax administration.
+opensteuer is made by QAD Soft, which is Dennis Bölling. It has no connection with ELSTER or the tax administration.

@@ -56,7 +56,7 @@ async function expectAccessible(page: Page) {
 test('a tip leads to its step, raises the refund and shows the difference', async ({ page, request }) => {
   const id = await finishedCase(request);
   await page.goto(`/uebersicht?fall=${id}`);
-  await expect(page.getByRole('region', { name: 'Da geht vielleicht noch etwas' }).getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByRole('region', { name: 'Hast du noch etwas vergessen?' }).getByRole('listitem')).toHaveCount(3);
   await page.getByRole('link', { name: 'Alle Tipps ansehen' }).click();
 
   const tips = page.getByRole('region', { name: 'Noch möglich für 2026' });

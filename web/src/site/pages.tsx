@@ -10,7 +10,7 @@ const page = (node: ReactNode, location: string) => renderToString(<StaticRouter
 
 export const url = operator.url;
 export const pages = () => [
-  { file: 'index.html', path: '/', title: 'opensteuer: Steuererklärung kostenlos selbst machen', description: 'Beantworte Fragen in normalem Deutsch und sieh dabei, wie viel du ungefähr vom Finanzamt zurückbekommst. Kostenlos und bald online.', html: page(<LandingPage soon />, '/'), script: true, index: true },
+  { file: 'index.html', path: '/', title: 'opensteuer: Steuererklärung kostenlos selbst machen', description: 'opensteuer fragt dich in normalem Deutsch nach deinem Jahr und rechnet mit, wie viel du ungefähr zurückbekommst. Das Programm ist kostenlos und kommt bald.', html: page(<LandingPage soon />, '/'), script: true, index: true },
   { file: 'impressum/index.html', path: '/impressum/', title: 'Impressum | opensteuer', description: 'Wer opensteuer betreibt und wie du uns erreichst.', html: page(<Imprint />, '/impressum/'), script: false, index: true },
   { file: 'datenschutz/index.html', path: '/datenschutz/', title: 'Datenschutz | opensteuer', description: 'Welche Daten beim Besuch dieser Website anfallen.', html: page(<Privacy />, '/datenschutz/'), script: false, index: true },
   { file: '404.html', path: '/404.html', title: 'Seite nicht gefunden | opensteuer', description: 'Diese Seite gibt es nicht.', html: page(<Missing />, '/404.html'), script: false, index: false },

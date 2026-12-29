@@ -1,55 +1,63 @@
 # opensteuer
 
-**Deine Steuererklärung, eine Frage nach der anderen. Kostenlos, quelloffen, und deine Daten bleiben bei dir.**
+Ein kostenloses Programm für die deutsche Steuererklärung. Es läuft auf deinem eigenen Computer.
 
 [English](README.md) · [Installieren](#installieren) · [Welche Fälle gehen](docs/ABDECKUNG.md) · [Mitmachen](CONTRIBUTING.md)
 
 ![Vier Bildschirme: ankreuzen, was zutrifft, der Lohnzettel vom Foto gelesen, der Arbeitsweg, die Erstattung](docs/images/overview.png)
 
-opensteuer fragt in einfachem Deutsch und rechnet mit, während du antwortest. Du siehst bei jedem Betrag, woher er kommt.
-Am Ende hast du alle Zeilen der Formulare, zum Übertragen in Mein ELSTER oder für Papier.
+Die meisten Steuererklärungen sind eigentlich nicht schwer. Man muss nur wissen, was in welches Feld gehört, und das steht
+nirgends so, dass man es versteht. opensteuer fragt deshalb nach Dingen, die du beantworten kannst: Wie weit ist es zur
+Arbeit? Wen hast du für Reparaturen bezahlt? Aus den Antworten rechnet es deine Steuer aus und zeigt dir am Ende, was du bei
+Mein ELSTER in welche Zeile einträgst.
 
-> **Noch nicht fertig.** Das ist eine Testversion. Sie kann Fehler enthalten, ersetzt keine Steuerberatung und ist noch
-> von niemandem unabhängig geprüft. Prüfe jeden Wert, bevor du abgibst.
+> **opensteuer ist noch eine Testversion.** Bisher hat niemand von außen die Berechnung geprüft. Vergleiche das Ergebnis mit
+> dem, was Mein ELSTER vor dem Abschicken ausrechnet. Eine Steuerberatung ersetzt das Programm nicht.
 
-## Was es kann
+## Was schon geht
 
-- **Steuerjahre 2023 bis 2026**: Angestellte, Familien, Renten, Kapitalerträge, Miete, Gewerbe, Krypto, Ausland
-- **Zeigt den Rechenweg**: jeder Betrag mit seinen Angaben und dem Paragrafen
-- **Rät nie**: Geht ein Fall nicht, sagt das Programm es und nennt keinen Betrag
-- **Liest Papiere**: Lohnzettel und Steuerbescheinigung der Bank als PDF oder Foto, Kalender, Krypto-Exporte
-- **Findet Abzüge**: über 100 Tipps mit Bedingung und Quelle
-- **Nächstes Jahr geht es schneller**: Was gleich bleibt, übernimmst du
-- **Auf Wunsch mit KI**: auf deinem Gerät, deinem Server oder mit deinem eigenen Schlüssel. Am Anfang ist sie aus
+Du kannst Erklärungen für die Jahre 2023 bis 2026 machen. Lohn, Kinder, Rente, Miete, Aktien und Krypto gehen, ebenso
+Selbstständigkeit mit Einnahmen-Überschuss-Rechnung und viele Fälle mit Ausland. Die genaue Liste steht in
+[docs/ABDECKUNG.md](docs/ABDECKUNG.md), auch mit dem, was noch fehlt. Wenn das Programm einen Fall nicht rechnen kann, sagt es
+das und zeigt kein Ergebnis an.
 
-Was es nicht macht: etwas ans Finanzamt schicken. Du gibst mit deinem eigenen ELSTER-Zugang ab, oder auf Papier, wenn du darfst.
+Die Lohnsteuerbescheinigung kannst du fotografieren oder als PDF hochladen, die Steuerbescheinigung der Bank auch. Zu jedem
+Betrag kannst du dir ansehen, aus welchen Angaben er kommt und wo die Regel im Gesetz steht. Im nächsten Jahr übernimmst du,
+was sich nicht geändert hat.
+
+Wenn du magst, beantwortet eine KI deine Fragen. Sie ist am Anfang ausgeschaltet. Du entscheidest, ob sie auf deinem Gerät
+läuft oder ob du einen Schlüssel von OpenAI, Anthropic oder IONOS einträgst.
+
+Abschicken kann opensteuer die Erklärung noch nicht. Das machst du mit deinem ELSTER-Zugang.
 
 ## Installieren
 
-Du brauchst [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+Dafür brauchst du [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
-1. Dieses Repository herunterladen („Code“, „Download ZIP“) und entpacken.
-2. Im Ordner ein Terminal öffnen und `docker compose up -d` eingeben.
-3. <http://localhost:8000> öffnen und ein Passwort festlegen.
+1. Lade dieses Repository herunter („Code“, dann „Download ZIP“) und entpacke es.
+2. Öffne in dem Ordner ein Terminal und gib `docker compose up -d` ein.
+3. Öffne <http://localhost:8000> im Browser und leg ein Passwort fest.
 
-Sichern, aktualisieren und auf mehreren Geräten nutzen: [docs/app/e5c-home-install.md](docs/app/e5c-home-install.md) (englisch).
+Wie du deine Daten sicherst, das Programm aktualisierst und es am Handy öffnest, steht in
+[docs/app/e5c-home-install.md](docs/app/e5c-home-install.md) (englisch).
 
-## Deine Daten
+## Was mit deinen Daten passiert
 
-- Alles liegt in einer Datei auf deinem Computer, oder im Browser oder in der App. Es gibt kein Konto und keine Auswertung.
-- Ins Internet geht das Programm nur, wenn du es willst: für den Arbeitsweg, neue Steuerregeln oder eine KI, die du einrichtest.
-- Sichern musst du selbst: „Fall als Datei speichern“.
+Deine Angaben liegen in einer Datei auf deinem Computer. Wir bekommen sie nicht, und wir messen auch nicht, wie du das Programm
+benutzt. Ins Internet geht es nur, wenn du etwas anstößt, das ohne nicht geht, zum Beispiel den Arbeitsweg ausrechnen lässt.
+Welche Daten dann wohin gehen, steht in [docs/PRIVACY.md](docs/PRIVACY.md) (englisch).
 
-Was wann dein Gerät verlässt: [docs/PRIVACY.md](docs/PRIVACY.md) (englisch).
+Weil es keine Kopie bei uns gibt, musst du selbst sichern. Dafür ist „Als Datei sichern“ da.
 
-## Mitmachen
+## Mithelfen
 
-Du musst nicht programmieren können. Ein falscher Betrag, eine unklare Frage oder ein fehlender Fall helfen genauso:
-[CONTRIBUTING.md](CONTRIBUTING.md). Schreib gern auf Deutsch. **Bitte nie echte Steuerdaten posten.**
+Am meisten hilft es, wenn du deine letzte Erklärung noch einmal in opensteuer eingibst und mit dem Bescheid vergleichst.
+Kommt etwas anderes heraus oder verstehst du eine Frage nicht, schreib ein Issue, gern auf Deutsch. **Bitte immer mit
+ausgedachten Zahlen, nie mit deinen echten Daten.** Wer programmieren will, findet alles in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
 
 Programm und Rechenkern: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) mit [Zusatzerlaubnis für ERiC](ERIC-AUSNAHME.md).
 Regeldaten: CC0-1.0. Tipps: CC-BY-SA-4.0. Fremdes Material: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-opensteuer ist ein Projekt von QAD Soft und hat nichts mit ELSTER oder der Finanzverwaltung zu tun.
+Hinter opensteuer steht QAD Soft, also Dennis Bölling. Mit ELSTER oder den Finanzämtern hat das Projekt nichts zu tun.

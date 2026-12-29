@@ -9,7 +9,7 @@ tipps:
   zielgruppe: &id001
   - selbststaendige
   laientext: Bei der Einnahmen-Überschuss-Rechnung zählt, wann Geld fließt, nicht wann die Rechnung geschrieben
-    wurde. Mit gut getimten Zahlungen rund um den Jahreswechsel kannst Du Gewinn ins nächste oder übernächste
+    wurde. Mit gut getimten Zahlungen rund um den Jahreswechsel kannst du Gewinn ins nächste oder übernächste
     Jahr schieben.
   wann: Gewinnermittlung per EÜR (die Berechnung selbst übernimmt die Buchhaltungssoftware kontor). Zahlungen
     kurz vor/nach dem 31.12. bei regelmäßig wiederkehrenden Posten bis zu 10 Tage Spielraum.
@@ -57,8 +57,8 @@ tipps:
   - S
   - G
   zielgruppe: *id001
-  laientext: Wenn Du in den nächsten drei Jahren etwas Neues oder Gebrauchtes für den Betrieb kaufen willst,
-    kannst Du schon heute bis zu 50 % der erwarteten Kosten vom Gewinn abziehen. Das senkt jetzt die Steuer
+  laientext: Wenn du in den nächsten drei Jahren etwas Neues oder Gebrauchtes für den Betrieb kaufen willst,
+    kannst du schon heute bis zu 50 % der erwarteten Kosten vom Gewinn abziehen. Das senkt jetzt die Steuer
     und verschiebt sie.
   wann: 'Gewinn im Abzugsjahr (ohne IAB) höchstens 200.000 €; Wirtschaftsgut abnutzbar und beweglich,
     im Anschaffungs- und Folgejahr ausschließlich oder fast ausschließlich betrieblich genutzt (Verwaltung:
@@ -131,8 +131,8 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Hast Du einen Abzug für eine geplante Anschaffung gemacht und kaufst doch nichts, musst Du
-    den Abzug rückgängig machen. Das ist ohne Strafzins möglich und Du solltest es rechtzeitig prüfen,
+  laientext: Hast du einen Abzug für eine geplante Anschaffung gemacht und kaufst doch nichts, musst du
+    den Abzug rückgängig machen. Das ist ohne Strafzins möglich und du solltest es rechtzeitig prüfen,
     bevor die drei Jahre rum sind.
   wann: Ein Investitionsabzugsbetrag aus früheren Jahren ist noch offen und die Anschaffung findet nicht
     oder nicht in vollem Umfang statt; oder das Wirtschaftsgut wird nicht 2 Jahre betrieblich genutzt.
@@ -175,7 +175,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Für neue oder gebrauchte betriebliche Maschinen, Geräte und Möbel darfst Du zusätzlich zur
+  laientext: Für neue oder gebrauchte betriebliche Maschinen, Geräte und Möbel darfst du zusätzlich zur
     normalen Abschreibung im ersten Jahr noch 40 % extra absetzen. Das gilt für kleinere Betriebe.
   wann: Gewinn des Vorjahres bis 200.000 € (EÜR); Wirtschaftsgut beweglich, im Anschaffungs- und Folgejahr
     mindestens 90 % betrieblich genutzt; Verteilung der 40 % frei auf 5 Jahre (Anschaffungsjahr und folgende
@@ -228,8 +228,8 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Kleine Anschaffungen bis 800 € ohne Umsatzsteuer kannst Du sofort komplett absetzen. Liegt
-    der Preis bis 1.000 €, kannst Du einen Topf bilden, der über fünf Jahre abgeschrieben wird.
+  laientext: Kleine Anschaffungen bis 800 € ohne Umsatzsteuer kannst du sofort komplett absetzen. Liegt
+    der Preis bis 1.000 €, kannst du einen Topf bilden, der über fünf Jahre abgeschrieben wird.
   wann: Selbständig nutzbare, bewegliche, abnutzbare Wirtschaftsgüter; wahlweise GWG-Sofortabzug (netto
     bis 800 €, Betrieb ist Vorsteuerabzugsberechtigt) oder Sammelposten (über 250 bis 1.000 €) je Wirtschaftsjahr
     einheitlich.
@@ -286,7 +286,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Computer, Laptops und Software kannst Du in der Steuer in einem Jahr komplett absetzen, auch
+  laientext: Computer, Laptops und Software kannst du in der Steuer in einem Jahr komplett absetzen, auch
     wenn sie mehr als 800 € kosten.
   wann: Computerhardware (Desktop, Notebook, Tablet, Monitore, Drucker, Zubehör) und Betriebs-/Anwendersoftware;
     für den Betrieb gekauft; betriebliche Nutzung.
@@ -331,7 +331,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Wenn Du im zweiten Halbjahr 2025 bis Ende 2027 etwas für den Betrieb anschaffst, kannst Du
+  laientext: Wenn du im zweiten Halbjahr 2025 bis Ende 2027 etwas für den Betrieb anschaffst, kannst du
     jedes Jahr 30 % vom Restwert absetzen statt gleichbleibender Beträge. Das bringt früher mehr Steuerersparnis.
   wann: Neue oder gebrauchte bewegliche Anlagegüter, Anschaffung/Herstellung nach dem 30.06.2025 und vor
     dem 01.01.2028; Wahlrecht degressiv statt linear.
@@ -386,8 +386,8 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Kaufst Du für den Betrieb ein reines Elektroauto zwischen Juli 2025 und Ende 2027, kannst
-    Du dreiviertel des Preises schon im ersten Jahr absetzen.
+  laientext: Kaufst du für den Betrieb ein reines Elektroauto zwischen Juli 2025 und Ende 2027, kannst
+    du dreiviertel des Preises schon im ersten Jahr absetzen.
   wann: Rein batterieelektrisches Fahrzeug, Anschaffung nach 30.06.2025 und vor 01.01.2028; Zulassung
     im Betriebsvermögen.
   wirkung: 'Elektrofahrzeuge im Sinne § 9 Abs. 2 KraftStG im Anlagevermögen, angeschafft nach 30.06.2025
@@ -430,7 +430,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Nutzt Du ein Auto für Betrieb und privat, kannst Du pauschal 1 % vom Listenpreis im Monat
+  laientext: Nutzt du ein Auto für Betrieb und privat, kannst du pauschal 1 % vom Listenpreis im Monat
     als Privatanteil ansetzen oder ein Fahrtenbuch führen. Bei E-Autos und Plug-in-Hybriden zählt deutlich
     weniger.
   wann: Betriebliches Kfz zu mehr als 50 % betrieblich genutzt (notwendiges Betriebsvermögen); Entscheidung
@@ -499,8 +499,8 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Arbeitest Du zu Hause, kannst Du entweder pauschal 6 € pro Tag (bis 1.260 €) absetzen oder,
-    wenn es Dein Arbeitsmittelpunkt ist, die tatsächlichen Kosten für das Zimmer.
+  laientext: Arbeitest du zu Hause, kannst du entweder pauschal 6 € pro Tag (bis 1.260 €) absetzen oder,
+    wenn es dein Arbeitsmittelpunkt ist, die tatsächlichen Kosten für das Zimmer.
   wann: 'Tagespauschale 6 € für jeden Kalendertag mit überwiegender Tätigkeit in der häuslichen Wohnung,
     höchstens 1.260 € je Jahr (die 210-Tage-Angabe steht nicht im Gesetzestext, ergibt sich nur rechnerisch).
     Arbeitszimmer als Mittelpunkt der gesamten Betätigung: tatsächliche Kosten abziehbar oder Jahrespauschale
@@ -554,8 +554,8 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Essen mit Geschäftspartnern kannst Du zu 70 % absetzen, wenn die Rechnung vollständig ist
-    und Du auf der Rückseite Anlass und Gäste vermerkst.
+  laientext: Essen mit Geschäftspartnern kannst du zu 70 % absetzen, wenn die Rechnung vollständig ist
+    und du auf der Rückseite Anlass und Gäste vermerkst.
   wann: Geschäftlich veranlasste Bewirtung von Kunden/Geschäftsfreunden; Rechnung maschinell erstellt
     mit Name des Lokals, Datum, Positionen, Betrag; Bewirtungsbeleg mit Anlass, Teilnehmern, Unterschrift.
   wirkung: '70 % der angemessenen Aufwendungen abziehbar, wenn Höhe und betriebliche Veranlassung nachgewiesen
@@ -597,7 +597,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Kleine Geschenke an Kunden kannst Du bis 50 € je Person und Jahr absetzen (seit 2024, vorher
+  laientext: Kleine Geschenke an Kunden kannst du bis 50 € je Person und Jahr absetzen (seit 2024, vorher
     35 €).
   wann: Geschenke an Nicht-Arbeitnehmer; Wert der einem Empfänger im Wirtschaftsjahr zugewendeten Gegenstände
     insgesamt höchstens 50 € (netto).
@@ -640,8 +640,8 @@ tipps:
   - G
   - Hauptvordruck
   zielgruppe: *id001
-  laientext: Zahlst Du Gewerbesteuer, wird sie größtenteils auf Deine Einkommensteuer angerechnet. Das
-    passiert automatisch, aber Du musst den Gewerbesteuer-Messbescheid vorhalten.
+  laientext: Zahlst du Gewerbesteuer, wird sie größtenteils auf deine Einkommensteuer angerechnet. Das
+    passiert automatisch, aber du musst den Gewerbesteuer-Messbescheid vorhalten.
   wann: Gewerbliche Einkünfte als Einzelunternehmer oder Personengesellschafter; Gewerbesteuermessbetrag
     festgesetzt.
   wirkung: Ermäßigung der Einkommensteuer um das 4,0-Fache des Messbetrags (begrenzt auf tatsächlich gezahlte
@@ -699,8 +699,8 @@ tipps:
   - G
   - S
   zielgruppe: *id001
-  laientext: Wenn Du die Kleinunternehmerregelung nutzt, kommt keine Umsatzsteuer aufs Rechnungsbild,
-    dafür kannst Du auch keine Vorsteuer ziehen. Für die Einkommensteuer zählt der volle Betrag.
+  laientext: Wenn du die Kleinunternehmerregelung nutzt, kommt keine Umsatzsteuer aufs Rechnungsbild,
+    dafür kannst du auch keine Vorsteuer ziehen. Für die Einkommensteuer zählt der volle Betrag.
   wann: Umsatz im Vorjahr bis 25.000 € netto und im laufenden Jahr bis 100.000 € (§ 19 UStG ab 2025);
     Verzicht (Option) für 5 Jahre möglich.
   wirkung: 'Befreiung von der USt, wenn Gesamtumsatz im Vorjahr höchstens 25.000 € und im laufenden Jahr
@@ -845,8 +845,8 @@ tipps:
   vordruck:
   - Hauptvordruck
   zielgruppe: *id001
-  laientext: Wenn Dein Gewinn gesunken ist, kannst Du beim Finanzamt beantragen, dass die vierteljährlichen
-    Vorauszahlungen sinken, damit Du nicht zu viel zahlst.
+  laientext: Wenn dein Gewinn gesunken ist, kannst du beim Finanzamt beantragen, dass die vierteljährlichen
+    Vorauszahlungen sinken, damit du nicht zu viel zahlst.
   wann: Prognose deutlich niedriger als Basis der letzten Festsetzung (z. B. Gewinnrückgang, Investition,
     Verlust).
   wirkung: Entlastung der Liquidität; Zinsen sparen; Antrag formlos bis zum Jahresende, mit Prognose.
@@ -877,7 +877,7 @@ tipps:
   - Hauptvordruck
   - EÜR
   zielgruppe: *id001
-  laientext: Hast Du in einem Jahr Verlust gemacht, kannst Du ihn mit dem Gewinn des Vorjahres verrechnen
+  laientext: Hast du in einem Jahr Verlust gemacht, kannst du ihn mit dem Gewinn des Vorjahres verrechnen
     und bekommst Steuer erstattet, oder in die Zukunft mitnehmen.
   wann: Negativer Gesamtbetrag der Einkünfte; Verlustrücktrag auf das unmittelbar vorangegangene Jahr
     beantragen; Verlustvortrag wird gesondert festgestellt.
@@ -1015,7 +1015,7 @@ tipps:
   zielgruppe:
   - selbststaendige
   - arbeitnehmer
-  laientext: Hast Du neben Deinem Hauptjob nur kleine Nebeneinkünfte (bis 410 € im Jahr), muss Dein Finanzamt
+  laientext: Hast du neben deinem Hauptjob nur kleine Nebeneinkünfte (bis 410 € im Jahr), muss dein Finanzamt
     dafür keine Steuer erheben.
   wann: 'Arbeitnehmer mit Nebeneinkünften außer Lohn (Selbständigkeit, Vermietung, Kapital über Pauschbetrag)
     über 410 €: Härteausgleich bis 820 €.'
@@ -1056,7 +1056,7 @@ tipps:
   - EÜR
   - Hauptvordruck
   zielgruppe: *id001
-  laientext: Verkaufst oder schließt Du Deinen Betrieb, bleibt bis zu 45.000 € steuerfrei, wenn Du mindestens
+  laientext: Verkaufst oder schließt du deinen Betrieb, bleibt bis zu 45.000 € steuerfrei, wenn du mindestens
     55 bist oder dauernd berufsunfähig. Der Rest wird mit ermäßigtem Satz besteuert.
   wann: Veräußerung/Aufgabe des ganzen Betriebs oder Teilbetriebs; Alter ≥ 55 oder dauernde Berufsunfähigkeit;
     Antrag.
@@ -1108,7 +1108,7 @@ tipps:
   - G
   - Hauptvordruck
   zielgruppe: *id001
-  laientext: Gründungszuschuss und Einstiegsgeld bleiben steuerfrei, können aber den Steuersatz auf Deine
+  laientext: Gründungszuschuss und Einstiegsgeld bleiben steuerfrei, können aber den Steuersatz auf deine
     übrigen Einkünfte erhöhen.
   wann: Bezug von Gründungszuschuss der Agentur für Arbeit/Einstiegsgeld.
   wirkung: Steuerfrei (§ 3 Nr. 2 EStG), unterliegt aber dem Progressionsvorbehalt (§ 32b); Anlaufverluste
@@ -1139,8 +1139,8 @@ tipps:
   - S
   - G
   zielgruppe: *id001
-  laientext: Das Finanzamt erkennt Verluste nur an, wenn Du auf Dauer Gewinn erzielen willst. Ein schlüssiger
-    Plan hilft Dir bei Anlaufverlusten.
+  laientext: Das Finanzamt erkennt Verluste nur an, wenn du auf Dauer Gewinn erzielen willst. Ein schlüssiger
+    Plan hilft dir bei Anlaufverlusten.
   wann: Mehrere Jahre Verlust aus Selbständigkeit; Hobbyähnliche Tätigkeit.
   wirkung: Anlaufverluste von 3-5 Jahren werden meist anerkannt; bei Liebhaberei kein Verlustabzug.
   werte: []
@@ -1171,7 +1171,7 @@ tipps:
   - S
   - G
   zielgruppe: *id001
-  laientext: Bist Du ein freier Beruf (z. B. Berater, Autor), zahlst Du keine Gewerbesteuer. Das lohnt
+  laientext: Bist du ein freier Beruf (z. B. Berater, Autor), zahlst du keine Gewerbesteuer. Das lohnt
     sich zu prüfen.
   wann: Katalogberuf nach § 18 EStG oder ähnlicher Beruf; Eigenverantwortliche, leitende Tätigkeit.
   wirkung: Keine Gewerbesteuer, keine Gewerbeanmeldung; EÜR ohne Gewerbesteuererklärung.
@@ -1201,7 +1201,7 @@ tipps:
   vordruck:
   - Vorsorgeaufwand
   zielgruppe: *id001
-  laientext: Beiträge zu Kranken- und Pflegeversicherung kannst Du als Sonderausgaben absetzen. Details
+  laientext: Beiträge zu Kranken- und Pflegeversicherung kannst du als Sonderausgaben absetzen. Details
     stehen im Bereich Vorsorge.
   wann: Eigene Beiträge zu Basisabsicherung Kranken-/Pflegeversicherung.
   wirkung: Verweis auf vs- (Krankenversicherung/Pflege).
@@ -1228,7 +1228,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Telefon, Internet, Fortbildungen und Fachliteratur für den Betrieb kannst Du als Kosten ansetzen.
+  laientext: Telefon, Internet, Fortbildungen und Fachliteratur für den Betrieb kannst du als Kosten ansetzen.
     Bei gemischter Nutzung nur den betrieblichen Teil.
   wann: Betriebliche Veranlassung; gemischte Nutzung nach Schätzung (z. B. 50 %) oder Einzelnachweis;
     Fortbildung mit beruflichem Zusammenhang.
@@ -1259,7 +1259,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: 'Für Geschäftsreisen kannst Du Fahrtkosten und eine Pauschale fürs Essen absetzen: 14 € bei
+  laientext: 'Für Geschäftsreisen kannst du Fahrtkosten und eine Pauschale fürs Essen absetzen: 14 € bei
     mehr als 8 Stunden, 28 € bei ganztägiger Abwesenheit.'
   wann: 'Abwesenheit von Wohnung und Betrieb: > 8 h 14 € (eintägig), 24 h oder An-/Abreisetag 14 €, volle
     Tage 28 €; Pkw 0,30 € je gefahrenen km.'
@@ -1324,7 +1324,7 @@ tipps:
   bereich: selbststaendige
   vordruck: *id002
   zielgruppe: *id001
-  laientext: Für den Weg von zu Hause in Dein Büro oder Dein Geschäft setzt Du nur die Entfernungspauschale
+  laientext: Für den Weg von zu Hause in dein Büro oder dein Geschäft setzt du nur die Entfernungspauschale
     an, nicht alle tatsächlichen Kosten.
   wann: 'Betriebsstätte als regelmäßiger Arbeitsort; Fahrten zu Kunden oder wechselnden Orten: 0,30 €
     je gefahrenem km.'
@@ -1372,7 +1372,7 @@ tipps:
   vordruck:
   - EÜR
   zielgruppe: *id001
-  laientext: Kleine Rechnungen bis 250 € brauchen nur wenige Pflichtangaben. Seit 2025 musst Du E-Rechnungen
+  laientext: Kleine Rechnungen bis 250 € brauchen nur wenige Pflichtangaben. Seit 2025 musst du E-Rechnungen
     empfangen können.
   wann: Rechnungsempfang im B2B ab 01.01.2025 (E-Rechnung); Ausstellung verpflichtend ab 2027 (Vorjahresumsatz
     > 800.000 €) bzw. ab 2028 für alle; Kleinbetragsrechnung bis 250 € brutto.

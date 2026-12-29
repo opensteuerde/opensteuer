@@ -3,11 +3,11 @@
 export const s = {
   title: 'Steuern sparen',
   nav: 'Sparen',
-  intro: 'Passt davon etwas zu dir? Tipp es an und trag es ein.',
+  intro: 'Hattest du davon etwas? Dann tipp es an und trag es ein.',
   introNone: 'Für diese Steuererklärung haben wir keinen Tipp mehr. Schau noch, was dir nächstes Jahr hilft.',
   round: {
-    title: 'Holen wir noch mehr raus?',
-    intro: 'Ein paar schnelle Fragen, dann kommt dein Ergebnis.',
+    title: 'Hattest du auch so etwas?',
+    intro: 'Das vergessen viele. Danach kommt dein Ergebnis.',
     left: (n: number) => (n === 1 ? 'Letzter Tipp' : `Noch ${n} Tipps`),
     take: 'Passt',
     list: 'Alle Tipps als Liste',
@@ -59,7 +59,7 @@ export const s = {
   because: (title: string) => `durch „${title}“`,
   unchanged: (title: string) => `„${title}“ ist eingetragen. Im Moment ändert das noch nichts.`,
   teaser: {
-    title: 'Da geht vielleicht noch etwas',
+    title: 'Hast du noch etwas vergessen?',
     all: 'Alle Tipps ansehen',
     count: (n: number) => (n === 1 ? '1 Tipp könnte noch zu dir passen.' : `${n} Tipps könnten noch zu dir passen.`),
     look: 'Ansehen',

@@ -289,7 +289,7 @@ const soft = (label: string) => new RegExp(`^${[...label].join('\\u00AD?')}$`);
 /** Before the result comes the page with the saving tips, once. */
 async function pastSavings(page: Page) {
   if (!new URL(page.url()).pathname.endsWith('/sparen')) return;
-  await question(page, /Steuern sparen|Holen wir noch mehr raus/);
+  await question(page, /Steuern sparen|Hattest du auch so etwas/);
   await page.getByRole('main').getByRole('link', { name: 'Zum Ergebnis' }).last().click();
   await page.waitForURL(/s=summary/);
 }

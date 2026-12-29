@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import example from '../landing/example.json';
@@ -241,7 +241,7 @@ describe('landing', () => {
     const refund = screen.getByRole('status');
     expect(refund).toHaveTextContent('477,00 €');
     await userEvent.setup().click(screen.getByRole('button', { name: /^Spenden/ }));
-    expect(refund).toHaveTextContent('545,00 €');
+    await waitFor(() => expect(refund).toHaveTextContent('545,00 €'));
     expect(screen.getAllByRole('link', { name: 'Jetzt starten' })[0]).toHaveAttribute('href', '/start');
   });
 
