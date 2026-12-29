@@ -93,4 +93,4 @@ question makes no sense to you, open an issue. **Use invented numbers, never you
 App and calculation: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) with a [permission for ERiC](ERIC-AUSNAHME.md).
 Rule files: CC0-1.0. Tips: CC-BY-SA-4.0. Material of others: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-opensteuer is made by QAD Soft, which is Dennis Bölling. It has no connection with ELSTER or the tax administration.
+opensteuer is made by QAD Soft. It has no connection with ELSTER or the tax administration.

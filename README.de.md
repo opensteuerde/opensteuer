@@ -60,4 +60,4 @@ ausgedachten Zahlen, nie mit deinen echten Daten.** Wer programmieren will, find
 Programm und Rechenkern: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) mit [Zusatzerlaubnis für ERiC](ERIC-AUSNAHME.md).
 Regeldaten: CC0-1.0. Tipps: CC-BY-SA-4.0. Fremdes Material: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Hinter opensteuer steht QAD Soft, also Dennis Bölling. Mit ELSTER oder den Finanzämtern hat das Projekt nichts zu tun.
+Hinter opensteuer steht QAD Soft. Mit ELSTER oder den Finanzämtern hat das Projekt nichts zu tun.

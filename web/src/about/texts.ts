@@ -1,6 +1,6 @@
 export const a = {
   title: 'Über opensteuer',
-  lead: 'opensteuer kommt von QAD Soft, das ist Dennis Bölling. Das Programm ist kostenlos, und der Quellcode ist offen.',
+  lead: 'opensteuer kommt von QAD Soft. Das Programm ist kostenlos, und der Quellcode ist offen.',
   version: (version: string) => `Version ${version}`,
   points: [
     ['device', 'Deine Angaben liegen nur auf deinem Gerät.'],
