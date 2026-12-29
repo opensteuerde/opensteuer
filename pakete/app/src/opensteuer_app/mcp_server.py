@@ -984,8 +984,11 @@ class _Tools:
         scenarios: Annotated[list[Scenario], Field(min_length=1, max_length=_MAX_SCENARIOS)],
     ) -> dict[str, Any]:
         """What would come out with other answers, best result first. Nothing is stored. `more` is what the
-        person gets more (or, with a minus, less) than with the present answers."""
+        person gets more (or, with a minus, less) than with the present answers. If the case has answers that
+        are private, there is only the order and whether it is better, without amounts."""
         found = await self._load(case)
+        # Other answers set to zero would leave exactly the hidden amount.
+        private = any(found.hidden(key) for key in found.values)
         self._refuse_private(found, (key for one in scenarios for key in one.answers))
         if plan.unsupported_topics(found.plan):
             raise Refused("no_result", "This case cannot be computed; see get_result")
@@ -993,13 +996,18 @@ class _Tools:
         present, *others = await self.api("POST", f"/assessments/{case}/what-if", body)
         rows = []
         for one, result in zip(scenarios, others, strict=True):
-            row: dict[str, Any] = {"name": one.name, **self._outcome(found, result)}
-            if result["balance"] is not None and present["balance"] is not None:
-                row["more"] = str((Euro(present["balance"]) - Euro(result["balance"])).betrag)
+            row: dict[str, Any] = {"name": one.name}
+            compared = result["balance"] is not None and present["balance"] is not None
+            if not private or result["balance"] is None:
+                row |= self._outcome(found, result)
+            if compared:
+                more = (Euro(present["balance"]) - Euro(result["balance"])).betrag
+                row |= {"better": more > 0} if private else {"more": str(more)}
             rows.append((result["balance"] is None, Decimal(result["balance"] or 0), row))
         return {
             "present": self._outcome(found, present),
             "scenarios": [row for *_, row in sorted(rows, key=lambda item: item[:2])],
+            **({"amounts": _ONLY_IN_THE_APP} if private else {}),
         }
 
     def _outcome(self, found: _Open, result: dict[str, Any]) -> dict[str, Any]:

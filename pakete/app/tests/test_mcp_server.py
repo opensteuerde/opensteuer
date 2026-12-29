@@ -352,7 +352,7 @@ async def test_no_amount_when_the_case_is_refused(start: Start, person: TestClie
 
 
 async def test_scenarios_are_sorted_and_change_nothing(start: Start, person: TestClient) -> None:
-    async with start() as assistant:
+    async with start(sensitive=True) as assistant:
         case = await assistant.employee()
         person.put(f"/assessments/{case}/facts/tp.p1.church_member", json={"value": False})
         before = person.get(f"/assessments/{case}/facts").json()
@@ -567,6 +567,24 @@ async def test_a_hidden_amount_cannot_be_worked_out(start: Start, person: TestCl
         )
         for name in ("church_tax", "taxable_income", "extraordinary_burdens", "withheld_church_tax"):
             assert amounts[name] not in text
+
+
+async def test_scenarios_do_not_measure_a_hidden_amount(start: Start, person: TestClient) -> None:
+    nothing = {"name": "nothing else", "answers": {"src.s1.gross_wage": "5000", "src.s1.wage_tax": "0"}}
+    book = {"name": "less tax paid", "answers": {"src.s1.wage_tax": "11000"}}
+    async with start(sensitive=True) as trusted, start() as assistant:
+        case = await assistant.employee()
+        put_all(
+            person,
+            case,
+            {"tp.p1.church_member": True, "tp.p1.state": "BY", "src.s1.church_tax_withheld": "560.00"},
+        )
+        full = await trusted("compare_scenarios", case=case, scenarios=[nothing, book])
+        assert "560.00" in json.dumps(full)
+        seen = await assistant("compare_scenarios", case=case, scenarios=[nothing, book])
+        assert [row["name"] for row in seen["scenarios"]] == [row["name"] for row in full["scenarios"]]
+        assert all(row.keys() == {"name", "better"} for row in seen["scenarios"])
+        assert "app" in seen["amounts"]
 
 
 async def test_hidden_answers_do_not_go_unnoticed(start: Start, person: TestClient) -> None:

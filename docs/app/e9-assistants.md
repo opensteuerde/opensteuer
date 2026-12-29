@@ -86,7 +86,7 @@ them as `private`, and the assistant says that you answer these in the app. That
 answer, for amounts that show one, and for the case file. **This keeps answers back, it does not prevent conclusions**: the refund
 contains them, and whoever knows the other figures and the law can work a hidden amount out. To make that less easy, a block of the
 calculation with a hidden line is left out as a whole, and next to a hidden part neither the total nor the other parts are named.
-Before anything goes that the assistant cannot see, it has to ask you.
+`compare_scenarios` then only gives the order. Before anything goes that the assistant cannot see, it has to ask you.
 
 Anybody who can run commands as you can read the database anyway, so the command asks for no password.
 
