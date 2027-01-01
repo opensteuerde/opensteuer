@@ -7,7 +7,7 @@ import { ActionBar, BackLink, focusInvalid, SubmitButton } from '../flow/ActionB
 import { Heading } from '../flow/Heading';
 import { parseMoney } from '../money';
 import { t } from '../texts';
-import { buttonClass, ChoiceGroup, Field, Icon, TextInput, type Choice } from '../ui';
+import { buttonClass, ChoiceGroup, Field, Fold, TextInput, type Choice } from '../ui';
 import { Link } from 'react-router';
 import { cryptoApi, type CryptoAnswers, type CryptoView, type Movement } from './api';
 import type { PageProps } from './CryptoPage';
@@ -275,12 +275,7 @@ function Prices({ movements, ...props }: PageProps & { movements: Movement[] }) 
   const files = [...new Set(movements.map((m) => priceFile(m.into?.[0] ?? m.coin)))];
   const v = ct.questions.values;
   return (
-    <details className="more">
-      <summary>
-        <span>{v.files}</span>
-        <span className="more-names">{v.filesHint}</span>
-        <Icon name="chevron" />
-      </summary>
+    <Fold label={v.files} hint={v.filesHint}>
       <div className="ledger crypto-prices">
         <p>{v.filesText}</p>
         <ul>
@@ -297,6 +292,6 @@ function Prices({ movements, ...props }: PageProps & { movements: Movement[] }) 
           </p>
         )}
       </div>
-    </details>
+    </Fold>
   );
 }

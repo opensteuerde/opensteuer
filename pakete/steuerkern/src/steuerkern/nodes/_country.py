@@ -118,7 +118,7 @@ def child_amount_share(c: Calc, cid: str, *, eu_full: bool) -> Decimal:
     """Factor on the German amounts of a child abroad (§ 32 Abs. 6 Satz 4, § 10 Abs. 1 Nr. 5 Satz 3).
 
     `eu_full`: for the child and training allowances a child in an EU or EEA state gets the full amount
-    (ECJ C-328/20, footnote of the BMF country group list).
+    (§ 32 Abs. 6 Satz 4, § 33a Abs. 2 Satz 2 as amended by BGBl. 2026 I Nr. 408, for all open cases).
     """
     if c.flag(f"child.{cid}.moved_abroad", False):
         raise c.unsupported(

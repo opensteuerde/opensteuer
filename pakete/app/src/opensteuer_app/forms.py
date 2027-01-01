@@ -132,6 +132,8 @@ class NotEntered(_Model):
 class FormRegister(_Model):
     year: int
     checked: bool
+    # False while only some forms of the year are published; the others have no lines then.
+    complete: bool = True
     sources: dict[str, Source]
     forms: tuple[Form, ...]
     not_entered: tuple[NotEntered, ...] = ()
@@ -194,7 +196,9 @@ def check_register(register: FormRegister, catalogue: Catalogue) -> None:
     listed = [key for item in register.not_entered for key in item.keys]
     mapped = register.mapped()
     problems = {
-        "neither mapped nor listed under not_entered": set(entries) - mapped - set(listed),
+        "neither mapped nor listed under not_entered": (
+            set(entries) - mapped - set(listed) if register.complete else set()
+        ),
         "unknown under not_entered": set(listed) - set(entries),
         "mapped and listed under not_entered": mapped & set(listed),
         "twice under not_entered": {key for key in listed if listed.count(key) > 1},
@@ -206,7 +210,7 @@ def check_register(register: FormRegister, catalogue: Catalogue) -> None:
 
 @per_data_set
 def load_forms(year: int) -> FormRegister | None:
-    """Register of a year, None as long as the forms of that year do not exist."""
+    """Register of a year, None as long as no form of that year is published."""
     path = current().catalogue.joinpath("forms", f"{year}.yaml")
     if not path.is_file():
         return None
@@ -632,7 +636,10 @@ def _order(row: dict[str, Any]) -> tuple[int, int]:
 
 
 def build_forms(assessment: Assessment, catalogue: Catalogue, labels: Mapping[str, str]) -> dict[str, Any]:
-    """Every form the case needs with its lines; a form without a line with a value is left out."""
+    """Every form the case needs with its lines; a form without a line with a value is left out.
+
+    `available` says that all forms of the year are published. Without it `forms` has those that are.
+    """
     register = load_forms(assessment.year)
     if register is None:
         return {"year": assessment.year, "available": False, "forms": [], "sources": []}
@@ -656,4 +663,4 @@ def build_forms(assessment: Assessment, catalogue: Catalogue, labels: Mapping[st
         {"title": source.title, "url": source.url, "read": source.read.isoformat()}
         for source in register.sources.values()
     ]
-    return {"year": assessment.year, "available": True, "forms": forms, "sources": sources}
+    return {"year": assessment.year, "available": register.complete, "forms": forms, "sources": sources}

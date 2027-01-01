@@ -6,7 +6,7 @@ const FACTS: Record<string, string | boolean> = {
   'tp.a.church_member': false,
   'tp.a.health_cost_support': true,
   'src.s1.gross_wage': '48250.60',
-  'src.s1.wage_tax': '6812.33',
+  'src.s1.wage_tax': '681.23',
   'src.s1.solidarity_withheld': '0',
   'src.s1.church_tax_withheld': '0',
   'src.s1.tax_class': '1',
@@ -51,6 +51,23 @@ test('from the result to the notice', async ({ page, request }) => {
 
     await page.goto(`/fall/${id}/formular`);
     await page.getByRole('link', { name: 'Abgeben' }).click();
+    // The withheld tax has lost a digit: named, corrected right there, and the others are confirmed.
+    await expect(page.getByRole('heading', { name: 'Erst noch ein Blick auf 3 Zahlen' })).toBeVisible();
+    await check(page, 'look');
+    await page.getByRole('link', { name: 'Zahlen ansehen' }).click();
+    await expect(page.getByRole('heading', { name: 'Bruttoarbeitslohn' })).toBeVisible();
+    await expect(page.getByText(/passen kaum zusammen/)).toBeVisible();
+    await check(page, 'value');
+    await page.getByRole('button', { name: 'Stimmt' }).click();
+    await expect(page.getByRole('heading', { name: 'Lohnsteuer', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Ändern' }).click();
+    await page.getByLabel('Richtiger Wert').fill('6.812,33');
+    await page.getByRole('button', { name: 'Speichern' }).click();
+    await expect(page.getByRole('heading', { name: /kasse$/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Stimmt' }).click();
+    await expect(page.getByRole('heading', { name: 'Alles verglichen' })).toBeVisible();
+    await check(page, 'looked');
+    await page.getByRole('link', { name: 'Weiter zum Abgeben' }).click();
     await expect(page.getByRole('heading', { name: 'Wie willst du abgeben?' })).toBeVisible();
     await check(page, 'choice');
     const download = page.waitForEvent('download');
@@ -65,7 +82,7 @@ test('from the result to the notice', async ({ page, request }) => {
     await page.getByRole('link', { name: 'Weiter' }).click();
     await expect(page.getByRole('heading', { name: 'Hauptvordruck ESt 1 A' })).toBeVisible();
     await check(page, 'values');
-    for (const next = page.getByRole('link', { name: 'Nächstes Formular' }); await next.isVisible(); ) {
+    for (const next = page.getByRole('link', { name: /^Weiter: / }); await next.isVisible(); ) {
       const form = page.getByRole('heading', { level: 1 });
       const before = await form.innerText();
       await next.click();

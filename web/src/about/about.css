@@ -23,21 +23,6 @@
   margin-top: 1rem;
   overflow: hidden;
 }
-.about-licences summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3rem;
-  padding: 0.75rem 1rem;
-  cursor: pointer;
-  list-style: none;
-}
-.about-licences summary::-webkit-details-marker {
-  display: none;
-}
-.about-licences[open] summary .ui-icon {
-  transform: rotate(180deg);
-}
 .about-licences pre {
   max-height: 50vh;
   padding: 0 1rem 1rem;

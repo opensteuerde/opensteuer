@@ -4,6 +4,9 @@
 import { useEffect, type CSSProperties } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
+import { place } from '../charts/Balance';
+import { steps } from '../charts/model';
+import { useSeen } from '../charts/useSeen';
 import { isStill } from '../components/useCountUp';
 import { feel } from '../haptics';
 import { formatMoney, signOf } from '../money';
@@ -20,15 +23,17 @@ export function Receipt({ id, c, balance, reveal = false }: { id: number; c: Cas
   const { data } = useQuery({ queryKey: ['earned', id, balance], queryFn: () => api.earned(id), retry: false, staleTime: Infinity });
   const parts = data?.parts ?? [];
   const lines = parts.length;
+  const bars = steps(parts.map((part) => part.amount));
+  const { ref, seen } = useSeen<HTMLElement>();
   useEffect(() => {
-    if (!reveal || lines === 0 || isStill()) return;
+    if (!reveal || !seen || lines === 0 || isStill()) return;
     const timers = Array.from({ length: lines }, (_, n) => setTimeout(() => feel('tick'), n * LINE_MS));
     return () => timers.forEach(clearTimeout);
-  }, [reveal, lines]);
+  }, [reveal, seen, lines]);
   if (!data?.total || signOf(data.total) <= 0) return null;
   const labels = new Map(c.catalogue.topics.map((topic) => [topic.id, topic.label]));
   return (
-    <section className={`card receipt${reveal ? ' receipt--new' : ''}`} aria-labelledby="receipt" style={{ '--line-ms': `${LINE_MS}ms` } as CSSProperties}>
+    <section ref={ref} className={`card receipt${reveal ? ' receipt--new' : ''}${seen ? ' is-seen' : ''}`} aria-labelledby="receipt" style={{ '--line-ms': `${LINE_MS}ms` } as CSSProperties}>
       <h2 id="receipt">{w.title}</h2>
       <ul>
         {parts.map((part, n) => (
@@ -39,6 +44,9 @@ export function Receipt({ id, c, balance, reveal = false }: { id: number; c: Cas
               <span>{part.topics.map((topic) => labels.get(topic) ?? '').join(', ')}</span>
             </span>
             <span className="number">+ {formatMoney(part.amount)}</span>
+            <span className="chart-track" aria-hidden="true">
+              <span className="chart-bar" style={place(bars[n]!)} />
+            </span>
           </li>
         ))}
       </ul>

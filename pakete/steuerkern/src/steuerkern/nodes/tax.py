@@ -614,10 +614,19 @@ def _allowance_above_contributions(c: Calc, classes: dict[str, str]) -> bool:
     return counted > c.get("other_provisions")
 
 
+def _disability_amount_split(c: Calc) -> bool:
+    """Parents who divide the disability lump sum of a child other than in halves (§ 33b Abs. 5 Satz 3)."""
+    half = Decimal(50)
+    return any(
+        c.number(f"link.{link.child_id}.{link.taxpayer_id}.disability_share_percent", half) != half
+        for link in c.assessment.child_links
+    )
+
+
 @node("assessment_reason", citation="§ 46 Abs. 2 EStG, § 25 Abs. 1 EStG")
 def assessment_reason(c: Calc) -> AssessmentReason:
     """Mandatory assessment under § 46 Abs. 2 Nr. 1 to 7 (of Nr. 5 only wage tax at the reduced rate),
-    else an application assessment.
+    else an application assessment. Whether there is a duty to file says the node `filing_duty`.
 
     Nr. 1: income without wage tax above 410 EUR, or benefits (gross) and foreign income subject to the
     progression clause above 410 EUR together, each sum on its own, for taxpayers with wages.
@@ -626,8 +635,10 @@ def assessment_reason(c: Calc) -> AssessmentReason:
     the threshold (until 2025 any refund, or a minimum allowance above the contributions). Nr. 3a: spouses
     with wages and class V, VI or IV with factor. Nr. 4: an allowance on the
     wage tax card and wages above the threshold (the fact `allowance_on_card` must be set only for
-    allowances under § 39a Abs. 1 Satz 1 Nr. 1 to 3, 5 and 6). Nr. 6: the marriage ended in the year by
-    death or dissolution and the taxpayer or the former spouse married again in the year
+    allowances under § 39a Abs. 1 Satz 1 Nr. 1 to 3, 5 and 6). Nr. 4a: parents who are not spouses divide the
+    disability lump sum of a child other than in halves. Nr. 5a: a bonus taxed without the wages of an earlier
+    job (letter S of the certificate, `tp.<id>.bonus_without_earlier_wages`). Nr. 6: the marriage ended in the
+    year by death or dissolution and the taxpayer or the former spouse married again in the year
     (`family.marriage_ended_in_year`). Nr. 7: a taxpayer with wages living abroad (§ 1 Abs. 3) or with a
     spouse abroad (§ 1a). Capital income that had no withholding tax (`tp.<id>.cap_without_withholding`)
     makes the assessment mandatory under § 32d Abs. 3 Satz 3, listed as "32d".
@@ -636,7 +647,7 @@ def assessment_reason(c: Calc) -> AssessmentReason:
     wages = total(c.get("wages", tid) for tid in ids)
     threshold = c.param_amount(
         "employment.mandatory_assessment_wage_threshold_joint"
-        if is_joint(c)
+        if c.assessment.filing != "single"  # spouses who meet § 26 Abs. 1 EStG, also assessed separately
         else "employment.mandatory_assessment_wage_threshold_single"
     )
     numbers: list[str] = []
@@ -673,8 +684,12 @@ def assessment_reason(c: Calc) -> AssessmentReason:
         numbers.append("3a")
     if any(c.flag(f"src.{s.id}.allowance_on_card", False) for s in employed) and wages > threshold:
         numbers.append("4")
+    if employed_any and c.assessment.filing == "single" and _disability_amount_split(c):
+        numbers.append("4a")
     if any(reduced_wages(c, s.id) > ZERO for s in employed):
         numbers.append("5")
+    if any(c.flag(f"tp.{tid}.bonus_without_earlier_wages", False) for tid in ids):
+        numbers.append("5a")
     if any(
         marriage_ended_in_year(c, tid)
         and (c.flag(f"tp.{tid}.married_again", False) or c.flag(f"tp.{tid}.former_spouse_remarried", False))

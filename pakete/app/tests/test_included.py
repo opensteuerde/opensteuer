@@ -41,6 +41,17 @@ class Gateway:
         if path == "/ki/llm/v1/chat/completions":
             events = [e if isinstance(e, str) else json.dumps(e) for e in chat("Das steht in der Hilfe.")]
             return "".join(f"data: {event}\n\n" for event in events).encode()
+        if path == "/ki/llm/v1/messages":
+            events = [
+                {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}},
+                {
+                    "type": "content_block_delta",
+                    "index": 0,
+                    "delta": {"type": "text_delta", "text": "Ja."},
+                },
+                {"type": "message_delta", "delta": {"stop_reason": "end_turn"}},
+            ]
+            return "".join(f"data: {json.dumps(event)}\n\n" for event in events).encode()
         return {"/ki/speech/apikey/self": b"{}", "/ki/speech/v1/asr": b'{"text": "Ja."}'}.get(path, b"mp3")
 
     async def open(self, call: network.Call) -> int | str:
@@ -134,6 +145,14 @@ def test_the_model_answers_without_a_key_and_sees_the_case_only_after_a_yes(
     answer(device, page, assessment_id=case)
     assert "548" in page.calls[-1].content.decode()
     assert "Kim" not in page.calls[-1].content.decode()
+
+
+def test_the_entry_can_name_the_format_of_anthropic(device: browser.Device, page: Gateway) -> None:
+    included.offer(ORIGIN, {"model": {**ENTRY["model"], "format": "anthropic"}})
+    choose(device, page)
+    assert answer(device, page)["origin"] == "model"
+    assert page.paths[-1] == "/ki/llm/v1/messages"
+    assert "anthropic-version" in page.calls[-1].headers
 
 
 def test_a_model_that_refuses_tools_is_asked_without(device: browser.Device, page: Gateway) -> None:

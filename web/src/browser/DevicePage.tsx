@@ -3,11 +3,12 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { download } from '../components/SaveFile';
-import { Button, buttonClass, Field, Icon, TextInput, Thing } from '../ui';
+import { Button, buttonClass, Field, Fold, Icon, TextInput, Thing } from '../ui';
 import { BackupError, MAX_FILE_BYTES, seal, unseal } from './backup';
 import { useCases } from '../dashboard/useCases';
 import { backedUp, eraseDevice, restoreBackup, takeBackup, useDevice } from './client';
 import { takeOver } from './handover';
+import { hostOf, signInFrom, type Host } from './host';
 import { dayOf } from './Reminder';
 import { b } from './texts';
 
@@ -254,31 +255,29 @@ function Erase() {
   );
 }
 
-/** Only where a login guards the page: the host names the address of its page for a new passkey in `host.json`. */
-function Passkey() {
-  const [address, setAddress] = useState<string | null>(null);
+/** Only where the host has a login: signing in for invited people, and a passkey for who is signed in. */
+function Membership() {
+  const [host, setHost] = useState<Host>({});
   useEffect(() => {
     let here = true;
-    fetch('/host.json')
-      .then((answer) => answer.json())
-      .then((host: { passkey?: unknown }) => {
-        if (here && typeof host.passkey === 'string' && /^\/[a-z]/.test(host.passkey)) setAddress(host.passkey);
-      })
-      .catch(() => {});
+    void hostOf().then((found) => here && setHost(found));
     return () => {
       here = false;
     };
   }, []);
+  const [name, text, action, address] = host.signIn
+    ? [d.signIn, d.signInText, d.signInAction, signInFrom(host.signIn)]
+    : [d.passkey, d.passkeyText, d.passkeyAction, host.passkey];
   if (!address) return null;
   return (
-    <section aria-labelledby="passkey">
+    <section aria-labelledby="membership">
       <div>
-        <h2 id="passkey">{d.passkey}</h2>
-        <p className="muted">{d.passkeyText}</p>
+        <h2 id="membership">{name}</h2>
+        <p className="muted">{text}</p>
       </div>
       <div className="device-action">
         <a href={address} className={buttonClass()}>
-          {d.passkeyAction}
+          {action}
         </a>
       </div>
     </section>
@@ -320,12 +319,8 @@ export function DevicePage() {
         </div>
         <Load />
       </section>
-      <Passkey />
-      <details>
-        <summary>
-          {d.limits}
-          <Icon name="chevron" size={20} />
-        </summary>
+      <Membership />
+      <Fold label={d.limits}>
         <dl>
           {d.limitItems.map(([what, how]) => (
             <div key={what}>
@@ -334,7 +329,7 @@ export function DevicePage() {
             </div>
           ))}
         </dl>
-      </details>
+      </Fold>
       <Erase />
     </div>
   );

@@ -10,7 +10,7 @@ import { partsOf, pathTo } from './trail';
 import type { Overview, Step } from './types';
 
 const full = example as Overview;
-const empty: Overview = { ...full, steps: [], settlement: null, deductions: [], origins: {}, filing_kind: null, sections: {} };
+const empty: Overview = { ...full, steps: [], settlement: null, deductions: [], origins: {}, duty: { state: 'unknown', reasons: [], missing: [], doubt: null }, sections: {} };
 
 const result = (over: Partial<Result>): Result => ({ status: 'complete', balance: null, missing: [], unsupported: [], parameters_unchecked: [], ...over });
 const balanced = (total: string) => result({ balance: { income_tax: total, solidarity: '0.00', church_tax: '0.00', total } });
@@ -68,6 +68,28 @@ describe('dashboard states', () => {
     expect(await screen.findByRole('heading', { name: 'Hier steht noch nichts' })).toBeInTheDocument();
     expect(within(screen.getByRole('main')).getAllByRole('link', { name: 'Neue Steuererklärung' }).at(-1)).toHaveAttribute('href', '/start');
     expect(screen.queryByRole('heading', { name: 'Rechenweg' })).not.toBeInTheDocument();
+  });
+
+  it('tells who has to file why, and who it cannot tell which answer is missing', async () => {
+    const must = { state: 'must' as const, reasons: ['§ 56 Satz 1 Nr. 2 Buchst. a EStDV'], missing: [], doubt: null };
+    serve([{ result: balanced('100.00'), overview: { ...full, duty: must, deadline: { ...full.deadline!, mandatory: '2099-08-02' } } }]);
+    const { unmount } = renderApp('/uebersicht');
+    expect(await screen.findByText('Du musst abgeben, bis 02.08.2099')).toBeInTheDocument();
+    expect(screen.getByText(/Deine Einkünfte liegen über dem Grundfreibetrag/)).toBeInTheDocument();
+    unmount();
+    const open = { state: 'unknown' as const, reasons: [], missing: ['tp.p1.bonus'], doubt: null };
+    serve([{ result: balanced('100.00'), overview: { ...full, duty: open, deadline: { ...full.deadline!, mandatory: '2099-08-02' } } }]);
+    renderApp('/uebersicht');
+    expect(await screen.findByText('Falls du abgeben musst: bis 02.08.2099')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Frage tp.p1.bonus' })).toHaveAttribute('href', '/fall/1/los?frage=tp.p1.bonus');
+    expect(screen.queryByText(/Freiwillig/)).not.toBeInTheDocument();
+  });
+
+  it('says once that nobody has to file, also beside an amount to pay', async () => {
+    serve([{ result: balanced('100.00'), overview: full }]);
+    renderApp('/uebersicht');
+    expect(await screen.findByText(/musst du nicht abgeben/)).toBeInTheDocument();
+    expect(screen.queryByText(/Du musst das nicht abgeben/)).not.toBeInTheDocument();
   });
 
   it('lists what is missing and links each item to its question', async () => {
@@ -239,9 +261,9 @@ describe('landing', () => {
     renderApp('/');
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Mach deine Steuererklärung kostenlos selbst');
     const refund = screen.getByRole('status');
-    expect(refund).toHaveTextContent('477,00 €');
+    expect(refund).toHaveTextContent('575,00 €');
     await userEvent.setup().click(screen.getByRole('button', { name: /^Spenden/ }));
-    await waitFor(() => expect(refund).toHaveTextContent('545,00 €'));
+    await waitFor(() => expect(refund).toHaveTextContent('642,00 €'));
     expect(screen.getAllByRole('link', { name: 'Jetzt starten' })[0]).toHaveAttribute('href', '/start');
   });
 

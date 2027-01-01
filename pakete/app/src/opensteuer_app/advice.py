@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 from steuerkern.engine import Engine, Status
 from steuerkern.geld import Euro, geteilt_durch, kaufmaennisch_euro
-from steuerkern.model import Assessment, Fact
+from steuerkern.model import Assessment, Claim, Fact
 from steuerkern.parameters import load_parameters
 from steuerkern.yaml_loader import load_file
 
@@ -31,12 +31,13 @@ from opensteuer_app.database import AssessmentRow
 from opensteuer_app.rule_data import current, per_data_set
 from opensteuer_app.what_if import changed
 
-__all__ = ["Advice", "AdviceText", "load_advice", "saving"]
+__all__ = ["Advice", "AdviceText", "Reason", "load_advice", "load_reasons", "saving"]
 
 ZERO = Euro(0)
 STEP = Euro(100)  # "of 100 euro more you get back about ..."; a yardstick, not a legal value
 # The tax is cut to whole euro, twice for couples: ten steps at once and a tenth of the outcome is closer.
 TIMES = 10
+CAPITAL_CLAIM = "capital_tariff_check"
 _ABOUT = kaufmaennisch_euro("display only: about so many euro")
 # A year (`{year-14}`) or a value of the rule files, one lower for "from" (`above` is strict).
 _YEAR = re.compile(r"\{year-(\d+)\}")
@@ -96,6 +97,16 @@ class AdviceText(_Model):
     depends: str | None = None
 
 
+class Reason(_Model):
+    """Why an entry probably concerns somebody, from answers already given (`catalogue/suggestions.yaml`)."""
+
+    id: str
+    advice: str
+    with_: tuple[str, ...] = ()
+    without: tuple[str, ...] = ()
+    when: tuple[Check, ...] = ()
+
+
 def _values(value: Any, year: int) -> Any:
     if isinstance(value, dict):
         return {("with_" if key == "with" else key): _values(item, year) for key, item in value.items()}
@@ -127,12 +138,34 @@ def load_advice(year: int) -> dict[str, tuple[Advice, AdviceText]]:
     return found
 
 
+@per_data_set
+def load_reasons(year: int) -> dict[str, list[tuple[Reason, str]]]:
+    """The reasons of the year by advice id, each with its sentence, in the order they are tried."""
+    advice = load_advice(year)
+    texts = load_file(current().catalogue.joinpath("de", "suggestions.yaml"))
+    found: dict[str, list[tuple[Reason, str]]] = {}
+    for item in load_file(current().catalogue.joinpath("suggestions.yaml"))["suggestions"]:
+        reason = Reason(**_values(item, year))
+        if reason.advice in advice:
+            sentence = _fill_year(texts[reason.id], year, amounts=True)
+            found.setdefault(reason.advice, []).append((reason, sentence))
+    return found
+
+
 def as_payload(year: int) -> list[dict[str, Any]]:
     """What the web app needs to choose and show the entries."""
     payload = []
+    reasons = load_reasons(year)
     for entry, text in load_advice(year).values():
         view = entry.model_dump(exclude={"tip", "years", "effect", "with_"})
-        payload.append({**view, "with": list(entry.with_), **text.model_dump()})
+        why = [
+            {**reason.model_dump(exclude={"advice", "with_"}), "with": list(reason.with_), "text": sentence}
+            for reason, sentence in reasons.get(entry.id, [])
+        ]
+        effect = entry.effect.kind if entry.effect else None
+        payload.append(
+            {**view, "with": list(entry.with_), **text.model_dump(), "effect": effect, "reasons": why}
+        )
     return payload
 
 
@@ -222,6 +255,57 @@ class _Case:
             "gap": str(gap.betrag),
             **({} if saves is None else {"saves": _about(saves, TIMES)}),
         }
+
+    def burden(self) -> dict[str, str] | None:
+        """Costs of illness and the like so far, the part people bear themselves, what is missing until they
+        count, and what 100 euro above it bring. None without any costs: the share alone is no news."""
+        share, costs = self.amount("reasonable_burden"), self.amount("burden_costs")
+        if share is None or costs is None or costs == ZERO:
+            return None
+        saves = self.per_step(STEP)
+        return {
+            "costs": str(costs.betrag),
+            "share": str(share.betrag),
+            "gap": str(max(ZERO, share - costs).betrag),
+            **({} if saves is None else {"saves": _about(saves)}),
+        }
+
+    def special(self) -> dict[str, str] | None:
+        """Donations, church tax and the like, as long as they stay below the lump sum everybody gets."""
+        lump_sum, now = self.amount("special_expenses_lump_sum"), self.amount("special_expenses")
+        if not lump_sum or now is None or lump_sum == ZERO:
+            return None
+        # With the lump sum on top as a donation the actual expenses count: the kernel says what they are.
+        more = self.more("hh.donations", lump_sum)
+        counted, raised = (
+            self.amount("donations_deduction", engine=more),
+            self.amount("special_expenses", engine=more),
+        )
+        before = self.amount("donations_deduction")
+        if counted is None or before is None or raised is None or counted - before != lump_sum:
+            return None
+        actual = raised - now
+        if actual <= ZERO:
+            return None
+        return {
+            "actual": str(actual.betrag),
+            "lump_sum": str(lump_sum.betrag),
+            "gap": str(max(ZERO, lump_sum - actual).betrag),
+        }
+
+    def capital(self) -> dict[str, Any] | None:
+        """The comparison of § 32d Abs. 6 EStG: whether it is asked for and what asking for it brings."""
+        taxable = self.amount("capital_taxable")
+        if taxable is None or taxable == ZERO:
+            return None
+        claimed = self.case.claim(CAPITAL_CLAIM) is not None
+        others = tuple(claim for claim in self.case.claims if claim.kind != CAPITAL_CLAIM)
+        claims = others if claimed else (*others, Claim(kind=CAPITAL_CLAIM))
+        now = self.balance(self.engine)
+        then = self.balance(Engine(self.case.model_copy(update={"claims": claims}), trace=False))
+        if now is None or then is None:
+            return None
+        return {"claimed": claimed, "saves": _about(then - now if claimed else now - then)}
 
     def key_for(self, pattern: str, owner: str) -> str | None:
         """The answer meant by a key pattern: about the person `owner`, else about the first person."""
@@ -353,11 +437,24 @@ def saving(session: Session, row: AssessmentRow, asked: list[tuple[str, str]]) -
     case = _Case(session, row)
     balance = case.balance(case.engine)
     if balance is None:
-        return {"worth": {}, "work": {}, "couple": None}
+        return {
+            "worth": {},
+            "work": {},
+            "couple": None,
+            "rate": None,
+            "burden": None,
+            "capital": None,
+            "special": None,
+        }
     advice = load_advice(row.year)
     worth = {f"{name}@{owner}": case.worth(advice[name][0], owner) for name, owner in asked if name in advice}
     work = {person: case.work_costs(person) for person in case.case.taxpayer_ids()}
+    rate = case.per_step(STEP)
     return {
+        "rate": None if rate is None else _about(rate),
+        "burden": case.burden(),
+        "capital": case.capital(),
+        "special": case.special(),
         "worth": worth,
         "work": {person: costs for person, costs in work.items() if costs},
         "couple": couple(case.case, balance),

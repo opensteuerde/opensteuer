@@ -122,6 +122,14 @@ questions:
     help: "Minijobs zählen nicht mit."
     where_to_find: 'Lohnsteuerbescheinigungen: überschneiden sich die Zeiträume?'
     form: Anlage N, Angaben zum Arbeitslohn
+  tp.{taxpayer}.bonus_without_earlier_wages:
+    label: "Ein S in Zeile 2?"
+    question: "Steht auf einer deiner Lohnsteuerbescheinigungen in Zeile 2 ein S?"
+    hint: "Die Zeile heißt „Großbuchstaben“. Meist ist sie leer."
+    question_named: "Steht auf einer Lohnsteuerbescheinigung von {name} in Zeile 2 ein S?"
+    help: "Das S kommt nach einem Jobwechsel vor, wenn der neue Arbeitgeber einen Bonus gezahlt hat. Mit dem S musst du eine Steuererklärung abgeben."
+    where_to_find: "Lohnsteuerbescheinigung Zeile 2, Großbuchstaben (S, M, F, FR)"
+    form: Anlage N, Angaben zum Arbeitslohn
   tp.{taxpayer}.health_cost_support:
     label: "Zahlt jemand mit?"
     question: "Zahlt jemand anderes einen Teil deiner Krankenversicherung?"
@@ -411,7 +419,7 @@ questions:
     question: "Wie viel Gewinn hast du mit privaten Verkäufen gemacht?"
     hint: "Krypto oder Gold bis ein Jahr nach dem Kauf, Häuser und Grundstücke bis zehn Jahre."
     question_named: "Wie viel Gewinn hat {name} mit privaten Verkäufen gemacht?"
-    help: "Häuser, in denen du immer selbst gewohnt hast, zählen nicht, vermietete gehören zum Thema „Vermietung“. Vermietete Dinge zählen bis zehn Jahre nach dem Kauf, Alltagsdinge wie Möbel oder dein Auto nie. Der Gewinn ist der Verkaufspreis minus Kaufpreis und Gebühren."
+    help: "Häuser, in denen du immer selbst gewohnt hast, zählen nicht, bei Verkauf wegen Scheidung genügt die Zeit bis zur Trennung. Vermietete Häuser gehören zum Thema „Vermietung“, andere vermietete Dinge zählen bis zehn Jahre nach dem Kauf, Alltagsdinge nie. Der Gewinn ist der Verkaufspreis minus Kaufpreis und Gebühren."
     where_to_find: "Kaufbelege und Verkaufsabrechnungen"
     form: Anlage SO, private Veräußerungsgeschäfte
   tp.{taxpayer}.private_sales_losses:
@@ -1174,10 +1182,17 @@ questions:
     where_to_find: "Lohnsteuerbescheinigung Zeile 21, „Steuerfreie Arbeitgeberleistungen bei doppelter Haushaltsführung“"
     form: Anlage N, Doppelte Haushaltsführung, Erstattungen
   src.{source}.union_fees:
-    label: "Gewerkschaft, Berufsverband"
-    question: "Wie viel hast du an eine Gewerkschaft oder einen Berufsverband gezahlt?"
+    label: "Gewerkschaft"
+    question: "Wie viel hast du an eine Gewerkschaft gezahlt?"
     hint: "Der Beitrag für das ganze Jahr, zum Beispiel an ver.di oder die IG Metall."
-    help: "Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung."
+    help: "Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung. Ein Berufsverband und eine Kammer haben ein eigenes Feld."
+    where_to_find: Beitragsbescheinigung, Kontoauszüge
+    form: Anlage N, Beiträge zu Gewerkschaften
+  src.{source}.association_fees:
+    label: "Berufsverband, Kammer"
+    question: "Wie viel hast du an einen Berufsverband oder eine Kammer gezahlt?"
+    hint: "Der Beitrag für das ganze Jahr. Eine Gewerkschaft gehört nicht hierher."
+    help: "Er bringt dir nur etwas, wenn alle Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen."
     where_to_find: Beitragsbescheinigung, Kontoauszüge
     form: Anlage N, Beiträge zu Berufsverbänden
   src.{source}.application_costs:
@@ -5173,6 +5188,13 @@ questions:
     help: "Lässt du das Feld leer, ziehen wir {param:pensions.service_pension_lump_sum} für dich ab."
     where_to_find: 'Rechnungen'
     form: 'Anlage N, Zeile 78'
+  src.{source}.service_pension_union_fees:
+    label: "Gewerkschaft während der Pension"
+    question: "Wie viel hast du während der Pension an eine Gewerkschaft gezahlt?"
+    hint: "Der Beitrag für das ganze Jahr. Trag ihn nur einmal ein."
+    help: "Er zählt zusätzlich zu den {param:pensions.service_pension_lump_sum}, die wir immer abziehen."
+    where_to_find: 'Beitragsbescheinigung, Kontoauszüge'
+    form: 'Anlage N, Beiträge zu Gewerkschaften'
   src.{source}.service_pension_one_off:
     label: "Sterbegeld oder Nachzahlung"
     question: "Steht in Zeile 9 oder Zeile 32 der Lohnsteuerbescheinigung ein Betrag?"
@@ -5266,10 +5288,17 @@ questions:
   src.{source}.pension_costs:
     label: "Kosten wegen der Rente"
     question: "Welche Kosten hattest du wegen dieser Rente?"
-    hint: "Zum Beispiel Beratung, Anwalt oder Gewerkschaft. Meist leer."
+    hint: "Zum Beispiel Beratung oder Anwalt. Meist leer."
     help: "Ohne Eintrag ziehen wir automatisch {param:pensions.pension_lump_sum} im Jahr ab, einmal für alle Renten. Beiträge zur Krankenversicherung gehören nicht hierher."
     where_to_find: 'Rechnungen und Kontoauszüge'
     form: 'Anlage R, Zeile 25; Anlage R-AUS, Zeilen 32 bis 35; Anlage R-AV/bAV, Zeilen 27 bis 29'
+  src.{source}.pension_union_fees:
+    label: "Gewerkschaft während der Rente"
+    question: "Wie viel hast du während der Rente an eine Gewerkschaft gezahlt?"
+    hint: "Der Beitrag für das ganze Jahr. Hast du mehrere Renten, trag ihn nur bei einer ein."
+    help: "Er zählt zusätzlich zu den {param:pensions.pension_lump_sum}, die wir immer abziehen."
+    where_to_find: 'Beitragsbescheinigung, Kontoauszüge'
+    form: 'Anlage R, R-AUS oder R-AV/bAV, Beiträge zu Gewerkschaften'
   src.{source}.pension_opening_clause:
     label: "Vor 2005 sehr viel eingezahlt"
     question: "Hast du für diese Rente eine Bescheinigung über die „Öffnungsklausel“?"
@@ -6760,6 +6789,9 @@ nodes:
   assessment_reason:
     label: "Musst du eine Steuererklärung abgeben?"
     explanation: "Hier steht, ob du sie abgeben musst oder ob du sie freiwillig abgibst."
+  filing_duty:
+    label: "Musst du abgeben oder ist es freiwillig?"
+    explanation: "Das hängt davon ab, ob du Lohn hattest und wie hoch deine anderen Einkünfte waren."
   electronic_filing:
     label: "Musst du online abgeben?"
     explanation: "Wer Gewinn aus einem Betrieb oder aus selbständiger Arbeit hat, muss die Erklärung meistens online abgeben."
@@ -6791,11 +6823,11 @@ nodes:
     label: "Zweite Wohnung am Arbeitsort"
     explanation: "Miete, Fahrten nach Hause und Essen in den ersten drei Monaten, minus das Geld vom Arbeitgeber. Das Fachwort ist doppelte Haushaltsführung."
   union_fees:
-    label: "Gewerkschaft und Berufsverband"
+    label: "Gewerkschaft"
     explanation: "Diese Beiträge zählen immer, auch wenn du sonst kaum Ausgaben für den Job hattest."
   minor_work_expenses:
     label: "Bewerbungen, Gehaltskonto, Handy"
-    explanation: "Kosten für Bewerbungen, ein fester Betrag für das Gehaltskonto und ein Teil deiner Kosten für Handy und Internet."
+    explanation: "Kosten für Bewerbungen und Berufsverbände, ein fester Betrag für das Gehaltskonto und ein Teil deiner Kosten für Handy und Internet."
   business_profit:
     label: "Gewinn aus eigener Arbeit oder Firma"
     explanation: "Einnahmen minus Ausgaben, auch aus Beteiligungen an Firmen. Ein Minus ist ein Verlust. Im Bescheid heißt das Einkünfte aus selbständiger Arbeit oder aus Gewerbebetrieb."
@@ -7222,7 +7254,7 @@ nodes:
     explanation: "Sie zählen nur, wenn sie höher sind als der steuerfreie Lohn, und dann nur der Teil darüber."
   service_pension_expenses:
     label: "Kosten rund um die Pension"
-    explanation: "Deine Ausgaben oder ein fester Betrag von {param:pensions.service_pension_lump_sum}, je nachdem, was höher ist."
+    explanation: "Deine Ausgaben oder ein fester Betrag von {param:pensions.service_pension_lump_sum}, je nachdem, was höher ist. Beiträge an eine Gewerkschaft kommen dazu."
   service_pension_extraordinary:
     label: "Pension für mehrere Jahre auf einmal"
     explanation: "Für diesen Teil rechnen wir so, als käme das Geld über fünf Jahre verteilt. Das Fachwort ist Fünftelregelung."
@@ -7240,7 +7272,7 @@ nodes:
     explanation: "Zum Beispiel voll versteuerte Betriebsrenten, Riester-Renten und Unterhalt, minus die Kosten. Gesetzliche und private Renten zählen dafür nicht."
   pension_expenses:
     label: "Kosten rund um Rente und Unterhalt"
-    explanation: "Deine Kosten oder ein fester Betrag von {param:pensions.pension_lump_sum}, je nachdem, was höher ist. Er gilt einmal für alle Renten und regelmäßigen Zahlungen zusammen."
+    explanation: "Deine Kosten oder ein fester Betrag von {param:pensions.pension_lump_sum}, je nachdem, was höher ist. Er gilt einmal für alle Renten und regelmäßigen Zahlungen zusammen. Beiträge an eine Gewerkschaft kommen dazu."
   household_saving:
     label: "Gesparte Miete und Essen im Pflegeheim"
     explanation: "Wer im Heim wohnt und keine eigene Wohnung mehr hat, spart Miete und Essen. Ein fester Betrag wird deshalb von den Heimkosten abgezogen. Das Fachwort ist Haushaltsersparnis."

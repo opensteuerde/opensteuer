@@ -6,7 +6,7 @@
 import { Link } from './link';
 import { DOCUMENTS, type Answer, type Asked, type FromWorker, type ToWorker } from './protocol';
 import { inApp } from './native';
-import { DownloadFailed } from './files';
+import { DownloadFailed, missing } from './files';
 import { startPython, type Python } from './runtime';
 import { contentOf, keepIn, locked, read, write } from './vault';
 import { nativeStorage } from './vault-native';
@@ -108,11 +108,23 @@ async function answer(asked: Asked, link: Link | null): Promise<Answer> {
   return { status, headers, body };
 }
 
+/** The texts of the law come with the first question that needs them. The assistant answers without them too. */
+async function addLaw(asked: Asked): Promise<void> {
+  if (asked.do !== 'request') return;
+  if (asked.path.startsWith('/law/')) return python.add('law');
+  if (asked.method !== 'POST' || !asked.path.startsWith('/assistant/')) return;
+  if (!inApp && !navigator.onLine && (await missing(['law.zip']))) return;
+  await python.add('law').catch((error: unknown) => {
+    if (!(error instanceof DownloadFailed)) throw error;
+  });
+}
+
 type Request = Asked & { id: number };
 const links = new Map<number, Link>();
 
 async function handle(message: Request, link: Link | null): Promise<void> {
   if (!link) return finish(message, answer(message, null));
+  await addLaw(message);
   const held = await locked(async () => {
     if (!(await catchUp())) return null;
     const result = answer(message, link);

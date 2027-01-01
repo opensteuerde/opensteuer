@@ -115,8 +115,10 @@ button.lg-row {
   .lg-head {
     padding-inline: 0.5rem;
   }
-  button.lg-row:hover {
-    background: var(--surface);
+  @media (hover: hover) {
+    button.lg-row:hover {
+      background: var(--surface);
+    }
   }
   button.lg-row[aria-current] {
     background: var(--marker);

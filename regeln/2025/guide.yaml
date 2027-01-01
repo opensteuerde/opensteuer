@@ -1,0 +1,51 @@
+# Figures the calculation does not need, because the person answers the question itself. The public guide names them.
+year: 2025
+topic: guide
+parameters:
+  donation_simple_proof_limit:
+    value: "300"
+    unit: EUR
+    citation: "§ 50 Abs. 4 Satz 1 Nr. 2 EStDV"
+    source: "https://www.gesetze-im-internet.de/estdv_1955/__50.html"
+    checked: true
+    note: "Up to this amount the booking of the bank and a slip of the recipient are enough."
+  meal_absence_hours:
+    value: "8"
+    unit: count
+    citation: "§ 9 Abs. 4a Satz 3 Nr. 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__9.html"
+    checked: true
+    note: "More than this many hours away from home and the first place of work."
+  meal_same_place_months:
+    value: "3"
+    unit: months
+    citation: "§ 9 Abs. 4a Satz 6 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__9.html"
+    checked: true
+  meal_restart_weeks:
+    value: "4"
+    unit: count
+    citation: "§ 9 Abs. 4a Satz 7 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__9.html"
+    checked: true
+  late_filing_rate:
+    value: "0.25"
+    unit: percent
+    citation: "§ 152 Abs. 5 Satz 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__152.html"
+    checked: true
+    note: "Per month begun, of the tax after prepayments and tax withheld."
+  late_filing_minimum:
+    value: "25"
+    unit: EUR
+    citation: "§ 152 Abs. 5 Satz 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__152.html"
+    checked: true
+    note: "Per month begun."
+  late_filing_months:
+    value: "14"
+    unit: months
+    citation: "§ 152 Abs. 2 Nr. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__152.html"
+    checked: true
+    note: "After these months the surcharge is no longer a matter of discretion."

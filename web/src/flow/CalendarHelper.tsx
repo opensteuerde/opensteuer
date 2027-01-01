@@ -6,7 +6,7 @@ import { api, ApiError } from '../api';
 import { t } from '../texts';
 import { tt } from '../trips/texts';
 import type { CalendarDay, CalendarFound } from '../types';
-import { Button, ChoiceGroup, Field, Icon, TextInput } from '../ui';
+import { Button, ChoiceGroup, Field, Fold, Icon, TextInput } from '../ui';
 import { count, daysIn, dayTrips, factsFrom, journeys, kindOf, kindsFor, longStays, mayStay, monthOf, officeDates, startOf, tripOf, waysTo, type Answers, type Kind, type Trip, type Usual } from './calendar';
 import { CalendarFile } from './CalendarFile';
 import { YES_NO } from './QuestionField';
@@ -87,18 +87,14 @@ function Rows<V extends string>({ rows, options, valueOf, onSet }: { rows: Row[]
           </div>
           {select(row.title, row.items.map((i) => i.key), row.all)}
           {row.items.length > 1 && (
-            <details>
-              <summary>
-                {text.single}
-                <Icon name="chevron" />
-              </summary>
+            <Fold inside className="calendar-single" label={text.single}>
               {row.items.map((item) => (
                 <div className="calendar-item" key={item.key}>
                   <span>{item.label}</span>
                   {select(`${row.title}, ${item.label}`, [item.key])}
                 </div>
               ))}
-            </details>
+            </Fold>
           )}
         </div>
       ))}
@@ -398,14 +394,9 @@ function CalendarDialog({ year, states, state: knownState, home: knownHome, work
                 return { ...row, all: days.filter((d) => d.series === first.series && d.kind === first.kind).map((d) => d.date) };
               });
               return (
-                <details key={name}>
-                  <summary>
-                    <strong>{name}</strong>
-                    <span>{text.monthLine(parts)}</span>
-                    <Icon name="chevron" />
-                  </summary>
+                <Fold inside key={name} label={name} hint={text.monthLine(parts)}>
                   {rows.length > 0 ? <Rows rows={rows} options={optionsOf(KINDS, text.kinds)} valueOf={(key) => kindOf(dayOf(key), answers)} onSet={setKind} /> : <p>{text.monthEmpty}</p>}
-                </details>
+                </Fold>
               );
             })}
           </div>

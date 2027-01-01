@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
+import { areasOf } from '../charts/model';
+import { Failed } from '../components/Failed';
 import { Refusals } from '../components/Refusals';
 import { Locked } from '../filing/Locked';
 import { FieldsView } from '../flow/FieldsView';
@@ -11,25 +13,25 @@ import { stepPath } from '../flow/names';
 import { CheckView } from '../people/CheckView';
 import { SummaryView } from '../flow/SummaryView';
 import { Tip as TipBox } from '../flow/Tip';
+import { StepSuggestion } from '../suggest/Suggestions';
 import { need } from '../conditions';
 import { feel } from '../haptics';
-import { isRequired, LEFT_OVER, nextStep, planSteps, SUMMARY, type Case, type Step } from '../plan';
+import { isRequired, LEFT_OVER, nextStep, planSteps, sectionsOf, SUMMARY, type Case, type Step } from '../plan';
 import { SAVINGS_SEEN } from '../savings/SavingsPage';
 import { takenTip } from '../savings/taken';
 import { savingsLink } from '../savings/Teaser';
 import { useHelpAbout } from '../shell/help';
 import '../rewards/rewards.css';
-import { w } from '../rewards/texts';
+import { AreaDone } from '../rewards/AreaDone';
 import { t } from '../texts';
-import { Icon } from '../ui';
 import { VoicePage } from '../voice/mode';
 import type { Assessment, FactView, Question, Result, Tip } from '../types';
 import { caseOf, caseStatus, useCase, type LoadedCase } from '../useCase';
 
 export function Flow() {
   const id = Number(useParams().id);
-  const { loaded, failed } = useCase(id);
-  if (failed) return <p className="page ui-field-error">{t.loadFailed}</p>;
+  const { loaded, failed, missing } = useCase(id);
+  if (failed) return <Failed missing={missing} />;
   if (!loaded) return <Waiting />;
   const { assessment } = loaded.case;
   const { submission } = assessment;
@@ -150,6 +152,11 @@ function FlowSteps({ id, loaded }: { id: number; loaded: LoadedCase }) {
   const tip = tipFor(loaded.case, step, active, question);
   // What keeps the case from being computed is said at the answer that caused it, and matters more than a tip.
   const refusals = step.kind === 'fields' ? loaded.status.refusals.filter((r) => step.questions.some((q) => q.key === r.key)) : [];
+  const box = (used: string | null) => (
+    <StepSuggestion c={loaded.case} steps={loaded.steps} step={step} active={used}>
+      {tip && <TipBox tip={tip} />}
+    </StepSuggestion>
+  );
   const back = previous ? stepPath(id, previous) : caseLink(id);
   if (step.kind === 'summary') {
     return (
@@ -171,10 +178,7 @@ function FlowSteps({ id, loaded }: { id: number; loaded: LoadedCase }) {
         {t.step.count(index + 1, total)}
       </p>
       {finishedArea && (
-        <p key={finishedArea.key} className="area-done" role="status">
-          <Icon name="check" size={20} />
-          {w.areaDone(t.groupNames[finishedArea.group] as string)}
-        </p>
+        <AreaDone key={finishedArea.key} id={id} group={finishedArea.group} areas={areasOf(sectionsOf(loaded.case, loaded.steps, null))} />
       )}
       {step.kind === 'fields' ? (
         <FieldsView
@@ -194,12 +198,12 @@ function FlowSteps({ id, loaded }: { id: number; loaded: LoadedCase }) {
                 <Refusals id={id} refusals={refusals} case={loaded.case} steps={loaded.steps} atQuestion />
               </aside>
             ) : (
-              tip && <TipBox tip={tip} />
+              box(null)
             )
           }
         />
       ) : (
-        <GroupView key={step.id} case={loaded.case} step={step} id={id} back={back} add={params.get('add')} onActive={setActive} onDone={(to) => void done(to)} hint={tip?.text} tip={tip && <TipBox tip={tip} />} />
+        <GroupView key={step.id} case={loaded.case} step={step} id={id} back={back} add={params.get('add')} onActive={setActive} onDone={(to) => void done(to)} hint={tip?.text} tip={box(active ?? params.get('add'))} />
       )}
     </div>
   );

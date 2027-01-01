@@ -42,8 +42,20 @@ routes are lines 27 to 50; the other numbers that secondary sources name (see `d
 
 The numbers are those of the print forms. They were not compared with the screens of Mein ELSTER, which need a login.
 
-Not obtained: Anlage 34a and Anlage 32c for 2025. No form of 2026 exists yet: the page then groups the answers by annex
-as before, without numbers, and says so in one sentence.
+Not obtained: Anlage 34a and Anlage 32c for 2025.
+
+**2026, looked up on 01.01.2027.** Published is only the Anlage EÜR with AVEÜR and SZ
+([BMF 01.09.2026](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-09-01-anlage-EUER-2026.pdf?__blob=publicationFile&v=4)).
+Its lines are in `catalogue/forms/2026.yaml`: a new line 27 for farms, goods moved to line 29, every later line of the EÜR
+one further down; AVEÜR and SZ keep their numbers, the pools move on by one year. The BMF gave the patterns of all other forms
+to the states and software makers on 13.08.2026, but formulare-bfinv.de does not offer them yet (`034037_26` and its
+neighbours answer that the page is not available; `_25` works). So `complete: false`: `GET /forms` says `available: false`,
+the page shows the published forms with lines and groups all other answers by annex without numbers, never with those of 2025.
+
+The official [ELSTER guide for 2026](https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_est_ufa_10_2026) names many
+lines and shows that they moved: in the Anlage N the work expenses start in line 31, the home office days stand in 63 and 64
+(2025: 58 and 59), other costs in 69 (64); the annexes R, R-AUS and R-AV/bAV got lines for union fees (27, 37, 34). It names
+no Kennzahlen and not every line, so it is no source for the register.
 
 ## 2. Register
 
@@ -66,7 +78,7 @@ in the new forms, and set `read` and `url` of the sources. Never carry a number 
 | An annex of a kind of income is also shown without such a source if one of these amounts is above zero (Anlage N for side-job pay) | `also_with` |
 | Codes and inverse questions, for example 2 = no | `codes`, nodes |
 | Amounts the engine computes (allowable share, depreciation, sums of the EÜR) come from its nodes | `node`, `pick` |
-| Data sent by employers, insurers or pension funds are marked "Liegt dem Finanzamt meist schon vor" | `edata` |
+| Data sent by employers, insurers or pension funds are marked "Nur vergleichen", explained once per form | `edata` |
 | The form asks for more detail than opensteuer: the value is shown, the note says where the rest is found | `as: info`, `note` |
 | The amount exists, but its split between two lines is not known: no value, a note instead | `as: unknown` or node value `None` |
 

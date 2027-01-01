@@ -15,7 +15,7 @@ import { t } from '../texts';
 import { Hands } from '../voice/Hands';
 import { phrases } from '../voice/phrases';
 import type { Changes, Question } from '../types';
-import { Button, ChoiceGroup, Icon, TopicIcon } from '../ui';
+import { Button, ChoiceGroup, Fold, Icon, TopicIcon } from '../ui';
 import { areaChanges, areasOf, confirmation, isEmpty, removal, type Area, type Subject } from './check';
 import { p } from './texts';
 import './people.css';
@@ -212,13 +212,9 @@ function Contents({ c, area }: { c: Case; area: Area }) {
           {subject.name && <h4>{subject.name}</h4>}
           {subject.questions.length > 0 && rows(subject.questions.slice(0, ROWS))}
           {subject.questions.length > ROWS && (
-            <details>
-              <summary>
-                {p.check.more(subject.questions.length - ROWS)}
-                <Icon name="chevron" />
-              </summary>
+            <Fold inside label={p.check.more(subject.questions.length - ROWS)}>
               {rows(subject.questions.slice(ROWS))}
-            </details>
+            </Fold>
           )}
         </div>
       ))}

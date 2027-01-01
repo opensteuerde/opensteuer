@@ -1,5 +1,7 @@
 // The calculation for the tax office: the amounts of the employer, the trips with their dates, and what is left.
 
+import { PageWaiting } from '../components/PageWaiting';
+import { Failed } from '../components/Failed';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { formatMoneyPlain, fromCents, signOf, toCents } from '../money';
@@ -25,14 +27,14 @@ export function PrintPage() {
   const params = useParams();
   const id = Number(params.id);
   const source = params.source ?? '';
-  const { loaded, failed } = useCase(id);
+  const { loaded, failed, missing } = useCase(id);
   const { view, failed: noCar } = useCar(id, source, {});
   const year = loaded?.case.assessment.year;
   useEffect(() => {
     if (year) document.title = text.title(year);
   }, [year]);
-  if (failed || noCar) return <p className="page ui-field-error">{t.loadFailed}</p>;
-  if (!loaded || !view || !year) return <p className="page muted">{t.loading}</p>;
+  if (failed || noCar) return <Failed missing={missing} />;
+  if (!loaded || !view || !year) return <PageWaiting />;
 
   const { entities } = loaded.case.assessment;
   const employer = entities.find((e) => e.id === source);

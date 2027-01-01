@@ -229,6 +229,9 @@ _BUILT_FROM_VARIABLES |= {
 
 # Engine keys a year does not ask for, with the parameter that switches the rule off in that year.
 _NOT_IN_YEAR = {
+    "src.{}.association_fees": "employment.union_fees_beside_lump_sum",
+    "src.{}.pension_union_fees": "employment.union_fees_beside_lump_sum",
+    "src.{}.service_pension_union_fees": "employment.union_fees_beside_lump_sum",
     "src.{}.active_pension_tax_free": "employment.active_pension_monthly",
     "src.{}.active_pension_missed": "employment.active_pension_monthly",
     "src.{}.active_pension_full_health": "employment.active_pension_monthly",

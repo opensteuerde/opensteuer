@@ -35,7 +35,7 @@ export interface Device {
 export interface Python {
   device: Device;
   /** Loads a part that not everybody needs. */
-  add(part: 'documents' | 'pdf' | 'pictures'): Promise<void>;
+  add(part: 'documents' | 'law' | 'pdf' | 'pictures'): Promise<void>;
 }
 
 export async function startPython(onProgress: (progress: Progress) => void): Promise<Python> {

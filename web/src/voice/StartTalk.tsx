@@ -16,6 +16,9 @@ interface Props {
   years: number[];
   /** What the page knows so far, by `year`, `name`, `birth`, `filing`, `partner`, `children`, `church` and `state`. */
   drafts: Drafts;
+  /** The questions answered so far. The page keeps them: another year loads anew and takes this view away. */
+  done: string[];
+  onAnswered: (keys: string[]) => void;
   birth: Question | undefined;
   church: Question | undefined;
   state: Question | undefined;
@@ -31,9 +34,8 @@ const simple = (key: string, type: Question['type'], question: string, over: Par
   text: { label: question, question, help: '', where_to_find: '', form: '' }, ...over,
 });
 
-export function StartTalk({ year, years, drafts, birth, church, state, busy, failure, onChange, onDone, onBack }: Props) {
+export function StartTalk({ year, years, drafts, done, onAnswered, birth, church, state, busy, failure, onChange, onDone, onBack }: Props) {
   const mode = useVoiceMode();
-  const [done, setDone] = useState<string[]>([]);
   /** The question somebody wanted to skip although the case needs it. */
   const [needed, setNeeded] = useState<string | null>(null);
   if (!mode) return null;
@@ -60,12 +62,12 @@ export function StartTalk({ year, years, drafts, birth, church, state, busy, fai
     leave([...done, ...Object.keys(answer)], { ...drafts, ...answer });
   };
   const leave = (now: string[], known: Drafts) => {
-    setDone(now);
+    onAnswered(now);
     setNeeded(null);
     const left = all.some((q) => !now.includes(q.key)) || (known.filing === 'joint' && !now.includes('partner')) || (known.church === true && state !== undefined && !now.includes('state'));
     if (!left) onDone();
   };
-  const reopen = (key: string) => setDone(all.slice(0, all.findIndex((q) => q.key === key)).map((q) => q.key));
+  const reopen = (key: string) => onAnswered(all.slice(0, all.findIndex((q) => q.key === key)).map((q) => q.key));
   const onCommand = (wish: string) => {
     if (wish === 'type') return mode.stop();
     if (wish === 'back') return place > 0 ? reopen((all[place - 1] as Question).key) : onBack();

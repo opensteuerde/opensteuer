@@ -991,22 +991,14 @@ tipps:
     ist die Übungsleiterpauschale bis 2025, nicht die Betriebsausgabenpauschale'
   - 'Tagespflege: 300 € galt nur bis 2022 (jetzt 400 €)'
   - Nebenberufs-Pauschale gilt nicht, wenn Übungsleiterpauschale greift (siehe so-)
-  - Quelle BMF-Schreiben selbst nur über Sekundärquellen gesehen
   rechtsgrundlage: 'BMF-Schreiben vom 06.04.2023 (Betriebsausgabenpauschalen); R 18.2 EStR (Fundstelle
     der Vereinfachung: Unklar); BMF 06.04.2023 Kindertagespflege'
   quellen:
-  - titel: Steuern sparen mit Betriebsausgabenpauschalen
-    url: https://www.etl.de/aktuelles/steuern-sparen-mit-betriebsausgabenpauschalen/
-    herausgeber: ETL
-    abgerufen: '2026-12-16'
-  - titel: BMF 06.04.2023 Ertragsteuerliche Behandlung der Kindertagespflege
-    url: https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Zielgruppen/Familien/2023-04-06-ertragsteuerliche-behandlung-der-kindertagespflege.pdf
-    herausgeber: Bayerisches Landesamt für Steuern
-    abgerufen: '2026-12-16'
+    - {titel: "EStH 2025, H 18.2 „Betriebsausgabenpauschale“", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
   gueltig_ab: 2023
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: se-haertausgleich-410
   titel: Härteausgleich bei geringen Nebeneinkünften (410 €)
   bereich: selbststaendige

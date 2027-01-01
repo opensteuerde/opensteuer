@@ -26,6 +26,15 @@ Material of others stands here only, with licence, origin and version. Rules for
 | Here | `pakete/app/src/opensteuer_app/filing_guide/SchibstedGrotesk-Regular.ttf`, `SchibstedGrotesk-Bold.ttf` |
 | Changes | Fixed weights 400 and 700 made from the variable font, character sets latin and latin-ext joined (fontTools) |
 
+### Official texts of tax law
+
+| | |
+|---|---|
+| Sources | Statutes: https://www.gesetze-im-internet.de (Federal Ministry of Justice). Handbooks, guidelines and letters: Federal Ministry of Finance, https://esth.bundesfinanzministerium.de, https://lsth.bundesfinanzministerium.de, https://ao.bundesfinanzministerium.de, https://usth.bundesfinanzministerium.de. Headnotes: Federal Fiscal Court, https://www.bundesfinanzhof.de |
+| Licence | None needed: official works, § 5 UrhG |
+| Here | `pakete/app/src/opensteuer_app/law/library.json.gz`; every address with day and checksum in `scripts/law_library/sources.tsv` |
+| Changes | Excerpts: menus, file plan numbers and passages with out-of-date amounts left out, cuts marked with "[…]"; an index added |
+
 ## Loaded when building
 
 Python packages are listed in `uv.lock`, packages for the page in `pnpm-lock.yaml`. The built page contains the licence texts of

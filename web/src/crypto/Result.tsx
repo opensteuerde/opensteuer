@@ -4,7 +4,7 @@ import { ActionBar, BackLink, focusInvalid } from '../flow/ActionBar';
 import { Heading } from '../flow/Heading';
 import { formatMoney, parseMoney, signOf } from '../money';
 import { t } from '../texts';
-import { Button, ChoiceGroup, Field, Icon, TextInput } from '../ui';
+import { Button, ChoiceGroup, Field, Fold, TextInput } from '../ui';
 import { cryptoApi, type Coin, type CoinSale, type CryptoView } from './api';
 import type { PageProps } from './CryptoPage';
 import { ct } from './texts';
@@ -148,18 +148,13 @@ export function Result(props: PageProps) {
           </Field>
         </div>
       )}
-      <details className="more">
-        <summary>
-          <span>{r.how}</span>
-          <span className="more-names">{r.howHint}</span>
-          <Icon name="chevron" />
-        </summary>
+      <Fold label={r.how} hint={r.howHint}>
         <div className="ledger crypto-how">
           {r.howText.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
-      </details>
+      </Fold>
       <ActionBar>
         {failed && (
           <p role="alert" className="ui-field-error">
@@ -200,11 +195,7 @@ function CoinLine({ coin }: { coin: Coin }) {
   );
   if (sales.length === 0) return <div className="row crypto-coin">{head}</div>;
   return (
-    <details className="row">
-      <summary className="crypto-coin">
-        {head}
-        <Icon name="chevron" />
-      </summary>
+    <Fold inside label={coin.coin} hint={facts.join(' · ')} value={outcome}>
       <ul className="crypto-sales">
         {sales.slice(0, shown).map((sale) => (
           <Sale key={sale.event} sale={sale} />
@@ -216,7 +207,7 @@ function CoinLine({ coin }: { coin: Coin }) {
         </Button>
       )}
       {!isZero(coin.rewards) && <p className="crypto-soft">{r.rewards(formatMoney(coin.rewards))}</p>}
-    </details>
+    </Fold>
   );
 }
 

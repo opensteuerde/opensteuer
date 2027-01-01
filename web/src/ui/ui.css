@@ -63,6 +63,11 @@
   .ui-icon {
     flex: none;
   }
+  .ui-choice-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+  }
 
   /* ---- Touch: no wait for a second tap, no grey flash of the browser; everything that can be pressed gives way a little. ---- */
   :is(a, button, label, summary, select, input, textarea) {
@@ -108,31 +113,40 @@
     background: var(--accent);
     color: var(--on-accent);
   }
-  .ui-button--primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+  @media (hover: hover) {
+    .ui-button--primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
   }
   .ui-button--secondary {
     border-color: var(--line-button);
     background: var(--page);
     color: var(--ink);
   }
-  .ui-button--secondary:hover:not(:disabled) {
-    border-color: var(--line-control);
+  @media (hover: hover) {
+    .ui-button--secondary:hover:not(:disabled) {
+      border-color: var(--line-control);
+    }
   }
   .ui-button--quiet {
     background: transparent;
     color: var(--ink-soft);
   }
-  .ui-button--quiet:hover:not(:disabled) {
-    background: var(--surface-strong);
-    color: var(--ink);
+  @media (hover: hover) {
+    .ui-button--quiet:hover:not(:disabled) {
+      background: var(--surface-strong);
+      color: var(--ink);
+    }
   }
   .ui-button--link {
-    padding-inline: 0;
-    background: transparent;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    padding-inline: 0.875rem;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .ui-button--link:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--ink) 12%, transparent);
+    }
   }
   .ui-button:disabled {
     opacity: 0.55;
@@ -287,8 +301,10 @@
       border-color var(--speed),
       transform var(--speed);
   }
-  .ui-choice:hover:not(:disabled) {
-    border-color: var(--ink);
+  @media (hover: hover) {
+    .ui-choice:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
   }
   .ui-choice:active:not(:disabled) {
     transform: scale(0.98);
@@ -377,9 +393,13 @@
     text-align: left;
     hyphens: manual;
   }
-  .ui-choices--tiles > .ui-choice[aria-pressed='true'],
-  .ui-choices--tiles > .ui-choice:hover:not(:disabled) {
+  .ui-choices--tiles > .ui-choice[aria-pressed='true'] {
     border-color: var(--on-marker);
+  }
+  @media (hover: hover) {
+    .ui-choices--tiles > .ui-choice:hover:not(:disabled) {
+      border-color: var(--on-marker);
+    }
   }
   .ui-choices--tiles .thing {
     grid-row: 1 / -1;
@@ -393,11 +413,16 @@
   .ui-choices--tiles .ui-choice-label {
     grid-column: 2;
     grid-row: 2;
+    padding-top: 0.75rem;
     font-weight: 600;
   }
   .ui-choices--tiles .ui-choice-hint {
     grid-column: 2;
     grid-row: 3;
+    padding-bottom: 0.75rem;
+  }
+  .ui-choices--tiles .ui-choice-label:not(:has(+ .ui-choice-hint)) {
+    padding-bottom: 0.75rem;
   }
   .ui-choices--tiles > .ui-choice > .ui-mark {
     position: absolute;
@@ -426,9 +451,11 @@
       margin-inline: auto;
     }
     .ui-choices--tiles .ui-choice-label,
-    .ui-choices--tiles .ui-choice-hint {
+    .ui-choices--tiles .ui-choice-hint,
+    .ui-choices--tiles .ui-choice-label:not(:has(+ .ui-choice-hint)) {
       grid-column: 1;
       align-self: start;
+      padding-block: 0;
       padding-inline: 1rem;
     }
     .ui-choices--tiles > .ui-choice > .ui-mark {
@@ -437,6 +464,116 @@
       translate: none;
     }
   }
+  /* ---- Folded: one full row that opens, the same everywhere (Fold.tsx). ---- */
+  .fold {
+    interpolate-size: allow-keywords;
+    border-radius: var(--radius-panel);
+    background: var(--page);
+  }
+  .fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+  }
+  .fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (hover: hover) {
+    .fold > summary:hover {
+      background: var(--surface);
+    }
+  }
+  .fold > summary > .ui-icon {
+    color: var(--ink-soft);
+    transition: rotate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .fold[open] > summary > .ui-icon {
+    rotate: 180deg;
+  }
+  .fold > summary > .thing {
+    flex: none;
+    width: 3.5rem;
+    margin-left: -0.625rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-control);
+    background: var(--tab-soft);
+  }
+  .fold-words {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .fold-label {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .fold-hint {
+    overflow: hidden;
+    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fold-value {
+    flex: none;
+    font-weight: 600;
+  }
+  .fold-body {
+    padding: 0.25rem 1.25rem 1.25rem;
+  }
+  .fold-body > :is(.ledger, .chain) {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .fold::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 260ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 200ms ease-out,
+      content-visibility 260ms allow-discrete;
+  }
+  .fold[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  /* A row of the card around it. */
+  .fold--inside {
+    border-radius: 0;
+    background: none;
+  }
+  .fold--inside > summary {
+    min-height: 3.25rem;
+    padding-inline: 0;
+  }
+  @media (hover: hover) {
+    .fold--inside > summary:hover {
+      background: none;
+    }
+    .fold--inside > summary:hover > .ui-icon {
+      color: var(--ink);
+    }
+  }
+  .fold--inside > .fold-body {
+    padding: 0 0 1rem;
+  }
+  .fold--inside + .fold--inside {
+    border-top: 1px solid var(--line);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fold::details-content,
+    .fold > summary > .ui-icon {
+      transition: none;
+    }
+  }
+
   .ui-points {
     display: grid;
     gap: 0.5rem;

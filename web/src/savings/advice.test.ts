@@ -8,7 +8,7 @@ const topic = (id: string, group: string, over: Partial<Topic> = {}): Topic => (
   id, group, entity: 'taxpayer', icon: id, implies: [], requires: null, reuses: null, source: null, confirms: [], unsupported: false, label: id, hint: '', reason: null, ...over,
 });
 const tip = (id: string, over: Partial<Advice> = {}): Advice => ({
-  id, kind: 'now', worth: 'medium', group: null, filing: [], topic: null, question: null, with: [], without: [], when: [], citation: '§ 9 EStG', source: 'https://example.org', title: id, text: '', depends: null, ...over,
+  id, kind: 'now', worth: 'medium', group: null, filing: [], topic: null, question: null, with: [], without: [], when: [], citation: '§ 9 EStG', source: 'https://example.org', title: id, text: '', depends: null, effect: null, reasons: [], ...over,
 });
 const person = (id: string, label: string): Entity => ({ id, kind: 'taxpayer', label, taxpayer_id: null, source_kind: null });
 const job = (id: string, owner: string): Entity => ({ id, kind: 'source', label: null, taxpayer_id: owner, source_kind: 'employment' });
@@ -62,7 +62,7 @@ describe('saving tips', () => {
 
   it('puts last what changes nothing at the moment', () => {
     const worth = (saves: string, above: string | null = null) => ({ saves, above, bound: null });
-    const sorted = byWorth(found(caseWith()), { worth: { 'laptop@p1': worth('0.00'), 'fees@p1': worth('30.00', '430.00'), 'repairs@hh': worth('20.00') }, work: {}, couple: null });
+    const sorted = byWorth(found(caseWith()), { worth: { 'laptop@p1': worth('0.00'), 'fees@p1': worth('30.00', '430.00'), 'repairs@hh': worth('20.00') }, work: {}, couple: null, rate: null, burden: null, capital: null, special: null });
     expect(sorted.map((f) => f.advice.id)).toEqual(['fees', 'repairs', 'laptop']);
   });
 });

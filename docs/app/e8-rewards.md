@@ -23,7 +23,10 @@ und habe gespendet"), typed or said in the conversation.
   `web/src/haptics.ts`, `native/App/Features/Haptics.swift`). Less is said without colour or pulse.
 - The amount in the bar waits for the new calculation. Before, the result of the old answers stood there for a moment and
   could look like a gain (`settled` in `web/src/useCase.ts`).
-- A finished area is named once at the bottom.
+- A finished area is named once at the bottom (`web/src/rewards/AreaDone.tsx`): its drawing gets a stamp, the line of all
+  areas gets one more piece, and the amount of the receipt for this area counts up where there is one. It takes no taps,
+  blocks nothing and goes by itself. The amount is the tax that is really saved, so a higher entry that changes nothing
+  brings nothing.
 
 ## Saving tips one at a time
 
@@ -41,5 +44,18 @@ so the lines add up to the total exactly.
 - Within an area the order matters: work costs up to the lump sum everybody gets bring nothing. That is why the receipt has
   one amount for each area and none for a single topic.
 
-The first time a refund is shown, the amount counts up and the lines appear one after the other. Whoever has to pay sees the
-amount at once. With reduced motion nothing moves.
+The first time a refund is shown, the amount counts up and every area gets its stamp on the sheet
+(`web/src/rewards/Stamps.tsx`). The chart and the receipt are drawn once they are on screen. Whoever has to pay sees the
+amount and the finished areas at once. With reduced motion nothing moves.
+
+## Charts
+
+`web/src/charts/` has the pictures that explain an amount. Each bar has its name and amount in words beside it, so nobody
+depends on the colour or the picture. Nothing is estimated: where a value is missing or a picture would be wrong, there is
+no chart.
+
+- `Balance`: what was paid in advance, the tax of the year, and the difference between them. None for an amount below zero.
+- The bars of the receipt start where the last area ended and lead to the total.
+- `Years`: the results of one person on a shared scale, refunds to the right of zero and payments to the left. A return
+  that was sent keeps the result it was sent with. More or less than last year is only said when both years are complete.
+- `Areas`: how many areas are finished.

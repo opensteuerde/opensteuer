@@ -33,7 +33,7 @@ percent, default 0), `computer` (yes/no), `life_years` (whole years).
   `limit_gross = 800 x (1 + VAT rate)` (952.00 at 19 %, 856.00 at 7 %). `price <= limit_gross` means a
   low-value asset: deducted completely in the year of purchase. A collective item (§ 6 Abs. 2a) does not apply to
   work expenses (Nr. 7 Satz 2 refers to § 6 Abs. 2 Satz 1 to 3 only).
-- Computer hardware and software (`computer` = yes): useful life 1 year (BMF 22.02.2022, parameter unchecked), so
+- Computer hardware and software (`computer` = yes): useful life 1 year (BMF 22.02.2022, parameter checked), so
   the full price in the year of purchase.
 - All other items: `amount_year = price x months_in_year / (life_years x 12)`. The first month is the purchase
   month (§ 7 Abs. 1 Satz 4: reduced by 1/12 for each full month before the purchase month). The life is entered by
@@ -103,11 +103,12 @@ At most one family trip per week (at most 53 per year). A company car for family
 
 ## Small items
 
-- `union_fees`: contributions (§ 9 Abs. 1 Satz 3 Nr. 3); on top of the lump sum from 2026.
-- `minor_work_expenses`: `application_costs`; `account_fee_flat` (yes/no, 16 EUR once per taxpayer);
+- `union_fees`: contributions (§ 9 Abs. 1 Satz 3 Nr. 3); on top of the lump sum from 2026. Until 2025 professional
+  associations are in the same answer. From 2026 they have their own, `association_fees`: § 9a Satz 3 names unions only.
+- `minor_work_expenses`: `application_costs`; `association_fees` (from 2026); `account_fee_flat` (yes/no, 16 EUR once per taxpayer);
   `work_phone_monthly_costs` x 20 %, at most 20 EUR per month, times `work_phone_months`.
-  The 16 EUR and the 20 % / 20 EUR are administrative practice (R 9.1 Abs. 5 LStR, tax office practice); both
-  parameters are `checked: false` because the text was not retrievable.
+  The 16 EUR and the 20 % / 20 EUR are administrative practice (ELSTER guide, Anlage N; R 9.1 Abs. 5
+  LStR).
 
 ## NotSupported and not modelled
 
@@ -121,8 +122,7 @@ At most one family trip per week (at most 53 per year). A company car for family
 
 ## Parameters not checked against a primary source
 
-`computer_useful_life_years` (BMF letter 22.02.2022), `work_phone_share`, `work_phone_monthly_cap` (R 9.1 Abs. 5
-LStR), `account_fee_flat` (administrative practice). All others were read on gesetze-im-internet.de on 21.12.2026
+None any more (see `regeln/QUELLE.md`). The values were read on gesetze-im-internet.de on 21.12.2026
 (current text and archived 2025 version for the values that differ between the years).
 
 ## Repeating questions

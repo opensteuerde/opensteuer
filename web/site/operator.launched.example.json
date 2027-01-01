@@ -1,0 +1,11 @@
+{
+  "name": "Example Software",
+  "owner": "Erika Beispiel",
+  "street": "Musterweg 1",
+  "city": "12345 Musterstadt",
+  "country": "Deutschland",
+  "email": "kontakt@example.org",
+  "url": "https://example.org",
+  "launched": true,
+  "app": "https://app.example.org"
+}

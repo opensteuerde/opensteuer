@@ -1,6 +1,8 @@
 /** After sending: a moment to be glad, then what comes next. The result shown is the one that was sent. */
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { formatDate } from '../dashboard/model';
+import { feel } from '../haptics';
 import { signOf } from '../money';
 import type { Assessment } from '../types';
 import { Button, buttonClass, Icon, Money } from '../ui';
@@ -9,22 +11,36 @@ import { filingLink, KeepReady, outcome } from './parts';
 import { f } from './texts';
 import type { Filing, Submission } from './types';
 
+/** "Juni 2027": the month so many months after a day. */
+function monthAfter(day: string, months: number): string {
+  const [year, month] = day.split('-').map(Number) as [number, number];
+  return new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date(year, month - 1 + months, 1));
+}
+
 export function Sent({ id, sent, filing, assessment }: { id: number; sent: Submission; filing: Filing; assessment: Assessment }) {
   const navigate = useNavigate();
   const submission = useSubmission(id);
   // Only right after sending; coming back later the page stands still.
-  const fresh = (useLocation().state as { fresh?: boolean } | null)?.fresh === true;
+  const state = useLocation().state as { fresh?: boolean } | null;
+  const [fresh] = useState(state?.fresh === true);
+  useEffect(() => {
+    if (!fresh) return;
+    feel('finale');
+    window.scrollTo?.(0, 0);
+    // A page loaded again is no second finish.
+    navigate(filingLink(id), { replace: true, state: null });
+  }, [fresh, id, navigate]);
   const balance = sent.figures.balance;
   const sign = signOf(balance);
   const names = assessment.entities.filter((entity) => entity.kind === 'taxpayer' && entity.label).map((entity) => entity.label!.split(' ')[0]);
   const steps: [string, string, 'done' | 'now' | 'next'][] = [
-    [f.done.sentOn(formatDate(sent.sent_on), f.done[sent.route]), '', 'done'],
-    [f.done.wait, f.done.waitText, sent.notice ? 'done' : 'now'],
+    [f.done.sentOn, '', 'done'],
+    [f.done.wait, f.done.waitText(monthAfter(sent.sent_on, 5)), sent.notice ? 'done' : 'now'],
     [f.done.notice, f.done.noticeText, sent.notice ? 'done' : 'next'],
     [f.done.compare, f.done.compareText, sent.notice ? 'done' : 'next'],
   ];
   return (
-    <div className="page filing" data-tab="about">
+    <div className="page filing filing--sent" data-tab="about">
       <div className={`sheet sheet--result filing-done${fresh ? ' filing-done--fresh' : ''}`}>
         <svg className="filing-check" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="29" />
@@ -39,7 +55,9 @@ export function Sent({ id, sent, filing, assessment }: { id: number; sent: Submi
             <Money amount={balance} kind="balance" size="figure" />
           </p>
         )}
+        <p className="filing-stamp">{f.done.sent(formatDate(sent.sent_on), f.done[sent.route])}</p>
       </div>
+      <div className="filing-body">
       {sent.reopened && (
         <section className="card filing-changed">
           <p>{f.done.changed}</p>
@@ -89,6 +107,7 @@ export function Sent({ id, sent, filing, assessment }: { id: number; sent: Submi
           </p>
         )}
       </footer>
+      </div>
     </div>
   );
 }

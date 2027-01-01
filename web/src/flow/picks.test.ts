@@ -53,6 +53,14 @@ describe('picture walls', () => {
     expect(pickedFrom(picks, work, { 'src.s1.account_fee_flat': false }, undefined, true)).toEqual({});
   });
 
+  it('puts a professional association into the question of its year', () => {
+    const before = wallOf('work_costs', [q('src.s1.union_fees')], []);
+    expect(before.filter((p) => p.to === 'union_fees').map((p) => p.id)).toEqual(['union', 'association']);
+    const now = wallOf('work_costs', [q('src.s1.union_fees'), q('src.s1.association_fees')], []);
+    expect(now.filter((p) => p.to === 'union_fees').map((p) => p.id)).toEqual(['union']);
+    expect(now.find((p) => p.id === 'association')?.to).toBe('association_fees');
+  });
+
   it('forgets a wall without entries', () => {
     const interview = withPicks({}, 'other_insurance:p1', { liability: { amount: '1', per: 'year' } });
     expect(interview.picks?.['other_insurance:p1']).toBeDefined();

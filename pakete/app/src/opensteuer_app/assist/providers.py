@@ -219,7 +219,10 @@ class AnthropicMessages:
     path: str = "/v1/messages"
 
     def headers(self, key: str | None) -> dict[str, str]:
-        headers = {"Authorization": f"Bearer {key}", "anthropic-version": ANTHROPIC_VERSION}
+        headers = {"anthropic-version": ANTHROPIC_VERSION}
+        if key is None:
+            return headers
+        headers["Authorization"] = f"Bearer {key}"
         if FROM_BROWSER:
             # Without it the API refuses a request that comes from a page.
             headers["anthropic-dangerous-direct-browser-access"] = "true"

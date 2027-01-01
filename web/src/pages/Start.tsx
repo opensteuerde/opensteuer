@@ -1,31 +1,38 @@
-// The first step of a new case: who files, how, with how many children. Creates the case with exactly
-// what was answered and hands over to the flow.
+// The first step of a new case, one question per screen: who files, how, with how many children. Every answer appears on
+// the card beside it. Creates the case with exactly what was answered and hands over to the flow.
 
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { api } from '../api';
+import { Failed } from '../components/Failed';
 import { ActionBar, focusInvalid, SubmitButton } from '../flow/ActionBar';
-import { Heading } from '../flow/Heading';
 import { AnsweredLine } from '../flow/AnsweredLine';
-import { isTapped, QuestionField } from '../flow/QuestionField';
-import { Button } from '../ui';
+import { isTapped, NONE, QuestionField, toggled } from '../flow/QuestionField';
+import { Button, ChoiceGroup, Icon, Points } from '../ui';
+import { Waiting } from '../flow/Waiting';
 import { isBlank, parseDraft, type Drafts } from '../flow/drafts';
 import { f } from '../filing/texts';
 import { useCases } from '../dashboard/useCases';
 import { dueText } from '../people/due';
 import { OtherYear } from '../people/OtherYear';
-import { useCatalogue, useStore, useYears } from '../hooks';
+import { formatDate } from '../dashboard/model';
+import { useCatalogue, useEarlierYears, useStore, useYears } from '../hooks';
+import { Card } from '../start/Card';
+import { ChildrenPicture, FilingPicture, YearLeaf } from '../start/Pictures';
+import { FromFile, TakeOver, useTakeOver } from '../start/TakeOver';
+import { st } from '../start/texts';
+import '../start/start.css';
 import { t } from '../texts';
 import { yearLink } from '../year/YearPage';
 import type { Filing, Question } from '../types';
-import { useVoiceMode, VoicePage } from '../voice/mode';
+import { SpeakButton, useVoiceMode, VoicePage } from '../voice/mode';
 import { StartTalk } from '../voice/StartTalk';
 
 const CHILDREN = ['0', '1', '2', '3', '4'];
 const FILINGS = ['single', 'joint', 'separate'] as const;
 /** The tapped answer is seen for this long before the next question comes. */
-const SEEN_MS = 200;
+const SEEN_MS = 380;
 
 /** A question of this page that no catalogue has, in the form the other steps use. */
 const asked = (key: keyof typeof t.who.ask, type: Question['type'], options: Question['options'] = []): Question => ({
@@ -40,7 +47,7 @@ export function Start() {
   const cases = useCases();
   const source = cases.data?.find((a) => String(a.id) === from && a.entities.length > 0);
   const year = Number(params.get('jahr'));
-  if (from && cases.isPending) return <p className="page muted">{t.loading}</p>;
+  if (from && cases.isPending) return <Waiting />;
   return source && year ? <OtherYear source={source} year={year} /> : <NewCase />;
 }
 
@@ -72,6 +79,8 @@ function FirstQuestions() {
   const wanted = years.data?.years.find((y) => y === Number(params.get('jahr')));
   const [drafts, setDrafts] = useState<Drafts>({});
   const [passed, setPassed] = useState<string[]>([]);
+  /** The same for the spoken questions, by their short names. */
+  const [told, setTold] = useState<string[]>([]);
   // An answered question that was opened again.
   const [again, setAgain] = useState<string>();
   // Tapped and about to go on: no button may appear that is gone a moment later.
@@ -87,6 +96,10 @@ function FirstQuestions() {
 
   const year = drafts.year === undefined ? (wanted ?? years.data?.usual) : Number(drafts.year);
   const catalogue = useCatalogue(year);
+  const earlier = useEarlierYears();
+  /** The years before that can still be filed and are not here yet. */
+  const missing = (earlier.data?.years ?? []).filter((y) => !y.voluntary_over && y.year !== year && y.case === null && y.filed === null);
+  const takeOver = useTakeOver(year ?? 0);
   const known = (suffix: string): Question[] => {
     const found = catalogue.data?.questions.find((q) => q.pattern === `tp.{taxpayer}.${suffix}`);
     return found ? [{ ...found, key: `tp.p1.${suffix}` }] : [];
@@ -100,6 +113,7 @@ function FirstQuestions() {
     asked('children', 'choice', CHILDREN.map((value) => ({ value, label: value }))),
     ...known('church_member'),
     ...(drafts['tp.p1.church_member'] === true ? known('state') : []),
+    ...(missing.length > 0 ? [asked('filed', 'checks', [...missing.map((y) => ({ value: String(y.year), label: String(y.year) })), { value: NONE, label: st.filed.none }])] : []),
   ];
   const shown: Drafts = { year: year === undefined ? undefined : String(year), ...drafts };
   const current = questions.find((q) => q.key === again) ?? questions.find((q) => !passed.includes(q.key));
@@ -120,7 +134,7 @@ function FirstQuestions() {
     row.tabIndex = -1;
     const touch = typeof window.matchMedia !== 'function' || window.matchMedia('(pointer: coarse)').matches;
     ((touch ? null : row.querySelector<HTMLElement>('[data-autofocus]')) ?? row).focus({ preventScroll: true });
-    row.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    window.scrollTo?.({ top: 0 });
   }, [currentKey]);
 
   /** Takes the answer to this question, or says what is wrong with it. */
@@ -144,6 +158,13 @@ function FirstQuestions() {
     else void create();
   }
 
+  /** What was said about earlier years; nothing if the question was left open. */
+  function filedYears() {
+    if (isBlank(drafts.filed)) return {};
+    const done = String(drafts.filed).split(',');
+    return { filed_years: Object.fromEntries(missing.map((y) => [String(y.year), done.includes(String(y.year))])) };
+  }
+
   async function create() {
     if (saving.current || year === undefined) return;
     saving.current = true;
@@ -163,7 +184,7 @@ function FirstQuestions() {
         add: people.map((label, i) => ({ kind: 'taxpayer' as const, id: `p${i + 1}`, label })),
         facts: Object.fromEntries(facts),
         spoken: facts.map(([key]) => key).filter((key) => spoken.current.has(key)),
-        interview: { children: Number(drafts.children), seen: ['f:about:p1'] },
+        interview: { children: Number(drafts.children), seen: ['f:about:p1'], ...filedYears() },
       });
       await client.invalidateQueries({ queryKey: ['cases'] });
       navigate(yearLink(id));
@@ -181,7 +202,8 @@ function FirstQuestions() {
     void create();
   });
 
-  if (year === undefined || !catalogue.data) return <p className="page muted">{years.isError || catalogue.isError ? t.loadFailed : t.loading}</p>;
+  if (years.isError || catalogue.isError) return <Failed />;
+  if (year === undefined || !catalogue.data) return <Waiting />;
   if (talk?.on) {
     const short = Object.fromEntries(Object.entries(PERSONAL).map(([name, key]) => [name, shown[key]]));
     return (
@@ -190,6 +212,8 @@ function FirstQuestions() {
           year={year}
           years={years.data?.years ?? []}
           drafts={{ ...shown, ...short }}
+          done={told}
+          onAnswered={setTold}
           birth={known('birth_date')[0]}
           church={known('church_member')[0]}
           state={known('state')[0]}
@@ -208,34 +232,115 @@ function FirstQuestions() {
     );
   }
   const blank = current && isBlank(shown[current.key]);
+  const index = current ? questions.indexOf(current) : questions.length;
+  const previous = questions[index - 1];
+  const open = missing.filter((y) => !isBlank(drafts.filed) && !String(drafts.filed).split(',').includes(String(y.year))).map((y) => y.year);
+
+  function answer(question: Question, value: Drafts[string]) {
+    const given = { ...shown, [question.key]: value };
+    setDrafts({ ...drafts, [question.key]: value });
+    spoken.current.delete(question.key);
+    setError(undefined);
+    if (value === undefined || !isTapped(question)) return;
+    setTapped(question.key);
+    clearTimeout(pause.current);
+    pause.current = setTimeout(() => goOn(question, given), SEEN_MS);
+  }
+
+  /** The questions whose answers are pictures. */
+  function pictures(question: Question) {
+    const name = question.text?.question;
+    const common = { label: name, variant: 'tiles' as const, disabled: busy, autoFocusFirst: true };
+    const chosen = shown[question.key];
+    const one = { ...common, selected: isBlank(chosen) ? [] : [String(chosen)], onToggle: (value: string) => answer(question, value) };
+    if (question.key === 'year')
+      return (
+        <ChoiceGroup<string>
+          {...one}
+          className="st-tiles st-tiles--years"
+          options={question.options.map(({ value }) => {
+            const deadline = years.data?.deadlines[value];
+            const hint = !deadline ? undefined : deadline.running ? st.year.running : deadline.voluntary_over ? st.year.over : st.year.until(formatDate(deadline.voluntary));
+            return { value, label: value, hint, icon: <YearLeaf year={Number(value)} /> };
+          })}
+        />
+      );
+    if (question.key === 'filing') return <ChoiceGroup<string> {...one} className="st-tiles" options={FILINGS.map((value) => ({ value, ...t.who.filingChoices[value], icon: <FilingPicture filing={value} /> }))} />;
+    if (question.key === 'children')
+      return <ChoiceGroup<string> {...one} className="st-tiles st-tiles--children" options={CHILDREN.map((value) => ({ value, label: value, hint: st.children(Number(value)), icon: <ChildrenPicture n={Number(value)} /> }))} />;
+    if (question.key === 'filed') {
+      const done = isBlank(chosen) ? [] : String(chosen).split(',');
+      return (
+        <ChoiceGroup<string>
+          {...common}
+          className="st-tiles st-tiles--years"
+          selected={done}
+          options={missing.map((y) => ({ value: String(y.year), label: String(y.year), hint: st.filed.until(formatDate(y.voluntary)), icon: <YearLeaf year={y.year} done={done.includes(String(y.year))} /> }))}
+          onToggle={(value) => answer(question, toggled(question.options, chosen, value))}
+        />
+      );
+    }
+    return undefined;
+  }
+
+  const title = current ? (current.text?.question ?? current.text?.label ?? '') : st.ready.title(year);
+  const why = !current ? st.ready.text : current.key === 'year' ? dueText(year, years.data?.deadlines[year]) : st.why[current.key.split('.').at(-1) as string];
   return (
-    <div className="flow flow--start">
-      <form ref={form} className="step" onSubmit={submit} noValidate>
-        <Heading title={t.who.title(year)} intro={dueText(year, years.data?.deadlines[year]) ?? t.who.intro} group="about" opening={passed.length === 0} />
-        <div className="ledger ledger--talk">
-          {questions.map((q) =>
-            q === current ? (
-              <QuestionField
-                key={q.key}
-                question={q}
-                single={false}
-                large
-                value={shown[q.key]}
-                error={error}
-                disabled={busy}
-                onChange={(value) => {
-                  const given = { ...shown, [q.key]: value };
-                  setDrafts({ ...drafts, [q.key]: value });
-                  spoken.current.delete(q.key);
-                  setError(undefined);
-                  if (value === undefined || !isTapped(q)) return;
-                  setTapped(q.key);
-                  clearTimeout(pause.current);
-                  pause.current = setTimeout(() => goOn(q, given), SEEN_MS);
-                }}
-              />
-            ) : (
-              passed.includes(q.key) && (
+    <div className="flow flow--start" data-tab="about">
+      <form
+        ref={form}
+        className="step"
+        onSubmit={(event) => {
+          // None of the years ticked is an answer as well.
+          if (current?.key === 'filed' && blank) {
+            event.preventDefault();
+            setDrafts({ ...drafts, filed: NONE });
+            setPassed((old) => [...new Set([...old, 'filed'])]);
+            return setAgain(undefined);
+          }
+          submit(event);
+        }}
+        noValidate
+      >
+        <div className="step-side">
+          <header className="step-head step-head--opening">
+            <h1 className="question" tabIndex={-1}>
+              {title}
+            </h1>
+            <div className="st-count">
+              <p>{current ? st.count(index + 1, questions.length) : t.who.title(year)}</p>
+              <div aria-hidden="true">
+                {questions.map((q, n) => (
+                  <span key={q.key} className={n < index ? 'st-dot st-dot--done' : n === index ? 'st-dot st-dot--now' : 'st-dot'} />
+                ))}
+              </div>
+            </div>
+            {why && <p className="step-intro">{why}</p>}
+            <SpeakButton />
+            <Card
+              year={year}
+              filing={drafts.filing as string | undefined}
+              name={drafts.name as string | undefined}
+              partner={drafts.partner as string | undefined}
+              birth={passed.includes('tp.p1.birth_date') ? (drafts['tp.p1.birth_date'] as string | undefined) : undefined}
+              children={isBlank(drafts.children) ? undefined : Number(drafts.children)}
+            />
+          </header>
+        </div>
+        {current?.key === 'year' && takeOver.length > 0 && (
+          <>
+            <TakeOver items={takeOver} />
+            <h2 className="st-fresh">{st.take.fresh}</h2>
+          </>
+        )}
+        {current ? (
+          <div className="st-ask">
+            <QuestionField key={current.key} question={current} single large value={shown[current.key]} error={error} disabled={busy} control={pictures(current)} onChange={(value) => answer(current, value)} />
+          </div>
+        ) : (
+          <>
+            <section className="ledger ledger--talk" aria-label={st.ready.answers}>
+              {questions.map((q) => (
                 <AnsweredLine
                   key={q.key}
                   question={q}
@@ -248,11 +353,12 @@ function FirstQuestions() {
                     setAgain(q.key);
                   }}
                 />
-              )
-            ),
-          )}
-        </div>
-        {!current && <p className="meta">{f.hint.start}</p>}
+              ))}
+            </section>
+            <Points large items={[['check', st.ready.free], ...(open.length > 0 ? [['time', st.ready.earlier(open)] as const] : []), ['form', f.hint.start]]} />
+          </>
+        )}
+        {current?.key === 'year' && takeOver.length === 0 && <FromFile year={year} />}
         <ActionBar>
           {failed && (
             <p role="alert" className="ui-field-error">
@@ -260,12 +366,28 @@ function FirstQuestions() {
             </p>
           )}
           <div className="action-row">
-            {current && current.screen !== 'start' && blank && (
-              <Button variant="quiet" onClick={() => goOn(current, shown)}>
+            {previous && (
+              <Button
+                variant="quiet"
+                className="back"
+                disabled={busy}
+                onClick={() => {
+                  clearTimeout(pause.current);
+                  setError(undefined);
+                  setTapped(undefined);
+                  setAgain(previous.key);
+                }}
+              >
+                <Icon name="back" />
+                <span className="back-word">{st.back}</span>
+              </Button>
+            )}
+            {current && (current.screen !== 'start' || current.key === 'filed') && blank && (
+              <Button variant="quiet" onClick={() => (setPassed((old) => [...new Set([...old, current.key])]), setAgain(undefined))}>
                 {t.step.later}
               </Button>
             )}
-            {!(current && isTapped(current) && (blank || tapped === current.key)) && <SubmitButton busy={busy}>{current ? t.step.next : t.who.begin}</SubmitButton>}
+            {!(current && isTapped(current) && (blank || tapped === current.key)) && <SubmitButton busy={busy}>{!current ? t.who.begin : current.key === 'filed' && blank ? st.filed.none : t.step.next}</SubmitButton>}
           </div>
         </ActionBar>
       </form>

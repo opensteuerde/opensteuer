@@ -57,8 +57,8 @@ describe('what the host includes', () => {
   it('comes first in the settings, names both receivers and is on after one tap', async () => {
     const { puts } = program();
     const user = show(<SettingsPage />);
-    expect(await screen.findByText(i.goes.model('Beispiel'))).toBeVisible();
-    expect(screen.getByText(i.goes.speech('Fish Audio'))).toBeVisible();
+    expect(await screen.findByText(i.goes.model)).toHaveTextContent('Beispiel');
+    expect(screen.getByText(i.goes.speech)).toHaveTextContent('Fish Audio');
     expect(screen.getByText(i.free)).toBeVisible();
     expect(await button(/^OpenAI/)).toBeVisible();
     expect(puts).toEqual([]);
@@ -145,7 +145,7 @@ describe('what the host includes', () => {
     program({ status: { ...none, provider: 'included', reason: 'new_receiver', included: { name: 'x', operator: 'Somebody', new: false } }, speech: false });
     show(<SettingsPage />);
     expect(await screen.findByText(i.gone.new_receiver!)).toBeVisible();
-    expect(await screen.findByText(i.goes.model('Somebody'))).toBeVisible();
+    expect(await screen.findByText(i.goes.model)).toHaveTextContent('Somebody');
   });
 
   it('changes nothing without the entry', async () => {

@@ -76,14 +76,13 @@ describe('CertificateUpload', () => {
     expect(await screen.findByRole('dialog')).not.toHaveTextContent('Soli (Nr. 5)');
   });
 
-  it('folds away the lines few people have, and takes no 0 for them', async () => {
+  it('names the lines few people have in one line, and takes no 0 for them', async () => {
     answer({ ...found, unread: [], unseen: ['17', '22b', '23b'] });
     const { choose } = show();
     await choose(file());
     const dialog = await screen.findByRole('dialog');
-    const summary = within(dialog).getByText('3 seltene Zeilen nicht sicher gelesen');
-    expect(summary.closest('details')).not.toHaveAttribute('open');
-    expect(summary.closest('details')).toHaveTextContent('Nr. 17, 22b, 23b');
+    expect(within(dialog).getByText('3 seltene Zeilen nicht sicher gelesen')).toBeInTheDocument();
+    expect(dialog).toHaveTextContent('Nr. 17, 22b, 23b');
     expect(dialog).not.toHaveTextContent('Bitte selbst eintragen');
     expect(dialog).not.toHaveTextContent('Soli (Nr. 5)');
   });

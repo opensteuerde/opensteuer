@@ -47,6 +47,7 @@ default 0 or False.
 | eu_spouse_or_unlimited_by_application | B | opt; true raises NotSupported (§ 46 Abs. 2 Nr. 7); the remarriage rule (Nr. 6) is modelled since E3c, see `e3c-family.md` |
 | support_paid | A | opt; total of the support payments; if > 0 the persons are required (§ 33a Abs. 1, see `e3b-deductions.md`) |
 | concurrent_employment | B | required for `assessment_reason` if the taxpayer has more than one employment source: several employers at the same time (§ 46 Abs. 2 Nr. 2) |
+| bonus_without_earlier_wages | B | opt; letter S in line 2 of a certificate (§ 46 Abs. 2 Nr. 5a). `filing_duty` needs the answer if the taxpayer has more than one employment source and nothing else obliges |
 
 ### Employment `src.<id>.` (one per wage tax certificate)
 
@@ -199,6 +200,8 @@ Entity in brackets. Each is one `@node`.
   § 36 Abs. 2 Nr. 1. Prepaid church tax is a special expense of the year of payment, entered separately.
 - `balance` [assessment]: map {income_tax, solidarity, church_tax, total}. Positive means payment and
   negative means refund.
+- `filing_duty` [assessment]: "must" with the sections, "voluntary" or "unknown" with a doubt; see
+  `docs/app/e5d-filing.md`. `assessment_reason` covers § 46 only and must not be read as the duty to file.
 - `assessment_reason` [assessment]: "mandatory" with § 46 Abs. 2 numbers, or "application". The
   reasons are Nr. 1 (side income > 410), Nr. 2 (several employers at once or class 6), Nr. 3 (refund
   of basic health contributions > 410 and wages above the threshold), Nr. 3a (joint, both with wages,
@@ -241,8 +244,7 @@ Where the draft and the law differed, the code follows the law.
 10. **Single parent relief:** `single_parent_months` is required when a linked child has child status
     (incomplete otherwise); joint filing returns 0.
 11. **Fact conflicts** (`resolve_facts`) compare normalised values (numbers as Decimal), so 1 and "1.00" agree.
-12. **Review of `checked` flags:** `pension_contributions_max` is `checked: false` (the 24.7 % rate was not
-    read); `church_tax_rates` stay `checked: false` (no official source was readable).
+12. **Review of `checked` flags:** `pension_contributions_max` is checked since 01.01.2027; `church_tax_rates` stay `checked: false` (no official source was readable).
 13. **Engine:** `Engine.parameters_used` (key to checked flag) is filled in `Calc.param`, so
    `parameters_unchecked` works with `trace=False`.
 

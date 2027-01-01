@@ -882,6 +882,10 @@ def _advice_fits(case: Case, advice: Advice, owner: str) -> bool:
     if any(map(chosen, advice.without)):
         return False
     for rule in advice.when:
+        if rule.of == "household":
+            if not holds(f"{HOUSEHOLD}.{rule.when}", False, rule, case.values):
+                return False
+            continue
         about = [
             e["id"]
             for e in case.entities

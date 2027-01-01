@@ -268,18 +268,14 @@ tipps:
     skizze: nachzahlung > 0 and zeitraum > 12 monate
   fallen:
   - Lohnsteuerbescheinigung beachten
-  - >-
-    Unklar: Ob bei mehrjähriger Tätigkeit auch im Lohnsteuerabzug möglich bleibt, nach Gesetz 2025 prüfen
+  - Seit 2025 rechnet der Arbeitgeber die Ermäßigung nicht mehr beim Lohnsteuerabzug, nur die Steuererklärung
   rechtsgrundlage: § 34 Abs. 2 Nr. 4 EStG
   quellen:
-  - titel: § 34 EStG
-    url: https://www.gesetze-im-internet.de/estg/__34.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 34 EStG", url: "https://www.gesetze-im-internet.de/estg/__34.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2004
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: an-progressionsvorbehalt
   titel: 'Progressionsvorbehalt: Lohnersatzleistungen verpflichten zur Steuererklärung'
   bereich: arbeitnehmer-sonstiges
@@ -1150,22 +1146,16 @@ tipps:
     - frage:bausparvertrag
     skizze: bausparvertrag and zve < 35000
   fallen:
-  - Antrag bis Ende des Folgejahres bei Bausparkasse
+  - Antrag bis Ende des zweiten Folgejahres bei der Bausparkasse (§ 4 WoPG)
   - Wohnungsbauverwendung nach Bindungsfrist
   rechtsgrundlage: § 3 WoPG
   quellen:
-  - titel: § 2a WoPG (Wohnungsbauprämie)
-    url: https://www.gesetze-im-internet.de/wopg/__2a.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: Wohnungsbauprämie
-    url: https://finanztip.de/bausparvertrag/wohnungsbaupraemie/
-    herausgeber: Finanztip
-    abgerufen: '2026-12-16'
+    - {titel: "§ 2a WoPG", url: "https://www.gesetze-im-internet.de/wopg/__2a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+    - {titel: "§ 3 WoPG", url: "https://www.gesetze-im-internet.de/wopg/__3.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2021
   gueltig_bis: null
   prioritaet: niedrig
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: an-aktivrente-arbeitnehmer
   titel: 'Aktivrente: 2.000 € im Monat steuerfrei dazuverdienen'
   bereich: arbeitnehmer-sonstiges

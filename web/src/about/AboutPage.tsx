@@ -1,7 +1,7 @@
 // `/ueber`: what this program is, where its source lies (section 13 of the AGPL asks for that) and whose work is inside.
 
 import { useEffect, useState } from 'react';
-import { buttonClass, Icon, Points } from '../ui';
+import { buttonClass, Fold, Points } from '../ui';
 import { a } from './texts';
 import './about.css';
 
@@ -42,13 +42,9 @@ export function AboutPage({ project = __PROJECT__ }: { project?: typeof __PROJEC
       <section aria-labelledby="others">
         <h2 id="others">{a.others}</h2>
         <p>{a.othersText}</p>
-        <details className="card about-licences" onToggle={load}>
-          <summary>
-            {a.show}
-            <Icon name="chevron" size={20} />
-          </summary>
+        <Fold className="about-licences" onToggle={load} label={a.show}>
           <pre tabIndex={0}>{text ?? a.loading}</pre>
-        </details>
+        </Fold>
       </section>
     </div>
   );

@@ -41,12 +41,19 @@ def _day(iso: str) -> str:
     return f"{date.fromisoformat(iso):%d.%m.%Y}"
 
 
+def _deadline(texts: Mapping[str, Any], iso: str, must: bool) -> str:
+    when = "deadline_over" if date.fromisoformat(iso) < date.today() else "deadline"
+    text: str = texts[when if must else f"{when}_if"]
+    return text.format(date=_day(iso))
+
+
 def _line(texts: Mapping[str, Any], line: Mapping[str, Any]) -> dict[str, Any]:
-    more = [
+    place = [
         line["person"],
         texts["kz"].format(kz=line["kz"]) if line["kz"] else None,
-        line["note"],
+        texts["edata"] if line["edata"] else None,
     ]
+    more = [" · ".join(part for part in place if part), line["note"]]
     problem = line["problem"]
     if problem is not None:
         missing = problem["kind"] == "missing"
@@ -84,6 +91,7 @@ def render_guide(
     route: str,
     balance: str | None,
     deadline: Mapping[str, str] | None,
+    must: bool,
     forms: Sequence[Mapping[str, Any]],
     documents: Sequence[Mapping[str, Any]],
     steps: Sequence[Mapping[str, Any]],
@@ -108,6 +116,9 @@ def render_guide(
                 "position": texts["form_position"].format(index=index, count=len(forms)),
                 "count": texts["lines_one"] if count == 1 else texts["lines"].format(count=count),
                 "lines": [_line(texts, line) for line in form["lines"]],
+                "edata": any(line["edata"] for line in form["lines"]),
+                # Name, tax number and account stand on the main form; the app never asks for them.
+                "own": texts["own"] if form["id"].startswith("est1") else [],
             }
         )
     blocks = []
@@ -136,7 +147,7 @@ def render_guide(
         "author": " und ".join(name for name in people if name),
         "result_label": result,
         "amount": amount,
-        "deadline": None if deadline is None else texts["deadline"].format(date=_day(deadline["mandatory"])),
+        "deadline": None if deadline is None else _deadline(texts, deadline["mandatory"], must),
         "steps": _steps(texts, route, year, len(people) > 1, bool(send)),
         "forms": pages,
         "send": send,

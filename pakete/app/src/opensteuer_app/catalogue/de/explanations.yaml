@@ -53,11 +53,11 @@ terms:
     term: Pflichtveranlagung
     plain: Wann du abgeben musst
     also: "Pflicht zur Abgabe, Antragsveranlagung, muss ich eine Steuererklärung machen, freiwillig"
-    what: "Manche müssen eine Steuererklärung abgeben, andere machen es freiwillig. Müssen heißt es zum Beispiel, wenn du neben dem Lohn noch Geld hattest, von dem keine Steuer abging."
+    what: "Manche müssen eine Steuererklärung abgeben, andere machen es freiwillig. Müssen heißt es zum Beispiel, wenn du neben dem Lohn noch Geld hattest, von dem keine Steuer abging. Ohne Lohn kommt es darauf an, ob dein Einkommen über dem Grundfreibetrag liegt."
     example: "Du hast neben deinem Lohn 1.500 € mit einem Nebenjob auf Rechnung verdient. Das sind mehr als {param:employment.mandatory_assessment_side_income_threshold}, also musst du abgeben."
     you: "opensteuer sagt dir auf der Übersicht, was bei dir gilt. Freiwillig abzugeben kann sich lohnen, weil oft Geld zurückkommt."
-    law: "§ 46 Abs. 2 EStG"
-    nodes: [assessment_reason, side_income, electronic_filing]
+    law: "§ 46 Abs. 2 EStG, § 56 EStDV"
+    nodes: [filing_duty, assessment_reason, side_income, electronic_filing]
 
   deadline:
     term: Abgabefrist

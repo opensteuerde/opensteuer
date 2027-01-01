@@ -13,10 +13,12 @@ interface Props {
   /** The first step of an area: on a phone only this one shows the picture. */
   opening?: boolean;
   tip?: ReactNode;
+  /** Something to answer is on the page, so it can be said as well. */
+  asks?: boolean;
 }
 
 /** The question of a step and the help beside it; the question receives the focus when the step changes. */
-export function Heading({ title, about, intro, group, thing, opening = false, tip }: Props) {
+export function Heading({ title, about, intro, group, thing, opening = false, tip, asks = true }: Props) {
   return (
     <div className="step-side">
       <header className={`step-head${opening ? ' step-head--opening' : ''}`}>
@@ -25,7 +27,7 @@ export function Heading({ title, about, intro, group, thing, opening = false, ti
         </h1>
         {about && <p className="step-about">{about}</p>}
         {intro && <p className="step-intro">{intro}</p>}
-        <SpeakButton />
+        {asks && <SpeakButton />}
         {thing ? (
           <div className="picture picture--thing">
             <Thing name={thing} />

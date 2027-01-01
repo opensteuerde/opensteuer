@@ -21,9 +21,11 @@ from steuerkern.yaml_loader import load_file
 
 from opensteuer_app import service, updates
 from opensteuer_app.database import AssessmentRow
+from opensteuer_app.filing_duty import UNKNOWN
 from opensteuer_app.forms import build_forms
 from opensteuer_app.guide_pdf import render_guide
 from opensteuer_app.overview import build_overview
+from opensteuer_app.review import review_of
 from opensteuer_app.rule_data import per_data_set
 from opensteuer_app.submission import (
     FIGURES,
@@ -111,13 +113,16 @@ def _submission_view(row: AssessmentRow, sent: Submission | None) -> dict[str, A
 class _Case:
     """One calculation of the stored answers for everything this module shows."""
 
-    def __init__(self, session: Session, row: AssessmentRow, statute: Callable[..., str]) -> None:
+    def __init__(
+        self, session: Session, row: AssessmentRow, statute: Callable[..., str], *, look: bool = False
+    ) -> None:
         self.row = row
         self.labels = {entity.ref: entity.label for entity in service.entities_of(session, row.id)}
         self.overview: dict[str, Any] | None = None
         self.forms: dict[str, Any] = {"year": row.year, "available": False, "forms": [], "sources": []}
         self.must_online: bool | None = None
         self.figures: dict[Any, str] = {}
+        self.review: dict[str, Any] | None = None
         catalogue = service.catalogue_of(row.year)
         try:
             assessment = service.build_assessment(session, row)
@@ -134,6 +139,8 @@ class _Case:
                 for name in FIGURES[:-1]:
                     self.figures[name] = str(engine.value(name).value.betrag)
                 self.figures["balance"] = self.overview["settlement"]["balance"]
+                if look:
+                    self.review = review_of(session, row, engine, catalogue)
         except RegelFehler:
             raise service.Problem(422, f"No tax rules for year {row.year}") from None
 
@@ -149,7 +156,7 @@ def create_router(db: Any, store: updates.Store, statute: Callable[..., str]) ->
     @router.get("/assessments/{assessment_id}/filing")
     def filing(assessment_id: int, session: Session = db) -> dict[str, Any]:
         row = service.get_assessment(session, assessment_id)
-        case = _Case(session, row, statute)
+        case = _Case(session, row, statute, look=True)
         overview = case.overview or {}
         return {
             "year": row.year,
@@ -161,8 +168,10 @@ def create_router(db: Any, store: updates.Store, statute: Callable[..., str]) ->
             "paper_forms": guide_texts()["paper_forms"].get(row.year),
             "must_online": case.must_online,
             "filing_kind": overview.get("filing_kind"),
+            "duty": overview.get("duty", UNKNOWN),
             "deadline": overview.get("deadline"),
             "documents": case.documents,
+            "review": case.review,
             "submission": _submission_view(row, read_submission(session, assessment_id)),
         }
 
@@ -241,13 +250,15 @@ def create_router(db: Any, store: updates.Store, statute: Callable[..., str]) ->
         people = [
             entity.label or "" for entity in service.entities_of(session, row.id) if entity.kind == "taxpayer"
         ]
+        duty = case.overview["duty"]["state"]
         content = render_guide(
             texts=guide_texts()["pdf"],
             year=row.year,
             people=people,
             route="online" if case.must_online else route,
             balance=case.figures.get("balance"),
-            deadline=case.overview["deadline"] if case.overview["filing_kind"] == "mandatory" else None,
+            deadline=None if duty == "need_not" else case.overview["deadline"],
+            must=duty == "must",
             forms=case.forms["forms"],
             documents=case.documents,
             steps=case.overview["steps"],

@@ -83,6 +83,9 @@ export const b = {
     eraseAction: 'Alles löschen',
     cancel: 'Abbrechen',
 
+    signIn: 'Zum Testen eingeladen?',
+    signInText: 'Mit deinem Testzugang kannst du Batzis KI und Stimme ohne eigenen Schlüssel benutzen.',
+    signInAction: 'Anmelden',
     passkey: 'Mit Passkey anmelden',
     passkeyText: 'Du meldest dich dann mit Fingerabdruck, Gesicht oder der PIN deines Geräts an, ohne Passwort.',
     passkeyAction: 'Passkey einrichten',

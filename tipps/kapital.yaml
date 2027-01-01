@@ -1443,3 +1443,43 @@ tipps:
   gueltig_bis: null
   prioritaet: niedrig
   status: ungeprueft
+- id: ka-private-verkaeufe-verlust
+  titel: "Verluste aus privaten Verkäufen verrechnen"
+  bereich: kapital
+  vordruck: ["SO"]
+  zielgruppe: ["anleger"]
+  laientext: "Hast du etwas mit Verlust verkauft, kann der Verlust Gewinne aus anderen privaten Verkäufen senken."
+  wann: "Verkauf innerhalb der Frist des § 23 EStG, zum Beispiel Kryptowährung innerhalb eines Jahres."
+  wirkung: "Ausgleich nur mit Gewinnen aus privaten Veräußerungsgeschäften desselben Jahres, sonst nach § 10d EStG im Vorjahr und in späteren Jahren."
+  belege: ["Belege über Kauf und Verkauf"]
+  erkennung:
+    daten: ["frage:private_verkaeufe"]
+    skizze: "verlust_privater_verkauf > 0"
+  fallen: ["Kein Ausgleich mit Lohn oder Zinsen", "Gegenstände des täglichen Gebrauchs zählen nicht"]
+  rechtsgrundlage: "§ 23 Abs. 3 Satz 7 und 8 EStG"
+  quellen:
+  - {titel: "§ 23 EStG", url: "https://www.gesetze-im-internet.de/estg/__23.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: ka-private-verkaeufe-freigrenze
+  titel: "Private Verkäufe: Grenze im Blick behalten"
+  bereich: kapital
+  vordruck: ["SO"]
+  zielgruppe: ["anleger"]
+  laientext: "Bleibt der Gewinn aus allen privaten Verkäufen eines Jahres unter 1.000 € (bis 2023: 600 €), ist er steuerfrei. Darüber zählt alles."
+  wann: "Private Verkäufe innerhalb der Frist des § 23 EStG."
+  wirkung: "Gesamtgewinn unter 1.000 € im Kalenderjahr bleibt steuerfrei (ab 2024, vorher 600 €)."
+  belege: ["Belege über Kauf und Verkauf"]
+  erkennung:
+    daten: ["frage:private_verkaeufe"]
+    skizze: "gewinn_privater_verkaeufe >= 1000"
+  fallen: ["Freigrenze, kein Freibetrag: ab 1.000 € ist der ganze Gewinn steuerpflichtig"]
+  rechtsgrundlage: "§ 23 Abs. 3 Satz 5 EStG"
+  quellen:
+  - {titel: "§ 23 EStG", url: "https://www.gesetze-im-internet.de/estg/__23.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft

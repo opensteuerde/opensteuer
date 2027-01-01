@@ -3,9 +3,11 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { ApiError, api } from '../api';
+import { Failed } from '../components/Failed';
 import { ExportCase, ImportCase } from '../dashboard/CaseActions';
 import { CaseSkeleton } from '../dashboard/CaseView';
 import { caseLink, otherYearLink } from '../dashboard/links';
+import { NoCase } from '../dashboard/NoCase';
 import { d } from '../dashboard/texts';
 import { useCases, useSummaries, type Summary } from '../dashboard/useCases';
 import { useYears } from '../hooks';
@@ -26,16 +28,10 @@ export function PeoplePage() {
     document.title = `${p.manage} | opensteuer`;
   }, []);
   if (cases.isError || years.isError) {
-    return (
-      <div className="pp">
-        <h1 className="question">{p.title}</h1>
-        <p className="db-error" role="alert">
-          {d.loadFailed}
-        </p>
-      </div>
-    );
+    return <Failed />;
   }
   if (!cases.data || !years.data) return <CaseSkeleton />;
+  if (cases.data.length === 0) return <NoCase />;
   return (
     <div className="pp">
       <h1 className="question">{p.title}</h1>
@@ -89,16 +85,17 @@ function Entry({ people, years, summaries }: { people: People; years: Years; sum
               <Year key={a.id} a={a} summary={summaries.get(a.id)} />
             ))}
             {next !== null && start(next)}
+            {earlier.length > 0 && (
+              <li className="pp-earlier">
+                <span>{p.earlier}</span>
+                {earlier.map((year) => (
+                  <Link key={year} to={otherYearLink(sourceFor(people, year).id, year)} className={buttonClass('secondary')} aria-label={p.begin(year)}>
+                    {year}
+                  </Link>
+                ))}
+              </li>
+            )}
           </ul>
-          {earlier.length > 0 && (
-            <details>
-              <summary>
-                {p.earlier}
-                <Icon name="chevron" size={20} />
-              </summary>
-              <ul>{earlier.map(start)}</ul>
-            </details>
-          )}
         </div>
       )}
     </li>

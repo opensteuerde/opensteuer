@@ -56,7 +56,13 @@ async function expectAccessible(page: Page) {
 test('a tip leads to its step, raises the refund and shows the difference', async ({ page, request }) => {
   const id = await finishedCase(request);
   await page.goto(`/uebersicht?fall=${id}`);
-  await expect(page.getByRole('region', { name: 'Hast du noch etwas vergessen?' }).getByRole('listitem')).toHaveCount(3);
+  // One suggestion at a time: 430 € are missing until the costs for work count.
+  const one = page.getByRole('region', { name: 'Das könnte zu dir passen' });
+  await expect(one.getByRole('button')).toHaveCount(1);
+  await expect(one).toContainText('Dir fehlen noch 430 €');
+  await one.getByRole('button', { name: /^Passt nicht/ }).click();
+  await expect(one).not.toContainText('430 €');
+  await expect(one.getByRole('button')).toHaveCount(1);
   await page.getByRole('link', { name: 'Alle Tipps ansehen' }).click();
 
   const tips = page.getByRole('region', { name: 'Noch möglich für 2026' });
@@ -96,4 +102,34 @@ test('a tip leads to its step, raises the refund and shows the difference', asyn
   await expect(page.getByText('mehr für dich')).toHaveCount(0);
   await page.getByRole('main').getByRole('link', { name: 'Zum Ergebnis' }).last().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dein Ergebnis');
+});
+
+test('costs of illness say what is missing, and earlier years can be caught up', async ({ page, request }) => {
+  const id = await finishedCase(request);
+  const facts = [{ key: 'hh.illness_costs', value: '2000' }];
+  expect((await request.post(`/api/assessments/${id}/changes`, { data: { facts } })).ok()).toBe(true);
+  const { interview } = (await (await request.get(`/api/assessments/${id}`)).json()) as { interview: { topics: Record<string, Record<string, boolean>> } };
+  interview.topics.hh = { ...interview.topics.hh, illness: true };
+  expect((await request.patch(`/api/assessments/${id}`, { data: { interview } })).ok()).toBe(true);
+
+  await page.goto(`/uebersicht?fall=${id}`);
+  await expect(page.getByRole('region', { name: 'Das könnte zu dir passen' })).toContainText('Kosten für die Arbeit');
+  await page.getByRole('button', { name: 'Passt nicht: Dir fehlen noch 430 €' }).click();
+  await expect(page.getByRole('region', { name: 'Das könnte zu dir passen' })).toContainText(/Dir fehlen noch [\d.]+\s€.*Arzt/);
+  const years = page.getByRole('region', { name: 'Hast du für frühere Jahre schon abgegeben?' });
+  await expect(years.getByRole('link', { name: '2025 nachholen' })).toBeVisible();
+  await years.getByRole('button', { name: '2024 schon abgegeben' }).click();
+  await expect(years.getByRole('link', { name: '2024 nachholen' })).toHaveCount(0);
+  await page.reload();
+  await expect(years.getByText('Schon abgegeben: 2024.')).toBeVisible();
+  await expectAccessible(page);
+
+  // The link leads to the question, where the places to look for receipts are.
+  await page.getByRole('region', { name: 'Das könnte zu dir passen' }).getByRole('link', { name: /Dir fehlen/ }).click();
+  const said = page.getByRole('complementary', { name: 'Das könnte zu dir passen' });
+  await said.getByText('Hier findest du oft noch etwas').click();
+  await expect(said.getByText(/^Apotheke/)).toBeVisible();
+  await expectAccessible(page);
+  await said.getByRole('button', { name: /^Passt nicht/ }).click();
+  await expect(said.getByText(/Dir fehlen/)).toHaveCount(0);
 });

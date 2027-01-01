@@ -1,0 +1,33 @@
+# Why a saving tip probably concerns this person, from answers that are already given. Each reason belongs to
+# an entry of `advice.yaml`; the tip has to fit first, then the first reason that holds is shown before the
+# text of the tip. Conditions as in `advice.yaml` (`of: household` for answers about both). Without a
+# condition the tip's own conditions are the reason. German texts: `de/suggestions.yaml`.
+# Reasons that need a calculation are in web/src/suggest/rules.ts (docs/app/e5a-saving-tips.md).
+suggestions:
+  - {id: new_job_applications, advice: applications, when: [{of: taxpayer, when: concurrent_employment, equals: false}]}
+  - {id: new_job_moving, advice: moving, when: [{of: taxpayer, when: concurrent_employment, equals: false}]}
+  - {id: unemployed_applications, advice: applications, when: [{of: taxpayer, when: benefit_unemployment, above: "0"}]}
+  - {id: unemployed_training, advice: training, when: [{of: taxpayer, when: benefit_unemployment, above: "0"}]}
+  - {id: sick_illness, advice: illness, when: [{of: taxpayer, when: benefit_sickness, above: "0"}]}
+  - {id: far_second_home, advice: second_home, when: [{of: source, when: commuting_km, above: "100"}]}
+  - {id: car_accident, advice: accident, when: [{of: source, when: commuting_own_car, equals: true}]}
+  - {id: office_work_things, advice: work_things, when: [{of: source, when: home_office_days, above: "0"}]}
+  - {id: office_computer, advice: computer, when: [{of: source, when: home_office_days, above: "0"}]}
+  - {id: office_phone, advice: phone, when: [{of: source, when: home_office_days, above: "0"}]}
+  - {id: office_room, advice: home_office_room, when: [{of: source, when: home_office_days, above: "150"}]}
+  - {id: young_childcare, advice: childcare}
+  - {id: trained_child_away, advice: child_away, when: [{of: child, when: training_all_year, equals: true}]}
+  - {id: trained_child_insurance, advice: child_insurance, when: [{of: child, when: training_all_year, equals: true}]}
+  - {id: grown_child_support, advice: support, when: [{of: child, when: birth_date, before: "{year-25}-01-01"}]}
+  - {id: own_contributions, advice: own_health}
+  - {id: disability_travel, advice: disability_travel}
+  - {id: disability_commute, advice: disability_commute}
+  - {id: disability_barrier_free, advice: barrier_free, with: [disability, child_disability]}
+  - {id: let_interest, advice: rental_interest}
+  - {id: let_costs, advice: rental_costs}
+  - {id: let_new_build, advice: rental_new_build}
+  - {id: craftsmen_energy, advice: energy, when: [{of: household, when: craftsmen_labour, above: "0"}]}
+  - {id: moved_craftsmen, advice: craftsmen, with: [moving_costs]}
+  - {id: class_five, advice: tax_class_factor, when: [{of: source, when: tax_class, equals: "5"}]}
+  - {id: sales_losses, advice: sale_losses, when: [{of: taxpayer, when: private_sales_gains, above: "0"}]}
+  - {id: donated_proof, advice: donation_proof, when: [{of: household, when: donations, above: "0"}]}

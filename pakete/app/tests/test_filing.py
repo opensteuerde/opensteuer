@@ -95,10 +95,11 @@ def test_every_document_rule_has_texts_and_names_known_forms() -> None:
     for year in available_years():
         register = load_forms(year)
         rules = _document_rules(year)
-        # A year without official forms has no rules for them either.
-        assert (register is None) == (not rules)
-        assert (register is None) == (year not in guide_texts()["paper_forms"])
-        if register is None:
+        # A year whose official forms are not all published has no rules for them either.
+        published = register is not None and register.complete
+        assert published == bool(rules)
+        assert published == (year in guide_texts()["paper_forms"])
+        if not published:
             continue
         fields = {
             form.id: {part for line in form.lines for kz in _kz(line.kz) for part in re.split(r"\D+", kz)}

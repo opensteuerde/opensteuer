@@ -4,6 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ApiError, api } from '../api';
+import { Areas } from '../charts/Areas';
+import { Balance } from '../charts/Balance';
+import { areasOf } from '../charts/model';
+import { Years } from '../charts/Years';
+import { Failed } from '../components/Failed';
 import { Refusals } from '../components/Refusals';
 import { useAssessment, useCatalogue, useFacts } from '../hooks';
 import { formatMoney, signOf } from '../money';
@@ -12,20 +17,25 @@ import { useEdition } from '../edition';
 import { stepPath } from '../flow/names';
 import { labelOf, questionLink } from '../questions';
 import { Receipt } from '../rewards/Receipt';
-import { SavingsTeaser } from '../savings/Teaser';
+import { savingsLink } from '../savings/Teaser';
+import { s } from '../savings/texts';
+import { EarlierYears } from '../suggest/EarlierYears';
+import { Suggested } from '../suggest/Suggestions';
 import { t } from '../texts';
 import type { Assessment, Question, Result, SubmissionNote } from '../types';
-import { buttonClass, Icon, GROUP_THINGS, Money, Thing } from '../ui';
-import { caseStatus } from '../useCase';
+import { buttonClass, Fold, GROUP_THINGS, Icon, Money, Thing } from '../ui';
+import { caseStatus, isMissing } from '../useCase';
 import { fetchOverview } from './api';
 import { ExportCase, ImportCase } from './CaseActions';
 import { Ledger } from './Ledger';
 import { answerLink, caseLink, editLink, filingLink, whyLink } from './links';
 import { caseOf, caseState, formatDate, sectionFigures, yearsOf } from './model';
 import { AccountHint } from '../filing/AccountHint';
+import { DutyWhy } from '../filing/Duty';
+import { today } from '../filing/SentForm';
 import { f } from '../filing/texts';
 import { d } from './texts';
-import { useCases } from './useCases';
+import { useCases, useSummaries } from './useCases';
 import type { Overview } from './types';
 
 const MISSING_SHOWN = 6;
@@ -39,9 +49,9 @@ function Head({ assessment }: { assessment: Assessment }) {
         <h1 className="question">{assessment.label || d.unnamed}</h1>
         {cases.length < 2 && <p className="db-lead">{d.taxYear(assessment.year)}</p>}
       </div>
-      <Link to="/personen" className={buttonClass('secondary')}>
+      <Link to="/personen" className={buttonClass('secondary', 'db-everybody')} aria-label={d.people}>
         <Icon name="people" />
-        {d.people}
+        <span>{d.people}</span>
       </Link>
       {cases.length > 1 && (
         <nav className="db-years" aria-label={d.years}>
@@ -56,35 +66,41 @@ function Head({ assessment }: { assessment: Assessment }) {
   );
 }
 
-function Filing({ overview }: { overview: Overview }) {
-  const { deadline, filing_kind: kind } = overview;
+/** The years side by side, where there is more than one. */
+function YearsOf({ assessment }: { assessment: Assessment }) {
+  const cases = yearsOf(useCases().data ?? [], assessment);
+  const summaries = useSummaries(cases.length > 1 ? cases : []);
+  return cases.length > 1 ? <Years cases={cases} summaries={summaries} current={assessment.id} /> : null;
+}
+
+function Filing({ assessment, overview }: { assessment: Assessment; overview: Overview }) {
+  const { deadline, duty } = overview;
   if (!deadline) return null;
   const mandatory = formatDate(deadline.mandatory);
   const voluntary = formatDate(deadline.voluntary);
-  const [text, note, source] =
-    kind === 'mandatory'
-      ? [d.mandatory(mandatory), d.mandatoryNote, deadline.mandatory_citation]
-      : kind === 'application'
-        ? [d.application(voluntary), d.applicationNote, deadline.voluntary_citation]
-        : [d.unknownKind(mandatory), d.unknownNote(voluntary), `${deadline.mandatory_citation}; ${deadline.voluntary_citation}`];
+  const over = deadline.mandatory < today();
+  const [text, note] =
+    duty.state === 'must'
+      ? [over ? d.mandatoryOver(mandatory) : d.mandatory(mandatory), d.mandatoryNote]
+      : duty.state === 'need_not'
+        ? [d.application(voluntary), '']
+        : [over ? d.unknownOver(mandatory) : d.unknownKind(mandatory), d.unknownNote(voluntary)];
   return (
     <section className="db-filing" aria-labelledby="filing">
       <h2 id="filing">{d.deadline}</h2>
       <p>{text}</p>
-      <details>
-        <summary>{d.deadlineWhy}</summary>
-        {/* Keeps the section sign on the line of its number. */}
-        <p>
-          {note} {source.replaceAll('§ ', '§\u00a0')}
-        </p>
-      </details>
+      <div className="db-filing-note">
+        <DutyWhy assessment={assessment} duty={duty} />
+        {note && <p>{note}</p>}
+      </div>
     </section>
   );
 }
 
-function ResultBand({ id, state, open, result, overview }: { id: number; state: 'refund' | 'payment' | 'even'; open: number; result: Result; overview: Overview }) {
+function ResultBand({ assessment, state, open, result, overview }: { assessment: Assessment; state: 'refund' | 'payment' | 'even'; open: number; result: Result; overview: Overview }) {
+  const { id } = assessment;
   return (
-    <div className="sheet sheet--result db-band">
+    <div className={`sheet ${state === 'refund' ? 'sheet--result' : 'sheet--calm'} db-band`}>
       <section className="db-result" aria-labelledby="result">
         <h2 id="result">{d.resultHeading[state]}</h2>
         <p data-testid="result">{result.balance && <Money amount={result.balance.total} kind="balance" size="figure" />}</p>
@@ -96,7 +112,7 @@ function ResultBand({ id, state, open, result, overview }: { id: number; state: 
         )}
       </section>
       <div className="db-next">
-        <Filing overview={overview} />
+        <Filing assessment={assessment} overview={overview} />
         {open > 0 ? (
           <Link to={editLink(id)} className={buttonClass('primary', 'on-sheet')}>
             {d.continueEntries}
@@ -115,7 +131,7 @@ function ResultBand({ id, state, open, result, overview }: { id: number; state: 
 function SentBand({ id, sent }: { id: number; sent: SubmissionNote }) {
   const sign = signOf(sent.balance);
   return (
-    <div className="sheet sheet--result db-band">
+    <div className={`sheet ${sign < 0 ? 'sheet--result' : 'sheet--calm'} db-band`}>
       <section className="db-result" aria-labelledby="result">
         <h2 id="result">{d.resultHeading[sign < 0 ? 'refund' : sign > 0 ? 'payment' : 'even']}</h2>
         <p data-testid="result">
@@ -134,7 +150,8 @@ function SentBand({ id, sent }: { id: number; sent: SubmissionNote }) {
   );
 }
 
-function OpenBand({ id, missing, nameOf, overview }: { id: number; missing: Question[]; nameOf: (q: Question) => string | undefined; overview: Overview }) {
+function OpenBand({ assessment, missing, nameOf, overview }: { assessment: Assessment; missing: Question[]; nameOf: (q: Question) => string | undefined; overview: Overview }) {
+  const { id } = assessment;
   const [all, setAll] = useState(false);
   const next = missing[0];
   return (
@@ -146,7 +163,7 @@ function OpenBand({ id, missing, nameOf, overview }: { id: number; missing: Ques
             {next ? d.answerNext : d.continueEntries}
           </Link>
         </section>
-        <Filing overview={overview} />
+        <Filing assessment={assessment} overview={overview} />
       </div>
       {missing.length > 0 && (
         <section className="db-missing" aria-labelledby="missing">
@@ -179,9 +196,11 @@ function OpenBand({ id, missing, nameOf, overview }: { id: number; missing: Ques
 function Sections({ id, c, sections, figures }: { id: number; c: Case; sections: Section[]; figures: Overview['sections'] }) {
   const groups = [...new Set(sections.map((s) => s.group))];
   const byGroup = sectionFigures(figures, groups);
+  const areas = areasOf(sections);
   return (
     <section className="db-sections" aria-labelledby="sections">
       <h2 id="sections">{d.sections}</h2>
+      {areas.some((area) => !area.done) && <Areas areas={areas} />}
       <ul>
         {groups.map((group) => {
           const own = sections.filter((s) => s.group === group);
@@ -259,14 +278,7 @@ export function CaseView({ caseId }: { caseId: number }) {
   const overview = useQuery({ queryKey: ['overview', caseId], queryFn: () => fetchOverview(caseId), retry: false });
 
   if (assessment.isError || catalogue.isError || facts.isError || result.isError || overview.isError) {
-    return (
-      <div className="db">
-        <h1 className="sr-only">{d.nav.overview}</h1>
-        <p className="db-error" role="alert">
-          {d.loadFailed}
-        </p>
-      </div>
-    );
+    return <Failed missing={isMissing(assessment.error)} />;
   }
   if (!assessment.data || !catalogue.data || !facts.data || result.data === undefined || !overview.data) return <CaseSkeleton />;
 
@@ -295,9 +307,9 @@ export function CaseView({ caseId }: { caseId: number }) {
     <div className="db">
       <Head assessment={a} />
       {a.submission && <SentBand id={a.id} sent={a.submission} />}
-      {!a.submission && done && r && <ResultBand id={a.id} state={state} open={status.open} result={r} overview={o} />}
+      {!a.submission && done && r && <ResultBand assessment={a} state={state} open={status.open} result={r} overview={o} />}
       {(a.submission || (done && r)) && <Disclaimer />}
-      {state === 'progress' && <OpenBand id={a.id} missing={r?.missing ?? []} nameOf={askedOf} overview={o} />}
+      {state === 'progress' && <OpenBand assessment={a} missing={r?.missing ?? []} nameOf={askedOf} overview={o} />}
       {state === 'start' && (
         <div className="card db-band--plain">
           {/* The flow creates a case together with its people; without them it came from somewhere else. */}
@@ -317,19 +329,22 @@ export function CaseView({ caseId }: { caseId: number }) {
         </div>
       )}
       {edition?.reminder}
-      {done && r?.balance && (!a.submission || a.submission.reopened) && <Receipt id={a.id} c={c} balance={r.balance.total} />}
-      {done && (!a.submission || a.submission.reopened) && <SavingsTeaser c={c} steps={steps} />}
+      {done && r?.balance && (!a.submission || a.submission.reopened) && (
+        <div className="db-charts">
+          {o.settlement && <Balance tax={o.settlement.tax} paid={o.settlement.paid} />}
+          <Receipt id={a.id} c={c} balance={r.balance.total} />
+        </div>
+      )}
+      <YearsOf assessment={a} />
+      {done && (!a.submission || a.submission.reopened) && <Suggested c={c} steps={steps} all={savingsLink(a.id)} allLabel={s.teaser.all} />}
+      {state !== 'start' && <EarlierYears assessment={a} balance={r?.balance?.total} />}
       {(done || state === 'progress') && <AccountHint assessment={a} />}
       {sections}
       {o.deductions.length > 0 && <Deductions id={a.id} items={o.deductions} nameOf={nameOf} />}
       {done && o.steps.length > 0 && (
-        <details className="db-ledger">
-          <summary>
-            {d.breakdown}
-            <Icon name="chevron" size={20} />
-          </summary>
+        <Fold className="db-ledger" label={d.breakdown}>
           <Ledger steps={o.steps} origins={o.origins} nameOf={nameOf} why={(origin) => whyLink(a.id, origin)} answer={(key) => answerLink(a, catalogue.data, key)} />
-        </details>
+        </Fold>
       )}
       <div className="db-file-actions">
         <ExportCase id={a.id} />

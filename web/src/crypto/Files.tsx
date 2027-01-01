@@ -2,7 +2,7 @@ import { useRef, useState, type DragEvent } from 'react';
 import { ApiError } from '../api';
 import { ActionBar, BackLink } from '../flow/ActionBar';
 import { Heading } from '../flow/Heading';
-import { Button, buttonClass, Icon } from '../ui';
+import { Button, buttonClass, Fold, Icon } from '../ui';
 import { SaveFile } from '../components/SaveFile';
 import { cryptoApi, TEMPLATE_PATH, type CryptoFile, type CryptoView } from './api';
 import type { PageProps } from './CryptoPage';
@@ -154,11 +154,7 @@ export function Files(props: PageProps) {
         </h2>
         <div className="ledger crypto-where">
           {[...ct.files.services, ct.files.other].map((service) => (
-            <details key={service.name} className="row" name="crypto-where">
-              <summary>
-                <span>{service.name}</span>
-                <Icon name="chevron" />
-              </summary>
+            <Fold inside key={service.name} name="crypto-where" label={service.name}>
               <ol>
                 {service.steps.map((step) => (
                   <li key={step}>{step}</li>
@@ -171,7 +167,7 @@ export function Files(props: PageProps) {
                   {ct.files.other.template}
                 </SaveFile>
               )}
-            </details>
+            </Fold>
           ))}
         </div>
       </section>

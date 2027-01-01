@@ -360,6 +360,7 @@ entries:
   - {key: "tp.{taxpayer}.married_again", type: yes_no, section: family, entity: taxpayer, required: false, default: false, topic: marriage, screen: marriage}
   - {key: "tp.{taxpayer}.civil_servant", type: yes_no, section: work, entity: taxpayer, required: false, default: false, topic: civil_servant, screen: civil}
   - {key: "tp.{taxpayer}.concurrent_employment", type: yes_no, section: work, entity: taxpayer, required: false, default: false, topic: employment, screen: cert_a, only_with: second_job}
+  - {key: "tp.{taxpayer}.bonus_without_earlier_wages", type: yes_no, section: work, entity: taxpayer, required: false, default: false, topic: employment, screen: cert_a, only_with: second_job}
   - {key: "tp.{taxpayer}.health_cost_support", type: yes_no, section: health, entity: taxpayer, required: false, topic: private_health, screen: private_health}
   - {key: "tp.{taxpayer}.health_refunds", type: amount, section: health, entity: taxpayer, required: false, default: "0", topic: private_health, screen: private_health}
   - {key: "tp.{taxpayer}.private_basic_health", type: amount, section: health, entity: taxpayer, required: false, default: "0", topic: private_health, screen: private_health}
@@ -504,6 +505,7 @@ entries:
   - {key: "src.{source}.dhh_employer_meals", type: yes_no, section: work, entity: source, required: {when: double_household, equals: true}, default: false, topic: double_household, screen: dhh_meals}
   - {key: "src.{source}.dhh_reimbursement", type: amount, section: work, entity: source, required: {when: double_household, equals: true}, default: "0", topic: double_household, screen: dhh_trips}
   - {key: "src.{source}.union_fees", type: amount, section: work, entity: source, required: false, default: "0", topic: work_costs, screen: work_costs}
+  - {key: "src.{source}.association_fees", type: amount, section: work, entity: source, required: false, default: "0", topic: work_costs, screen: work_costs, rare: true}
   - {key: "src.{source}.application_costs", type: amount, section: work, entity: source, required: false, default: "0", topic: work_costs, screen: work_costs, rare: true}
   - {key: "src.{source}.account_fee_flat", type: yes_no, section: work, entity: source, required: false, default: false, topic: work_costs, screen: work_costs, rare: true}
   - {key: "src.{source}.work_phone_monthly_costs", type: amount, section: work, entity: source, required: false, default: "0", topic: work_costs, screen: work_costs, rare: true}
@@ -1043,6 +1045,7 @@ entries:
   - {key: "src.{source}.second_home_prior_trip", type: yes_no, section: work, entity: source, required: {when: double_household, equals: true, optional: true}, default: false, topic: double_household, screen: dhh_meals, rare: true}
   - {key: "src.{source}.second_home_prior_trip_days", type: number, section: work, entity: source, required: {when: second_home_prior_trip, equals: true, also: {when: double_household, equals: true}}, whole: true, min: "0", max: "3650", topic: double_household, screen: dhh_meals}
   - {key: "src.{source}.service_pension_costs", type: amount, section: pension, entity: source, required: false, default: "0", topic: civil_servant, screen: service_pension, rare: true}
+  - {key: "src.{source}.service_pension_union_fees", type: amount, section: pension, entity: source, required: false, default: "0", topic: civil_servant, screen: service_pension, rare: true}
   - {key: "src.{source}.service_pension_one_off", type: yes_no, section: pension, entity: source, required: false, default: false, topic: civil_servant, screen: service_pension}
   - {key: "src.{source}.service_pension_special", type: amount, section: pension, entity: source, required: {when: service_pension_one_off, equals: true, optional: true}, default: "0", topic: civil_servant, screen: service_pension_more}
   - {key: "src.{source}.service_pension_multi_year", type: amount, section: pension, entity: source, required: {when: service_pension_one_off, equals: true, optional: true}, default: "0", topic: civil_servant, screen: service_pension_more}
@@ -1057,6 +1060,7 @@ entries:
   # E3p
   - {key: "src.{source}.pension_abroad", type: yes_no, section: pension, entity: source, required: true, default: false, topic: pension_received, screen: pension}
   - {key: "src.{source}.pension_costs", type: amount, section: pension, entity: source, required: false, default: "0", topic: pension_received, screen: pension, rare: true}
+  - {key: "src.{source}.pension_union_fees", type: amount, section: pension, entity: source, required: false, default: "0", topic: pension_received, screen: pension, rare: true}
   - {key: "src.{source}.pension_opening_clause", type: yes_no, section: pension, entity: source, required: {when: pension_kind, equals: statutory, optional: true}, default: false, topic: pension_received, screen: pension, rare: true}
   - {key: "src.{source}.pension_fund_base", type: amount, section: pension, entity: source, required: {when: pension_kind, equals: payout_fund}, topic: pension_received, screen: pension_fund}
   - {key: "src.{source}.pension_fund_gap_months", type: number, section: pension, entity: source, required: {when: pension_kind, equals: payout_fund, optional: true}, default: "0", whole: true, min: "0", max: "12", topic: pension_received, screen: pension_fund}

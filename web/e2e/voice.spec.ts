@@ -244,15 +244,16 @@ test('a conversation begins with the first questions and stores the same as the 
     expect(await page.evaluate(() => window.voice.overlap)).toBe(false);
 
     await page.goto('/start');
-    await page.getByRole('button', { name: '2025', exact: true }).click();
+    await page.getByRole('button', { name: /^2025/ }).click();
     await page.getByRole('button', { name: /^Ich allein/ }).click();
     const next = page.locator('form button[type=submit]');
     await page.getByLabel('Wie heißt du?', { exact: true }).fill('Anna');
     await next.click();
     await page.getByLabel('Wann bist du geboren?', { exact: true }).fill('12.04.1990');
     await next.click();
-    await page.getByRole('button', { name: '0', exact: true }).click();
+    await page.getByRole('button', { name: /^0/ }).click();
     await page.getByRole('group', { name: 'Bist du evangelisch oder katholisch gemeldet?' }).getByRole('button', { name: 'Nein' }).click();
+    await page.getByRole('button', { name: 'Weiß ich nicht' }).click();
     await next.click();
     const typed = await created();
     const [one, other] = [await stateOf(request, spoken), await stateOf(request, typed)];

@@ -4,6 +4,8 @@
 const VERSION = '__VERSION__';
 const FILES = __FILES__;
 const PREFIX = 'opensteuer-page-';
+/** Addresses of the host itself: its login and its services. They always go over the network. */
+const HOST = /^\/(oauth2|ki|passkey)(\/|$)|^\/host\.json$/;
 const PAGE = new URL('./', self.location.href).href;
 
 self.addEventListener('install', (event) => {
@@ -23,7 +25,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || !request.url.startsWith(PAGE)) return;
+  if (request.method !== 'GET' || !request.url.startsWith(PAGE) || HOST.test(new URL(request.url).pathname)) return;
   // Every address of the app is the same page; only the frame that asks a language model is a file of its own.
   const wanted = request.mode === 'navigate' && request.destination !== 'iframe' ? PAGE : request;
   event.respondWith(caches.match(wanted).then((known) => known ?? fetch(request)));

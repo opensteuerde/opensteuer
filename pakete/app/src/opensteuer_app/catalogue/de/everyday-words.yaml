@@ -47,6 +47,9 @@ questions:
       [Gewerkschaft, Gewerkschaftsbeitrag, Berufsverband, ver.di, Verdi, IG Metall, IG BAU, IG BCE, GEW, NGG,
        Marburger Bund, Beamtenbund]
     beside: [Beitrag, Mitgliedsbeitrag]
+  "src.{source}.association_fees":
+    plain: [Berufsverband, Architektenkammer, Ärztekammer, Rechtsanwaltskammer]
+    beside: [Beitrag, Mitgliedsbeitrag]
   "src.{source}.application_costs":
     plain: [Bewerbung]
     doubtful: [Bewerbungsfoto, Bewerbungsmappe, Vorstellungsgespräch]

@@ -111,6 +111,7 @@ ZAEHLER="${ZAEHLER:-}web=$web_tests "
 
 web_stufe "web build" pnpm run build
 web_stufe "web site" env OPENSTEUER_OPERATOR=site/operator.example.json node site/build.mjs
+web_stufe "web site, launched" env OPENSTEUER_OPERATOR=site/operator.launched.example.json node site/build.mjs
 
 stufe "web e2e (Playwright)"
 browsers="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"

@@ -34,7 +34,7 @@ from decimal import Decimal
 from steuerkern.engine import Calc, node
 from steuerkern.geld import Euro, ab_cent, prozent
 from steuerkern.nodes._common import MONTHS_PER_YEAR, ZERO, fraction_of, months_fact, table
-from steuerkern.nodes.assets import money
+from steuerkern.nodes.assets import costs_and_union_fees, money
 from steuerkern.nodes.foreign_pensions import foreign_currency_adjustment, treaty_method
 from steuerkern.nodes.service_pensions import capped_relief, relief_share, table_row
 
@@ -237,7 +237,8 @@ def _fund(c: Calc, sid: str, annual: Euro) -> Euro:
         )
     left = annual - fund_relief(c, sid, annual)
     lump_sum = min(left, c.param_amount("pensions.service_pension_lump_sum"))
-    return left - max(money(c, f"src.{sid}.pension_costs"), lump_sum)
+    costs, unions = costs_and_union_fees(c, f"src.{sid}.pension_costs", f"src.{sid}.pension_union_fees")
+    return left - max(costs, lump_sum) - unions
 
 
 @node("pension_taxable_part", entity="source", citation="§ 22 Nr. 1 Satz 3 Buchst. a, Nr. 5 EStG")

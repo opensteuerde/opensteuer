@@ -1,15 +1,26 @@
-/* The way to the tax office: narrow screens with one thing to do, see docs/app/e5d-filing.md. */
+/* The way to the tax office: the register tab says where one is, the paper beside it what to do (docs/app/e5d-filing.md). */
 .filing.page {
-  max-width: 46rem;
+  gap: 1.5rem;
+  max-width: 72rem;
 }
 .filing h1:focus {
   outline: none;
 }
 .filing section,
+.filing-body,
 .filing-group {
   display: grid;
+  align-content: start;
   justify-items: start;
   gap: 0.75rem;
+}
+.filing-body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  min-width: 0;
+}
+.filing-body > :is(section, form, ul, ol, details, .card, .filing-ways, .filing-group) {
+  width: 100%;
 }
 .filing section > * {
   max-width: 100%;
@@ -17,29 +28,103 @@
 .filing p {
   max-width: 38rem;
 }
-.filing-head {
+.filing-tab {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--tab);
+  color: var(--on-tab);
 }
-.filing-head > div {
+.filing-head {
   display: grid;
+  flex: 1;
+  align-content: start;
   gap: 0.5rem;
   min-width: 0;
 }
-.filing-head > .thing {
-  flex: none;
-  width: 6rem;
+.filing-head .question {
+  color: inherit;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
-.filing .thing {
-  padding: 0.5rem;
-  border-radius: var(--radius-control);
-  background: var(--tab-soft);
+.filing-body p > a,
+.filing-tab p > a {
+  text-decoration: underline;
+}
+.filing-count {
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+.filing-progress {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+.filing-progress > span {
+  flex: 1;
+  max-width: 4rem;
+  height: 0.3125rem;
+  border-radius: 99rem;
+  background: var(--tab-deep);
+}
+.filing-progress > [data-done] {
+  background: var(--marker);
+}
+.filing-tab > .thing {
+  flex: none;
+  align-self: center;
+  width: 5.5rem;
+}
+.filing-aside {
+  display: none;
 }
 @media (min-width: 768px) {
-  .filing-head > .thing {
+  .filing-tab {
+    padding: 2rem;
+  }
+  .filing-tab > .thing {
     width: 9rem;
+  }
+}
+@media (min-width: 1024px) {
+  .filing.page {
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+  .filing-tab {
+    position: sticky;
+    top: 6rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2rem;
+    min-height: min(36rem, calc(100vh - 8rem));
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    border-radius: var(--radius-sheet);
+  }
+  .filing-head {
+    flex: none;
+    gap: 0.75rem;
+  }
+  .filing-head .question {
+    font-size: 1.875rem;
+  }
+  .filing-aside {
+    display: block;
+  }
+  .filing-tab > .thing {
+    align-self: flex-start;
+    width: min(100%, 15rem);
+    margin-top: auto;
+  }
+  .filing-body {
+    gap: 2rem;
+    max-width: 46rem;
+    padding-top: 1rem;
   }
 }
 .filing-next {
@@ -52,21 +137,166 @@
   font-weight: 600;
   white-space: nowrap;
 }
+.filing-note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.875rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.filing-note:hover {
+  background: var(--surface-strong);
+  text-decoration: none;
+}
+.filing-note > span {
+  display: grid;
+  flex: 1;
+}
+.filing-note > .ui-icon:first-child {
+  color: var(--good);
+}
+.filing-note[data-open] > .ui-icon:first-child {
+  color: var(--missing);
+}
 
-/* ---- The choice ---- */
-.filing-result {
+/* ---- The look at the values ---- */
+.filing-slip {
+  display: grid;
+  width: 100%;
+}
+.filing-slip-line {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  font-size: var(--text-title);
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 1.25rem;
 }
-.filing-result > .marked {
+.filing .filing-slip-line {
+  max-width: none;
+}
+.filing-slip-line > span {
+  color: var(--ink-soft);
+}
+.filing-slip-no {
+  display: inline-block;
+  min-width: 2rem;
+  margin-right: 0.5rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.filing-slip-line > strong {
+  padding-inline: 0.16em;
+  background: var(--marker);
   color: var(--on-marker);
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.filing .filing-doubt {
+  display: flex;
+  gap: 0.75rem;
+  max-width: none;
+  padding: 1rem 1.25rem;
+  background: var(--missing-soft);
+  color: var(--missing);
+  font-weight: 600;
+}
+.filing-doubt > .ui-icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+.filing-slip dl > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.filing-slip dt {
+  color: var(--ink-soft);
+}
+.filing-slip dd {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.filing-answer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 26rem;
+}
+.filing-correct {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .filing-slip-line,
+  .filing .filing-doubt,
+  .filing-slip dl > div {
+    padding-inline: 2rem;
+  }
+  .filing-slip-line {
+    padding-block: 2.25rem;
+  }
+  .filing-slip dl > div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+}
+.filing-seen li + li {
+  border-top: 1px solid var(--line);
+}
+.filing-seen a {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.filing-seen a:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+.filing-seen a > span:nth-child(2) {
+  display: grid;
+}
+.filing-seen-mark {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 2px solid var(--line-control);
+  border-radius: 50%;
+}
+.filing-seen-mark[data-done] {
+  border-color: var(--marker);
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+/* ---- The choice ---- */
+.filing-result {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--on-tab);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 .filing-until {
   font-weight: 600;
+}
+.filing-doubt-duty {
+  display: grid;
+  gap: 0.25rem;
 }
 .filing-ways {
   display: grid;
@@ -116,17 +346,6 @@
   .filing-way--first {
     padding-block: 2rem;
   }
-}
-.filing-more section {
-  padding-top: 0.5rem;
-}
-.filing-more summary {
-  width: fit-content;
-  padding-block: 0.625rem;
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
 }
 .filing-pdf {
   display: flex;
@@ -193,31 +412,109 @@
 .filing-names .ui-icon {
   color: var(--ink-soft);
 }
-.filing-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.filing-tabs a {
+/* The forms of the case: on the tab beside the lines, or folded above them. */
+.filing-forms {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--page);
-  color: var(--ink);
-  font-weight: 700;
+  gap: 0.125rem;
+}
+.filing-forms a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font-weight: 600;
   text-decoration: none;
 }
-.filing-tabs a:hover {
+.filing-forms a > span:last-child {
+  display: grid;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.filing-forms-count {
+  font-size: var(--text-meta);
+  font-weight: 400;
+}
+.filing-forms-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+.filing-aside {
+  margin-inline: -0.625rem;
+}
+.filing-aside .filing-forms a:hover,
+.filing-aside .filing-forms a[aria-current] {
+  background: var(--tab-deep);
+}
+.filing-forms-more .filing-forms {
+  padding: 0 0.625rem 0.75rem;
+}
+.filing-forms-more .filing-forms a[aria-current] {
   background: var(--surface-strong);
 }
-.filing-tabs a[aria-current] {
-  background: var(--ink);
-  color: var(--ground);
+@media (min-width: 1024px) {
+  .filing-forms-more {
+    display: none;
+  }
 }
-.filing-tabs a[aria-current] .ui-icon {
-  color: inherit;
+.filing-entered {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.filing-entered > progress {
+  width: 100%;
+  height: 0.375rem;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--ground-strong);
+}
+.filing-entered > progress::-webkit-progress-bar {
+  background: var(--ground-strong);
+}
+.filing-entered > progress::-webkit-progress-value {
+  background: var(--good);
+  transition: inline-size 240ms ease-out;
+}
+.filing-entered > progress::-moz-progress-bar {
+  background: var(--good);
+}
+@media (prefers-reduced-motion: reduce) {
+  .filing-entered > progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+.filing-own {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 2px dashed var(--line-control);
+  border-radius: var(--radius-panel);
+}
+.filing .filing-own h2 {
+  font-size: var(--text-ui);
+}
+.filing-own li {
+  padding-left: 1.25rem;
+  text-indent: -1.25rem;
+}
+.filing-own li::before {
+  content: '–';
+  display: inline-block;
+  width: 1.25rem;
+  text-indent: 0;
+  color: var(--ink-soft);
 }
 .filing .form-annexes {
   justify-items: stretch;
@@ -241,6 +538,25 @@
 }
 .filing-done .filing-amount {
   max-width: none;
+}
+.filing-stamp {
+  justify-self: start;
+  margin-top: 1rem;
+  padding: 0.375rem 0.875rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+}
+@media (min-width: 1024px) {
+  .filing--sent.page {
+    grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr);
+  }
+  .filing--sent > .filing-done {
+    position: sticky;
+    top: 6rem;
+    align-content: center;
+    min-height: min(36rem, calc(100vh - 8rem));
+  }
 }
 .filing-check {
   width: 4rem;

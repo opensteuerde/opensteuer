@@ -8,6 +8,10 @@ entries:
     - "src.{source}.active_pension_missed"
     - "src.{source}.active_pension_full_health"
     - "tp.{taxpayer}.active_pension_months"
+    # Union fees beside the lump sums (§ 9a Satz 3 EStG) apply from 2026; before, they are costs like all others.
+    - "src.{source}.association_fees"
+    - "src.{source}.pension_union_fees"
+    - "src.{source}.service_pension_union_fees"
     # The exception from the monthly cap abroad; the cap itself applies from 2026 (§ 9 Abs. 1 Satz 3 Nr. 5 EStG).
     - "src.{source}.dhh_service_housing"
     # Every system of this year is under the limits before 2025 (§ 52 Abs. 4 Satz 28 EStG).

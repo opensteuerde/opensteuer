@@ -34,8 +34,8 @@ name, a negative sum, a fraction of a cent or a rule value that is not checked a
 | `{= 200 * 15 * file.name}` | sum of whole numbers, rule values, `tax(income)`, `split(income)`, `case.<name>.<node>` |
 | `{year}`, `{deadline}`, `{voluntary_deadline}` | year and last days to file |
 
-`cases` are invented employees; the engine calculates their lines. Church tax rates and the cap for pension contributions
-of 2026 are not checked yet, so no text names them.
+`cases` are invented employees; the engine calculates their lines. Church tax rates
+are not checked, so no text names them.
 
 `GET /explanations/{year}` returns terms and pictures. The assistant searches the same entries (kind `term`).
 

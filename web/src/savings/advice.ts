@@ -6,7 +6,7 @@ import { stepPath } from '../flow/names';
 import { toCents } from '../money';
 import { HOUSEHOLD, isChosen, type Case, type Step } from '../plan';
 import { labelOf, matchKey } from '../questions';
-import type { Advice, Entity, Saving, Topic } from '../types';
+import type { Advice, AdviceReason, Check, Entity, Saving, Topic } from '../types';
 
 export interface Fitting {
   /** `<id>@<owner>`, as in the interview state and in the answer about the worth. */
@@ -37,11 +37,19 @@ function entitiesOf(c: Case, kind: Entity['kind'], owner: string): Entity[] {
 }
 
 function fits(c: Case, advice: Advice, owner: string): boolean {
-  if (advice.filing.length > 0 && !advice.filing.includes(c.assessment.filing)) return false;
+  return (advice.filing.length === 0 || advice.filing.includes(c.assessment.filing)) && applies(c, advice, owner);
+}
+
+/** Whether the tiles and answers of a tip or of a reason hold for the person, or for anybody in the household. */
+export function applies(c: Case, advice: Pick<AdviceReason, 'with' | 'without' | 'when'>, owner: string): boolean {
   if (advice.with.length > 0 && !advice.with.some((id) => chosen(c, id, owner))) return false;
   if (advice.without.some((id) => chosen(c, id, owner))) return false;
-  return advice.when.every((rule) => entitiesOf(c, rule.of, owner).some((e) => holds({ key: `${PREFIX[rule.of]}.${e.id}.${rule.when}` }, rule, c.values)));
+  return advice.when.every((rule) => answerKeys(c, rule, owner).some((key) => holds({ key }, rule, c.values)));
 }
+
+/** The answers a condition can be about. */
+export const answerKeys = (c: Case, rule: Check, owner: string): string[] =>
+  rule.of === 'household' ? [`${HOUSEHOLD}.${rule.when}`] : entitiesOf(c, rule.of, owner).map((e) => `${PREFIX[rule.of as keyof typeof PREFIX]}.${e.id}.${rule.when}`);
 
 /** The tile of the topic, if it can still be chosen; else its question, if that is still open. */
 function target(c: Case, steps: Step[], advice: Advice, topic: Topic, owner: string): string | null {

@@ -112,7 +112,7 @@ test('the page keeps its data in the app, reads photos and hands files to the sh
 
   await page.getByRole('button', { name: 'Alles auf diesem Gerät löschen' }).click();
   await page.getByRole('button', { name: 'Alles löschen', exact: true }).click();
-  await expect(heading(page)).toBeVisible();
+  await expect(heading(page).first()).toBeVisible();
   // The new start writes the empty database only; nothing of the person is left.
   await expect.poll(() => [...app.vault.values()].some((file) => file.includes('Mara'))).toBe(false);
 });

@@ -24,7 +24,7 @@ from steuerkern.engine import Calc, node
 from steuerkern.geld import Euro, ab_cent
 from steuerkern.nodes._common import ZERO, fraction_of, total
 from steuerkern.nodes._country import listed_state
-from steuerkern.nodes.assets import money
+from steuerkern.nodes.assets import costs_and_union_fees, money
 
 METHODS = ("only_germany", "exempt", "credit")
 KINDS = ("statutory", "annuity", "temporary", "payout")
@@ -116,6 +116,11 @@ def _state(c: Calc, sid: str) -> str:
     return listed_state(c, c.text(key), key)
 
 
+def pension_costs(c: Calc, sid: str) -> tuple[Euro, Euro]:
+    """Costs of one pension that compete with the lump sum, and its union fees beside it (§ 9a Satz 3)."""
+    return costs_and_union_fees(c, f"src.{sid}.pension_costs", f"src.{sid}.pension_union_fees")
+
+
 def credited_pensions(c: Calc, tid: str) -> dict[str, CreditedPension]:
     """Pensions with a foreign tax to credit (§ 34c Abs. 1), by source.
 
@@ -129,15 +134,17 @@ def credited_pensions(c: Calc, tid: str) -> dict[str, CreditedPension]:
     result = {}
     for sid in credited:
         part = c.get("pension_taxable_part", sid)
-        costs = money(c, f"src.{sid}.pension_costs")
+        costs, unions = pension_costs(c, sid)
         if expenses.lump_sum and part > ZERO:
             costs = fraction_of(
-                expenses.pensions,
+                expenses.pensions - expenses.union_fees,
                 part.betrag,
                 expenses.pension_parts.betrag,
                 ab_cent("§ 9a Satz 1 Nr. 3 EStG (shared in proportion of the taxable parts)"),
             )
         result[sid] = CreditedPension(
-            _state(c, sid), money(c, f"src.{sid}.pension_abroad_tax_paid", None), max(ZERO, part - costs)
+            _state(c, sid),
+            money(c, f"src.{sid}.pension_abroad_tax_paid", None),
+            max(ZERO, part - costs - unions),
         )
     return result

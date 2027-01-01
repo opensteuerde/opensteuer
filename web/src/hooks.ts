@@ -22,6 +22,9 @@ export const useResult = (id: number) => useQuery({ queryKey: ['result', id], qu
 export const useAdvice = (year: number | undefined) =>
   useQuery({ queryKey: ['advice', year], queryFn: () => api.advice(year as number), enabled: year !== undefined, staleTime: Infinity });
 
+/** Which earlier years can still be filed; without a case for somebody who has none yet. */
+export const useEarlierYears = (id?: number) => useQuery({ queryKey: ['earlier-years', id ?? null], queryFn: () => api.earlierYears(id), gcTime: 0, retry: false });
+
 /** Not kept: what a tip is worth depends on every answer. */
 export const useSaving = (id: number, asked: { id: string; owner: string }[], enabled: boolean) =>
   useQuery({ queryKey: ['saving', id, asked], queryFn: () => api.saving(id, asked), enabled, gcTime: 0, retry: false });

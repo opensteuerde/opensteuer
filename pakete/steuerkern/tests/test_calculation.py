@@ -57,11 +57,10 @@ def test_unchecked_parameters_are_listed_with_and_without_trace() -> None:
     assessment = single(50000, church=(True, "NW"))
     traced = calculate(assessment)
     quiet = calculate(assessment, trace=False)
-    # checked: false in the rule files (pension cap rate not read, church rates without official source)
+    # checked: false in the rule files (church rates without official source, rounding is practice)
     assert traced.parameters_unchecked == (
         "church-tax.church_tax_rates",
         "provisions.health_sick_pay_reduction_rounding",
-        "provisions.pension_contributions_max",
     )
     assert quiet.parameters_unchecked == traced.parameters_unchecked
     assert quiet.steps == ()
@@ -69,11 +68,8 @@ def test_unchecked_parameters_are_listed_with_and_without_trace() -> None:
     assert len(traced.steps) > len(RESULT_NODES)
 
 
-def test_only_pension_cap_and_rounding_are_unchecked_without_church_tax() -> None:
-    assert calculate(single(50000)).parameters_unchecked == (
-        "provisions.health_sick_pay_reduction_rounding",
-        "provisions.pension_contributions_max",
-    )
+def test_only_the_rounding_is_unchecked_without_church_tax() -> None:
+    assert calculate(single(50000)).parameters_unchecked == ("provisions.health_sick_pay_reduction_rounding",)
 
 
 def test_joint_result() -> None:

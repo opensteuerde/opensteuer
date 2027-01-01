@@ -1,4 +1,16 @@
+import { formatMoney } from '../money';
 import type { ThingName } from '../ui';
+import demo from './demo.json';
+import statistics from './statistics.json';
+import worth from './worth.json';
+
+/** The example person; the engine is asked about her in pakete/app/tests/test_overview.py. */
+const { figures, year } = demo;
+const euro = (amount: string) => formatMoney(amount).replace(',00', '');
+const sheet = (amount: string) => formatMoney(amount).replace(/\s?€/, '');
+const comma = (value: string) => value.replace('.', ',');
+/** What the tax falls by for the craftsmen alone. */
+const craftsmen = euro((demo.balances['0010'] as string).replace('-', ''));
 
 /** German texts of the landing page. Every claim has to stay true to the app and docs/ABDECKUNG.md. */
 export const l = {
@@ -6,18 +18,44 @@ export const l = {
   cta: 'Jetzt starten',
   overview: 'Zur Übersicht',
   title: 'Mach deine Steuererklärung kostenlos selbst',
-  lead: 'Du beantwortest Fragen zu deinem Jahr und siehst nebenbei, wie viel du ungefähr zurückbekommst.',
+  lead: 'Du beantwortest Fragen zu deinem Jahr und siehst dabei, was du ungefähr zurückbekommst. Deine Angaben bleiben auf deinem Gerät.',
   leadNote: 'Geht für die Jahre 2023 bis 2026. Das Programm rechnet nur, eine Steuerberatung ist es nicht.',
   demo: {
-    title: 'Was bringt das zum Beispiel?',
+    area: 'opensteuer',
+    title: `Was kam ${year} bei dir vor?`,
     topics: {
-      commute: { label: 'Weg zur Arbeit', hint: '28 km mit dem Auto', thing: 'car', tab: 'job' },
-      training: { label: 'Fortbildung', hint: 'Kurs für 1.400 €', thing: 'cap', tab: 'job' },
-      craftsmen: { label: 'Handwerker', hint: '1.180 € Arbeitslohn', thing: 'roller', tab: 'home' },
-      donations: { label: 'Spenden', hint: '250 € im Jahr', thing: 'tin', tab: 'provision' },
+      commute: { label: 'Weg zur Arbeit', hint: `${figures.km} km mit dem Auto`, thing: 'car', tab: 'job' },
+      training: { label: 'Fortbildung', hint: `Kurs für ${euro(figures.training)}`, thing: 'cap', tab: 'job' },
+      craftsmen: { label: 'Handwerker', hint: `${euro(figures.craftsmen)} Arbeitslohn`, thing: 'roller', tab: 'home' },
+      donations: { label: 'Spenden', hint: `${euro(figures.donations)} im Jahr`, thing: 'tin', tab: 'provision' },
     } as Record<string, { label: string; hint: string; thing: ThingName; tab: string }>,
     result: 'Erstattung im Beispiel',
-    note: 'Gerechnet für eine erfundene Angestellte, ledig, mit 51.266 € brutto im Jahr 2025.',
+    note: `Gerechnet für eine erfundene Angestellte, ledig, mit ${euro(figures.gross)} brutto im Jahr ${year}.`,
+  },
+  /** Official figures (statistics.json); they describe everybody who filed, never the reader. */
+  worth: {
+    title: 'Die meisten bekommen Geld zurück',
+    average: [euro(statistics.refund_average), 'bekamen sie im Schnitt zurück.'],
+    people: {
+      label: `Von ${comma(statistics.assessed_millions)} Millionen Menschen bekamen ${comma(statistics.refunded_millions)} Millionen Geld zurück, ${comma(statistics.paid_millions)} Millionen mussten nachzahlen`,
+      text: `Jede Figur steht für eine Million Angestellte, die für ${statistics.year} eine Steuererklärung gemacht haben. Die grauen mussten nachzahlen.`,
+    },
+    source: statistics.source,
+  },
+  distance: {
+    title: 'Wie weit fährst du zur Arbeit?',
+    label: 'Kilometer zur Arbeit, eine Strecke',
+    unit: 'km',
+    result: (km: number) => `weniger Steuer bei ${km} Kilometern zur Arbeit.`,
+    none: `So nah bringt der Weg allein noch nichts. ${euro(worth.lump_sum)} zieht das Finanzamt jedem ab.`,
+    note: `Gerechnet für ${worth.year} mit ${euro(worth.gross)} brutto und ${worth.days} Fahrten im eigenen Auto.`,
+  },
+  years: {
+    title: 'Noch nie eine gemacht?',
+    text: 'Wer nicht abgeben muss, kann alte Jahre nachholen und bekommt auch dafür noch Geld zurück.',
+    until: 'geht bis',
+    note: 'Musstest du für ein Jahr abgeben, gilt eine kürzere Frist. Dann hol es am besten gleich nach.',
+    link: 'So holst du alte Jahre nach',
   },
   steps: {
     title: 'So läuft es ab',
@@ -37,29 +75,30 @@ export const l = {
       ['cap', 'job'],
       ['globe', 'about'],
     ] as Array<[ThingName, string]>,
-    slip: 'Lohnsteuer­bescheinigung 2025',
+    slip: `Lohnsteuer­bescheinigung ${year}`,
     lines: [
-      ['Brutto­arbeitslohn', '51.266,00'],
-      ['Lohnsteuer', '7.321,00'],
-      ['Renten­versicherung', '4.767,74'],
-      ['Kranken­versicherung', '4.485,78'],
+      ['Brutto­arbeitslohn', sheet(figures.gross)],
+      ['Lohnsteuer', sheet(figures.wage_tax)],
+      ['Renten­versicherung', sheet(figures.pension)],
+      ['Kranken­versicherung', sheet(figures.health)],
     ],
     refund: 'Zurück vom Finanzamt',
     example: 'Beispiel mit einer erfundenen Person',
   },
   open: {
-    title: 'Warum es opensteuer gibt',
-    text: 'Bei der Steuererklärung geht es meistens um einfache Dinge: wie weit du zur Arbeit fährst, wen du für eine Reparatur bezahlt hast. Nur versteht die Formulare kaum jemand. Wir finden, dass man dafür kein Geld ausgeben müssen sollte.',
+    title: 'Warum das nichts kostet',
+    text: 'opensteuer rechnet auf deinem Gerät, deshalb brauchen wir dafür kaum Server. Und wir finden, dass niemand Geld bezahlen sollte, nur um seine Steuererklärung zu machen.',
     facts: [
-      ['Das Programm ist kostenlos', 'Du siehst dein Ergebnis und alle Zeilen für ELSTER, ohne vorher etwas zu bezahlen.'],
+      ['Am Ende kommt keine Rechnung', 'Du siehst dein Ergebnis und alle Zeilen für ELSTER, ohne etwas zu bezahlen.'],
       ['Open Source', 'Der Quellcode ist öffentlich. Wer sich auskennt, kann nachrechnen und uns sagen, wo etwas nicht stimmt.'],
-      ['Du kannst überall nachfragen', 'Neben Fragen und Beträgen steht auf Wunsch, was gemeint ist und wo du es auf deinen Papieren findest.'],
+      ['Ausrechnen verpflichtet zu nichts', 'Kommt eine Nachzahlung heraus und du musst nicht abgeben, lässt du es einfach.'],
+      ['Nächstes Jahr geht es schneller', 'Name, Arbeitsweg und was sonst gleich bleibt, übernimmst du aus dem Vorjahr.'],
     ],
     chain: {
       label: 'Wie eine Handwerkerrechnung die Steuer senkt',
-      bill: ['Deine Handwerkerrechnung', '1.180 €', 'Arbeitslohn und Anfahrt'],
-      rule: ['Davon zählen', '20 Prozent', '§ 35a EStG'],
-      result: ['Weniger Steuer', '236 €', 'im Jahr'],
+      bill: ['Deine Handwerkerrechnung', euro(figures.craftsmen), 'Arbeitslohn und Anfahrt'],
+      rule: ['Davon zählen', `${figures.rate} Prozent`, '§ 35a EStG'],
+      result: ['Weniger Steuer', craftsmen, 'im Jahr'],
     },
   },
   forgotten: {
@@ -75,7 +114,7 @@ export const l = {
       ['phone', 'phone', 'job', 'Handy und Internet'],
       ['training', 'cap', 'job', 'Kurse und Bücher'],
     ] as Array<[string, ThingName, string, string]>,
-    note: 'Gerechnet für 2025 mit 51.266 € brutto und 28 km Arbeitsweg, ledig. Bei dir kommt etwas anderes heraus.',
+    note: `Gerechnet für ${year} mit ${euro(figures.gross)} brutto und ${figures.km} km Arbeitsweg, ledig. Bei dir kommt etwas anderes heraus.`,
   },
   coverage: {
     title: 'Geht das auch bei mir?',
@@ -134,8 +173,13 @@ export const l = {
   },
   data: {
     title: 'Deine Angaben bleiben bei dir',
-    text: 'Sie werden auf deinem Gerät gespeichert, und wir können sie nicht sehen. Nur für ein paar Dinge braucht das Programm das Internet.',
+    text: 'opensteuer rechnet und speichert auf deinem Gerät. Wir bekommen deine Angaben nicht und können sie deshalb auch nicht ansehen.',
     more: 'Wofür es das Internet braucht',
+    here: ['Auf deinem Gerät', 'Name, Lohn, Belege und Ergebnis'],
+    us: ['Bei uns', 'Nichts davon'],
+    net: 'Internet',
+    on: 'Dein Browser hat das Programm geladen. Schalte das Internet hier mal aus.',
+    off: 'Auch ohne Internet kannst du weiter ausfüllen und rechnen.',
     items: [
       ['Arbeitsweg ausrechnen', 'Wenn du die Kilometer ausrechnen lässt, bekommt ein Kartendienst die beiden Adressen. Du kannst die Zahl auch selbst eintragen.'],
       ['Fragen an Batzi', 'Die eingebaute Hilfe kommt ohne Internet aus. Richtest du ein Sprachmodell ein, gehen deine Fragen an den Anbieter, den du gewählt hast.'],
@@ -164,6 +208,52 @@ export const l = {
   },
   closing: { title: 'Am besten legst du dir den Lohnzettel dazu.' },
   footer: 'opensteuer ist noch nicht fertig und kann falsch rechnen. Prüfe die Beträge, bevor du sie abgibst. Eine Steuerberatung ersetzt das Programm nicht.',
+  /** The public site once everybody can use the program in the browser. */
+  site: {
+    note: 'Ohne Konto. Geht für die Jahre 2023 bis 2026.',
+    data: 'So schützen wir deine Daten',
+    fact: ['Du siehst, woher ein Betrag kommt', 'Tipp ihn an. Dann stehen dort deine Angaben und der Paragraf, nach dem gerechnet wurde.'],
+    early: ['Kann ich schon für 2026 anfangen?', 'Ja. Trag ein, was du hast, und du siehst, was ungefähr herauskommt. Was in welche Zeile gehört, zeigt opensteuer, sobald es die Formulare dafür gibt.'],
+    groups: {
+      name: 'Alle Themen',
+      groups: [
+        ['/steuererklaerung/angestellte/', 'job', 'job', 'Angestellte'],
+        ['/steuererklaerung/pendler/', 'money', 'thing:car', 'Pendler'],
+        ['/steuererklaerung/viel-unterwegs/', 'about', 'thing:truck', 'Viel unterwegs'],
+        ['/steuererklaerung/studium-ausbildung/', 'provision', 'thing:cap', 'Studium und Ausbildung'],
+        ['/steuererklaerung/erster-job/', 'home', 'thing:suit', 'Erster Job'],
+        ['/steuererklaerung/familien/', 'family', 'family', 'Familien und Allein­erziehende'],
+        ['/ratgeber/rente-steuererklaerung/', 'provision', 'provision', 'Rente'],
+        ['/steuererklaerung/nebenjob-selbststaendig/', 'about', 'business', 'Selbst­ständige und Nebenjob'],
+        ['/steuererklaerung/vermieter/', 'home', 'rental', 'Vermietung'],
+        ['/steuererklaerung/krypto-aktien/', 'money', 'capital', 'Krypto und Aktien'],
+        ['/steuererklaerung/pflegekraefte/', 'health', 'thing:washer', 'Pflegekräfte'],
+        ['/steuererklaerung/lehrkraefte/', 'job', 'thing:books', 'Lehrkräfte'],
+        ['/steuererklaerung/elterngeld-kurzarbeit/', 'family', 'thing:stroller', 'Elterngeld und Kurzarbeit'],
+      ] as Array<[address: string, tab: string, picture: string, label: string]>,
+    },
+    helpers: {
+      title: 'Mit KI oder ganz ohne',
+      link: 'Mehr zu KI-Assistenten',
+      ways: [
+        ['laptop', 'home', 'Ohne KI', 'Alle Fragen, die Hilfe und das Ausrechnen laufen auf deinem Gerät.', 'Deine Angaben verlassen dein Gerät nicht.'],
+        ['megaphone', 'about', 'Mit KI', 'Auf Wunsch antwortet ein Sprachmodell, und du kannst sprechen statt tippen. Den Anbieter suchst du aus.', 'Der Anbieter bekommt deine Fragen. Manche sitzen in den USA.'],
+      ] as Array<[ThingName, string, string, string, string]>,
+    },
+    account: ['Brauche ich ein Konto?', 'Nein, die ganze Steuererklärung geht ohne. Dafür gleicht opensteuer auch nichts zwischen deinen Geräten ab. Willst du wechseln, nimmst du deine Angaben als Datei mit.'],
+    guides: {
+      title: 'Erst mal nachlesen?',
+      all: 'Alle Themen im Ratgeber',
+      items: [
+        ['pendlerpauschale', 'car', 'job', 'Pendler­pauschale'],
+        ['handwerker-haushaltsnahe-dienstleistungen', 'roller', 'home', 'Handwerker und Haushalts­hilfen'],
+        ['kinderbetreuungskosten', 'blocks', 'family', 'Kinder­betreuung'],
+        ['krankheitskosten', 'tooth', 'health', 'Krankheits­kosten'],
+        ['rente-steuererklaerung', 'armchair', 'provision', 'Steuer­erklärung in der Rente'],
+        ['abgabefristen', 'calendar', 'about', 'Abgabefristen'],
+      ] as Array<[string, ThingName, string, string]>,
+    },
+  },
   /** The public site while nobody can sign up or download yet. */
   soon: {
     badge: 'Bald online',

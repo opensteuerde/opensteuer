@@ -19,6 +19,8 @@ No new parameters. Used: `pensions.pension_lump_sum`, `pensions.service_pension_
 ## 2. Costs and lump sum (`pension_expenses`; § 9a Satz 1 Nr. 3)
 
 - `used = max(actual costs, min(102, taxable parts + payments received))`, once per person for § 22 Nr. 1, 1a and 5
+- from 2026 union fees (`pension_union_fees`) are deducted beside the lump sum (§ 9a Satz 3), each from its own pension;
+  `service_pension_union_fees` does the same for Versorgungsbezüge. Before, they are costs like all others
 - the lump sum reduces the pensions first, then the payments received (as R 24a Abs. 1 Satz 3 EStR)
 - exempt foreign pensions: `max(all costs, min(102, all parts)) - used`, the rule of § 32b Abs. 2 Satz 2 for wages
 

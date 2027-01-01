@@ -36,9 +36,9 @@ describe('people and their years', () => {
 
   it('never names the voluntary day without the one for people who have to file', () => {
     const { 2025: past, 2026: running } = years.deadlines as Record<number, Deadline>;
-    expect(dueText(2025, past)).toBe('Freiwillig bis 31.12.2029. Wer abgeben muss, hatte bis 31.07.2026 Zeit.');
+    expect(dueText(2025, past)).toBe('Freiwillig bis 31.12.2029. Wer abgeben muss, hatte bis 31.07.2026 Zeit, mit Steuerberatung bis 01.03.2027.');
     expect(dueText(2026, running)).toBe('2026 läuft noch. Abgeben geht ab Januar 2027.');
-    expect(dueText(2026, { ...running!, running: false })).toBe('Abgeben bis 02.08.2027. Freiwillig hast du bis 31.12.2030 Zeit.');
+    expect(dueText(2026, { ...running!, running: false })).toBe('Abgeben bis 02.08.2027, mit Steuerberatung bis 29.02.2028. Freiwillig hast du bis 31.12.2030 Zeit.');
     expect(dueText(2020, null)).toBeNull();
   });
 

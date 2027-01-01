@@ -27,7 +27,7 @@ from steuerkern.engine import Calc, node
 from steuerkern.geld import Euro
 from steuerkern.nodes._common import ZERO, total
 from steuerkern.nodes.assets import money
-from steuerkern.nodes.foreign_pensions import treaty_method
+from steuerkern.nodes.foreign_pensions import pension_costs, treaty_method
 from steuerkern.nodes.insurance import part_of, sick_pay_share
 
 
@@ -94,13 +94,14 @@ class PensionExpenses:
     """Costs or lump sum of § 9a Satz 1 Nr. 3, split between the kinds of income they reduce."""
 
     lump_sum: bool  # the lump sum was deducted, not the costs
-    pensions: Euro
+    pensions: Euro  # with the union fees
     recurring: Euro
     exempt: Euro  # from pensions a treaty exempts (progression clause)
     pension_parts: Euro  # taxable parts of the pensions Germany taxes, without a pension fund
+    union_fees: Euro  # the part of `pensions` deducted beside the lump sum
 
 
-@node("pension_expenses", entity="taxpayer", citation="§ 9a Satz 1 Nr. 3, § 32b Abs. 2 EStG")
+@node("pension_expenses", entity="taxpayer", citation="§ 9a Satz 1 Nr. 3, Satz 3, § 32b Abs. 2 EStG")
 def pension_expenses(c: Calc) -> PensionExpenses:
     """Costs of all income of § 22 Nr. 1, 1a and 5 of a person, or the lump sum of 102 EUR if that is higher.
 
@@ -108,16 +109,18 @@ def pension_expenses(c: Calc) -> PensionExpenses:
     reduces the pensions first (as R 24a Abs. 1 Satz 3 EStR does), then the recurring payments. Pensions
     exempt under a treaty get what the costs rise by if they are added (the rule § 32b Abs. 2 Satz 2
     Nr. 1 gives for wages). A pension fund (Nr. 2 of the notice) has its own lump sum and is left out.
+    Union fees for the pensions are deducted beside the lump sum from 2026 (§ 9a Satz 3).
     """
-    parts = costs = exempt_parts = exempt_costs = ZERO
+    parts = costs = unions = exempt_parts = exempt_costs = exempt_unions = ZERO
     for sid in c.assessment.sources_of(c.entity_id, "pension"):
         if c.text(f"src.{sid}.pension_kind") == "payout_fund":
             continue
-        part, own = c.get("pension_taxable_part", sid), money(c, f"src.{sid}.pension_costs")
+        part, (own, fees) = c.get("pension_taxable_part", sid), pension_costs(c, sid)
         if treaty_method(c, sid) == "exempt":
             exempt_parts, exempt_costs = exempt_parts + part, exempt_costs + own
+            exempt_unions = exempt_unions + fees
         else:
-            parts, costs = parts + part, costs + own
+            parts, costs, unions = parts + part, costs + own, unions + fees
     received, received_costs = c.get("recurring_receipts"), recurring_costs(c, c.entity_id)
     limit = c.param_amount("pensions.pension_lump_sum")
     actual = costs + received_costs
@@ -127,7 +130,8 @@ def pension_expenses(c: Calc) -> PensionExpenses:
     if actual < lump_sum:
         costs = min(lump_sum, parts)
         received_costs = lump_sum - costs
-    return PensionExpenses(actual < lump_sum, costs, received_costs, combined - used, parts)
+    exempt = combined - used + exempt_unions
+    return PensionExpenses(actual < lump_sum, costs + unions, received_costs, exempt, parts, unions)
 
 
 @node("recurring_income", entity="taxpayer", citation="§ 22 Nr. 1 Satz 1, Nr. 1a, § 9a Satz 1 Nr. 3 EStG")
@@ -147,14 +151,16 @@ def age_relief_pension_income(c: Calc) -> Euro:
     income; those of a payout notice reduce the part that counts first (an assumption).
     """
     expenses = c.get("pension_expenses")
-    counted = costs = ZERO
+    counted = costs = unions = ZERO
     for sid in c.assessment.sources_of(c.entity_id, "pension"):
         if c.text(f"src.{sid}.pension_kind") != "payout" or treaty_method(c, sid) == "exempt":
             continue
         full = money(c, f"src.{sid}.pension_payout_full")
         payout = full + money(c, f"src.{sid}.pension_payout_difference")
         counted = counted + payout
-        costs = costs + min(payout, money(c, f"src.{sid}.pension_costs"))
+        own, fees = pension_costs(c, sid)
+        costs, unions = costs + min(payout, own + fees), unions + fees
     if expenses.lump_sum:
-        costs = max(ZERO, expenses.pensions - (expenses.pension_parts - counted))
+        lump_sum = expenses.pensions - expenses.union_fees
+        costs = min(counted, max(ZERO, lump_sum - (expenses.pension_parts - counted)) + unions)
     return c.get("recurring_income") + counted - costs

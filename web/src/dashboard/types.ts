@@ -1,5 +1,7 @@
 /** Read model of `GET /assessments/{id}/overview`; every amount is a string from the engine. */
 
+import type { Duty } from '../filing/types';
+
 export type Sign = 'add' | 'subtract';
 
 /** One thing an amount was computed from: another amount (`ref`) or an answer (`key`). */
@@ -85,6 +87,7 @@ export interface Overview {
   sections: Record<string, Figure[]>;
   deductions: Deduction[];
   origins: Origins;
-  filing_kind: 'mandatory' | 'application' | null;
+  /** Whether the answers so far oblige to file, with the sections that say so. */
+  duty: Duty;
   deadline: Deadline | null;
 }

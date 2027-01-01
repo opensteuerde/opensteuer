@@ -337,14 +337,14 @@ tipps:
     fallen:
       - "Unterbringung in Tierpension außerhalb des Haushalts ist nicht begünstigt."
       - "Tierarztleistungen und Tierfutter fallen nicht darunter."
-      - "Unklar: Behandlung von Gassi-Runden außerhalb des Grundstücks nicht anhand der BMF-Anlage 1 geprüft."
     rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
     quellen:
-      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "BMF-Schreiben vom 09.11.2016 zu § 35a EStG, Anlage 1", url: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 2006
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: hh-schornsteinfeger-wartung-pruefungen
     titel: "Schornsteinfeger, Heizungswartung und Prüfungen als Handwerkerleistung"
@@ -599,12 +599,12 @@ tipps:
     status: ungeprueft
 
   - id: hh-umzug
-    titel: "Umzugsunternehmen: Arbeitskosten als Handwerker/Dienstleistung ansetzen"
+    titel: "Umzugsunternehmen: Arbeitskosten direkt von der Steuer abziehen"
     bereich: haushaltsnahe
     vordruck: [Haushaltsnahe]
     zielgruppe: [alle]
     laientext: >
-      Beauftragst du eine Umzugsfirma für einen privaten Umzug, kannst du deren Arbeitskosten mit 20 % absetzen. Zieh also nicht zu viele Kosten in bar ab, bezahle per Überweisung.
+      Beauftragst du eine Umzugsfirma für einen privaten Umzug, kannst du deren Arbeitskosten mit 20 % absetzen. Es zählt nur, was du überwiesen hast.
     wann: >
       Privater Umzug (nicht beruflich veranlasst), Rechnung mit ausgewiesenen Arbeitskosten; Zahlung unbar.
     wirkung: >
@@ -618,15 +618,16 @@ tipps:
       skizze: "umzug_privat and umzugsfirma_kosten > 0"
     fallen:
       - "Beruflicher Umzug: Werbungskosten, dann kein § 35a für dieselben Kosten."
-      - "Unklar: Einordnung als Dienstleistung statt Handwerker laut BMF-Anlage 1 nicht geprüft."
+      - "Erstattungen Dritter abziehen (BMF, Anlage 1)."
       - "Material (Kartons) und Verpackungsmaterial zählt nicht."
     rechtsgrundlage: "§ 35a Abs. 2 EStG; BMF-Schreiben zu § 35a EStG, Anlage 1"
     quellen:
-      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "§ 35a EStG", url: "https://www.gesetze-im-internet.de/estg/__35a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "BMF-Schreiben vom 09.11.2016 zu § 35a EStG, Anlage 1", url: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 2006
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: hh-renovierung-mieter-schoenheitsreparaturen
     titel: "Renovierung und Schönheitsreparaturen als Mieter absetzen"

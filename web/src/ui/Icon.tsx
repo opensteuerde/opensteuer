@@ -1,203 +1,47 @@
-import {
-  Accessibility,
-  AlertTriangle,
-  Armchair,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Baby,
-  BadgeCheck,
-  Banknote,
-  BedDouble,
-  Blocks,
-  BriefcaseBusiness,
-  Calendar,
-  CalendarClock,
-  Camera,
-  Car,
-  ChartNoAxesColumn,
-  ChartPie,
-  Check,
-  ChevronDown,
-  Church,
-  Circle,
-  Coins,
-  Copy,
-  Download,
-  FileText,
-  Gem,
-  Gift,
-  GitFork,
-  Globe,
-  GraduationCap,
-  Hammer,
-  HandCoins,
-  HandHeart,
-  HeartPulse,
-  HelpCircle,
-  House,
-  Keyboard,
-  KeyRound,
-  Landmark,
-  Laptop,
-  LayoutDashboard,
-  Leaf,
-  ListChecks,
-  Luggage,
-  Menu,
-  Mic,
-  Package,
-  Pause,
-  Percent,
-  PiggyBank,
-  Pill,
-  Plane,
-  Plus,
-  Repeat,
-  Ribbon,
-  Search,
-  Settings,
-  Split,
-  SprayCan,
-  Stethoscope,
-  Store,
-  Square,
-  Sun,
-  Tag,
-  Trash2,
-  Trophy,
-  Truck,
-  Umbrella,
-  Undo2,
-  RefreshCw,
-  Upload,
-  User,
-  Users,
-  Vault,
-  Wallet,
-  Wrench,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
-
-const ICONS = {
-  alert: AlertTriangle,
-  back: ArrowLeft,
-  next: ArrowRight,
-  send: ArrowUp,
-  stop: Square,
-  find: Search,
-  time: CalendarClock,
-  check: Check,
-  chevron: ChevronDown,
-  circle: Circle,
-  copy: Copy,
-  download: Download,
-  form: FileText,
-  help: HelpCircle,
-  why: GitFork,
-  overview: LayoutDashboard,
-  entries: ListChecks,
-  plus: Plus,
-  menu: Menu,
-  speak: Mic,
-  type: Keyboard,
-  pause: Pause,
-  again: Undo2,
-  save: PiggyBank,
-  people: Users,
-  close: X,
-  settings: Settings,
-  device: Laptop,
-  remove: Trash2,
-  refresh: RefreshCw,
-  upload: Upload,
-  camera: Camera,
-} satisfies Record<string, LucideIcon>;
-
-/** Icons the catalogue names for its topics. */
-const TOPICS: Record<string, LucideIcon> = {
-  access: Accessibility,
-  armchair: Armchair,
-  badge: BadgeCheck,
-  banknote: Banknote,
-  bed: BedDouble,
-  blocks: Blocks,
-  box: Package,
-  briefcase: BriefcaseBusiness,
-  calendar: Calendar,
-  cap: GraduationCap,
-  car: Car,
-  chart: ChartNoAxesColumn,
-  church: Church,
-  coins: Coins,
-  donate: HandCoins,
-  gift: Gift,
-  globe: Globe,
-  hammer: Hammer,
-  hands: HandHeart,
-  heart: HeartPulse,
-  home: House,
-  key: KeyRound,
-  landmark: Landmark,
-  laptop: Laptop,
-  leaf: Leaf,
-  percent: Percent,
-  pie: ChartPie,
-  piggy: PiggyBank,
-  pill: Pill,
-  plane: Plane,
-  ribbon: Ribbon,
-  rings: Gem,
-  shop: Store,
-  split: Split,
-  spray: SprayCan,
-  stethoscope: Stethoscope,
-  suitcase: Luggage,
-  sun: Sun,
-  swap: Repeat,
-  tag: Tag,
-  truck: Truck,
-  umbrella: Umbrella,
-  undo: Undo2,
-  vault: Vault,
-  wallet: Wallet,
-  whistle: Trophy,
-  wrench: Wrench,
-};
+import { ACTIONS, TOPICS, type Glyph } from './icons';
 
 /** One icon per section of the flow. */
-const GROUPS: Record<string, LucideIcon> = {
-  about: User,
-  children: Baby,
-  job: BriefcaseBusiness,
-  family: Baby,
-  home: House,
-  health: HeartPulse,
-  provision: PiggyBank,
-  money: Coins,
-  capital: ChartNoAxesColumn,
-  rental: KeyRound,
-  farm: Leaf,
-  business: Store,
-  special: Blocks,
-  abroad: Globe,
+const GROUPS: Record<string, Glyph | undefined> = {
+  about: TOPICS.person,
+  children: TOPICS.child,
+  job: TOPICS.briefcase,
+  family: TOPICS.child,
+  home: TOPICS.home,
+  health: TOPICS.heart,
+  provision: TOPICS.piggy,
+  money: TOPICS.coins,
+  capital: TOPICS.chart,
+  rental: TOPICS.key,
+  farm: TOPICS.leaf,
+  business: TOPICS.shop,
+  special: TOPICS.blocks,
+  abroad: TOPICS.globe,
 };
 
-export type IconName = keyof typeof ICONS;
+export type IconName = keyof typeof ACTIONS;
 
-/** One line set, 16 or 20 px. Decorative: the text beside it carries the meaning. */
+/** Small pictures need a thicker line on the grid to look as strong as the words beside them. */
+const WEIGHT = { 16: 2.1, 20: 1.9, 22: 1.8 };
+
+export function Drawing({ glyph: [line, solid], size, className }: { glyph: Glyph; size: 16 | 20 | 22; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0.6 0.6 18.8 18.8" fill="none" stroke="currentColor" strokeWidth={WEIGHT[size]} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {line && <path d={line} />}
+      {solid && <path d={solid} fill="currentColor" stroke="none" />}
+    </svg>
+  );
+}
+
+/** One set, 16 or 20 px. Decorative: the text beside it carries the meaning. */
 export function Icon({ name, size = 16 }: { name: IconName; size?: 16 | 20 }) {
-  const Glyph = ICONS[name];
-  return <Glyph className="ui-icon" size={size} strokeWidth={1.75} absoluteStrokeWidth aria-hidden="true" focusable="false" />;
+  return <Drawing className="ui-icon" glyph={ACTIONS[name]} size={size} />;
 }
 
 /** The round picture of a topic or a section. */
 export function TopicIcon({ topic, group }: { topic?: string | null; group?: string }) {
-  const Glyph = (topic ? TOPICS[topic] : undefined) ?? GROUPS[group ?? ''] ?? Circle;
   return (
     <span className="ui-choice-icon" aria-hidden="true">
-      <Glyph size={22} strokeWidth={1.75} absoluteStrokeWidth focusable="false" />
+      <Drawing glyph={(topic ? TOPICS[topic] : undefined) ?? GROUPS[group ?? ''] ?? ACTIONS.circle} size={22} />
     </span>
   );
 }

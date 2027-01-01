@@ -60,8 +60,8 @@ export const years: Years = {
   years: [2025, 2026],
   usual: 2025,
   deadlines: {
-    2025: { mandatory: '2026-07-31', mandatory_over: true, voluntary: '2029-12-31', voluntary_over: false, running: false },
-    2026: { mandatory: '2027-08-02', mandatory_over: false, voluntary: '2030-12-31', voluntary_over: false, running: true },
+    2025: { mandatory: '2026-07-31', mandatory_over: true, adviser: '2027-03-01', voluntary: '2029-12-31', voluntary_over: false, running: false },
+    2026: { mandatory: '2027-08-02', mandatory_over: false, adviser: '2028-02-29', voluntary: '2030-12-31', voluntary_over: false, running: true },
   },
 };
 

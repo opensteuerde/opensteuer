@@ -27,6 +27,7 @@ async function start(files: string) {
   const server = createServer((request, response) => {
     const path = request.url ?? '/';
     if (path === '/host.json') return json(response, 200, host.entry);
+    if (path === '/ki/host.json') return host.status === 401 ? json(response, 401, {}) : json(response, 200, { included: INCLUDED });
     // Behind a login there is no start without a network.
     if (path === '/sw.js') return void response.writeHead(404).end();
     if (!path.startsWith('/ki/')) {
@@ -100,7 +101,7 @@ test('two taps lead to an answer of the included model, and its refusals are exp
   // `createCase` ends at the address of the other host.
   await to(page, '/uebersicht?fall=1');
   await page.getByRole('button', { name: 'Frag Batzi' }).click();
-  await expect(panel(page).getByText('Deine Fragen an Batzi gehen an die KI von Beispiel.')).toBeVisible();
+  await expect(panel(page).getByText('Beispiel beantwortet deine Fragen.')).toBeVisible();
   await expectGood(page, 'chat');
   expect(host.asked).toEqual([]);
   await panel(page).getByRole('button', { name: 'Einverstanden', exact: true }).click();
@@ -145,7 +146,7 @@ test('two taps lead to an answer of the included model, and its refusals are exp
 test('two taps lead to a conversation in which a spoken question goes to the included model', async ({ page }) => {
   await to(page, JOB);
   await page.getByRole('button', { name: 'Lieber sprechen' }).click();
-  await expect(dialog(page).getByText('Was du sagst und was Batzi vorliest, geht an Fish Audio.')).toBeVisible();
+  await expect(dialog(page).getByText('Fish Audio hört dir zu und liest vor.')).toBeVisible();
   await expectGood(page, 'voice');
   expect(host.asked).toEqual([]);
   await dialog(page).getByRole('button', { name: 'Einverstanden, loslegen' }).click();
@@ -155,6 +156,8 @@ test('two taps lead to a conversation in which a spoken question goes to the inc
   await page.getByRole('button', { name: /^Homeoffice/ }).click();
   await page.locator('form .actions button[type=submit]').click();
   await expect(page.locator('h1')).toHaveText('Hattest du 2025 einen Firmenwagen?');
+  await expect(page.getByRole('button', { name: 'Fertig gesprochen' })).toBeVisible();
+  await expectGood(page, 'stage');
   host.heard = 'Zählt auch ein Fahrrad von der Firma dazu?';
   await answered(page);
   await expect.poll(() => asked('/chat/completions').length).toBe(1);
@@ -199,10 +202,29 @@ test('in the settings it comes first, and without the entry nothing is there', a
 
 test('a tick on the card lets it see the answers', async ({ page }) => {
   await to(page, '/assistent');
-  const tick = page.getByRole('checkbox', { name: /Batzi darf auch meine Angaben sehen/ });
+  const tick = page.getByRole('switch', { name: /Batzi darf auch meine Angaben sehen/ });
   await expect(tick).not.toBeChecked();
   await tick.check();
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/tick.png` });
   await page.getByRole('button', { name: 'Einverstanden', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Darf Batzi deine Angaben an Beispiel schicken?' }).getByRole('button', { name: 'Ja' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('on a page open to everybody only invited people see a login', async ({ page }) => {
+  host.entry = { members: '/ki/host.json', signIn: '/oauth2/start' };
+  host.status = 401;
+  await to(page, '/assistent');
+  await expect(page.getByRole('button', { name: /^OpenAI/ })).toBeVisible();
+  await expect(page.getByText('In der Beta dabei')).toHaveCount(0);
+  await to(page, '/geraet');
+  await expect(page.getByRole('link', { name: 'Anmelden' })).toHaveAttribute('href', '/oauth2/start?rd=%2Fgeraet');
+  await expectGood(page, 'login');
+  host.status = 200;
+  await to(page, '/assistent');
+  await expect(page.getByText('In der Beta dabei')).toBeVisible();
+  // Signed in once, this device goes to the login by itself when it has ended and the assistant is needed.
+  host.status = 401;
+  const login = page.waitForRequest((request) => request.url().includes('/oauth2/start'));
+  await to(page, '/assistent');
+  expect((await login).url()).toContain('rd=%2Fassistent');
 });

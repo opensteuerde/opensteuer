@@ -8,28 +8,43 @@ import pytest
 from conftest import new_assessment, put_all
 from fastapi.testclient import TestClient
 from opensteuer_app.catalogue import available_years
-from opensteuer_app.overview import usual_year
+from opensteuer_app.overview import filing_deadline, usual_year
 
 
 @pytest.mark.parametrize(
     ("today", "year"),
     [
         (date(2026, 1, 2), 2025),
-        (date(2026, 12, 22), 2025),
-        # § 149 Abs. 3 AO: last day of February 2027 is a Sunday, so 1 March (§ 108 Abs. 3 AO).
-        (date(2027, 3, 1), 2025),
-        (date(2027, 3, 2), 2026),
+        (date(2026, 12, 31), 2025),
+        (date(2027, 1, 1), 2026),
+        (date(2027, 8, 3), 2026),
+        # No rules for 2027 yet: the last year there is.
         (date(2030, 1, 1), 2026),
+        # A clock that is wrong still gives a year.
+        (date(2020, 1, 1), 2023),
     ],
 )
-def test_the_usual_year_is_the_first_one_that_can_be_filed_on_time(today: date, year: int) -> None:
-    assert usual_year((2025, 2026), today) == year
+def test_the_usual_year_is_the_one_that_ended_last(today: date, year: int) -> None:
+    assert usual_year((2023, 2024, 2025, 2026), today) == year
 
 
-def test_a_year_that_is_only_open_for_voluntary_filing_is_not_the_usual_one() -> None:
-    # With an adviser 2023 until 31 May 2025, 2024 until 30 April 2026 (Art. 97 § 36 Abs. 3 EGAO).
-    assert usual_year((2023, 2024, 2025, 2026), date(2026, 5, 1)) == 2025
-    assert usual_year((2023, 2024, 2025, 2026), date(2026, 12, 22)) == 2025
+@pytest.mark.parametrize(
+    ("year", "mandatory", "adviser", "voluntary"),
+    [
+        # 31 August 2024, 31 May 2025: Saturdays (§ 108 Abs. 3 AO). Longer deadlines: Art. 97 § 36 EGAO.
+        (2023, "2024-09-02", "2025-06-02", "2027-12-31"),
+        # 31 December 2028 is a Sunday and 1 January a holiday.
+        (2024, "2025-07-31", "2026-04-30", "2029-01-02"),
+        # 28 February 2027 is a Sunday.
+        (2025, "2026-07-31", "2027-03-01", "2029-12-31"),
+        # 31 July 2027 is a Saturday; 2028 is a leap year.
+        (2026, "2027-08-02", "2028-02-29", "2030-12-31"),
+    ],
+)
+def test_the_last_days_of_every_year(year: int, mandatory: str, adviser: str, voluntary: str) -> None:
+    days = filing_deadline(year)
+    assert days is not None
+    assert (days["mandatory"], days["adviser"], days["voluntary"]) == (mandatory, adviser, voluntary)
 
 
 def test_the_catalogue_names_the_usual_year(client: TestClient) -> None:

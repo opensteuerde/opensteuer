@@ -1,0 +1,136 @@
+/* The lines of the official forms: the value itself is the button that copies it. */
+.line-rows li {
+  gap: 0.625rem 0.75rem;
+  padding: 1.125rem 0;
+  transition: opacity var(--speed);
+}
+.line-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+.line-compare {
+  white-space: nowrap;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 99rem;
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+.line-help {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+}
+.copy--value {
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+.copy--value > strong {
+  font-weight: 700;
+  font-size: var(--text-body);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.copy--value .copy-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+.copy--value .copy-word {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip-path: none;
+}
+.copy--value:hover {
+  background: var(--ground-strong);
+}
+.copy--value[data-copied],
+.copy--value[data-copied]:hover {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+.copy--value[data-copied] .copy-state,
+.copy--value[data-copied] .ui-icon {
+  color: inherit;
+}
+/* Entered: the line steps back, the next open one is what the eye finds. */
+.line-rows li[data-done] .line-text {
+  color: var(--ink-soft);
+}
+.line-rows li[data-done] .line-text > span:not(.ui-status) {
+  display: none;
+}
+.line-rows li[data-done] .copy--value:not([data-copied]) {
+  background: transparent;
+  color: var(--ink-soft);
+}
+@media (max-width: 479px) {
+  .line-rows li {
+    column-gap: 0.5rem;
+  }
+  .copy--value {
+    gap: 0.5rem;
+    padding-inline: 0.75rem 0.5rem;
+  }
+  .copy--value .copy-word {
+    position: absolute;
+    width: 1px;
+    clip-path: inset(50%);
+  }
+}
+/* The narrowest phones: an amount of six figures keeps its euro sign on the same line. */
+@media (max-width: 399px) {
+  .copy--value {
+    gap: 0.25rem;
+  }
+  .copy--value > strong {
+    font-size: var(--text-ui);
+  }
+}
+@media (max-width: 339px) {
+  .line-rows li {
+    grid-template-columns: minmax(0, 1fr);
+    & > * {
+      grid-column: 1;
+    }
+  }
+}
+@media (min-width: 768px) {
+  .line-rows li {
+    grid-template-columns: 8.25rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.5rem 1.25rem;
+    padding: 1rem 0;
+  }
+  .line-place {
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.125rem;
+  }
+  .line-text {
+    grid-column: 2 / -1;
+  }
+  .line-rows :is(.copy--value, .line-value) {
+    grid-column: 2;
+    max-width: 20rem;
+    text-align: left;
+  }
+  .line-actions {
+    grid-column: 3;
+  }
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { areasOf } from '../charts/model';
 import { Disclaimer } from '../disclaimer/Disclaimer';
 import { Refusals } from '../components/Refusals';
 import { onlyEntries } from '../refusals';
@@ -7,8 +8,10 @@ import { ActionBar, BackLink } from './ActionBar';
 import { filingLink } from '../filing/parts';
 import { f } from '../filing/texts';
 import { Heading } from './Heading';
-import { blockingSteps, type Step } from '../plan';
+import { blockingSteps, sectionsOf, type Step } from '../plan';
+import { labelOf } from '../questions';
 import { SavingsNote } from '../savings/Teaser';
+import { DutyOf } from '../suggest/Duty';
 import { absMoney, formatMoney, signOf } from '../money';
 import { t } from '../texts';
 import { Hands } from '../voice/Hands';
@@ -18,6 +21,15 @@ import { stepName, stepPath } from './names';
 import { Statement } from './Statement';
 import { Receipt } from '../rewards/Receipt';
 import { useReveal } from '../rewards/reveal';
+import { Stamps } from '../rewards/Stamps';
+
+/** Whom or what an open step is about; an area alone does not say it where two people file together. */
+function whoOf(c: LoadedCase['case'], step: Step): string | null {
+  if (step.kind === 'fields') return step.about;
+  if (step.kind !== 'group' || c.assessment.filing !== 'joint') return null;
+  const person = c.assessment.entities.find((e) => e.id === step.owner);
+  return person ? labelOf(person, c.assessment.entities) : t.nav.shared;
+}
 
 export function SummaryView({ id, loaded, back }: { id: number; loaded: LoadedCase; back: string }) {
   const { case: c, steps, status, result } = loaded;
@@ -32,7 +44,7 @@ export function SummaryView({ id, loaded, back }: { id: number; loaded: LoadedCa
   const said = ending({ blocked, open: blocking.map(stepName), sign: total === null ? 0 : signOf(total), amount: total === null ? null : formatMoney(absMoney(total)), preliminary: result?.status === 'placeholder' });
   return (
     <div className="step">
-      <Heading title={title} intro={ready ? null : conflict ? t.summary.conflictIntro : blocked ? t.group.unsupportedText : t.summary.openIntro} />
+      <Heading asks={!ready} title={title} intro={ready ? null : conflict ? t.summary.conflictIntro : blocked ? t.group.unsupportedText : t.summary.openIntro} />
       <Hands text={said} />
       {!blocked && blocking.length > 0 && (
         <section aria-labelledby="open-title">
@@ -46,7 +58,7 @@ export function SummaryView({ id, loaded, back }: { id: number; loaded: LoadedCa
                   <TopicIcon group={'group' in s ? s.group : undefined} />
                   <span>
                     {stepName(s)}
-                    {s.kind === 'fields' && s.about ? `, ${s.about}` : ''}
+                    {whoOf(c, s) && <span className="open-who">{whoOf(c, s)}</span>}
                   </span>
                   <Icon name="next" size={20} />
                 </Link>
@@ -60,20 +72,28 @@ export function SummaryView({ id, loaded, back }: { id: number; loaded: LoadedCa
           <Refusals id={id} refusals={status.refusals} case={c} steps={steps} />
         </div>
       )}
-      <Statement id={id} loaded={loaded} reveal={reveal}>
+      <Statement
+        id={id}
+        loaded={loaded}
+        reveal={reveal}
+        onward={
+          ready && (
+            <>
+              <div className="finish">
+                <Link to={filingLink(id)} className={buttonClass('primary', 'on-sheet')}>
+                  {f.link}
+                  <Icon name="next" />
+                </Link>
+                <p>{t.summary.afterText}</p>
+              </div>
+              <Stamps areas={areasOf(sectionsOf(c, steps, null))} />
+            </>
+          )
+        }
+      >
         {ready && total !== null && <Receipt id={id} c={c} balance={total} reveal={reveal} />}
       </Statement>
-      {ready && (
-        <section aria-labelledby="after-title" className="card after">
-          <div>
-            <h2 id="after-title">{t.summary.afterTitle}</h2>
-            <p>{t.summary.afterText}</p>
-          </div>
-          <Link to={filingLink(id)} className={buttonClass('primary')}>
-            {f.link}
-          </Link>
-        </section>
-      )}
+      {ready && total !== null && signOf(total) > 0 && <DutyOf id={id} />}
       {result?.balance && <Disclaimer />}
       {ready && <SavingsNote c={c} steps={steps} />}
       <ActionBar>

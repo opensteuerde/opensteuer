@@ -992,6 +992,9 @@ const THINGS = {
 export type ThingName = keyof typeof THINGS;
 export const THING_NAMES = Object.keys(THINGS) as ThingName[];
 
+/** The shapes alone, to stand within a larger drawing. */
+export const shapeOf = (name: ThingName): ReactNode => THINGS[name];
+
 export function Thing({ name }: { name: ThingName }) {
   return (
     <span className="thing" aria-hidden="true">

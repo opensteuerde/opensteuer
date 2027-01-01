@@ -551,14 +551,11 @@ tipps:
   - Zu hohe Miete kann Vermietungsabsicht entkräften
   rechtsgrundlage: § 21 EStG
   quellen:
-  - titel: § 21 EStG
-    url: https://www.gesetze-im-internet.de/estg/__21.html
-    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
-    abgerufen: '2026-12-16'
+    - {titel: "EStH 2025, R 21.2 Abs. 3 EStR", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/f-Vermietung-und-Verpachtung-21/Paragraf-21/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
   gueltig_ab: null
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: vm-nebenkosten-zufluss
   titel: 'Nebenkostenabrechnung: Zufluss und Vorauszahlungen'
   bereich: vermietung
@@ -755,14 +752,11 @@ tipps:
   - Selbstgenutzte Anteile ausscheiden
   rechtsgrundlage: § 9 EStG
   quellen:
-  - titel: § 9 EStG
-    url: https://www.gesetze-im-internet.de/estg/__9.html
-    herausgeber: Bundesministerium der Justiz (gesetze-im-internet.de)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 9 EStG", url: "https://www.gesetze-im-internet.de/estg/__9.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: null
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: vm-angehoerige
   titel: 'Vermietung an Angehörige: Fremdvergleich einhalten'
   bereich: vermietung

@@ -59,7 +59,6 @@ export const s = {
   because: (title: string) => `durch „${title}“`,
   unchanged: (title: string) => `„${title}“ ist eingetragen. Im Moment ändert das noch nichts.`,
   teaser: {
-    title: 'Hast du noch etwas vergessen?',
     all: 'Alle Tipps ansehen',
     count: (n: number) => (n === 1 ? '1 Tipp könnte noch zu dir passen.' : `${n} Tipps könnten noch zu dir passen.`),
     look: 'Ansehen',

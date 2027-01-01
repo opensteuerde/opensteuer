@@ -5,4 +5,6 @@ export const w = {
   total: 'Zusammen',
   note: 'So viel weniger Steuern zahlst du dadurch.',
   areaDone: (area: string) => `${area} ist fertig`,
+  allDone: (all: number) => `Geschafft. Alle ${all} Themen sind fertig.`,
+  areaBrought: (amount: string) => `${amount} weniger Steuern`,
 };

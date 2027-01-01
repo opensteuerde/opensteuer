@@ -15,48 +15,10 @@
   display: grid;
   gap: 0.625rem;
 }
-.year-more > details > summary {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 0.625rem 1rem 0.625rem 0.625rem;
-  cursor: pointer;
-  list-style: none;
-}
-.year-more > details > summary::-webkit-details-marker {
-  display: none;
-}
-.year-more > details > summary > .thing {
-  padding: 0.25rem;
-  border-radius: var(--radius-control);
-  background: var(--tab-soft);
-}
-.year-more > details > summary > span {
-  min-width: 0;
-}
-.year-more > details > summary > span > * {
-  display: block;
-}
-.year-more > details > summary > span > span {
-  overflow: hidden;
-  color: var(--ink-soft);
-  font-size: var(--text-meta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.year-more > details > summary > .ui-icon {
-  transition: rotate var(--speed) ease-out;
-}
-.year-more > details[open] > summary > .ui-icon {
-  rotate: 180deg;
-}
-.year-more > details > .ui-choices {
-  padding: 0.25rem 0.75rem 0.75rem;
-}
 .year-each {
   justify-self: start;
   align-self: start;
+  width: fit-content;
 }
 /* On a phone two tiles stand side by side: the whole year fits on two screens. */
 @media (max-width: 639px) {
@@ -82,6 +44,7 @@
     grid-column: 1;
     grid-row: 2;
     align-self: start;
+    padding-block: 0;
     padding-inline: 0.75rem;
     font-size: var(--text-ui);
     line-height: 1.25;
@@ -93,10 +56,5 @@
     top: 0.5rem;
     right: 0.5rem;
     translate: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .year-more > details > summary > .ui-icon {
-    transition: none;
   }
 }

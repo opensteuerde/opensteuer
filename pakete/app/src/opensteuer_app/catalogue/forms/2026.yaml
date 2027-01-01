@@ -1,0 +1,170 @@
+# Register of the official forms for the income tax return 2026, as far as they are published.
+#
+# On 1 January 2027 only the Anlage EÜR with its annexes is (BMF letter of 01.09.2026). `complete: false` says that the
+# other forms are missing: the pages say so and show no line numbers for them, never those of 2025. Add each form here
+# once it can be read, and remove `complete` with the last one. Rules: docs/app/e2c-form-lines.md.
+year: 2026
+checked: true
+complete: false
+
+sources:
+  eur:
+    title: BMF-Schreiben vom 01.09.2026, Anlage EÜR 2026 mit Anlagen AVEÜR und SZ
+    url: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-09-01-anlage-EUER-2026.pdf?__blob=publicationFile&v=4
+    read: 2027-01-01
+
+forms:
+  - id: cash
+    name: Anlage EÜR
+    print: 2026AnlEÜR801 bis 2026AnlEÜR804
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"]}
+    lines:
+      - {line: "8", kz: "103", field: Einkunftsart, label: "Einkunftsart: 1 = Landwirtschaft, 2 = Gewerbe, 3 = selbständige Arbeit", node: form_cash_kind, pick: kind, note: "Die Zeilen davor fragen nach Art und Steuernummer des Betriebs."}
+      - {line: "9", kz: "104", field: Inhaber, label: "Inhaber: 1 = Person A, 2 = Person B, 3 = beide", node: form_cash_kind, pick: owner}
+      - {line: "10", kz: "111", field: beendet, label: Betrieb verkauft oder aufgegeben, keys: [src.disposal]}
+      - {line: "12", kz: "111", field: EUR, label: Einnahmen als Kleinunternehmer, keys: [src.eur_revenue, src.eur_small_business], node: form_cash_receipts, pick: small, round: cents}
+      - {line: "13", kz: "119", label: Davon nicht steuerbar oder steuerfrei, keys: [src.eur_revenue_tax_free, src.eur_other_income], node: form_cash_receipts, pick: small_exempt, round: cents}
+      - {line: "15", kz: "112", label: Einnahmen mit Umsatzsteuer (netto), keys: [src.eur_revenue], node: form_cash_receipts, pick: taxed, round: cents}
+      - {line: "16", kz: "103", field: EUR, label: Einnahmen ohne Umsatzsteuer, keys: [src.eur_revenue_tax_free, src.eur_other_income], node: form_cash_receipts, pick: exempt, round: cents}
+      - {line: "17", kz: "140", label: Vereinnahmte Umsatzsteuer, keys: [src.eur_vat_collected, "src.eur_asset_{n}_sale_vat", "src.eur_car_{n}_list_price"], node: form_cash_receipts, pick: vat, round: cents}
+      - {line: "18", kz: "141", label: Vom Finanzamt erstattete Umsatzsteuer, keys: [src.eur_vat_refunded], round: cents}
+      - {line: "19", kz: "102", label: Verkauf von Anlagegütern, keys: ["src.eur_asset_{n}_sale_price", "src.eur_asset_{n}_disposal_month"], node: form_cash_receipts, pick: sales, round: cents}
+      - {line: "20", kz: "106", label: Private Nutzung des Firmenwagens, keys: ["src.eur_car_{n}_asset", "src.eur_car_{n}_list_price", "src.eur_car_{n}_fuel", "src.eur_car_{n}_acquired", "src.eur_car_{n}_electric_range", "src.eur_car_{n}_co2", "src.eur_car_{n}_battery_kwh", "src.eur_car_{n}_registration_year", "src.eur_car_{n}_mostly_business", "src.eur_car_{n}_method", "src.eur_car_{n}_private_months", "src.eur_car_{n}_running_costs", "src.eur_car_{n}_lease_costs", "src.eur_car_{n}_interest", "src.eur_car_{n}_total_km", "src.eur_car_{n}_private_km", "src.eur_car_{n}_costs_with_vat"], node: business_car_private_use, round: cents}
+      - {line: "21", kz: "108", label: Andere Entnahmen von Sachen und Leistungen, keys: [src.eur_private_use], round: cents}
+      - {line: "23", kz: "159", label: Summe der Betriebseinnahmen, keys: [src.eur_revenue], node: form_cash_receipts, pick: sum, round: cents}
+      - {line: "24", kz: "195", label: Pauschale für Betriebsausgaben, keys: [src.eur_flat_activity, src.eur_flat_use, "src.eur_care_child_{n}_hours", "src.eur_care_child_{n}_months", "src.eur_care_child_{n}_days", src.eur_care_free_months, src.eur_care_free_occupied_days], node: flat_expenses, when: {src.eur_flat_use: ["true"]}, round: cents, note: "Mit der Pauschale bleiben die Zeilen für einzelne Ausgaben leer."}
+      - {line: "29", kz: "100", field: EUR, label: Waren und Material, keys: [src.eur_goods], unless: src.eur_flat_use, round: cents}
+      - {line: "30", kz: "110", label: Fremde Leistungen, keys: [src.eur_services], unless: src.eur_flat_use, round: cents}
+      - {line: "31", kz: "120", field: EUR, label: Personal, keys: [src.eur_staff], unless: src.eur_flat_use, round: cents}
+      - {line: "32", kz: "136", label: Abschreibung von Gebäuden, keys: ["src.eur_asset_{n}_building_class"], node: form_cash_assets, pick: building, unless: src.eur_flat_use, round: cents}
+      - {line: "33", kz: "131", label: "Abschreibung von Software, Rechten und Lizenzen", keys: ["src.eur_asset_{n}_kind"], node: form_cash_assets, pick: intangible, unless: src.eur_flat_use, round: cents}
+      - {line: "34", kz: "130", label: Abschreibung beweglicher Anlagegüter, keys: ["src.eur_asset_{n}_kind", "src.eur_asset_{n}_method", "src.eur_asset_{n}_net_price", "src.eur_asset_{n}_month", "src.eur_asset_{n}_life_years", "src.eur_asset_{n}_private_share"], node: form_cash_assets, pick: movable, unless: src.eur_flat_use, round: cents}
+      - {line: "35", kz: "134", label: Sonderabschreibung (§ 7g), keys: ["src.eur_asset_{n}_special"], node: form_cash_assets, pick: special, unless: src.eur_flat_use, round: cents}
+      - {line: "36", kz: "138", label: Gekürzte Anschaffungskosten nach einem Abzugsbetrag, keys: ["src.eur_asset_{n}_iab_reduction"], node: form_cash_assets, pick: reduction, round: cents}
+      - {line: "37", kz: "132", label: Geringwertige Wirtschaftsgüter, keys: ["src.eur_asset_{n}_method"], node: form_cash_assets, pick: low_value, unless: src.eur_flat_use, round: cents}
+      - {line: "38", kz: "137", label: Auflösung der Sammelposten, keys: ["src.eur_asset_{n}_method"], node: form_cash_assets, pick: pool, unless: src.eur_flat_use, round: cents}
+      - {line: "39", kz: "135", label: Restbuchwerte verkaufter Anlagegüter, keys: ["src.eur_asset_{n}_disposal_month"], node: form_cash_assets, pick: remaining, round: cents}
+      - {line: "40", kz: "150", label: Miete für Geschäftsräume, keys: [src.eur_rent], unless: src.eur_flat_use, round: cents}
+      - {line: "41", kz: "152", label: Zweitwohnung am Betriebsort, keys: [src.dhh_rent_monthly], node: form_cash_expenses, pick: second_home, round: cents}
+      - {line: "44", kz: "280", label: Telefon und Internet, keys: [src.eur_phone_costs, src.eur_phone_business_percent], node: form_cash_expenses, pick: phone, round: cents}
+      - {line: "45", kz: "221", label: Übernachtung auf Geschäftsreisen, keys: [src.travel_accommodation], node: form_cash_expenses, pick: lodging, round: cents}
+      - {line: "46", kz: "281", label: Fortbildung und Fachliteratur, keys: [src.eur_training], unless: src.eur_flat_use, round: cents}
+      - {line: "47", kz: "194", label: Beratung und Buchführung, keys: [src.eur_consulting], unless: src.eur_flat_use, round: cents}
+      - {line: "49", kz: "225", label: Reparaturen und Wartung, keys: [src.eur_repairs], unless: src.eur_flat_use, round: cents}
+      - {line: "50", kz: "223", label: Versicherungen und Beiträge, keys: [src.eur_insurance], unless: src.eur_flat_use, round: cents, note: "Ohne Versicherungen für Gebäude und Autos."}
+      - {line: "52", kz: "229", label: "Büromaterial, Porto und Software", keys: [src.eur_office], unless: src.eur_flat_use, round: cents, note: "Laufende Kosten für Computer und Programme gehören in Zeile 51."}
+      - {line: "55", kz: "224", label: Werbung, keys: [src.eur_advertising], unless: src.eur_flat_use, round: cents}
+      - {line: "56", kz: "232", label: Zinsen für Darlehen zum Kauf von Anlagegütern, keys: [src.eur_interest_investment], unless: src.eur_flat_use, round: cents}
+      - {line: "57", kz: "234", label: Übrige Schuldzinsen, keys: [src.eur_interest_other], unless: src.eur_flat_use, round: cents}
+      - {line: "58", kz: "185", label: Gezahlte Vorsteuer, keys: [src.eur_input_vat, "src.eur_asset_{n}_vat"], node: form_cash_assets, pick: input_vat, unless: src.eur_flat_use, round: cents}
+      - {line: "59", kz: "186", label: An das Finanzamt gezahlte Umsatzsteuer, keys: [src.eur_vat_paid], unless: src.eur_flat_use, round: cents}
+      - {line: "61", kz: "183", label: Übrige Betriebsausgaben, keys: [src.eur_other_costs], unless: src.eur_flat_use, round: cents}
+      - {line: "63", kz: "164", label: "Geschenke, nicht abziehbar", keys: ["src.eur_gift_{n}_amount"], node: form_cash_expenses, pick: gifts_not, round: cents}
+      - {line: "63", kz: "174", label: "Geschenke, abziehbar", keys: ["src.eur_gift_{n}_amount"], node: form_cash_expenses, pick: gifts, round: cents}
+      - {line: "64", kz: "165", label: "Bewirtung, nicht abziehbar", keys: [src.eur_meals], node: form_cash_expenses, pick: hospitality_not, round: cents}
+      - {line: "64", kz: "175", label: "Bewirtung, abziehbar", keys: [src.eur_meals], node: form_cash_expenses, pick: hospitality, round: cents}
+      - {line: "65", kz: "171", label: Verpflegung auf Reisen, keys: [src.travel_days_full, src.travel_days_partial, src.dhh_meal_days_14, src.dhh_meal_days_28], node: form_cash_expenses, pick: meals, round: cents}
+      - {line: "66", kz: "172", label: "Arbeitszimmer, abziehbar", keys: [src.home_office_room_months, src.home_office_room_costs], node: form_cash_expenses, pick: room, round: cents}
+      - {line: "67", kz: "163", label: Tagespauschale für das Homeoffice, keys: [src.home_office_days], node: form_cash_expenses, pick: home_office, round: cents}
+      - {line: "71", kz: "146", label: "Fahrtkosten: Firmenwagen, Bahn, Flug und Taxi", keys: [src.eur_vehicle_costs, src.travel_other_costs], node: form_cash_expenses, pick: car_and_fares, round: cents, note: "Leasing gehört in Zeile 69, Steuer, Versicherung und Maut in Zeile 70. opensteuer fragt die Kosten des Wagens in einer Summe ab."}
+      - {line: "72", kz: "147", label: Geschäftsfahrten mit dem privaten Auto, keys: [src.eur_vehicle_km, src.eur_vehicle, src.dhh_first_last_trips], node: form_cash_expenses, pick: private_car, round: cents}
+      - {line: "73", kz: "142", label: "Kürzung für Fahrten zum Betrieb mit dem Firmenwagen (Minusbetrag)", keys: ["src.eur_car_{n}_commute_months", "src.eur_car_{n}_family_trips", "src.eur_car_{n}_commute_driven_km", "src.eur_car_{n}_family_driven_km", src.eur_commute_business_car, src.eur_family_business_car], node: form_cash_expenses, pick: commuting_cut, round: cents}
+      - {line: "74", kz: "176", label: Entfernungspauschale für Fahrten zum Betrieb und nach Hause, keys: [src.eur_commute_km, src.eur_commute_days, src.eur_commute_own_car, src.eur_commute_public_costs, src.dhh_family_trips], node: form_cash_expenses, pick: commuting, round: cents}
+      - {line: "76", kz: "199", label: Summe der Betriebsausgaben, keys: [src.eur_revenue], node: form_cash_receipts, pick: expenses, round: cents}
+      - {line: "85–87", kz: "180 bis 182", label: Hinzurechnung früherer Abzugsbeträge, keys: ["src.eur_asset_{n}_iab_addition"], node: form_cash_assets, pick: addition, round: cents, as: info, note: "Trage den Betrag bei dem Jahr ein, aus dem er stammt: Zeile 85 für 2023, 86 für 2024, 87 für 2025."}
+      - {line: "89", kz: "187", label: Investitionsabzugsbetrag, keys: [src.eur_iab_deduction], node: investment_deduction, round: cents}
+      - {line: "90", kz: "250", label: Ergebnis aus dem Wechsel zur Schlussbilanz, keys: [src.disposal_transition_result], round: cents}
+      - {line: "97", kz: "271", label: Nicht abziehbare Schuldzinsen, keys: [src.eur_interest_other], node: interest_add_back, round: cents}
+      - {line: "98", kz: "219", label: Gewinn oder Verlust, keys: [src.eur_revenue], node: form_cash_receipts, pick: profit, round: cents}
+      - {line: "107", kz: "122", label: Entnahmen des Jahres, keys: [src.eur_withdrawals], node: form_withdrawals, pick: withdrawals, round: cents}
+      - {line: "108", kz: "123", label: Einlagen des Jahres, keys: [src.eur_contributions], node: form_withdrawals, pick: contributions, round: cents}
+
+  - id: assets
+    name: Anlage AVEÜR
+    print: 2026AnlAVEÜR811 bis 2026AnlAVEÜR814
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"], src.eur_assets: [">0"]}
+    lines:
+      - {line: "4", kz: "100", label: "Nicht abnutzbar: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_cost, round: cents, note: "Die Zeilen 4 bis 8 gelten für Grund und Boden. Beteiligungen und Wertpapiere stehen in den Zeilen 83 bis 92."}
+      - {line: "5", kz: "101", label: "Nicht abnutzbar: Wert am 1. Januar", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_opening, round: cents}
+      - {line: "6", kz: "102", label: "Nicht abnutzbar: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_added, round: cents}
+      - {line: "7", kz: "105", label: "Nicht abnutzbar: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_left, round: cents}
+      - {line: "8", kz: "106", label: "Nicht abnutzbar: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: land_closing, round: cents}
+      - {line: "9", kz: "110", label: "Gebäude: Anschaffungskosten", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_cost, round: cents}
+      - {line: "10", kz: "111", label: "Gebäude: Wert am 1. Januar", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_opening, round: cents}
+      - {line: "11", kz: "112", label: "Gebäude: Zugänge", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_added, round: cents}
+      - {line: "13", kz: "114", label: "Gebäude: Abschreibung", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_depreciation, round: cents}
+      - {line: "14", kz: "115", label: "Gebäude: Abgänge", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_left, round: cents}
+      - {line: "15", kz: "116", label: "Gebäude: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_building_class"], node: form_asset_register, pick: building_closing, round: cents}
+      - {line: "34", kz: "320", label: "Software und Rechte: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_cost, round: cents}
+      - {line: "35", kz: "321", label: "Software und Rechte: Wert am 1. Januar", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_opening, round: cents}
+      - {line: "36", kz: "322", label: "Software und Rechte: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_added, round: cents}
+      - {line: "37", kz: "324", label: "Software und Rechte: Abschreibung", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_depreciation, round: cents}
+      - {line: "38", kz: "325", label: "Software und Rechte: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_left, round: cents}
+      - {line: "39", kz: "326", label: "Software und Rechte: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: intangible_closing, round: cents}
+      - {line: "40", kz: "400", label: "Fahrzeuge: Anschaffungskosten", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_cost, round: cents}
+      - {line: "41", kz: "401", label: "Fahrzeuge: Wert am 1. Januar", keys: ["src.eur_asset_{n}_book_value"], node: form_asset_register, pick: vehicle_opening, round: cents}
+      - {line: "42", kz: "402", label: "Fahrzeuge: Zugänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_added, round: cents}
+      - {line: "43", kz: "403", label: "Fahrzeuge: Sonderabschreibung", keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: vehicle_special, round: cents}
+      - {line: "44", kz: "404", label: "Fahrzeuge: Abschreibung", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_depreciation, round: cents}
+      - {line: "45", kz: "405", label: "Fahrzeuge: Abgänge", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_left, round: cents}
+      - {line: "46", kz: "406", label: "Fahrzeuge: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_kind"], node: form_asset_register, pick: vehicle_closing, round: cents, note: "Ob ein Elektro- oder Hybridauto dabei ist, fragt Zeile 47."}
+      - {line: "55", kz: "420", label: "Andere bewegliche Güter: Anschaffungskosten", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_cost, round: cents, note: "Büroeinrichtung gehört in die Zeilen 48 bis 54. opensteuer fragt nicht, was davon Büroeinrichtung ist."}
+      - {line: "56", kz: "421", label: "Andere bewegliche Güter: Wert am 1. Januar", keys: ["src.eur_asset_{n}_book_value"], node: form_asset_register, pick: movable_opening, round: cents}
+      - {line: "57", kz: "422", label: "Andere bewegliche Güter: Zugänge", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_added, round: cents}
+      - {line: "58", kz: "423", label: "Andere bewegliche Güter: Sonderabschreibung", keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: movable_special, round: cents}
+      - {line: "59", kz: "424", label: "Andere bewegliche Güter: Abschreibung", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_depreciation, round: cents}
+      - {line: "60", kz: "425", label: "Andere bewegliche Güter: Abgänge", keys: ["src.eur_asset_{n}_disposal_month"], node: form_asset_register, pick: movable_left, round: cents}
+      - {line: "61", kz: "426", label: "Andere bewegliche Güter: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: movable_closing, round: cents}
+      - {line: "62", kz: "480", label: Summe der Sonderabschreibungen, keys: ["src.eur_asset_{n}_special"], node: form_asset_register, pick: special, round: cents}
+      - {line: "63", kz: "490", label: Summe der Abschreibungen, keys: ["src.eur_asset_{n}_net_price"], node: form_asset_register, pick: depreciation, round: cents}
+      - {line: "64", kz: "432", label: "Sammelposten 2026: Bildung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_cost, round: cents}
+      - {line: "65", kz: "434", label: "Sammelposten 2026: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_part, round: cents}
+      - {line: "66", kz: "436", label: "Sammelposten 2026: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_0_closing, round: cents}
+      - {line: "67", kz: "440", label: "Sammelposten 2025: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_cost, round: cents}
+      - {line: "68", kz: "441", label: "Sammelposten 2025: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_opening, round: cents}
+      - {line: "69", kz: "444", label: "Sammelposten 2025: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_part, round: cents}
+      - {line: "70", kz: "446", label: "Sammelposten 2025: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_1_closing, round: cents}
+      - {line: "71", kz: "450", label: "Sammelposten 2024: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_cost, round: cents}
+      - {line: "72", kz: "451", label: "Sammelposten 2024: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_opening, round: cents}
+      - {line: "73", kz: "454", label: "Sammelposten 2024: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_part, round: cents}
+      - {line: "74", kz: "456", label: "Sammelposten 2024: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_2_closing, round: cents}
+      - {line: "75", kz: "460", label: "Sammelposten 2023: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_cost, round: cents}
+      - {line: "76", kz: "461", label: "Sammelposten 2023: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_opening, round: cents}
+      - {line: "77", kz: "464", label: "Sammelposten 2023: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_part, round: cents}
+      - {line: "78", kz: "466", label: "Sammelposten 2023: Wert am 31. Dezember", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_3_closing, round: cents}
+      - {line: "79", kz: "470", label: "Sammelposten 2022: Anschaffungskosten", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_cost, round: cents}
+      - {line: "80", kz: "471", label: "Sammelposten 2022: Wert am 1. Januar", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_opening, round: cents}
+      - {line: "81", kz: "474", label: "Sammelposten 2022: Auflösung", keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool_4_part, round: cents}
+      - {line: "82", kz: "499", label: Summe der Auflösungen, keys: ["src.eur_asset_{n}_method"], node: form_asset_register, pick: pool, round: cents}
+
+  - id: withdrawals
+    name: Anlage SZ
+    print: 2026AnlSZ821, 2026AnlSZ822
+    source: eur
+    per: source
+    kinds: [business, self_employed, agriculture]
+    when: {src.cash_accounting: ["true"]}
+    lines:
+      - {line: "8", kz: "152", label: Nicht abziehbare Betriebsausgaben, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: nondeductible, round: cents, note: "Übernimm in Zeile 5 die Summe der Einnahmen und in Zeile 6 die Summe der Ausgaben aus der Anlage EÜR."}
+      - {line: "10", kz: "154", label: Ergebnis aus dem Verkauf des Betriebs, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: sale, round: cents}
+      - {line: "11", field: EUR, label: Maßgeblicher Gewinn oder Verlust, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: profit, round: cents}
+      - {line: "12", kz: "100", label: Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: withdrawals, round: cents}
+      - {line: "14", kz: "210", label: Einlagen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: contributions, round: cents}
+      - {line: "15", field: EUR, label: Über- oder Unterentnahme des Jahres, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: year, round: cents}
+      - {line: "16", kz: "315", label: Über- oder Unterentnahmen der Vorjahre, keys: [src.eur_over_withdrawals_prior], round: cents}
+      - {line: "17", field: EUR, label: Alle Über- oder Unterentnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_years, round: cents}
+      - {line: "19", kz: "325", label: Entnahmen der Vorjahre, keys: [src.eur_withdrawals_prior], round: cents}
+      - {line: "20", field: EUR, label: Alle Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_withdrawals, round: cents}
+      - {line: "22", kz: "335", label: Einlagen der Vorjahre, keys: [src.eur_contributions_prior], round: cents}
+      - {line: "23", field: EUR, label: Alle Einlagen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: all_contributions, round: cents}
+      - {line: "24", field: EUR, label: Überschuss der Entnahmen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: surplus, round: cents}
+      - {line: "25", field: EUR, label: Pauschale Zinsen auf den niedrigeren Betrag, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: six_percent, round: cents}
+      - {line: "26", field: EUR, label: Übrige Schuldzinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: interest, round: cents}
+      - {line: "29", field: EUR, label: Höchstbetrag der nicht abziehbaren Zinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: limit, round: cents}
+      - {line: "30", field: EUR, label: Nicht abziehbare Zinsen, keys: [src.eur_interest_other], node: form_withdrawal_rule, pick: added, round: cents}

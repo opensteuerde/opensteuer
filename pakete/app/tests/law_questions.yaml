@@ -1,0 +1,110 @@
+# Questions in everyday words and the sections that answer them. Any one of `law` counts.
+# `tuned`: the table of everyday words was written with these in view. `unseen`: written before the first measurement and
+# not used to change the table or the search, so they say how the search does on questions nobody prepared for.
+tuned:
+  - {ask: "Kann ich meine Putzfrau von der Steuer absetzen?", law: ["§ 35a EStG"]}
+  - {ask: "Wie hoch ist die Pendlerpauschale?", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Zählt mein Weg zur Arbeit mit dem Fahrrad?", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Pendlerpauschahle Kilometer", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Wie viele Tage Homeoffice kann ich angeben?", law: ["§ 4 Abs. 5 EStG"]}
+  - {ask: "Wann zählt ein Arbeitszimmer?", law: ["§ 4 Abs. 5 EStG"]}
+  - {ask: "Ich habe einen Laptop für die Arbeit gekauft", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Zählt meine Arbeitskleidung?", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Gewerkschaftsbeitrag absetzen", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Ich habe eine Zweitwohnung am Arbeitsort", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Verpflegungspauschale bei Dienstreisen", law: ["§ 9 Abs. 4a EStG"]}
+  - {ask: "Was kann ich bei einer Bewerbung absetzen?", law: ["§ 9 Abs. 1 EStG"]}
+  - {ask: "Kosten für mein Erststudium", law: ["§ 10 Abs. 1 EStG", "§ 9 Abs. 6 EStG"]}
+  - {ask: "Meisterkurs bezahlt, was nun?", law: ["§ 9 Abs. 6 EStG", "§ 10 Abs. 1 EStG", "§ 3 Nr. 11 EStG"]}
+  - {ask: "Wie wird meine Abfindung besteuert?", law: ["§ 34 EStG", "§ 24 EStG"]}
+  - {ask: "Sind Nachtzuschläge steuerfrei?", law: ["§ 3b EStG"]}
+  - {ask: "Muss ich Trinkgeld versteuern?", law: ["§ 3 EStG"]}
+  - {ask: "Muss ich meinen Minijob angeben?", law: ["§ 40a EStG"]}
+  - {ask: "Steuerklasse wechseln nach der Hochzeit", law: ["§ 38b EStG", "§ 39 EStG"]}
+  - {ask: "Firmenwagen privat nutzen", law: ["§ 8 Abs. 2 EStG", "§ 6 Abs. 1 EStG"]}
+  - {ask: "Jobrad vom Arbeitgeber", law: ["§ 3 EStG", "§ 8 Abs. 2 EStG"]}
+  - {ask: "Handwerkerkosten für das neue Bad", law: ["§ 35a EStG"]}
+  - {ask: "Wer passt auf meine Katze auf, kann ich das absetzen?", law: ["§ 35a EStG"]}
+  - {ask: "Gärtner und Winterdienst", law: ["§ 35a EStG"]}
+  - {ask: "Nebenkostenabrechnung Hausmeister", law: ["§ 35a EStG"]}
+  - {ask: "Neue Heizung im eigenen Haus", law: ["§ 35c EStG", "§ 35a EStG"]}
+  - {ask: "Fenster ausgetauscht, energetische Sanierung", law: ["§ 35c EStG"]}
+  - {ask: "Spende an das Rote Kreuz", law: ["§ 10b EStG"]}
+  - {ask: "Parteispende", law: ["§ 34g EStG", "§ 10b EStG"]}
+  - {ask: "Kirchensteuer absetzen", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Kosten für den Kindergarten", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Schulgeld für die Privatschule", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Krankenversicherung und Pflegeversicherung", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Zählt meine Haftpflichtversicherung?", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Riester Beiträge eintragen", law: ["§ 10a EStG"]}
+  - {ask: "Unterhalt an meine Ex-Frau", law: ["§ 10 Abs. 1a EStG", "§ 33a Abs. 1 EStG"]}
+  - {ask: "Ich unterstütze meine Eltern mit Geld", law: ["§ 33a Abs. 1 EStG"]}
+  - {ask: "Zahnspange selbst bezahlt", law: ["§ 33 EStG"]}
+  - {ask: "Brille und Zahnersatz", law: ["§ 33 EStG"]}
+  - {ask: "Was kostet mich die zumutbare Belastung?", law: ["§ 33 Abs. 3 EStG"]}
+  - {ask: "Pauschbetrag bei Schwerbehinderung mit GdB 50", law: ["§ 33b EStG"]}
+  - {ask: "Ich pflege meine Mutter zu Hause", law: ["§ 33b Abs. 6 EStG"]}
+  - {ask: "Kosten der Beerdigung meines Vaters", law: ["§ 33 EStG"]}
+  - {ask: "Scheidung: Anwalt und Gericht absetzen", law: ["§ 33 EStG"]}
+  - {ask: "Entlastungsbetrag für Alleinerziehende", law: ["§ 24b EStG"]}
+  - {ask: "Kinderfreibetrag oder Kindergeld", law: ["§ 32 EStG", "§ 31 EStG", "§ 62 EStG", "§ 66 EStG"]}
+  - {ask: "Tochter studiert auswärts", law: ["§ 33a Abs. 2 EStG", "§ 32 EStG"]}
+  - {ask: "Muss ich Zinsen vom Tagesgeld versteuern?", law: ["§ 20 EStG"]}
+  - {ask: "Sparerpauschbetrag und Freistellungsauftrag", law: ["§ 20 Abs. 9 EStG", "§ 44a EStG"]}
+  - {ask: "Aktien mit Verlust verkauft", law: ["§ 20 EStG"]}
+  - {ask: "Günstigerprüfung für Kapitalerträge", law: ["§ 32d EStG"]}
+  - {ask: "Bitcoin verkauft", law: ["§ 23 EStG"]}
+  - {ask: "Wohnung nach acht Jahren verkauft", law: ["§ 23 EStG"]}
+  - {ask: "Ich vermiete eine Wohnung", law: ["§ 21 EStG"]}
+  - {ask: "Abschreibung für die vermietete Wohnung", law: ["§ 7 Abs. 4 EStG", "§ 7 Abs. 5a EStG", "§ 7b EStG"]}
+  - {ask: "Wohnung billig an die Tochter vermietet", law: ["§ 21 Abs. 2 EStG"]}
+  - {ask: "Solaranlage auf dem Dach", law: ["§ 3 EStG"]}
+  - {ask: "Wie viel von meiner Rente ist steuerpflichtig?", law: ["§ 22 EStG"]}
+  - {ask: "Ehrenamtspauschale im Sportverein", law: ["§ 3 EStG"]}
+  - {ask: "Übungsleiterpauschale als Trainer", law: ["§ 3 EStG"]}
+  - {ask: "Muss ich Elterngeld angeben?", law: ["§ 32b EStG", "§ 3 EStG"]}
+  - {ask: "Kurzarbeitergeld bekommen", law: ["§ 32b EStG", "§ 3 EStG"]}
+  - {ask: "Muss ich überhaupt eine Steuererklärung machen?", law: ["§ 46 EStG", "§ 149 AO", "§ 25 EStG"]}
+  - {ask: "Bis wann muss ich die Steuererklärung abgeben?", law: ["§ 149 AO"]}
+  - {ask: "Was passiert, wenn ich zu spät abgebe?", law: ["§ 152 AO"]}
+  - {ask: "Einspruch gegen den Steuerbescheid", law: ["§ 347 AO", "§ 355 AO", "§ 357 AO"]}
+  - {ask: "Fehler im Bescheid bemerkt, was tun?", law: ["§ 129 AO", "§ 172 AO", "§ 173 AO", "§ 173a AO", "§ 347 AO", "§ 355 AO", "§ 153 AO"]}
+  - {ask: "Wie viele Jahre kann ich rückwirkend abgeben?", law: ["§ 169 AO", "§ 170 AO"]}
+  - {ask: "Zusammen oder einzeln veranlagen?", law: ["§ 26 EStG", "§ 26a EStG", "§ 26b EStG"]}
+  - {ask: "Wer muss Soli zahlen?", law: ["§ 1 SolzG", "§ 3 SolzG", "§ 2 SolzG", "§ 4 SolzG"]}
+  - {ask: "Wie hoch ist der Grundfreibetrag?", law: ["§ 32a EStG"]}
+  - {ask: "Lohnt sich die Kleinunternehmerregelung?", law: ["§ 19 UStG"]}
+  - {ask: "Umzug wegen neuer Arbeit", law: ["§ 9 Abs. 1 EStG", "R 9.9 LStR", "H 9.9 LStH", "BMF"]}
+unseen:
+  - {ask: "Reinigungskraft auf Rechnung bezahlt", law: ["§ 35a EStG"]}
+  - {ask: "Parkgebühren an der Arbeit", law: ["§ 9 EStG", "R 9.5 LStR", "H 9.5 LStH", "H 9.10 LStH"]}
+  - {ask: "Bahnkarte für den Arbeitsweg teurer als die Pauschale", law: ["§ 9 Abs. 2 EStG", "§ 9 Abs. 1 EStG"]}
+  - {ask: "Kontoführungsgebühren für das Gehaltskonto", law: ["§ 9 EStG", "H 9.1 LStH", "R 9.1 LStR", "§ 9a EStG"]}
+  - {ask: "Fachbücher für den Beruf", law: ["§ 9 Abs. 1 EStG", "H 9.12 LStH", "R 9.12 LStR"]}
+  - {ask: "Steuerberater Kosten absetzen", law: ["§ 10 EStG", "§ 9 EStG", "H 12.1 EStH", "§ 12 EStG", "§ 4 EStG"]}
+  - {ask: "Treppenhausreinigung in der Mietwohnung", law: ["§ 35a EStG"]}
+  - {ask: "Medikamente ohne Rezept", law: ["§ 33 EStG", "§ 64 EStDV"]}
+  - {ask: "Kur nach Operation", law: ["§ 33 EStG", "§ 64 EStDV"]}
+  - {ask: "Treppenlift für meinen behinderten Mann", law: ["§ 33 EStG", "§ 33b EStG"]}
+  - {ask: "Hort und Tagesmutter", law: ["§ 10 Abs. 1 EStG"]}
+  - {ask: "Mein Sohn macht eine Ausbildung, bekomme ich noch Kindergeld?", law: ["§ 32 Abs. 4 EStG", "§ 63 EStG", "§ 62 EStG"]}
+  - {ask: "Dividenden aus dem ETF", law: ["§ 20 EStG"]}
+  - {ask: "Haus geerbt und verkauft", law: ["§ 23 EStG"]}
+  - {ask: "Geld aus der Lebensversicherung bekommen", law: ["§ 20 Abs. 1 EStG", "§ 20 EStG"]}
+  - {ask: "Renovierung der vermieteten Wohnung kurz nach dem Kauf", law: ["§ 6 Abs. 1 EStG", "§ 9 EStG", "§ 21 EStG", "§ 255 HGB", "R 21.1 EStR"]}
+  - {ask: "Zimmer untervermietet", law: ["§ 21 EStG", "R 21.2 EStR"]}
+  - {ask: "Betriebsrente aus der Direktversicherung", law: ["§ 22 EStG"]}
+  - {ask: "Pension als Beamter, gibt es einen Freibetrag?", law: ["§ 19 Abs. 2 EStG"]}
+  - {ask: "Krankengeld von der Krankenkasse", law: ["§ 32b EStG", "§ 3 EStG"]}
+  - {ask: "Steuer auf Arbeitslosengeld", law: ["§ 32b EStG", "§ 3 EStG"]}
+  - {ask: "Ich habe zwei Arbeitgeber gleichzeitig", law: ["§ 46 EStG", "§ 38b EStG"]}
+  - {ask: "Verspätungszuschlag vermeiden", law: ["§ 152 AO"]}
+  - {ask: "Kann ich die Nachzahlung in Raten zahlen?", law: ["§ 222 AO"]}
+  - {ask: "Zinsen auf die Erstattung vom Finanzamt", law: ["§ 233a AO", "§ 20 EStG", "§ 238 AO"]}
+  - {ask: "Wie lange muss ich Belege aufheben?", law: ["§ 147 AO", "§ 147a AO", "§ 97 AO", "§ 93c AO"]}
+  - {ask: "Vorauszahlungen ans Finanzamt senken", law: ["§ 37 EStG"]}
+  - {ask: "Spendenquittung unter 300 Euro nötig?", law: ["§ 50 EStDV"]}
+  - {ask: "Verlust aus dem letzten Jahr mitnehmen", law: ["§ 10d EStG"]}
+  - {ask: "Mein Mann ist gestorben, gilt noch der Splittingtarif?", law: ["§ 32a Abs. 6 EStG", "§ 32a EStG"]}
+  - {ask: "Betriebsfeier mit Kollegen", law: ["§ 19 Abs. 1 EStG", "§ 19 EStG"]}
+  - {ask: "Gutschein vom Chef zum Geburtstag", law: ["§ 8 EStG", "R 19.6 LStR", "H 19.6 LStH"]}

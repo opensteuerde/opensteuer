@@ -3,15 +3,18 @@ import { Disclaimer } from '../disclaimer/Disclaimer';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { formatDate } from '../dashboard/model';
 import { useAssessment, useForms } from '../hooks';
-import type { Assessment, OfficialFormsView } from '../types';
+import type { Assessment, OfficialForm, OfficialFormsView } from '../types';
 import { buttonClass, Icon, Money, Thing } from '../ui';
 import { signOf } from '../money';
 import { useFiling } from './api';
 import { Compare, NoticeForm } from './Notice';
-import { Account, CheckAndSend, ONLINE_STEPS, OpenForm, Values } from './Online';
+import { Account, CheckAndSend, enteredOf, ONLINE_STEPS, OpenForm, Values } from './Online';
 import { Enclose, FillIn, PAPER_STEPS, Post } from './Paper';
 import { filingLink, Next, PdfLink, Screen } from './parts';
+import { DutyWhy } from './Duty';
+import { Look, openItems, ReviewNote } from './Review';
 import { Sent } from './Sent';
+import { today } from './SentForm';
 import { f } from './texts';
 import type { Filing } from './types';
 
@@ -38,44 +41,61 @@ function Step({ id, step, assessment, filing, forms }: { id: number; step: strin
   if (filing.balance === null) return <NotReady id={id} />;
   const online = (ONLINE_STEPS as readonly string[]).includes(step);
   const paper = (PAPER_STEPS as readonly string[]).includes(step);
+  if (step === 'pruefen') return <Look assessment={assessment} filing={filing} />;
+  // Before the way begins; later it is only offered.
+  if ((step === '' || step === 'weg') && openItems(assessment, filing).length > 0 && !assessment.interview.check_skipped) return <Look assessment={assessment} filing={filing} />;
   if (paper && filing.must_online) return <Navigate to={filingLink(id)} replace />;
   if (step === 'konto') return <Account assessment={assessment} />;
   if (step === 'formular') return <OpenForm id={id} filing={filing} forms={forms.forms} />;
   if (step === 'werte') return <Values assessment={assessment} forms={forms.forms} />;
-  if (step === 'senden') return <CheckAndSend id={id} filing={filing} />;
+  if (step === 'senden') return <CheckAndSend assessment={assessment} filing={filing} forms={forms.forms} />;
   if (step === 'ausfuellen') return <FillIn id={id} filing={filing} forms={forms.forms} />;
   if (step === 'belege') return <Enclose assessment={assessment} filing={filing} />;
-  if (step === 'post') return <Post id={id} filing={filing} />;
+  if (step === 'post') return <Post assessment={assessment} filing={filing} />;
   if (step !== '' && step !== 'weg' && !online && !paper) return <Navigate to={filingLink(id)} replace />;
-  return <Choice id={id} filing={filing} balance={filing.balance} />;
+  return <Choice assessment={assessment} filing={filing} forms={forms.forms} balance={filing.balance} />;
 }
 
-function Choice({ id, filing, balance }: { id: number; filing: Filing; balance: string }) {
+function Choice({ assessment, filing, forms, balance }: { assessment: Assessment; filing: Filing; forms: OfficialForm[]; balance: string }) {
+  const { id } = assessment;
   const sign = signOf(balance);
+  const entered = enteredOf(assessment, forms);
+  const { state } = filing.duty;
+  const until = state === 'need_not' ? undefined : filing.deadline?.mandatory;
+  const over = until !== undefined && until < today();
   const must = filing.must_online === true;
   return (
-    <Screen title={must ? f.choice.titleOnline : f.choice.title}>
-      <p className="filing-result">
-        <span>{sign < 0 ? f.refund : sign > 0 ? f.payment : f.even}</span>
-        {sign !== 0 && <Money amount={balance} kind="balance" className="marked" />}
-      </p>
-      {filing.filing_kind === 'mandatory' && filing.deadline && <p className="filing-until">{f.choice.until(formatDate(filing.deadline.mandatory))}</p>}
+    <Screen
+      title={must ? f.choice.titleOnline : f.choice.title}
+      thing="envelope"
+      lead={
+        <>
+          {sign < 0 ? f.refund : sign > 0 ? f.payment : f.even}
+          {sign !== 0 && <Money amount={balance} kind="balance" className="filing-result" />}
+        </>
+      }
+    >
+      {until && state === 'must' && <p className="filing-until">{over ? f.choice.over(formatDate(until)) : f.choice.until(formatDate(until))}</p>}
+      {until && state === 'unknown' && (
+        <div className="muted filing-doubt-duty">
+          <p>{over ? f.choice.ifMustOver(formatDate(until)) : f.choice.ifMust(formatDate(until))}</p>
+          <DutyWhy assessment={assessment} duty={filing.duty} />
+        </div>
+      )}
+      {state === 'need_not' && filing.deadline && <p className="muted">{f.choice.free(formatDate(filing.deadline.voluntary))}</p>}
       {must && (
         <div>
           <p>{f.choice.must}</p>
-          <details className="filing-more">
-            <summary>{f.choice.mustWhy}</summary>
-            <p>{f.choice.mustNote}</p>
-          </details>
+          <p className="muted">{f.choice.mustNote}</p>
         </div>
       )}
       <div className="filing-ways">
-        <Link to={filingLink(id, 'konto')} className="card filing-way filing-way--first">
+        <Link to={filingLink(id, entered.done > 0 ? 'werte' : 'konto')} className="card filing-way filing-way--first">
           <Thing name="laptop" />
           <span>
-            {!must && <span className="filing-badge">{f.choice.onlineBadge}</span>}
-            <strong>{f.choice.online}</strong>
-            <span>{f.choice.onlineText}</span>
+            {!must && entered.done === 0 && <span className="filing-badge">{f.choice.onlineBadge}</span>}
+            <strong>{entered.done > 0 ? f.choice.resume : f.choice.online}</strong>
+            <span>{entered.done > 0 ? f.choice.resumeText(entered.done, entered.all) : f.choice.onlineText}</span>
           </span>
           <Icon name="next" size={20} />
         </Link>
@@ -90,6 +110,7 @@ function Choice({ id, filing, balance }: { id: number; filing: Filing; balance: 
           </Link>
         )}
       </div>
+      <ReviewNote assessment={assessment} filing={filing} />
       {filing.open_lines > 0 && (
         <p>
           <Link to={`/fall/${id}/formular`}>{f.choice.openLines(filing.open_lines)}</Link>

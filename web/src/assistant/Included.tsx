@@ -68,28 +68,29 @@ export function IncludedOffer({ first, begins = false, onDone }: Props) {
   const code = error instanceof AssistantError ? error.code : error instanceof SpeechError ? error.message : '';
   return (
     <section className="included" aria-label={i.title}>
-      <div>
-        <strong>{i.title}</strong>
-        <p>{i.free}</p>
-      </div>
+      <p className="included-title">
+        <strong>{i.title}</strong> <span>{i.free}</span>
+      </p>
       <ul>
         {offered.map((service) => (
           <li key={service}>
             <Icon name={service === 'model' ? 'help' : 'speak'} size={20} />
             <div>
-              <p>{i.goes[service](operators[service]!)}</p>
-              <p className="muted">{i.more[service](operators[service]!)}</p>
+              <p>
+                <strong>{operators[service]}</strong> {i.goes[service]}
+              </p>
+              <p className="muted">{i.more[service]}</p>
             </div>
           </li>
         ))}
       </ul>
       {operators.model && (
         <label className="included-case">
-          <input type="checkbox" checked={seesCase} onChange={(event) => setSeesCase(event.target.checked)} />
           <span>
-            {i.seesCase}
+            <strong>{i.seesCase}</strong>
             <span className="muted">{i.seesCaseMore(operators.model)}</span>
           </span>
+          <input type="checkbox" role="switch" checked={seesCase} onChange={(event) => setSeesCase(event.target.checked)} />
         </label>
       )}
       {error && (

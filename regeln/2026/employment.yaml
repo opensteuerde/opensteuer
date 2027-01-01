@@ -112,7 +112,7 @@ parameters:
     citation: "§ 9a Satz 3 EStG"
     source: "https://www.gesetze-im-internet.de/estg/__9a.html"
     checked: true
-    note: "1 means union fees are deducted in addition to the employee lump sum, 0 means they are only part of the actual costs. Read 21.12.2026: the archived 2025 version of section 9a EStG has no sentence 3, the current text has it (inserted by the Steueraenderungsgesetz 2025, effective 2026)."
+    note: "1 means union fees are deducted in addition to every lump sum of section 9a sentence 1 (employees, Versorgungsbezuege, pensions), 0 means they are only part of the actual costs. Only unions: professional associations and chambers stay under the lump sum. Read 21.12.2026: the archived 2025 version of section 9a EStG has no sentence 3, the current text has it (inserted by the Steueraenderungsgesetz 2025, effective 2026)."
   business_travel_car_rate:
     value: "0.30"
     unit: EUR
@@ -216,9 +216,9 @@ parameters:
     value: "16"
     unit: EUR
     citation: "Administrative practice of the tax offices (account fees), basis § 9 Abs. 1 Satz 1 EStG"
-    source: "https://www.gesetze-im-internet.de/estg/__9.html"
-    checked: false
-    note: "Administrative practice, not statute: 16 EUR per year are accepted without proof for account fees of a salary account. Not retrieved from a primary administrative source, so unchecked."
+    source: "https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_est_ufa_10_2026"
+    checked: true
+    note: "Administrative practice, not statute. Read 01.01.2027 in the official ELSTER guide for 2026, Anlage N, account fees: the tax office accepts 16 EUR a year without proof."
   mobility_premium_first_km:
     value: "21"
     unit: count

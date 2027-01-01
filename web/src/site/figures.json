@@ -1,0 +1,4920 @@
+{
+ "rules": {
+  "2025": {
+   "burdens.reasonable_burden_income_thresholds": {
+    "unit": "table",
+    "citation": "§ 33 Abs. 3 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__33.html",
+    "values": {
+     "burdens.reasonable_burden_income_thresholds.0": "15340",
+     "burdens.reasonable_burden_income_thresholds.1": "51130"
+    }
+   },
+   "burdens.reasonable_burden_rates": {
+    "unit": "table",
+    "citation": "§ 33 Abs. 3 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__33.html",
+    "values": {
+     "burdens.reasonable_burden_rates.no_children_basic.0": "5",
+     "burdens.reasonable_burden_rates.no_children_basic.1": "6",
+     "burdens.reasonable_burden_rates.no_children_basic.2": "7",
+     "burdens.reasonable_burden_rates.no_children_splitting.0": "4",
+     "burdens.reasonable_burden_rates.no_children_splitting.1": "5",
+     "burdens.reasonable_burden_rates.no_children_splitting.2": "6",
+     "burdens.reasonable_burden_rates.one_or_two_children.0": "2",
+     "burdens.reasonable_burden_rates.one_or_two_children.1": "3",
+     "burdens.reasonable_burden_rates.one_or_two_children.2": "4",
+     "burdens.reasonable_burden_rates.three_or_more_children.0": "1",
+     "burdens.reasonable_burden_rates.three_or_more_children.1": "1",
+     "burdens.reasonable_burden_rates.three_or_more_children.2": "2"
+    }
+   },
+   "business.flat_side_job_cap": {
+    "unit": "EUR",
+    "citation": "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671",
+    "source": "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html",
+    "values": {
+     "business.flat_side_job_cap": "900"
+    }
+   },
+   "business.volunteer_honorary_allowance": {
+    "unit": "EUR",
+    "citation": "§ 3 Nr. 26a Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__3.html",
+    "values": {
+     "business.volunteer_honorary_allowance": "840"
+    }
+   },
+   "business.volunteer_instructor_allowance": {
+    "unit": "EUR",
+    "citation": "§ 3 Nr. 26 Satz 1, Nr. 26b EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__3.html",
+    "values": {
+     "business.volunteer_instructor_allowance": "3000"
+    }
+   },
+   "capital.saver_allowance": {
+    "unit": "EUR",
+    "citation": "§ 20 Abs. 9 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__20.html",
+    "values": {
+     "capital.saver_allowance": "1000"
+    }
+   },
+   "children.child_age_limit_education": {
+    "unit": "years",
+    "citation": "§ 32 Abs. 4 Satz 1 Nr. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__32.html",
+    "values": {
+     "children.child_age_limit_education": "25"
+    }
+   },
+   "children.child_benefit_per_month": {
+    "unit": "EUR",
+    "citation": "§ 66 Abs. 1 EStG",
+    "source": "https://www.recht.bund.de/bgbl/1/2024/449/regelungstext.pdf?__blob=publicationFile&v=1",
+    "values": {
+     "children.child_benefit_per_month": "255"
+    }
+   },
+   "children.single_parent_relief": {
+    "unit": "EUR",
+    "citation": "§ 24b Abs. 2 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__24b.html",
+    "values": {
+     "children.single_parent_relief": "4260"
+    }
+   },
+   "children.single_parent_relief_per_additional_child": {
+    "unit": "EUR",
+    "citation": "§ 24b Abs. 2 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__24b.html",
+    "values": {
+     "children.single_parent_relief_per_additional_child": "240"
+    }
+   },
+   "crypto.private_sale_period": {
+    "unit": "years",
+    "citation": "§ 23 Abs. 1 Satz 1 Nr. 2 Satz 1 EStG",
+    "source": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html",
+    "values": {
+     "crypto.private_sale_period": "1"
+    }
+   },
+   "employment.account_fee_flat": {
+    "unit": "EUR",
+    "citation": "Administrative practice of the tax offices (account fees), basis § 9 Abs. 1 Satz 1 EStG",
+    "source": "https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_est_ufa_10_2025",
+    "values": {
+     "employment.account_fee_flat": "16"
+    }
+   },
+   "employment.business_travel_car_rate": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 2 BRKG",
+    "source": "https://www.gesetze-im-internet.de/brkg_2005/__5.html",
+    "values": {
+     "employment.business_travel_car_rate": "0.3"
+    }
+   },
+   "employment.commuting_allowance_cap": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.commuting_allowance_cap": "4500"
+    }
+   },
+   "employment.commuting_allowance_tiers": {
+    "unit": "table",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG",
+    "source": "https://www.recht.bund.de/bgbl/1/2025/363/regelungstext.pdf?__blob=publicationFile&v=1",
+    "values": {
+     "employment.commuting_allowance_tiers.1": "0.3",
+     "employment.commuting_allowance_tiers.21": "0.38"
+    }
+   },
+   "employment.double_household_accommodation_cap": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 5 Satz 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.double_household_accommodation_cap": "1000"
+    }
+   },
+   "employment.driver_night_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 5b Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.driver_night_lump_sum": "9"
+    }
+   },
+   "employment.employee_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9a Satz 1 Nr. 1 Buchst. a EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9a.html",
+    "values": {
+     "employment.employee_lump_sum": "1230"
+    }
+   },
+   "employment.home_office_daily_rate": {
+    "unit": "EUR",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_daily_rate": "6"
+    }
+   },
+   "employment.home_office_max_days": {
+    "unit": "days",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_max_days": "210"
+    }
+   },
+   "employment.home_office_room_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6b Satz 3 und 4 EStG, § 9 Abs. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_room_lump_sum": "1260"
+    }
+   },
+   "employment.low_value_asset_limit_net": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 7 Satz 2 i. V. m. § 6 Abs. 2 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "values": {
+     "employment.low_value_asset_limit_net": "800"
+    }
+   },
+   "employment.mandatory_assessment_side_income_threshold": {
+    "unit": "EUR",
+    "citation": "§ 46 Abs. 2 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__46.html",
+    "values": {
+     "employment.mandatory_assessment_side_income_threshold": "410"
+    }
+   },
+   "employment.meal_allowance_full_day": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_allowance_full_day": "28"
+    }
+   },
+   "employment.meal_allowance_partial_day": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 2 und 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_allowance_partial_day": "14"
+    }
+   },
+   "employment.meal_reduction_breakfast": {
+    "unit": "percent",
+    "citation": "§ 9 Abs. 4a Satz 8 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_reduction_breakfast": "20"
+    }
+   },
+   "employment.meal_reduction_main_meal": {
+    "unit": "percent",
+    "citation": "§ 9 Abs. 4a Satz 8 Nr. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_reduction_main_meal": "40"
+    }
+   },
+   "employment.mobility_premium_first_km": {
+    "unit": "count",
+    "citation": "§ 101 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__101.html",
+    "values": {
+     "employment.mobility_premium_first_km": "21"
+    }
+   },
+   "employment.mobility_premium_rate": {
+    "unit": "percent",
+    "citation": "§ 101 Satz 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__101.html",
+    "values": {
+     "employment.mobility_premium_rate": "14"
+    }
+   },
+   "employment.motorcycle_travel_rate": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 1 Satz 2 BRKG",
+    "source": "https://www.gesetze-im-internet.de/brkg_2005/__5.html",
+    "values": {
+     "employment.motorcycle_travel_rate": "0.2"
+    }
+   },
+   "employment.moving_amounts": {
+    "unit": "table",
+    "citation": "§ 9 Abs. 2, § 10 Abs. 1 und 2 BUKG; BMF 28.12.2023, BStBl I 2024 S. 84",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-29/IV/inhalt.html",
+    "values": {
+     "employment.moving_amounts.2024_03_01.entitled": "964",
+     "employment.moving_amounts.2024_03_01.other_person": "643",
+     "employment.moving_amounts.2024_03_01.without_dwelling": "193",
+     "employment.moving_amounts.2024_03_01.tuition": "1286"
+    }
+   },
+   "employment.vat_rates": {
+    "unit": "table",
+    "citation": "§ 12 Abs. 1 und 2 UStG",
+    "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+    "values": {
+     "employment.vat_rates.standard": "19",
+     "employment.vat_rates.reduced": "7",
+     "employment.vat_rates.none": "0"
+    }
+   },
+   "employment.work_phone_monthly_cap": {
+    "unit": "EUR",
+    "citation": "R 9.1 Abs. 5 LStR (administrative practice)",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html",
+    "values": {
+     "employment.work_phone_monthly_cap": "20"
+    }
+   },
+   "employment.work_phone_share": {
+    "unit": "percent",
+    "citation": "R 9.1 Abs. 5 LStR (administrative practice)",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html",
+    "values": {
+     "employment.work_phone_share": "20"
+    }
+   },
+   "filing.adviser_months": {
+    "unit": "months",
+    "citation": "§ 149 Abs. 3 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__149.html",
+    "values": {
+     "filing.adviser_months": "14"
+    }
+   },
+   "filing.mandatory_months": {
+    "unit": "months",
+    "citation": "§ 149 Abs. 2 Satz 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__149.html",
+    "values": {
+     "filing.mandatory_months": "7"
+    }
+   },
+   "filing.voluntary_years": {
+    "unit": "years",
+    "citation": "§ 169 Abs. 2 Satz 1 Nr. 2, § 170 Abs. 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__169.html",
+    "values": {
+     "filing.voluntary_years": "4"
+    }
+   },
+   "guide.donation_simple_proof_limit": {
+    "unit": "EUR",
+    "citation": "§ 50 Abs. 4 Satz 1 Nr. 2 EStDV",
+    "source": "https://www.gesetze-im-internet.de/estdv_1955/__50.html",
+    "values": {
+     "guide.donation_simple_proof_limit": "300"
+    }
+   },
+   "guide.late_filing_minimum": {
+    "unit": "EUR",
+    "citation": "§ 152 Abs. 5 Satz 2 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_minimum": "25"
+    }
+   },
+   "guide.late_filing_months": {
+    "unit": "months",
+    "citation": "§ 152 Abs. 2 Nr. 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_months": "14"
+    }
+   },
+   "guide.late_filing_rate": {
+    "unit": "percent",
+    "citation": "§ 152 Abs. 5 Satz 2 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_rate": "0.25"
+    }
+   },
+   "guide.meal_absence_hours": {
+    "unit": "count",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_absence_hours": "8"
+    }
+   },
+   "guide.meal_restart_weeks": {
+    "unit": "count",
+    "citation": "§ 9 Abs. 4a Satz 7 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_restart_weeks": "4"
+    }
+   },
+   "guide.meal_same_place_months": {
+    "unit": "months",
+    "citation": "§ 9 Abs. 4a Satz 6 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_same_place_months": "3"
+    }
+   },
+   "laundry.boil_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.boil_wash.1": "0.77",
+     "laundry.boil_wash.2": "0.5",
+     "laundry.boil_wash.3": "0.43",
+     "laundry.boil_wash.4": "0.37"
+    }
+   },
+   "laundry.colour_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.colour_wash.1": "0.76",
+     "laundry.colour_wash.2": "0.48",
+     "laundry.colour_wash.3": "0.41",
+     "laundry.colour_wash.4": "0.35"
+    }
+   },
+   "laundry.condenser_dryer": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.condenser_dryer.1": "0.55",
+     "laundry.condenser_dryer.2": "0.34",
+     "laundry.condenser_dryer.3": "0.29",
+     "laundry.condenser_dryer.4": "0.24"
+    }
+   },
+   "laundry.easy_care_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.easy_care_wash.1": "0.88",
+     "laundry.easy_care_wash.2": "0.6",
+     "laundry.easy_care_wash.3": "0.53",
+     "laundry.easy_care_wash.4": "0.47"
+    }
+   },
+   "laundry.ironing": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.ironing.1": "0.07",
+     "laundry.ironing.2": "0.05",
+     "laundry.ironing.3": "0.05",
+     "laundry.ironing.4": "0.05"
+    }
+   },
+   "laundry.load_few": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_few": "1.5"
+    }
+   },
+   "laundry.load_full": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_full": "5"
+    }
+   },
+   "laundry.load_half": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_half": "2.5"
+    }
+   },
+   "laundry.vented_dryer": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.vented_dryer.1": "0.41",
+     "laundry.vented_dryer.2": "0.26",
+     "laundry.vented_dryer.3": "0.23",
+     "laundry.vented_dryer.4": "0.19"
+    }
+   },
+   "other-income.other_services_limit": {
+    "unit": "EUR",
+    "citation": "§ 22 Nr. 3 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__22.html",
+    "values": {
+     "other-income.other_services_limit": "256"
+    }
+   },
+   "other-income.private_sales_limit": {
+    "unit": "EUR",
+    "citation": "§ 23 Abs. 3 Satz 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__23.html",
+    "values": {
+     "other-income.private_sales_limit": "1000"
+    }
+   },
+   "pensions.pension_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9a Satz 1 Nr. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9a.html",
+    "values": {
+     "pensions.pension_lump_sum": "102"
+    }
+   },
+   "pensions.statutory_taxable_share": {
+    "unit": "table",
+    "citation": "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa Satz 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__22.html",
+    "values": {
+     "pensions.statutory_taxable_share.2005": "50",
+     "pensions.statutory_taxable_share.2032": "87",
+     "pensions.statutory_taxable_share.2006": "52",
+     "pensions.statutory_taxable_share.2033": "87.5",
+     "pensions.statutory_taxable_share.2007": "54",
+     "pensions.statutory_taxable_share.2034": "88",
+     "pensions.statutory_taxable_share.2008": "56",
+     "pensions.statutory_taxable_share.2035": "88.5",
+     "pensions.statutory_taxable_share.2009": "58",
+     "pensions.statutory_taxable_share.2036": "89",
+     "pensions.statutory_taxable_share.2010": "60",
+     "pensions.statutory_taxable_share.2037": "89.5",
+     "pensions.statutory_taxable_share.2011": "62",
+     "pensions.statutory_taxable_share.2038": "90",
+     "pensions.statutory_taxable_share.2012": "64",
+     "pensions.statutory_taxable_share.2039": "90.5",
+     "pensions.statutory_taxable_share.2013": "66",
+     "pensions.statutory_taxable_share.2040": "91",
+     "pensions.statutory_taxable_share.2014": "68",
+     "pensions.statutory_taxable_share.2041": "91.5",
+     "pensions.statutory_taxable_share.2015": "70",
+     "pensions.statutory_taxable_share.2042": "92",
+     "pensions.statutory_taxable_share.2016": "72",
+     "pensions.statutory_taxable_share.2043": "92.5",
+     "pensions.statutory_taxable_share.2017": "74",
+     "pensions.statutory_taxable_share.2044": "93",
+     "pensions.statutory_taxable_share.2018": "76",
+     "pensions.statutory_taxable_share.2045": "93.5",
+     "pensions.statutory_taxable_share.2019": "78",
+     "pensions.statutory_taxable_share.2046": "94",
+     "pensions.statutory_taxable_share.2020": "80",
+     "pensions.statutory_taxable_share.2047": "94.5",
+     "pensions.statutory_taxable_share.2021": "81",
+     "pensions.statutory_taxable_share.2048": "95",
+     "pensions.statutory_taxable_share.2022": "82",
+     "pensions.statutory_taxable_share.2049": "95.5",
+     "pensions.statutory_taxable_share.2023": "82.5",
+     "pensions.statutory_taxable_share.2050": "96",
+     "pensions.statutory_taxable_share.2024": "83",
+     "pensions.statutory_taxable_share.2051": "96.5",
+     "pensions.statutory_taxable_share.2025": "83.5",
+     "pensions.statutory_taxable_share.2052": "97",
+     "pensions.statutory_taxable_share.2026": "84",
+     "pensions.statutory_taxable_share.2053": "97.5",
+     "pensions.statutory_taxable_share.2027": "84.5",
+     "pensions.statutory_taxable_share.2054": "98",
+     "pensions.statutory_taxable_share.2028": "85",
+     "pensions.statutory_taxable_share.2055": "98.5",
+     "pensions.statutory_taxable_share.2029": "85.5",
+     "pensions.statutory_taxable_share.2056": "99",
+     "pensions.statutory_taxable_share.2030": "86",
+     "pensions.statutory_taxable_share.2057": "99.5",
+     "pensions.statutory_taxable_share.2031": "86.5",
+     "pensions.statutory_taxable_share.2058": "100"
+    }
+   },
+   "reductions.craftsmen_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.craftsmen_cap": "1200"
+    }
+   },
+   "reductions.household_minijob_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_minijob_cap": "510"
+    }
+   },
+   "reductions.household_reduction_rate": {
+    "unit": "percent",
+    "citation": "§ 35a Abs. 1 bis 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_reduction_rate": "20"
+    }
+   },
+   "reductions.household_services_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_services_cap": "4000"
+    }
+   },
+   "reductions.party_donation_reduction_cap": {
+    "unit": "EUR",
+    "citation": "§ 34g Satz 2 EStG",
+    "source": "https://www.recht.bund.de/bgbl/1/2025/363/regelungstext.pdf?__blob=publicationFile&v=1",
+    "values": {
+     "reductions.party_donation_reduction_cap": "825"
+    }
+   },
+   "reductions.party_donation_reduction_rate": {
+    "unit": "percent",
+    "citation": "§ 34g Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__34g.html",
+    "values": {
+     "reductions.party_donation_reduction_rate": "50"
+    }
+   },
+   "rental.completion_old_before_year": {
+    "unit": "count",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.completion_old_before_year": "1925"
+    }
+   },
+   "rental.near_acquisition_percent": {
+    "unit": "percent",
+    "citation": "§ 6 Abs. 1 Nr. 1a Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "values": {
+     "rental.near_acquisition_percent": "15"
+    }
+   },
+   "rental.private_sale_years": {
+    "unit": "years",
+    "citation": "§ 23 Abs. 1 Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__23.html",
+    "values": {
+     "rental.private_sale_years": "10"
+    }
+   },
+   "rental.rate_new": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. a EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_new": "3"
+    }
+   },
+   "rental.rate_old": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_old": "2.5"
+    }
+   },
+   "rental.rate_standard": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. b EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_standard": "2"
+    }
+   },
+   "rental.reduced_rent_full_from": {
+    "unit": "percent",
+    "citation": "§ 21 Abs. 2 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__21.html",
+    "values": {
+     "rental.reduced_rent_full_from": "66"
+    }
+   },
+   "special-expenses.childcare_age_limit": {
+    "unit": "years",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_age_limit": "14"
+    }
+   },
+   "special-expenses.childcare_cap_per_child": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_cap_per_child": "4800"
+    }
+   },
+   "special-expenses.childcare_share": {
+    "unit": "table",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_share.numerator": "4",
+     "special-expenses.childcare_share.denominator": "5"
+    }
+   },
+   "special-expenses.donations_cap_rate": {
+    "unit": "percent",
+    "citation": "§ 10b Abs. 1 Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10b.html",
+    "values": {
+     "special-expenses.donations_cap_rate": "20"
+    }
+   },
+   "special-expenses.school_fee_cap_per_child": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 9 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.school_fee_cap_per_child": "5000"
+    }
+   },
+   "special-expenses.school_fee_rate": {
+    "unit": "percent",
+    "citation": "§ 10 Abs. 1 Nr. 9 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.school_fee_rate": "30"
+    }
+   },
+   "special-expenses.special_expenses_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 10c Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10c.html",
+    "values": {
+     "special-expenses.special_expenses_lump_sum": "36"
+    }
+   },
+   "special-expenses.vocational_training_cap": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 7 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.vocational_training_cap": "6000"
+    }
+   },
+   "tariff.basic_allowance": {
+    "unit": "EUR",
+    "citation": "§ 32a Abs. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__32a.html",
+    "values": {
+     "tariff.basic_allowance": "12096"
+    }
+   }
+  },
+  "2026": {
+   "burdens.reasonable_burden_income_thresholds": {
+    "unit": "table",
+    "citation": "§ 33 Abs. 3 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__33.html",
+    "values": {
+     "burdens.reasonable_burden_income_thresholds.0": "15340",
+     "burdens.reasonable_burden_income_thresholds.1": "51130"
+    }
+   },
+   "burdens.reasonable_burden_rates": {
+    "unit": "table",
+    "citation": "§ 33 Abs. 3 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__33.html",
+    "values": {
+     "burdens.reasonable_burden_rates.no_children_basic.0": "5",
+     "burdens.reasonable_burden_rates.no_children_basic.1": "6",
+     "burdens.reasonable_burden_rates.no_children_basic.2": "7",
+     "burdens.reasonable_burden_rates.no_children_splitting.0": "4",
+     "burdens.reasonable_burden_rates.no_children_splitting.1": "5",
+     "burdens.reasonable_burden_rates.no_children_splitting.2": "6",
+     "burdens.reasonable_burden_rates.one_or_two_children.0": "2",
+     "burdens.reasonable_burden_rates.one_or_two_children.1": "3",
+     "burdens.reasonable_burden_rates.one_or_two_children.2": "4",
+     "burdens.reasonable_burden_rates.three_or_more_children.0": "1",
+     "burdens.reasonable_burden_rates.three_or_more_children.1": "1",
+     "burdens.reasonable_burden_rates.three_or_more_children.2": "2"
+    }
+   },
+   "business.flat_side_job_cap": {
+    "unit": "EUR",
+    "citation": "EStH H 18.2; BMF 06.04.2023, BStBl I S. 671",
+    "source": "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/c-Selbstaendige-Arbeit-18/Paragraf-18/inhalt.html",
+    "values": {
+     "business.flat_side_job_cap": "900"
+    }
+   },
+   "business.volunteer_honorary_allowance": {
+    "unit": "EUR",
+    "citation": "§ 3 Nr. 26a Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__3.html",
+    "values": {
+     "business.volunteer_honorary_allowance": "960"
+    }
+   },
+   "business.volunteer_instructor_allowance": {
+    "unit": "EUR",
+    "citation": "§ 3 Nr. 26 Satz 1, Nr. 26b EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__3.html",
+    "values": {
+     "business.volunteer_instructor_allowance": "3300"
+    }
+   },
+   "capital.saver_allowance": {
+    "unit": "EUR",
+    "citation": "§ 20 Abs. 9 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__20.html",
+    "values": {
+     "capital.saver_allowance": "1000"
+    }
+   },
+   "children.child_age_limit_education": {
+    "unit": "years",
+    "citation": "§ 32 Abs. 4 Satz 1 Nr. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__32.html",
+    "values": {
+     "children.child_age_limit_education": "25"
+    }
+   },
+   "children.child_benefit_per_month": {
+    "unit": "EUR",
+    "citation": "§ 66 Abs. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__66.html",
+    "values": {
+     "children.child_benefit_per_month": "259"
+    }
+   },
+   "children.single_parent_relief": {
+    "unit": "EUR",
+    "citation": "§ 24b Abs. 2 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__24b.html",
+    "values": {
+     "children.single_parent_relief": "4260"
+    }
+   },
+   "children.single_parent_relief_per_additional_child": {
+    "unit": "EUR",
+    "citation": "§ 24b Abs. 2 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__24b.html",
+    "values": {
+     "children.single_parent_relief_per_additional_child": "240"
+    }
+   },
+   "crypto.private_sale_period": {
+    "unit": "years",
+    "citation": "§ 23 Abs. 1 Satz 1 Nr. 2 Satz 1 EStG",
+    "source": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-03-06-einzelfragen-kryptowerte.html",
+    "values": {
+     "crypto.private_sale_period": "1"
+    }
+   },
+   "employment.account_fee_flat": {
+    "unit": "EUR",
+    "citation": "Administrative practice of the tax offices (account fees), basis § 9 Abs. 1 Satz 1 EStG",
+    "source": "https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_est_ufa_10_2026",
+    "values": {
+     "employment.account_fee_flat": "16"
+    }
+   },
+   "employment.business_travel_car_rate": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 2 BRKG",
+    "source": "https://www.gesetze-im-internet.de/brkg_2005/__5.html",
+    "values": {
+     "employment.business_travel_car_rate": "0.3"
+    }
+   },
+   "employment.commuting_allowance_cap": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.commuting_allowance_cap": "4500"
+    }
+   },
+   "employment.commuting_allowance_tiers": {
+    "unit": "table",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.commuting_allowance_tiers.1": "0.38"
+    }
+   },
+   "employment.double_household_accommodation_cap": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 5 Satz 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.double_household_accommodation_cap": "1000"
+    }
+   },
+   "employment.driver_night_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 5b Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.driver_night_lump_sum": "9"
+    }
+   },
+   "employment.employee_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9a Satz 1 Nr. 1 Buchst. a EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9a.html",
+    "values": {
+     "employment.employee_lump_sum": "1230"
+    }
+   },
+   "employment.home_office_daily_rate": {
+    "unit": "EUR",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_daily_rate": "6"
+    }
+   },
+   "employment.home_office_max_days": {
+    "unit": "days",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_max_days": "210"
+    }
+   },
+   "employment.home_office_room_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 4 Abs. 5 Satz 1 Nr. 6b Satz 3 und 4 EStG, § 9 Abs. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "values": {
+     "employment.home_office_room_lump_sum": "1260"
+    }
+   },
+   "employment.low_value_asset_limit_net": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 7 Satz 2 i. V. m. § 6 Abs. 2 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "values": {
+     "employment.low_value_asset_limit_net": "800"
+    }
+   },
+   "employment.mandatory_assessment_side_income_threshold": {
+    "unit": "EUR",
+    "citation": "§ 46 Abs. 2 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__46.html",
+    "values": {
+     "employment.mandatory_assessment_side_income_threshold": "410"
+    }
+   },
+   "employment.meal_allowance_full_day": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_allowance_full_day": "28"
+    }
+   },
+   "employment.meal_allowance_partial_day": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 2 und 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_allowance_partial_day": "14"
+    }
+   },
+   "employment.meal_reduction_breakfast": {
+    "unit": "percent",
+    "citation": "§ 9 Abs. 4a Satz 8 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_reduction_breakfast": "20"
+    }
+   },
+   "employment.meal_reduction_main_meal": {
+    "unit": "percent",
+    "citation": "§ 9 Abs. 4a Satz 8 Nr. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "employment.meal_reduction_main_meal": "40"
+    }
+   },
+   "employment.mobility_premium_first_km": {
+    "unit": "count",
+    "citation": "§ 101 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__101.html",
+    "values": {
+     "employment.mobility_premium_first_km": "21"
+    }
+   },
+   "employment.mobility_premium_rate": {
+    "unit": "percent",
+    "citation": "§ 101 Satz 4 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__101.html",
+    "values": {
+     "employment.mobility_premium_rate": "14"
+    }
+   },
+   "employment.motorcycle_travel_rate": {
+    "unit": "EUR",
+    "citation": "§ 9 Abs. 1 Satz 3 Nr. 4a Satz 2 EStG i. V. m. § 5 Abs. 1 Satz 2 BRKG",
+    "source": "https://www.gesetze-im-internet.de/brkg_2005/__5.html",
+    "values": {
+     "employment.motorcycle_travel_rate": "0.2"
+    }
+   },
+   "employment.moving_amounts": {
+    "unit": "table",
+    "citation": "§ 9 Abs. 2, § 10 Abs. 1 und 2 BUKG; BMF 28.12.2023, BStBl I 2024 S. 84",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-29/IV/inhalt.html",
+    "values": {
+     "employment.moving_amounts.2024_03_01.entitled": "964",
+     "employment.moving_amounts.2024_03_01.other_person": "643",
+     "employment.moving_amounts.2024_03_01.without_dwelling": "193",
+     "employment.moving_amounts.2024_03_01.tuition": "1286"
+    }
+   },
+   "employment.vat_rates": {
+    "unit": "table",
+    "citation": "§ 12 Abs. 1 und 2 UStG",
+    "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+    "values": {
+     "employment.vat_rates.standard": "19",
+     "employment.vat_rates.reduced": "7",
+     "employment.vat_rates.none": "0"
+    }
+   },
+   "employment.work_phone_monthly_cap": {
+    "unit": "EUR",
+    "citation": "R 9.1 Abs. 5 LStR (administrative practice)",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html",
+    "values": {
+     "employment.work_phone_monthly_cap": "20"
+    }
+   },
+   "employment.work_phone_share": {
+    "unit": "percent",
+    "citation": "R 9.1 Abs. 5 LStR (administrative practice)",
+    "source": "https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html",
+    "values": {
+     "employment.work_phone_share": "20"
+    }
+   },
+   "filing.adviser_months": {
+    "unit": "months",
+    "citation": "§ 149 Abs. 3 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__149.html",
+    "values": {
+     "filing.adviser_months": "14"
+    }
+   },
+   "filing.mandatory_months": {
+    "unit": "months",
+    "citation": "§ 149 Abs. 2 Satz 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__149.html",
+    "values": {
+     "filing.mandatory_months": "7"
+    }
+   },
+   "filing.voluntary_years": {
+    "unit": "years",
+    "citation": "§ 169 Abs. 2 Satz 1 Nr. 2, § 170 Abs. 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__169.html",
+    "values": {
+     "filing.voluntary_years": "4"
+    }
+   },
+   "guide.donation_simple_proof_limit": {
+    "unit": "EUR",
+    "citation": "§ 50 Abs. 4 Satz 1 Nr. 2 EStDV",
+    "source": "https://www.gesetze-im-internet.de/estdv_1955/__50.html",
+    "values": {
+     "guide.donation_simple_proof_limit": "300"
+    }
+   },
+   "guide.late_filing_minimum": {
+    "unit": "EUR",
+    "citation": "§ 152 Abs. 5 Satz 2 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_minimum": "25"
+    }
+   },
+   "guide.late_filing_months": {
+    "unit": "months",
+    "citation": "§ 152 Abs. 2 Nr. 1 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_months": "14"
+    }
+   },
+   "guide.late_filing_rate": {
+    "unit": "percent",
+    "citation": "§ 152 Abs. 5 Satz 2 AO",
+    "source": "https://www.gesetze-im-internet.de/ao_1977/__152.html",
+    "values": {
+     "guide.late_filing_rate": "0.25"
+    }
+   },
+   "guide.meal_absence_hours": {
+    "unit": "count",
+    "citation": "§ 9 Abs. 4a Satz 3 Nr. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_absence_hours": "8"
+    }
+   },
+   "guide.meal_restart_weeks": {
+    "unit": "count",
+    "citation": "§ 9 Abs. 4a Satz 7 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_restart_weeks": "4"
+    }
+   },
+   "guide.meal_same_place_months": {
+    "unit": "months",
+    "citation": "§ 9 Abs. 4a Satz 6 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9.html",
+    "values": {
+     "guide.meal_same_place_months": "3"
+    }
+   },
+   "laundry.boil_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.boil_wash.1": "0.77",
+     "laundry.boil_wash.2": "0.5",
+     "laundry.boil_wash.3": "0.43",
+     "laundry.boil_wash.4": "0.37"
+    }
+   },
+   "laundry.colour_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.colour_wash.1": "0.76",
+     "laundry.colour_wash.2": "0.48",
+     "laundry.colour_wash.3": "0.41",
+     "laundry.colour_wash.4": "0.35"
+    }
+   },
+   "laundry.condenser_dryer": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.condenser_dryer.1": "0.55",
+     "laundry.condenser_dryer.2": "0.34",
+     "laundry.condenser_dryer.3": "0.29",
+     "laundry.condenser_dryer.4": "0.24"
+    }
+   },
+   "laundry.easy_care_wash": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.easy_care_wash.1": "0.88",
+     "laundry.easy_care_wash.2": "0.6",
+     "laundry.easy_care_wash.3": "0.53",
+     "laundry.easy_care_wash.4": "0.47"
+    }
+   },
+   "laundry.ironing": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.ironing.1": "0.07",
+     "laundry.ironing.2": "0.05",
+     "laundry.ironing.3": "0.05",
+     "laundry.ironing.4": "0.05"
+    }
+   },
+   "laundry.load_few": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_few": "1.5"
+    }
+   },
+   "laundry.load_full": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_full": "5"
+    }
+   },
+   "laundry.load_half": {
+    "unit": "count",
+    "citation": "Assumption of the app, 5 kg for a full drum as the tax offices take it",
+    "source": "https://www.vlh.de/arbeiten-pendeln/beruf/arbeitskleidung-kaufen-waschen-und-steuern-sparen.html",
+    "values": {
+     "laundry.load_half": "2.5"
+    }
+   },
+   "laundry.vented_dryer": {
+    "unit": "EUR",
+    "citation": "FG Köln 20.12.2012, 11 K 2001/11; BFH 29.06.1993, VI R 53/92, BStBl II 1993 S. 838 (estimate with data of consumer associations)",
+    "source": "https://www.iww.de/quellenmaterial/id/71808",
+    "values": {
+     "laundry.vented_dryer.1": "0.41",
+     "laundry.vented_dryer.2": "0.26",
+     "laundry.vented_dryer.3": "0.23",
+     "laundry.vented_dryer.4": "0.19"
+    }
+   },
+   "other-income.other_services_limit": {
+    "unit": "EUR",
+    "citation": "§ 22 Nr. 3 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__22.html",
+    "values": {
+     "other-income.other_services_limit": "256"
+    }
+   },
+   "other-income.private_sales_limit": {
+    "unit": "EUR",
+    "citation": "§ 23 Abs. 3 Satz 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__23.html",
+    "values": {
+     "other-income.private_sales_limit": "1000"
+    }
+   },
+   "pensions.pension_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 9a Satz 1 Nr. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__9a.html",
+    "values": {
+     "pensions.pension_lump_sum": "102"
+    }
+   },
+   "pensions.statutory_taxable_share": {
+    "unit": "table",
+    "citation": "§ 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa Satz 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__22.html",
+    "values": {
+     "pensions.statutory_taxable_share.2005": "50",
+     "pensions.statutory_taxable_share.2032": "87",
+     "pensions.statutory_taxable_share.2006": "52",
+     "pensions.statutory_taxable_share.2033": "87.5",
+     "pensions.statutory_taxable_share.2007": "54",
+     "pensions.statutory_taxable_share.2034": "88",
+     "pensions.statutory_taxable_share.2008": "56",
+     "pensions.statutory_taxable_share.2035": "88.5",
+     "pensions.statutory_taxable_share.2009": "58",
+     "pensions.statutory_taxable_share.2036": "89",
+     "pensions.statutory_taxable_share.2010": "60",
+     "pensions.statutory_taxable_share.2037": "89.5",
+     "pensions.statutory_taxable_share.2011": "62",
+     "pensions.statutory_taxable_share.2038": "90",
+     "pensions.statutory_taxable_share.2012": "64",
+     "pensions.statutory_taxable_share.2039": "90.5",
+     "pensions.statutory_taxable_share.2013": "66",
+     "pensions.statutory_taxable_share.2040": "91",
+     "pensions.statutory_taxable_share.2014": "68",
+     "pensions.statutory_taxable_share.2041": "91.5",
+     "pensions.statutory_taxable_share.2015": "70",
+     "pensions.statutory_taxable_share.2042": "92",
+     "pensions.statutory_taxable_share.2016": "72",
+     "pensions.statutory_taxable_share.2043": "92.5",
+     "pensions.statutory_taxable_share.2017": "74",
+     "pensions.statutory_taxable_share.2044": "93",
+     "pensions.statutory_taxable_share.2018": "76",
+     "pensions.statutory_taxable_share.2045": "93.5",
+     "pensions.statutory_taxable_share.2019": "78",
+     "pensions.statutory_taxable_share.2046": "94",
+     "pensions.statutory_taxable_share.2020": "80",
+     "pensions.statutory_taxable_share.2047": "94.5",
+     "pensions.statutory_taxable_share.2021": "81",
+     "pensions.statutory_taxable_share.2048": "95",
+     "pensions.statutory_taxable_share.2022": "82",
+     "pensions.statutory_taxable_share.2049": "95.5",
+     "pensions.statutory_taxable_share.2023": "82.5",
+     "pensions.statutory_taxable_share.2050": "96",
+     "pensions.statutory_taxable_share.2024": "83",
+     "pensions.statutory_taxable_share.2051": "96.5",
+     "pensions.statutory_taxable_share.2025": "83.5",
+     "pensions.statutory_taxable_share.2052": "97",
+     "pensions.statutory_taxable_share.2026": "84",
+     "pensions.statutory_taxable_share.2053": "97.5",
+     "pensions.statutory_taxable_share.2027": "84.5",
+     "pensions.statutory_taxable_share.2054": "98",
+     "pensions.statutory_taxable_share.2028": "85",
+     "pensions.statutory_taxable_share.2055": "98.5",
+     "pensions.statutory_taxable_share.2029": "85.5",
+     "pensions.statutory_taxable_share.2056": "99",
+     "pensions.statutory_taxable_share.2030": "86",
+     "pensions.statutory_taxable_share.2057": "99.5",
+     "pensions.statutory_taxable_share.2031": "86.5",
+     "pensions.statutory_taxable_share.2058": "100"
+    }
+   },
+   "reductions.craftsmen_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.craftsmen_cap": "1200"
+    }
+   },
+   "reductions.household_minijob_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_minijob_cap": "510"
+    }
+   },
+   "reductions.household_reduction_rate": {
+    "unit": "percent",
+    "citation": "§ 35a Abs. 1 bis 3 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_reduction_rate": "20"
+    }
+   },
+   "reductions.household_services_cap": {
+    "unit": "EUR",
+    "citation": "§ 35a Abs. 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "values": {
+     "reductions.household_services_cap": "4000"
+    }
+   },
+   "reductions.party_donation_reduction_cap": {
+    "unit": "EUR",
+    "citation": "§ 34g Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__34g.html",
+    "values": {
+     "reductions.party_donation_reduction_cap": "1650"
+    }
+   },
+   "reductions.party_donation_reduction_rate": {
+    "unit": "percent",
+    "citation": "§ 34g Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__34g.html",
+    "values": {
+     "reductions.party_donation_reduction_rate": "50"
+    }
+   },
+   "rental.completion_old_before_year": {
+    "unit": "count",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.completion_old_before_year": "1925"
+    }
+   },
+   "rental.near_acquisition_percent": {
+    "unit": "percent",
+    "citation": "§ 6 Abs. 1 Nr. 1a Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "values": {
+     "rental.near_acquisition_percent": "15"
+    }
+   },
+   "rental.private_sale_years": {
+    "unit": "years",
+    "citation": "§ 23 Abs. 1 Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__23.html",
+    "values": {
+     "rental.private_sale_years": "10"
+    }
+   },
+   "rental.rate_new": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. a EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_new": "3"
+    }
+   },
+   "rental.rate_old": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. c EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_old": "2.5"
+    }
+   },
+   "rental.rate_standard": {
+    "unit": "percent",
+    "citation": "§ 7 Abs. 4 Satz 1 Nr. 2 Buchst. b EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "values": {
+     "rental.rate_standard": "2"
+    }
+   },
+   "rental.reduced_rent_full_from": {
+    "unit": "percent",
+    "citation": "§ 21 Abs. 2 Satz 2 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__21.html",
+    "values": {
+     "rental.reduced_rent_full_from": "66"
+    }
+   },
+   "special-expenses.childcare_age_limit": {
+    "unit": "years",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_age_limit": "14"
+    }
+   },
+   "special-expenses.childcare_cap_per_child": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_cap_per_child": "4800"
+    }
+   },
+   "special-expenses.childcare_share": {
+    "unit": "table",
+    "citation": "§ 10 Abs. 1 Nr. 5 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.childcare_share.numerator": "4",
+     "special-expenses.childcare_share.denominator": "5"
+    }
+   },
+   "special-expenses.donations_cap_rate": {
+    "unit": "percent",
+    "citation": "§ 10b Abs. 1 Satz 1 Nr. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10b.html",
+    "values": {
+     "special-expenses.donations_cap_rate": "20"
+    }
+   },
+   "special-expenses.school_fee_cap_per_child": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 9 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.school_fee_cap_per_child": "5000"
+    }
+   },
+   "special-expenses.school_fee_rate": {
+    "unit": "percent",
+    "citation": "§ 10 Abs. 1 Nr. 9 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.school_fee_rate": "30"
+    }
+   },
+   "special-expenses.special_expenses_lump_sum": {
+    "unit": "EUR",
+    "citation": "§ 10c Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10c.html",
+    "values": {
+     "special-expenses.special_expenses_lump_sum": "36"
+    }
+   },
+   "special-expenses.vocational_training_cap": {
+    "unit": "EUR",
+    "citation": "§ 10 Abs. 1 Nr. 7 Satz 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__10.html",
+    "values": {
+     "special-expenses.vocational_training_cap": "6000"
+    }
+   },
+   "tariff.basic_allowance": {
+    "unit": "EUR",
+    "citation": "§ 32a Abs. 1 EStG",
+    "source": "https://www.gesetze-im-internet.de/estg/__32a.html",
+    "values": {
+     "tariff.basic_allowance": "12348"
+    }
+   }
+  }
+ },
+ "derived": {
+  "2025": {
+   "commute_first_until": "20",
+   "commute_second_from": "21",
+   "commute_worth_km": "21",
+   "commute_worth_days": "200",
+   "home_office_max": "1260.00",
+   "craftsmen_labour_max": "6000.00",
+   "household_services_max": "20000.00",
+   "asset_limit_gross": "952.00",
+   "breakfast_cut": "5.60",
+   "main_meal_cut": "11.20",
+   "childcare_percent": "80",
+   "childcare_costs_max": "6000.00",
+   "party_donation_max": "1650.00"
+  },
+  "2026": {
+   "commute_first_until": "0",
+   "commute_second_from": "1",
+   "commute_worth_km": "17",
+   "commute_worth_days": "200",
+   "home_office_max": "1260.00",
+   "craftsmen_labour_max": "6000.00",
+   "household_services_max": "20000.00",
+   "asset_limit_gross": "952.00",
+   "breakfast_cut": "5.60",
+   "main_meal_cut": "11.20",
+   "childcare_percent": "80",
+   "childcare_costs_max": "6000.00",
+   "party_donation_max": "3300.00"
+  }
+ },
+ "deadlines": {
+  "2023": {
+   "mandatory": "2024-09-02",
+   "voluntary": "2027-12-31",
+   "adviser": "2025-06-02"
+  },
+  "2024": {
+   "mandatory": "2025-07-31",
+   "voluntary": "2029-01-02",
+   "adviser": "2026-04-30"
+  },
+  "2025": {
+   "mandatory": "2026-07-31",
+   "voluntary": "2029-12-31",
+   "adviser": "2027-03-01"
+  },
+  "2026": {
+   "mandatory": "2027-08-02",
+   "voluntary": "2030-12-31",
+   "adviser": "2028-02-29"
+  }
+ },
+ "examples": {
+  "2025": {
+   "commute": {
+    "km": "28",
+    "days": "200",
+    "amount": "1808.00",
+    "saving": "184.00"
+   },
+   "home_office": {
+    "days": "70",
+    "office_days": "150",
+    "km": "28",
+    "amount": "420.00",
+    "saving": "134.00"
+   },
+   "equipment": {
+    "laptop": "1199",
+    "private": "40",
+    "chair": "329",
+    "amount": "1048.40",
+    "saving": "331.00"
+   },
+   "laundry": {
+    "kilograms": "115",
+    "per_kilogram": "0.48",
+    "weeks": "46",
+    "household": "2",
+    "amount": "55.20",
+    "saving": "18.00"
+   },
+   "craftsmen": {
+    "labour": "1180",
+    "material": "740",
+    "amount": "236.00",
+    "saving": "236.00"
+   },
+   "services": {
+    "costs": "1560",
+    "monthly": "130",
+    "amount": "312.00",
+    "saving": "312.00"
+   },
+   "service_charges": {
+    "caretaker": "140",
+    "stairs": "90",
+    "services": "230",
+    "chimney": "95",
+    "amount": "65.00",
+    "saving": "65.00"
+   },
+   "moving": {
+    "transport": "1450",
+    "rent": "780",
+    "amount": "3194.00",
+    "saving": "996.00"
+   },
+   "travel": {
+    "km": "860",
+    "full": "1",
+    "partial": "6",
+    "single": "4",
+    "amount": "370.00",
+    "saving": "117.00",
+    "meals": "112.00",
+    "car": "258.00"
+   },
+   "training": {
+    "fee": "1290",
+    "books": "110",
+    "costs": "1400",
+    "amount": "1400.00",
+    "saving": "441.00"
+   },
+   "childcare": {
+    "costs": "3600",
+    "monthly": "300",
+    "amount": "2880.00",
+    "saving": "692.00"
+   },
+   "illness": {
+    "costs": "3900",
+    "implant": "3650",
+    "glasses": "250",
+    "amount": "1051.24",
+    "saving": "334.00",
+    "own": "2848.76",
+    "income": "50036.00"
+   },
+   "donation": {
+    "donation": "250",
+    "amount": "250.00",
+    "saving": "68.00"
+   }
+  },
+  "2026": {
+   "commute": {
+    "km": "28",
+    "days": "200",
+    "amount": "2128.00",
+    "saving": "283.00"
+   },
+   "home_office": {
+    "days": "70",
+    "office_days": "150",
+    "km": "28",
+    "amount": "420.00",
+    "saving": "132.00"
+   },
+   "equipment": {
+    "laptop": "1199",
+    "private": "40",
+    "chair": "329",
+    "amount": "1048.40",
+    "saving": "327.00"
+   },
+   "laundry": {
+    "kilograms": "115",
+    "per_kilogram": "0.48",
+    "weeks": "46",
+    "household": "2",
+    "amount": "55.20",
+    "saving": "17.00"
+   },
+   "craftsmen": {
+    "labour": "1180",
+    "material": "740",
+    "amount": "236.00",
+    "saving": "236.00"
+   },
+   "services": {
+    "costs": "1560",
+    "monthly": "130",
+    "amount": "312.00",
+    "saving": "312.00"
+   },
+   "service_charges": {
+    "caretaker": "140",
+    "stairs": "90",
+    "services": "230",
+    "chimney": "95",
+    "amount": "65.00",
+    "saving": "65.00"
+   },
+   "moving": {
+    "transport": "1450",
+    "rent": "780",
+    "amount": "3194.00",
+    "saving": "984.00"
+   },
+   "travel": {
+    "km": "860",
+    "full": "1",
+    "partial": "6",
+    "single": "4",
+    "amount": "370.00",
+    "saving": "116.00",
+    "meals": "112.00",
+    "car": "258.00"
+   },
+   "training": {
+    "fee": "1290",
+    "books": "110",
+    "costs": "1400",
+    "amount": "1400.00",
+    "saving": "436.00"
+   },
+   "childcare": {
+    "costs": "3600",
+    "monthly": "300",
+    "amount": "2880.00",
+    "saving": "688.00"
+   },
+   "illness": {
+    "costs": "3900",
+    "implant": "3650",
+    "glasses": "250",
+    "amount": "1051.24",
+    "saving": "331.00",
+    "own": "2848.76",
+    "income": "50036.00"
+   },
+   "donation": {
+    "donation": "250",
+    "amount": "250.00",
+    "saving": "68.00"
+   },
+   "pension": {
+    "annual": "21600",
+    "monthly": "1800",
+    "start": "2025",
+    "income": "17934.00",
+    "insurance": "2680",
+    "tax": "477.00",
+    "after": "412.00"
+   },
+   "office": {
+    "km": "14",
+    "days": "140",
+    "home": "80",
+    "course": "240",
+    "commute": "744.80",
+    "home_office": "480.00",
+    "amount": "1588.80",
+    "saving": "114.00"
+   },
+   "far": {
+    "km": "64",
+    "days": "185",
+    "amount": "4499.20",
+    "saving": "1017.00"
+   },
+   "premium": {
+    "gross": "13200",
+    "km": "45",
+    "amount": "266.00"
+   },
+   "fitter": {
+    "trips": "44",
+    "full": "66",
+    "partial": "88",
+    "paid": "1100",
+    "amount": "1980.00",
+    "saving": "237.00"
+   },
+   "lorry": {
+    "days": "210",
+    "amount": "1890.00",
+    "saving": "590.00"
+   },
+   "student": {
+    "monthly": "2400",
+    "months": "3",
+    "gross": "7200",
+    "wage_tax": "512",
+    "amount": "512.00"
+   },
+   "starter": {
+    "monthly": "3400",
+    "months": "5",
+    "gross": "17000",
+    "wage_tax": "1944",
+    "income": "12253.00",
+    "amount": "1944.00"
+   },
+   "alone": {
+    "gross": "38000",
+    "care": "2400",
+    "relief": "1160.00",
+    "childcare": "493.00",
+    "saving": "1653.00"
+   },
+   "side": {
+    "revenue": "6400",
+    "costs": "1900",
+    "profit": "4500",
+    "amount": "1459.00"
+   },
+   "rented": {
+    "monthly": "680",
+    "rent": "8160",
+    "interest": "3350",
+    "management": "384",
+    "repairs": "890",
+    "depreciation": "2688.00",
+    "amount": "269.00"
+   },
+   "coin": {
+    "gain": "1400",
+    "amount": "446.00"
+   },
+   "bank": {
+    "interest": "640",
+    "amount": "168.80"
+   },
+   "nurse": {
+    "km": "19",
+    "days": "205",
+    "training": "480",
+    "laundry": "99.00",
+    "commute": "1480.10",
+    "amount": "2059.10",
+    "saving": "261.00"
+   },
+   "teacher": {
+    "km": "16",
+    "days": "185",
+    "home": "205",
+    "books": "310",
+    "commute": "1124.80",
+    "home_office": "1230.00",
+    "amount": "2664.80",
+    "saving": "451.00"
+   },
+   "parental": {
+    "benefit": "9000",
+    "amount": "1142.00"
+   },
+   "short_time": {
+    "gross": "38448",
+    "months": "3",
+    "benefit": "4950",
+    "amount": "641.00",
+    "plain": "1278.00"
+   }
+  }
+ },
+ "samples": {
+  "2025": {
+   "commute": [
+    [
+     "1",
+     "1",
+     "car",
+     "0.30"
+    ],
+    [
+     "1",
+     "1",
+     "other",
+     "0.30"
+    ],
+    [
+     "1",
+     "133",
+     "car",
+     "39.90"
+    ],
+    [
+     "1",
+     "133",
+     "other",
+     "39.90"
+    ],
+    [
+     "1",
+     "230",
+     "car",
+     "69.00"
+    ],
+    [
+     "1",
+     "230",
+     "other",
+     "69.00"
+    ],
+    [
+     "7",
+     "1",
+     "car",
+     "2.10"
+    ],
+    [
+     "7",
+     "1",
+     "other",
+     "2.10"
+    ],
+    [
+     "7",
+     "133",
+     "car",
+     "279.30"
+    ],
+    [
+     "7",
+     "133",
+     "other",
+     "279.30"
+    ],
+    [
+     "7",
+     "230",
+     "car",
+     "483.00"
+    ],
+    [
+     "7",
+     "230",
+     "other",
+     "483.00"
+    ],
+    [
+     "20",
+     "1",
+     "car",
+     "6.00"
+    ],
+    [
+     "20",
+     "1",
+     "other",
+     "6.00"
+    ],
+    [
+     "20",
+     "133",
+     "car",
+     "798.00"
+    ],
+    [
+     "20",
+     "133",
+     "other",
+     "798.00"
+    ],
+    [
+     "20",
+     "230",
+     "car",
+     "1380.00"
+    ],
+    [
+     "20",
+     "230",
+     "other",
+     "1380.00"
+    ],
+    [
+     "21",
+     "1",
+     "car",
+     "6.38"
+    ],
+    [
+     "21",
+     "1",
+     "other",
+     "6.38"
+    ],
+    [
+     "21",
+     "133",
+     "car",
+     "848.54"
+    ],
+    [
+     "21",
+     "133",
+     "other",
+     "848.54"
+    ],
+    [
+     "21",
+     "230",
+     "car",
+     "1467.40"
+    ],
+    [
+     "21",
+     "230",
+     "other",
+     "1467.40"
+    ],
+    [
+     "35",
+     "1",
+     "car",
+     "11.70"
+    ],
+    [
+     "35",
+     "1",
+     "other",
+     "11.70"
+    ],
+    [
+     "35",
+     "133",
+     "car",
+     "1556.10"
+    ],
+    [
+     "35",
+     "133",
+     "other",
+     "1556.10"
+    ],
+    [
+     "35",
+     "230",
+     "car",
+     "2691.00"
+    ],
+    [
+     "35",
+     "230",
+     "other",
+     "2691.00"
+    ],
+    [
+     "90",
+     "1",
+     "car",
+     "32.60"
+    ],
+    [
+     "90",
+     "1",
+     "other",
+     "32.60"
+    ],
+    [
+     "90",
+     "133",
+     "car",
+     "4335.80"
+    ],
+    [
+     "90",
+     "133",
+     "other",
+     "4335.80"
+    ],
+    [
+     "90",
+     "230",
+     "car",
+     "7498.00"
+    ],
+    [
+     "90",
+     "230",
+     "other",
+     "4500.00"
+    ],
+    [
+     "150",
+     "1",
+     "car",
+     "55.40"
+    ],
+    [
+     "150",
+     "1",
+     "other",
+     "55.40"
+    ],
+    [
+     "150",
+     "133",
+     "car",
+     "7368.20"
+    ],
+    [
+     "150",
+     "133",
+     "other",
+     "4500.00"
+    ],
+    [
+     "150",
+     "230",
+     "car",
+     "12742.00"
+    ],
+    [
+     "150",
+     "230",
+     "other",
+     "4500.00"
+    ]
+   ],
+   "home_office": [
+    [
+     "1",
+     "6.00"
+    ],
+    [
+     "70",
+     "420.00"
+    ],
+    [
+     "209",
+     "1254.00"
+    ],
+    [
+     "210",
+     "1260.00"
+    ],
+    [
+     "211",
+     "1260.00"
+    ],
+    [
+     "300",
+     "1260.00"
+    ]
+   ],
+   "household": [
+    [
+     "0",
+     "0",
+     "0.00"
+    ],
+    [
+     "0",
+     "333",
+     "66.60"
+    ],
+    [
+     "0",
+     "1560",
+     "312.00"
+    ],
+    [
+     "0",
+     "20000",
+     "4000.00"
+    ],
+    [
+     "0",
+     "21000",
+     "4000.00"
+    ],
+    [
+     "95",
+     "0",
+     "19.00"
+    ],
+    [
+     "95",
+     "333",
+     "85.60"
+    ],
+    [
+     "95",
+     "1560",
+     "331.00"
+    ],
+    [
+     "95",
+     "20000",
+     "4019.00"
+    ],
+    [
+     "95",
+     "21000",
+     "4019.00"
+    ],
+    [
+     "1183",
+     "0",
+     "236.60"
+    ],
+    [
+     "1183",
+     "333",
+     "303.20"
+    ],
+    [
+     "1183",
+     "1560",
+     "548.60"
+    ],
+    [
+     "1183",
+     "20000",
+     "4236.60"
+    ],
+    [
+     "1183",
+     "21000",
+     "4236.60"
+    ],
+    [
+     "6000",
+     "0",
+     "1200.00"
+    ],
+    [
+     "6000",
+     "333",
+     "1266.60"
+    ],
+    [
+     "6000",
+     "1560",
+     "1512.00"
+    ],
+    [
+     "6000",
+     "20000",
+     "5200.00"
+    ],
+    [
+     "6000",
+     "21000",
+     "5200.00"
+    ],
+    [
+     "7001",
+     "0",
+     "1200.00"
+    ],
+    [
+     "7001",
+     "333",
+     "1266.60"
+    ],
+    [
+     "7001",
+     "1560",
+     "1512.00"
+    ],
+    [
+     "7001",
+     "20000",
+     "5200.00"
+    ],
+    [
+     "7001",
+     "21000",
+     "5200.00"
+    ]
+   ],
+   "travel": [
+    [
+     "0",
+     "0",
+     "0",
+     "0.00"
+    ],
+    [
+     "0",
+     "0",
+     "3",
+     "84.00"
+    ],
+    [
+     "0",
+     "7",
+     "0",
+     "98.00"
+    ],
+    [
+     "0",
+     "7",
+     "3",
+     "182.00"
+    ],
+    [
+     "333",
+     "0",
+     "0",
+     "99.90"
+    ],
+    [
+     "333",
+     "0",
+     "3",
+     "183.90"
+    ],
+    [
+     "333",
+     "7",
+     "0",
+     "197.90"
+    ],
+    [
+     "333",
+     "7",
+     "3",
+     "281.90"
+    ],
+    [
+     "860",
+     "0",
+     "0",
+     "258.00"
+    ],
+    [
+     "860",
+     "0",
+     "3",
+     "342.00"
+    ],
+    [
+     "860",
+     "7",
+     "0",
+     "356.00"
+    ],
+    [
+     "860",
+     "7",
+     "3",
+     "440.00"
+    ]
+   ],
+   "childcare": [
+    [
+     "1",
+     "0.80"
+    ],
+    [
+     "333",
+     "266.40"
+    ],
+    [
+     "3600",
+     "2880.00"
+    ],
+    [
+     "5999",
+     "4799.20"
+    ],
+    [
+     "6000",
+     "4800.00"
+    ],
+    [
+     "6001",
+     "4800.00"
+    ],
+    [
+     "9000",
+     "4800.00"
+    ]
+   ],
+   "illness": [
+    [
+     "20770.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "20770.00",
+     "few",
+     "500",
+     "30.30"
+    ],
+    [
+     "20770.00",
+     "none",
+     "3900",
+     "2807.20"
+    ],
+    [
+     "20770.00",
+     "few",
+     "3900",
+     "3430.30"
+    ],
+    [
+     "20770.00",
+     "none",
+     "9000",
+     "7907.20"
+    ],
+    [
+     "20770.00",
+     "few",
+     "9000",
+     "8530.30"
+    ],
+    [
+     "50036.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "50036.00",
+     "few",
+     "500",
+     "0.00"
+    ],
+    [
+     "50036.00",
+     "none",
+     "3900",
+     "1051.24"
+    ],
+    [
+     "50036.00",
+     "few",
+     "3900",
+     "2552.32"
+    ],
+    [
+     "50036.00",
+     "none",
+     "9000",
+     "6151.24"
+    ],
+    [
+     "50036.00",
+     "few",
+     "9000",
+     "7652.32"
+    ],
+    [
+     "78770.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "few",
+     "500",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "none",
+     "3900",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "few",
+     "3900",
+     "1413.90"
+    ],
+    [
+     "78770.00",
+     "none",
+     "9000",
+     "4150.80"
+    ],
+    [
+     "78770.00",
+     "few",
+     "9000",
+     "6513.90"
+    ]
+   ],
+   "laundry": [
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "none",
+     "22.80"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "vented",
+     "35.10"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "condenser",
+     "39.30"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "none",
+     "14.40"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "vented",
+     "22.20"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "condenser",
+     "24.60"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "none",
+     "10.50"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "vented",
+     "16.20"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "condenser",
+     "17.70"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "none",
+     "52.44"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "vented",
+     "80.73"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "condenser",
+     "90.39"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "none",
+     "33.12"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "vented",
+     "51.06"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "condenser",
+     "56.58"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "none",
+     "24.15"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "vented",
+     "37.26"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "condenser",
+     "40.71"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "none",
+     "38.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "vented",
+     "58.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "condenser",
+     "65.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "none",
+     "24.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "vented",
+     "37.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "condenser",
+     "41.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "none",
+     "17.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "vented",
+     "27.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "condenser",
+     "29.50"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "none",
+     "87.40"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "vented",
+     "134.55"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "condenser",
+     "150.65"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "none",
+     "55.20"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "vented",
+     "85.10"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "condenser",
+     "94.30"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "none",
+     "40.25"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "vented",
+     "62.10"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "condenser",
+     "67.85"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "none",
+     "76.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "vented",
+     "117.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "condenser",
+     "131.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "none",
+     "48.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "vented",
+     "74.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "condenser",
+     "82.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "none",
+     "35.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "vented",
+     "54.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "condenser",
+     "59.00"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "none",
+     "174.80"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "vented",
+     "269.10"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "condenser",
+     "301.30"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "none",
+     "110.40"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "vented",
+     "170.20"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "condenser",
+     "188.60"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "none",
+     "80.50"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "vented",
+     "124.20"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "condenser",
+     "135.70"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "none",
+     "68.40"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "vented",
+     "105.30"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "condenser",
+     "117.90"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "none",
+     "43.20"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "vented",
+     "66.60"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "condenser",
+     "73.80"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "none",
+     "31.50"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "vented",
+     "48.60"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "condenser",
+     "53.10"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "none",
+     "157.32"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "vented",
+     "242.19"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "condenser",
+     "271.17"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "none",
+     "99.36"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "vented",
+     "153.18"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "condenser",
+     "169.74"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "none",
+     "72.45"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "vented",
+     "111.78"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "condenser",
+     "122.13"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "none",
+     "114.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "vented",
+     "175.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "condenser",
+     "196.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "none",
+     "72.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "vented",
+     "111.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "condenser",
+     "123.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "none",
+     "52.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "vented",
+     "81.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "condenser",
+     "88.50"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "none",
+     "262.20"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "vented",
+     "403.65"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "condenser",
+     "451.95"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "none",
+     "165.60"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "vented",
+     "255.30"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "condenser",
+     "282.90"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "none",
+     "120.75"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "vented",
+     "186.30"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "condenser",
+     "203.55"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "none",
+     "228.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "vented",
+     "351.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "condenser",
+     "393.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "none",
+     "144.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "vented",
+     "222.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "condenser",
+     "246.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "none",
+     "105.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "vented",
+     "162.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "condenser",
+     "177.00"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "none",
+     "524.40"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "vented",
+     "807.30"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "condenser",
+     "903.90"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "none",
+     "331.20"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "vented",
+     "510.60"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "condenser",
+     "565.80"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "none",
+     "241.50"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "vented",
+     "372.60"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "condenser",
+     "407.10"
+    ]
+   ]
+  },
+  "2026": {
+   "commute": [
+    [
+     "1",
+     "1",
+     "car",
+     "0.38"
+    ],
+    [
+     "1",
+     "1",
+     "other",
+     "0.38"
+    ],
+    [
+     "1",
+     "133",
+     "car",
+     "50.54"
+    ],
+    [
+     "1",
+     "133",
+     "other",
+     "50.54"
+    ],
+    [
+     "1",
+     "230",
+     "car",
+     "87.40"
+    ],
+    [
+     "1",
+     "230",
+     "other",
+     "87.40"
+    ],
+    [
+     "7",
+     "1",
+     "car",
+     "2.66"
+    ],
+    [
+     "7",
+     "1",
+     "other",
+     "2.66"
+    ],
+    [
+     "7",
+     "133",
+     "car",
+     "353.78"
+    ],
+    [
+     "7",
+     "133",
+     "other",
+     "353.78"
+    ],
+    [
+     "7",
+     "230",
+     "car",
+     "611.80"
+    ],
+    [
+     "7",
+     "230",
+     "other",
+     "611.80"
+    ],
+    [
+     "20",
+     "1",
+     "car",
+     "7.60"
+    ],
+    [
+     "20",
+     "1",
+     "other",
+     "7.60"
+    ],
+    [
+     "20",
+     "133",
+     "car",
+     "1010.80"
+    ],
+    [
+     "20",
+     "133",
+     "other",
+     "1010.80"
+    ],
+    [
+     "20",
+     "230",
+     "car",
+     "1748.00"
+    ],
+    [
+     "20",
+     "230",
+     "other",
+     "1748.00"
+    ],
+    [
+     "21",
+     "1",
+     "car",
+     "7.98"
+    ],
+    [
+     "21",
+     "1",
+     "other",
+     "7.98"
+    ],
+    [
+     "21",
+     "133",
+     "car",
+     "1061.34"
+    ],
+    [
+     "21",
+     "133",
+     "other",
+     "1061.34"
+    ],
+    [
+     "21",
+     "230",
+     "car",
+     "1835.40"
+    ],
+    [
+     "21",
+     "230",
+     "other",
+     "1835.40"
+    ],
+    [
+     "35",
+     "1",
+     "car",
+     "13.30"
+    ],
+    [
+     "35",
+     "1",
+     "other",
+     "13.30"
+    ],
+    [
+     "35",
+     "133",
+     "car",
+     "1768.90"
+    ],
+    [
+     "35",
+     "133",
+     "other",
+     "1768.90"
+    ],
+    [
+     "35",
+     "230",
+     "car",
+     "3059.00"
+    ],
+    [
+     "35",
+     "230",
+     "other",
+     "3059.00"
+    ],
+    [
+     "90",
+     "1",
+     "car",
+     "34.20"
+    ],
+    [
+     "90",
+     "1",
+     "other",
+     "34.20"
+    ],
+    [
+     "90",
+     "133",
+     "car",
+     "4548.60"
+    ],
+    [
+     "90",
+     "133",
+     "other",
+     "4500.00"
+    ],
+    [
+     "90",
+     "230",
+     "car",
+     "7866.00"
+    ],
+    [
+     "90",
+     "230",
+     "other",
+     "4500.00"
+    ],
+    [
+     "150",
+     "1",
+     "car",
+     "57.00"
+    ],
+    [
+     "150",
+     "1",
+     "other",
+     "57.00"
+    ],
+    [
+     "150",
+     "133",
+     "car",
+     "7581.00"
+    ],
+    [
+     "150",
+     "133",
+     "other",
+     "4500.00"
+    ],
+    [
+     "150",
+     "230",
+     "car",
+     "13110.00"
+    ],
+    [
+     "150",
+     "230",
+     "other",
+     "4500.00"
+    ]
+   ],
+   "home_office": [
+    [
+     "1",
+     "6.00"
+    ],
+    [
+     "70",
+     "420.00"
+    ],
+    [
+     "209",
+     "1254.00"
+    ],
+    [
+     "210",
+     "1260.00"
+    ],
+    [
+     "211",
+     "1260.00"
+    ],
+    [
+     "300",
+     "1260.00"
+    ]
+   ],
+   "household": [
+    [
+     "0",
+     "0",
+     "0.00"
+    ],
+    [
+     "0",
+     "333",
+     "66.60"
+    ],
+    [
+     "0",
+     "1560",
+     "312.00"
+    ],
+    [
+     "0",
+     "20000",
+     "4000.00"
+    ],
+    [
+     "0",
+     "21000",
+     "4000.00"
+    ],
+    [
+     "95",
+     "0",
+     "19.00"
+    ],
+    [
+     "95",
+     "333",
+     "85.60"
+    ],
+    [
+     "95",
+     "1560",
+     "331.00"
+    ],
+    [
+     "95",
+     "20000",
+     "4019.00"
+    ],
+    [
+     "95",
+     "21000",
+     "4019.00"
+    ],
+    [
+     "1183",
+     "0",
+     "236.60"
+    ],
+    [
+     "1183",
+     "333",
+     "303.20"
+    ],
+    [
+     "1183",
+     "1560",
+     "548.60"
+    ],
+    [
+     "1183",
+     "20000",
+     "4236.60"
+    ],
+    [
+     "1183",
+     "21000",
+     "4236.60"
+    ],
+    [
+     "6000",
+     "0",
+     "1200.00"
+    ],
+    [
+     "6000",
+     "333",
+     "1266.60"
+    ],
+    [
+     "6000",
+     "1560",
+     "1512.00"
+    ],
+    [
+     "6000",
+     "20000",
+     "5200.00"
+    ],
+    [
+     "6000",
+     "21000",
+     "5200.00"
+    ],
+    [
+     "7001",
+     "0",
+     "1200.00"
+    ],
+    [
+     "7001",
+     "333",
+     "1266.60"
+    ],
+    [
+     "7001",
+     "1560",
+     "1512.00"
+    ],
+    [
+     "7001",
+     "20000",
+     "5200.00"
+    ],
+    [
+     "7001",
+     "21000",
+     "5200.00"
+    ]
+   ],
+   "travel": [
+    [
+     "0",
+     "0",
+     "0",
+     "0.00"
+    ],
+    [
+     "0",
+     "0",
+     "3",
+     "84.00"
+    ],
+    [
+     "0",
+     "7",
+     "0",
+     "98.00"
+    ],
+    [
+     "0",
+     "7",
+     "3",
+     "182.00"
+    ],
+    [
+     "333",
+     "0",
+     "0",
+     "99.90"
+    ],
+    [
+     "333",
+     "0",
+     "3",
+     "183.90"
+    ],
+    [
+     "333",
+     "7",
+     "0",
+     "197.90"
+    ],
+    [
+     "333",
+     "7",
+     "3",
+     "281.90"
+    ],
+    [
+     "860",
+     "0",
+     "0",
+     "258.00"
+    ],
+    [
+     "860",
+     "0",
+     "3",
+     "342.00"
+    ],
+    [
+     "860",
+     "7",
+     "0",
+     "356.00"
+    ],
+    [
+     "860",
+     "7",
+     "3",
+     "440.00"
+    ]
+   ],
+   "childcare": [
+    [
+     "1",
+     "0.80"
+    ],
+    [
+     "333",
+     "266.40"
+    ],
+    [
+     "3600",
+     "2880.00"
+    ],
+    [
+     "5999",
+     "4799.20"
+    ],
+    [
+     "6000",
+     "4800.00"
+    ],
+    [
+     "6001",
+     "4800.00"
+    ],
+    [
+     "9000",
+     "4800.00"
+    ]
+   ],
+   "illness": [
+    [
+     "20770.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "20770.00",
+     "few",
+     "500",
+     "30.30"
+    ],
+    [
+     "20770.00",
+     "none",
+     "3900",
+     "2807.20"
+    ],
+    [
+     "20770.00",
+     "few",
+     "3900",
+     "3430.30"
+    ],
+    [
+     "20770.00",
+     "none",
+     "9000",
+     "7907.20"
+    ],
+    [
+     "20770.00",
+     "few",
+     "9000",
+     "8530.30"
+    ],
+    [
+     "50036.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "50036.00",
+     "few",
+     "500",
+     "0.00"
+    ],
+    [
+     "50036.00",
+     "none",
+     "3900",
+     "1051.24"
+    ],
+    [
+     "50036.00",
+     "few",
+     "3900",
+     "2552.32"
+    ],
+    [
+     "50036.00",
+     "none",
+     "9000",
+     "6151.24"
+    ],
+    [
+     "50036.00",
+     "few",
+     "9000",
+     "7652.32"
+    ],
+    [
+     "78770.00",
+     "none",
+     "500",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "few",
+     "500",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "none",
+     "3900",
+     "0.00"
+    ],
+    [
+     "78770.00",
+     "few",
+     "3900",
+     "1413.90"
+    ],
+    [
+     "78770.00",
+     "none",
+     "9000",
+     "4150.80"
+    ],
+    [
+     "78770.00",
+     "few",
+     "9000",
+     "6513.90"
+    ]
+   ],
+   "laundry": [
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "none",
+     "22.80"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "vented",
+     "35.10"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "1",
+     "condenser",
+     "39.30"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "none",
+     "14.40"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "vented",
+     "22.20"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "2",
+     "condenser",
+     "24.60"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "none",
+     "10.50"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "vented",
+     "16.20"
+    ],
+    [
+     "1",
+     "few",
+     "20",
+     "4",
+     "condenser",
+     "17.70"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "none",
+     "52.44"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "vented",
+     "80.73"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "1",
+     "condenser",
+     "90.39"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "none",
+     "33.12"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "vented",
+     "51.06"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "2",
+     "condenser",
+     "56.58"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "none",
+     "24.15"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "vented",
+     "37.26"
+    ],
+    [
+     "1",
+     "few",
+     "46",
+     "4",
+     "condenser",
+     "40.71"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "none",
+     "38.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "vented",
+     "58.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "1",
+     "condenser",
+     "65.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "none",
+     "24.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "vented",
+     "37.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "2",
+     "condenser",
+     "41.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "none",
+     "17.50"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "vented",
+     "27.00"
+    ],
+    [
+     "1",
+     "half",
+     "20",
+     "4",
+     "condenser",
+     "29.50"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "none",
+     "87.40"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "vented",
+     "134.55"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "1",
+     "condenser",
+     "150.65"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "none",
+     "55.20"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "vented",
+     "85.10"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "2",
+     "condenser",
+     "94.30"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "none",
+     "40.25"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "vented",
+     "62.10"
+    ],
+    [
+     "1",
+     "half",
+     "46",
+     "4",
+     "condenser",
+     "67.85"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "none",
+     "76.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "vented",
+     "117.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "1",
+     "condenser",
+     "131.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "none",
+     "48.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "vented",
+     "74.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "2",
+     "condenser",
+     "82.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "none",
+     "35.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "vented",
+     "54.00"
+    ],
+    [
+     "1",
+     "full",
+     "20",
+     "4",
+     "condenser",
+     "59.00"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "none",
+     "174.80"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "vented",
+     "269.10"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "1",
+     "condenser",
+     "301.30"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "none",
+     "110.40"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "vented",
+     "170.20"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "2",
+     "condenser",
+     "188.60"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "none",
+     "80.50"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "vented",
+     "124.20"
+    ],
+    [
+     "1",
+     "full",
+     "46",
+     "4",
+     "condenser",
+     "135.70"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "none",
+     "68.40"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "vented",
+     "105.30"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "1",
+     "condenser",
+     "117.90"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "none",
+     "43.20"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "vented",
+     "66.60"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "2",
+     "condenser",
+     "73.80"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "none",
+     "31.50"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "vented",
+     "48.60"
+    ],
+    [
+     "3",
+     "few",
+     "20",
+     "4",
+     "condenser",
+     "53.10"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "none",
+     "157.32"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "vented",
+     "242.19"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "1",
+     "condenser",
+     "271.17"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "none",
+     "99.36"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "vented",
+     "153.18"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "2",
+     "condenser",
+     "169.74"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "none",
+     "72.45"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "vented",
+     "111.78"
+    ],
+    [
+     "3",
+     "few",
+     "46",
+     "4",
+     "condenser",
+     "122.13"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "none",
+     "114.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "vented",
+     "175.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "1",
+     "condenser",
+     "196.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "none",
+     "72.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "vented",
+     "111.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "2",
+     "condenser",
+     "123.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "none",
+     "52.50"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "vented",
+     "81.00"
+    ],
+    [
+     "3",
+     "half",
+     "20",
+     "4",
+     "condenser",
+     "88.50"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "none",
+     "262.20"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "vented",
+     "403.65"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "1",
+     "condenser",
+     "451.95"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "none",
+     "165.60"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "vented",
+     "255.30"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "2",
+     "condenser",
+     "282.90"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "none",
+     "120.75"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "vented",
+     "186.30"
+    ],
+    [
+     "3",
+     "half",
+     "46",
+     "4",
+     "condenser",
+     "203.55"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "none",
+     "228.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "vented",
+     "351.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "1",
+     "condenser",
+     "393.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "none",
+     "144.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "vented",
+     "222.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "2",
+     "condenser",
+     "246.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "none",
+     "105.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "vented",
+     "162.00"
+    ],
+    [
+     "3",
+     "full",
+     "20",
+     "4",
+     "condenser",
+     "177.00"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "none",
+     "524.40"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "vented",
+     "807.30"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "1",
+     "condenser",
+     "903.90"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "none",
+     "331.20"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "vented",
+     "510.60"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "2",
+     "condenser",
+     "565.80"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "none",
+     "241.50"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "vented",
+     "372.60"
+    ],
+    [
+     "3",
+     "full",
+     "46",
+     "4",
+     "condenser",
+     "407.10"
+    ]
+   ]
+  }
+ },
+ "person": {
+  "gross": "51266"
+ },
+ "lines": {
+  "commute": {
+   "form": "Anlage N",
+   "line": "30"
+  },
+  "home_office": {
+   "form": "Anlage N",
+   "line": "58"
+  },
+  "equipment": {
+   "form": "Anlage N",
+   "line": "56"
+  },
+  "laundry": {
+   "form": "Anlage N",
+   "line": "64"
+  },
+  "craftsmen": {
+   "form": "Anlage Haushaltsnahe Aufwendungen",
+   "line": "9"
+  },
+  "services": {
+   "form": "Anlage Haushaltsnahe Aufwendungen",
+   "line": "5"
+  },
+  "moving": {
+   "form": "Anlage N",
+   "line": "64"
+  },
+  "travel": {
+   "form": "Anlage N",
+   "line": "66"
+  },
+  "meals": {
+   "form": "Anlage N",
+   "line": "72"
+  },
+  "training": {
+   "form": "Anlage N",
+   "line": "60"
+  },
+  "childcare": {
+   "form": "Anlage Kind",
+   "line": "67"
+  },
+  "illness": {
+   "form": "Anlage Außergewöhnliche Belastungen",
+   "line": "24"
+  },
+  "donation": {
+   "form": "Anlage Sonderausgaben",
+   "line": "5"
+  },
+  "pension": {
+   "form": "Anlage R",
+   "line": "4"
+  },
+  "wage": {
+   "form": "Anlage N",
+   "line": "5"
+  }
+ },
+ "form_years": [
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "certificate": [
+  [
+   "3",
+   "Bruttoarbeitslohn einschl. Sachbezüge"
+  ],
+  [
+   "4",
+   "Einbehaltene Lohnsteuer von 3."
+  ],
+  [
+   "5",
+   "Einbehaltener Solidaritätszuschlag von 3."
+  ],
+  [
+   "6",
+   "Einbehaltene Kirchensteuer des Arbeitnehmers von 3."
+  ],
+  [
+   "10",
+   "Arbeitslohn für mehrere Kalenderjahre, Entschädigungen, z.B. Abfindungen (in 3. enthalten, ohne 9.)"
+  ],
+  [
+   "15",
+   "Leistungen, die dem Progressionsvorbehalt unterliegen (z.B.Lohnersatzleistungen)"
+  ],
+  [
+   "17",
+   "Steuerfreie Arbeitgeberleistungen, die auf die Entfernungspauschale anzurechnen sind"
+  ],
+  [
+   "18",
+   "Pauschal mit 15 % besteuerte Arbeitgeberleistungen für Fahrten zwischen Wohnung und erster Tätigkeitsstätte"
+  ],
+  [
+   "20",
+   "Steuerfreie Verpflegungszuschüsse bei Auswärtstätigkeit"
+  ],
+  [
+   "22a",
+   "Arbeitgeberanteil zur gesetzlichen Rentenversicherung"
+  ],
+  [
+   "23a",
+   "Arbeitnehmeranteil zur gesetzlichen Rentenversicherung"
+  ],
+  [
+   "25",
+   "Arbeitnehmerbeiträge zur gesetzlichen Krankenversicherung"
+  ],
+  [
+   "26",
+   "Arbeitnehmerbeiträge zur sozialen Pflegeversicherung"
+  ],
+  [
+   "27",
+   "Arbeitnehmerbeiträge zur Arbeitslosenversicherung"
+  ]
+ ]
+}

@@ -1,14 +1,19 @@
+import { startTransition } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import { LandingPage } from '../landing/LandingPage';
 import { trackInputModality } from '../ui';
+import { StartPage } from './StartPage';
 import '../app.css';
+import './site.css';
 
 trackInputModality();
 
-hydrateRoot(
-  document.getElementById('root') as HTMLElement,
-  <BrowserRouter>
-    <LandingPage soon />
-  </BrowserRouter>,
-);
+// In small pieces, so that a slow phone can scroll and tap meanwhile.
+startTransition(() => {
+  hydrateRoot(
+    document.getElementById('root') as HTMLElement,
+    <BrowserRouter>
+      <StartPage />
+    </BrowserRouter>,
+  );
+});

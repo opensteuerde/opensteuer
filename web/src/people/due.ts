@@ -9,8 +9,9 @@ import { p } from './texts';
 export function dueText(year: number, deadline: Deadline | null | undefined): string | null {
   if (!deadline) return null;
   const mandatory = formatDate(deadline.mandatory);
+  const adviser = formatDate(deadline.adviser);
   const voluntary = formatDate(deadline.voluntary);
   if (deadline.running) return p.due.running(year);
-  if (!deadline.mandatory_over) return p.due.open(mandatory, voluntary);
-  return deadline.voluntary_over ? p.due.over(voluntary) : p.due.voluntary(mandatory, voluntary);
+  if (!deadline.mandatory_over) return p.due.open(mandatory, adviser, voluntary);
+  return deadline.voluntary_over ? p.due.over(voluntary) : p.due.voluntary(mandatory, adviser, voluntary);
 }

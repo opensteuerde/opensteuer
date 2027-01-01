@@ -60,10 +60,17 @@ for several years, contained in Nr. 3.
 
 ## 3. Choosing the year
 
-`GET /api/catalogue` returns `{years, usual}`. `usual` is the first year that can still be filed on time, with or without
-an adviser (`filing.adviser_months`, § 149 Abs. 3 AO, with § 108 Abs. 3 AO): 2025 until 1 March 2027, then 2026. After
-that only the voluntary four-year deadline of the older year is open. The start page preselects it and says in one line
-until when the chosen year can be filed; for a year that is not over it says that filing is possible only afterwards.
+`GET /api/catalogue` returns `{years, usual, deadlines}`. `usual` is the year that ended last: 2026 since 1 January 2027. The
+start page preselects it and says in one line until when the chosen year can be filed (`overview.filing_state`); for a year
+that is not over it says that filing is possible only afterwards. Ends on a weekend or on 1 January move to the next working
+day (§ 108 Abs. 3 AO):
+
+| Year | Has to file (§ 149 Abs. 2 AO) | With an adviser (§ 149 Abs. 3 AO) | Voluntary (§ 169 AO) |
+|---|---|---|---|
+| 2023 | 2 September 2024 | 2 June 2025 | 31 December 2027 |
+| 2024 | 31 July 2025 | 30 April 2026 | 2 January 2029 |
+| 2025 | 31 July 2026 | 1 March 2027 | 31 December 2029 |
+| 2026 | 2 August 2027 | 29 February 2028 | 31 December 2030 |
 
 The page of people and years offers the missing ones with their last days to file (`e4p-persons-and-years.md`).
 

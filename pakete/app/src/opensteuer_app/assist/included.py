@@ -26,6 +26,8 @@ class Service:
     # Who gets what is sent, as the person is told.
     operator: str
     name: str = ""
+    # The model speaks the Messages API of Anthropic instead of chat completions.
+    messages_api: bool = False
 
 
 @dataclass(frozen=True)
@@ -50,7 +52,7 @@ def _service(origin: str, entry: Any) -> Service | None:
         return None
     if not _PATH.fullmatch(path) or not operator.strip():
         return None
-    return Service(origin + path, operator.strip(), name.strip())
+    return Service(origin + path, operator.strip(), name.strip(), entry.get("format") == "anthropic")
 
 
 def offer(origin: str, entry: Any) -> None:

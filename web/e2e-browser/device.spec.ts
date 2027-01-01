@@ -67,7 +67,7 @@ test('a case stays on the device, moves with a backup and never leaves it', asyn
   await page.goto('/uebersicht');
   await confirm(page);
   // Confirmed before the program was there; it is kept as soon as the pages appear.
-  await expect(page.getByRole('navigation').first()).toBeVisible();
+  await expect(heading(page)).toContainText('Für welches Jahr?');
   await expect(page.getByText('Mara')).toHaveCount(0);
 
   // On this device and on another one: the same amount.
@@ -158,7 +158,22 @@ test('certificates are read on the device, the values come as a PDF, and the pag
   await dialog.getByRole('button', { name: 'Übernehmen' }).click();
   await expect(bank.getByText('Musterbank AG')).toBeVisible();
 
+  // The same look at the values as on the server, kept on the device.
   await page.goto('/fall/1/abgeben');
+  await page.getByRole('link', { name: 'Zahlen ansehen' }).click();
+  await expect(page.getByText(/^Zahl 1 von/)).toBeVisible();
+  const first = await heading(page).innerText();
+  await page.getByRole('button', { name: 'Stimmt' }).click();
+  await expect(heading(page)).not.toHaveText(first);
+  // The backup is written after the confirmation: it is in there, and still known after a reload.
+  await page.getByRole('link', { name: 'Übersicht', exact: true }).first().click();
+  await page.getByRole('link', { name: /^2025 / }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Mara' })).toBeVisible();
+  const [kept] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Als Datei sichern' }).click()]);
+  expect(readFileSync(await kept.path(), 'utf8')).toMatch(/"checked":\s*\{\s*"src\.s1\.gross_wage"/);
+  await page.goto('/fall/1/abgeben');
+  await expect(page.getByRole('link', { name: 'Weiter ansehen' })).toBeVisible();
+  await page.getByRole('button', { name: 'Ohne Vergleich weiter' }).click();
   const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Alle Werte als PDF/ }).click()]);
   expect(pdf.suggestedFilename()).toBe('Steuererklaerung-2025.pdf');
   expect(readFileSync(await pdf.path()).subarray(0, 5).toString()).toBe('%PDF-');

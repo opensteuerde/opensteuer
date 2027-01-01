@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ApiError } from '../api';
 import { formatMoney } from '../money';
 import type { Case } from '../plan';
-import { Button, ChoiceGroup, Icon } from '../ui';
+import { Button, ChoiceGroup, Fold } from '../ui';
 import { BOTH, type PrintedLine, type ReadCertificate } from './api';
 import { bt } from './texts';
 
@@ -134,11 +134,7 @@ export function Proposal({ found, case: c, onAccept, onClose }: Props) {
           </div>
         )}
         {found.aside.length > 0 && (
-          <details className="bank-aside">
-            <summary>
-              {bt.aside}
-              <Icon name="chevron" />
-            </summary>
+          <Fold inside className="bank-aside" label={bt.aside}>
             <ul>
               {found.aside.map((line) => (
                 <li key={line.name} className="bank-part">
@@ -151,7 +147,7 @@ export function Proposal({ found, case: c, onAccept, onClose }: Props) {
                 </li>
               ))}
             </ul>
-          </details>
+          </Fold>
         )}
       </div>
       {error && (

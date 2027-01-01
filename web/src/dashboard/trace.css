@@ -63,8 +63,10 @@ button.tr-part {
   cursor: pointer;
   transition: background-color var(--speed);
 }
-button.tr-part:hover {
-  background: var(--surface-strong);
+@media (hover: hover) {
+  button.tr-part:hover {
+    background: var(--surface-strong);
+  }
 }
 button.tr-part[aria-current] {
   background: var(--marker);
@@ -189,8 +191,10 @@ button.tr-part[aria-current] :is(.tr-chevron, .tr-sign, .tr-who) {
   text-align: left;
   cursor: pointer;
 }
-.tr-way button:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .tr-way button:hover {
+    color: var(--ink);
+  }
 }
 .tr-way ~ .tr-level {
   position: relative;

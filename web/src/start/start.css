@@ -1,0 +1,275 @@
+/* The first questions: the question and the card on the colour, one answer to give on paper beside it. */
+.st-count {
+  display: flex;
+  order: -1;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+.st-count > div {
+  display: flex;
+  gap: 0.25rem;
+}
+.st-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 99rem;
+  background: var(--tab-deep);
+  transition:
+    width 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms ease-out;
+}
+.st-dot--done {
+  background: var(--on-tab);
+}
+.st-dot--now {
+  width: 1.5rem;
+  background: var(--marker);
+}
+/* The card answers every answer. */
+.st-part {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: st-part 380ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes st-part {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 10px;
+  }
+}
+.st-ink {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.st-ink--year {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.st-ink--small {
+  font-size: 18px;
+  font-weight: 500;
+}
+.st-ink--leaf {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.st-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: st-stamp 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes st-stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+/* A question that is typed stands on a sheet of its own; pictures are sheets already. */
+.st-ask:not(:has(.st-tiles)) {
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius-panel);
+  background: var(--page);
+}
+.st-ask .row.row--large {
+  padding: 0;
+}
+.st-ask .row--large {
+  position: relative;
+}
+/* The heading asks already: what is left of the head is the sign for more help, in the corner. */
+.st-ask .ui-field-head {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.5rem;
+}
+.st-ask .ui-field:has(.help-toggle) > .ui-field-hint {
+  padding-right: 2.5rem;
+}
+.st-ask .ui-field:has(.help-toggle):not(:has(> .ui-field-hint)) {
+  padding-top: 1.75rem;
+}
+.st-ask .ui-choices.ui-choices--segments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: none;
+}
+.st-ask .ui-choices--segments > .ui-choice {
+  min-height: 4.5rem;
+  font-size: var(--text-title);
+  font-weight: 600;
+}
+/* The picture says the year already. */
+.st-tiles--years .ui-choice-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 639px) {
+  .st-tiles--years.st-tiles--years,
+  .st-tiles--children.st-tiles--children {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-tiles:is(.st-tiles--years, .st-tiles--children) > .ui-choice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    padding: 0 0 0.75rem;
+  }
+  .st-tiles:is(.st-tiles--years, .st-tiles--children) .thing {
+    grid-row: 1;
+    margin-bottom: 0.625rem;
+    padding: 0.5rem 0;
+  }
+  .st-tiles:is(.st-tiles--years, .st-tiles--children) .thing svg {
+    width: auto;
+    height: 4.75rem;
+    margin-inline: auto;
+  }
+  .st-tiles:is(.st-tiles--years, .st-tiles--children) :is(.ui-choice-label, .ui-choice-hint) {
+    grid-column: 1;
+    padding-block: 0;
+    padding-inline: 0.75rem;
+    text-align: center;
+  }
+  .st-tiles:is(.st-tiles--years, .st-tiles--children) > .ui-choice > .ui-mark {
+    top: 0.5rem;
+    right: 0.5rem;
+    translate: none;
+  }
+  .st-tiles:not(.st-tiles--years, .st-tiles--children) > .ui-choice {
+    min-height: 7rem;
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .st-tiles--children.st-tiles--children {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .st-tiles--children > .ui-choice {
+    grid-column: span 2;
+  }
+  .st-tiles--children > .ui-choice:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 640px) {
+  .st-tiles--years.st-tiles--years {
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  }
+  .st-tiles--children.st-tiles--children {
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+}
+.st-take {
+  display: grid;
+  gap: 0.75rem;
+}
+.st-take h2,
+.st-fresh,
+.st-file h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.st-take p {
+  color: var(--ink-soft);
+}
+.st-take > .ui-button {
+  justify-self: start;
+}
+.st-take ul {
+  display: grid;
+  gap: 0.625rem;
+}
+.st-take ul a {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding-right: 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--page);
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .st-take ul a:hover {
+    background: var(--marker);
+    color: var(--on-marker);
+  }
+}
+.st-take .thing {
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 0.75rem;
+  background: var(--marker);
+}
+.st-take ul .thing + span {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 1rem;
+  line-height: 1.35;
+}
+.st-take ul .thing + span > span {
+  font-size: var(--text-ui);
+}
+.st-take ul a:active {
+  transform: scale(0.985);
+}
+.st-file {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--page);
+}
+.st-file > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+.st-file p {
+  margin-bottom: 0.625rem;
+  color: var(--ink-soft);
+  font-size: var(--text-ui);
+}
+@media (max-width: 639px) {
+  .st-take ul a,
+  .st-file {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .st-file {
+    padding-left: 0.5rem;
+  }
+  .st-take ul a > .ui-icon {
+    display: none;
+  }
+  .st-take .thing {
+    padding: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-part,
+  .st-stamp {
+    animation: none;
+  }
+  .st-dot {
+    transition: none;
+  }
+}

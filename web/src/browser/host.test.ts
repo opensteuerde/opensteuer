@@ -2,9 +2,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const MODEL = { model: { path: '/ki/llm', name: 'EXAMPLE-1', operator: 'Beispiel' } };
 let includedOf: () => Promise<string>;
+let hostOf: typeof import('./host').hostOf;
+const assign = vi.fn();
 beforeEach(async () => {
   vi.resetModules();
-  ({ includedOf } = await import('./host'));
+  ({ includedOf, hostOf } = await import('./host'));
+  localStorage.clear();
+  sessionStorage.clear();
+  assign.mockReset();
+  vi.stubGlobal('location', { pathname: '/uebersicht', search: '?fall=1', assign });
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -33,4 +39,37 @@ it('asks again after there was no connection', async () => {
   );
   expect(await includedOf()).toBe('null');
   expect(JSON.parse(await includedOf())).toEqual(MODEL);
+});
+
+const OPEN = async () => Response.json({ members: '/ki/host.json', signIn: '/oauth2/start' });
+const out = async () => new Response('{}', { status: 401 });
+const signedIn = async () => Response.json({ passkey: '/passkey', included: MODEL });
+
+it('leaves somebody without an invitation alone', async () => {
+  const asked = host(OPEN, out);
+  expect(await hostOf()).toEqual({ signIn: '/oauth2/start' });
+  expect(await includedOf()).toBe('null');
+  expect(asked.mock.calls.map(([url]) => url)).toEqual(['/host.json', '/ki/host.json']);
+  expect(assign).not.toHaveBeenCalled();
+});
+
+it('gives invited people what is included, and renews their login once per tab', async () => {
+  host(OPEN, signedIn);
+  expect(await hostOf()).toEqual({ included: MODEL, passkey: '/passkey' });
+  for (const times of [1, 1]) {
+    vi.resetModules();
+    ({ hostOf } = await import('./host'));
+    host(OPEN, out);
+    expect(await hostOf()).toEqual({ signIn: '/oauth2/start' });
+    expect(assign).toHaveBeenCalledTimes(times);
+  }
+  expect(assign).toHaveBeenCalledWith('/oauth2/start?rd=%2Fuebersicht%3Ffall%3D1');
+});
+
+it.each([
+  ['//elsewhere.example', '/oauth2/start'],
+  ['/ki/host.json', 'https://elsewhere.example/login'],
+])('follows only addresses of its own host: %s, %s', async (members, signIn) => {
+  host(async () => Response.json({ members, signIn }), out);
+  expect((await hostOf()).signIn).toBeUndefined();
 });

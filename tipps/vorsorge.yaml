@@ -112,13 +112,13 @@ tipps:
   - alle
   laientext: >-
     Wer privat oder freiwillig versichert ist und in einem Jahr sehr viel verdient, kann Krankenversicherungsbeiträge
-    für bis zu zweieinhalb Jahre im Voraus zahlen und alles in diesem Jahr absetzen. Das lohnt bei einem
+    für bis zu drei Jahre im Voraus zahlen und alles in diesem Jahr absetzen. Das lohnt bei einem
     einmalig hohen Einkommen.
   wann: >-
-    Vorauszahlung der Basis-Kranken- und Pflegebeiträge für künftige Jahre, mindestens das 2,5-Fache;
+    Vorauszahlung der Basis-Kranken- und Pflegebeiträge für künftige Jahre, höchstens das Dreifache der Jahresbeiträge;
     die Vorauszahlung muss Basisabsicherung bleiben und im Jahr des Abflusses wirksam sein.
   wirkung: >-
-    Beitragsvorauszahlungen bis zum 2,5-Fachen der laufenden Jahresbeiträge sind im Zahlungsjahr abziehbar,
+    Beitragsvorauszahlungen bis zum Dreifachen der laufenden Jahresbeiträge sind im Zahlungsjahr abziehbar,
     Folgejahre fallen dann geringer aus. Hebt den Spitzensteuersatz in einem Jahr aus.
   belege:
   - Vorauszahlungsbescheinigung des Versicherers
@@ -537,14 +537,11 @@ tipps:
   - Dauerzulageantrag erspart jährliche Anträge
   rechtsgrundlage: § 89 EStG
   quellen:
-  - titel: § 89 EStG
-    url: https://www.gesetze-im-internet.de/estg/__89.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 89 EStG", url: "https://www.gesetze-im-internet.de/estg/__89.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2002
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: vs-altersvorsorgedepot-2027
   titel: 'Ab 2027: Altersvorsorgedepot statt Riester (Vermerk)'
   bereich: vorsorge
@@ -598,7 +595,7 @@ tipps:
   - arbeitnehmer
   laientext: >-
     Wer früher in Rente gehen will, kann mit zusätzlichen Beiträgen Abschläge ausgleichen. Die Beiträge
-    sind voll absetzbar, was oft 30 bis 40 % zurückgibt.
+    zählen bis zum Höchstbetrag.
   wann: >-
     Rentenbeginn vor Regelaltersgrenze mit Abschlägen oder Nachzahlung fehlender Zeiten; Beiträge nach
     § 187a SGB VI.
@@ -615,23 +612,12 @@ tipps:
   - Rente später steuerpflichtig
   rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. a EStG; § 187a SGB VI
   quellen:
-  - titel: § 187a SGB VI (Ausgleich von Rentenabschlägen)
-    url: https://www.gesetze-im-internet.de/sgb_6/__187a.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: § 10 EStG
-    url: https://www.gesetze-im-internet.de/estg/__10.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: Vorsorgen und Steuern sparen
-    url: >-
-      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
-    herausgeber: Deutsche Rentenversicherung
-    abgerufen: '2026-12-16'
+    - {titel: "§ 187a SGB VI", url: "https://www.gesetze-im-internet.de/sgb_6/__187a.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+    - {titel: "§ 10 EStG", url: "https://www.gesetze-im-internet.de/estg/__10.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2005
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: vs-kinder-krankenversicherung
   titel: Kranken- und Pflegebeiträge der Kinder bei den Eltern absetzen
   bereich: vorsorge
@@ -675,7 +661,7 @@ tipps:
     Wer Mitglied in einem berufsständischen Versorgungswerk ist, setzt die Beiträge wie Beiträge zur gesetzlichen
     Rentenversicherung ab.
   wann: Pflichtmitglied in Versorgungswerk (z. B. Ärzte, Apotheker, Anwälte, Steuerberater).
-  wirkung: Absetzbar zu 100 % im Höchstbetrag 30.826 € (2026).
+  wirkung: Absetzbar zu 100 % bis zum Höchstbetrag der Basisversorgung.
   belege:
   - Beitragsbescheinigung Versorgungswerk
   erkennung:
@@ -686,19 +672,11 @@ tipps:
   - Gilt nur bei Einrichtung, die der Rentenversicherung gleichgestellt ist
   rechtsgrundlage: § 10 Abs. 1 Nr. 2 Buchst. a EStG
   quellen:
-  - titel: § 10 EStG
-    url: https://www.gesetze-im-internet.de/estg/__10.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: Vorsorgen und Steuern sparen
-    url: >-
-      https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260420-vorsorgen-und-steuern-sparen.html
-    herausgeber: Deutsche Rentenversicherung
-    abgerufen: '2026-12-16'
+    - {titel: "§ 10 EStG", url: "https://www.gesetze-im-internet.de/estg/__10.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2005
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: vs-pflege-bahr
   titel: Staatlich geförderte Pflegezusatzversicherung (Pflege-Bahr)
   bereich: vorsorge

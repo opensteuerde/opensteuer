@@ -187,14 +187,12 @@ function Proposal({ found, year, name, onAccept, onClose }: { found: WageCertifi
           </div>
         )}
         {found.unseen.length > 0 && (
-          <details className="more">
-            <summary>
-              <span>{t.certificate.unseen(found.unseen.length)}</span>
-              <Icon name="chevron" />
-            </summary>
-            <p>{t.certificate.unseenHint}</p>
-            <p>{t.certificate.unseenLines(found.unseen)}</p>
-          </details>
+          <div className="proposal-note">
+            <h3>{t.certificate.unseen(found.unseen.length)}</h3>
+            <p>
+              {t.certificate.unseenHint} {t.certificate.unseenLines(found.unseen)}
+            </p>
+          </div>
         )}
         {found.not_covered.length > 0 && (
           <div className="proposal-note">

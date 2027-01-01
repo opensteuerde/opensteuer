@@ -5,6 +5,9 @@ questions:
     - "src.{source}.active_pension_missed"
     - "src.{source}.active_pension_full_health"
     - "tp.{taxpayer}.active_pension_months"
+    - "src.{source}.association_fees"
+    - "src.{source}.pension_union_fees"
+    - "src.{source}.service_pension_union_fees"
     - "src.{source}.dhh_service_housing"
     - "src.{source}.rental_pv_before_2025"
     - "tp.{taxpayer}.fund_items"
@@ -27,7 +30,14 @@ questions:
     src.{source}.service_pension_multi_year:
       help: "Der Betrag steckt weder in Zeile 3 noch in Zeile 8. Trag ihn genau so ein."
     # § 9a Satz 3 EStG (beside the lump sum) applies from 2026.
+    src.{source}.pension_costs:
+      hint: "Zum Beispiel Beratung, Anwalt oder Gewerkschaft. Meist leer."
+    src.{source}.service_pension_costs:
+      hint: "Zum Beispiel für einen Anwalt, die Gewerkschaft oder den Berufsverband."
     src.{source}.union_fees:
+      label: "Gewerkschaft, Berufsverband"
+      question: "Wie viel hast du an eine Gewerkschaft oder einen Berufsverband gezahlt?"
+      form: Anlage N, Beiträge zu Berufsverbänden
       help: Die Summe findest du auf deinen Kontoauszügen oder in der Jahresbescheinigung. Sie bringt {year} nur etwas, wenn alle Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen.
     src.{source}.dhh_rent_necessary:
       help: Es zählt, was so eine Wohnung am Arbeitsort üblicherweise kostet. Trag bei den Kosten nur diesen Betrag ein und tipp dann auf Ja.
@@ -110,7 +120,14 @@ questions:
       form: Anlage N, Kirchensteuer auf ermäßigt besteuerten Arbeitslohn
 nodes:
   change:
+    service_pension_expenses:
+      explanation: "Deine Ausgaben oder ein fester Betrag von {param:pensions.service_pension_lump_sum}, je nachdem, was höher ist."
+    pension_expenses:
+      explanation: "Deine Kosten oder ein fester Betrag von {param:pensions.pension_lump_sum}, je nachdem, was höher ist. Er gilt einmal für alle Renten und regelmäßigen Zahlungen zusammen."
+    minor_work_expenses:
+      explanation: "Kosten für Bewerbungen, ein fester Betrag für das Gehaltskonto und ein Teil deiner Kosten für Handy und Internet."
     union_fees:
+      label: "Gewerkschaft und Berufsverband"
       explanation: "{year} bringen diese Beiträge nur etwas, wenn alle deine Ausgaben für den Job zusammen über {param:employment.employee_lump_sum} liegen."
     active_pension_wages:
       explanation: "Steuerfreien Lohn im Rentenalter gibt es erst ab 2026. Für {year} steht hier immer 0. Der Name dafür ist Aktivrente."

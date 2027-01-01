@@ -124,20 +124,30 @@ export function Stage<A>({ ask: given, about, name, tip, group, thing, busy, fai
     talk.current?.stop();
     work();
   };
-  // Without credit and without another ear nothing more is heard here.
-  const deaf = problem === 'no_credit';
+  // Without credit or a share for today, and without another ear, nothing more is heard here.
+  const deaf = problem === 'no_credit' || problem === 'daily_limit';
   const account = [mode.voice?.listener.receiver, mode.voice?.speaker?.receiver].flatMap((r) => (r && !r.local && r.account ? [r.account] : []))[0];
   const note = failure ?? (problem ? v.problems[problem] : state.note);
   return (
     <div className="step voice">
       <Heading title={ask.question} about={about} intro={ask.hint} group={group} thing={thing} tip={tip && !state.line.includes(tip) && <Tip tip={{ text: tip, citation: '' }} />} />
       <div className="voice-stage" data-activity={activity}>
-        {state.line && (
-          <p className="voice-line">
+        <div className="voice-top">
+          <span className="voice-face">
             <Mascot size={28} />
-            <span>{state.line}</span>
-          </p>
-        )}
+          </span>
+          <p className="voice-line">{state.line || ask.question}</p>
+          <span className="voice-tools">
+            {!ask.typed && (
+              <button type="button" aria-label={v.repeat} title={v.repeat} disabled={busy} onClick={() => talk.current?.repeat()}>
+                <Icon name="refresh" size={20} />
+              </button>
+            )}
+            <button type="button" aria-label={v.who} title={v.who} onClick={press(mode.choose)}>
+              <Icon name="settings" size={20} />
+            </button>
+          </span>
+        </div>
         {ask.typed && <ByHand key={ask.id} {...ask.typed} busy={busy} onTaken={() => (talk.current?.stop(), script.stored())} />}
         {offer ? (
           <div className="voice-offer">
@@ -224,22 +234,16 @@ export function Stage<A>({ ask: given, about, name, tip, group, thing, busy, fai
         {!offer && ask.before && <p className="muted">{v.before(ask.before)}</p>}
         {!mode.voice?.speaker && <p className="muted">{v.onlyShown}</p>}
         {children}
-      </div>
-      <div className="voice-wishes">
-        {!ask.typed && (
-          <Button variant="quiet" disabled={busy} onClick={() => talk.current?.repeat()}>
-            {v.repeat}
-          </Button>
+        {!offer && (
+          <div className="voice-wishes">
+            <Button disabled={busy} onClick={press(() => ask.onCommand('unknown'))}>
+              {v.unknown}
+            </Button>
+            <Button disabled={busy} onClick={press(() => ask.onCommand('skip'))}>
+              {v.skip}
+            </Button>
+          </div>
         )}
-        <Button variant="quiet" disabled={busy} onClick={press(() => ask.onCommand('unknown'))}>
-          {v.unknown}
-        </Button>
-        <Button variant="quiet" disabled={busy} onClick={press(() => ask.onCommand('skip'))}>
-          {v.skip}
-        </Button>
-        <Button variant="quiet" onClick={press(mode.choose)}>
-          {v.who}
-        </Button>
       </div>
       <ActionBar>
         <div className="action-row">
@@ -247,16 +251,18 @@ export function Stage<A>({ ask: given, about, name, tip, group, thing, busy, fai
             <Icon name="back" />
             <span className="back-word">{t.step.back}</span>
           </Button>
-          {!ask.typed && (
+          {!ask.typed && !deaf && (
             <Button disabled={busy || state.paused} onClick={() => talk.current?.pause()}>
               <Icon name="pause" size={20} />
               {v.pause}
             </Button>
           )}
-          <Button className="primary" onClick={press(mode.stop)}>
-            <Icon name="type" size={20} />
-            {v.type}
-          </Button>
+          {(ask.typed || !deaf) && (
+            <Button className="primary" onClick={press(mode.stop)}>
+              <Icon name="type" size={20} />
+              {v.type}
+            </Button>
+          )}
         </div>
       </ActionBar>
     </div>

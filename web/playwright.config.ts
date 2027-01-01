@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
+import { introSeen } from './e2e/intro-seen';
 
 /** Asks the OS for a free port; the value is kept in the environment so test workers see the same one. */
 async function freePort(): Promise<number> {
@@ -40,7 +41,7 @@ export default defineConfig({
   reporter: process.env.PLAYWRIGHT_JSON_OUTPUT_NAME ? [['list'], ['json']] : [['list']],
   outputDir: join(process.env.E2E_DATABASE_DIR ?? tmpdir(), 'results'),
   // Without a limit a wrong name of a button only shows after the whole test time.
-  use: { actionTimeout: 60_000, navigationTimeout: 120_000, baseURL: `http://127.0.0.1:${port}`, locale: 'de-DE', acceptDownloads: true },
+  use: { actionTimeout: 60_000, navigationTimeout: 120_000, baseURL: `http://127.0.0.1:${port}`, storageState: introSeen(`http://127.0.0.1:${port}`), locale: 'de-DE', acceptDownloads: true },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: [
     // No test asks the real map services.

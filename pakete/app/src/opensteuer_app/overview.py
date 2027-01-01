@@ -22,6 +22,7 @@ from steuerkern.geld import Euro
 from steuerkern.parameters import ParameterMissing, load_parameters
 
 from opensteuer_app.catalogue import Catalogue
+from opensteuer_app.filing_duty import UNKNOWN, duty
 
 ZERO = Euro("0")
 ROUNDING = "Rundung auf volle Euro"
@@ -475,11 +476,18 @@ def _deductions(reader: _Reader, taxpayers: tuple[str, ...]) -> list[dict[str, A
     return [{**meta, "amount": str(value.betrag)} for value, meta in found]
 
 
-def _next_working_day(day: date) -> date:
+def next_working_day(day: date) -> date:
     # § 108 Abs. 3 AO. Around the deadlines used here the only nationwide holiday is 1 January.
     while day.weekday() >= 5 or (day.month, day.day) == (1, 1):
         day += timedelta(days=1)
     return day
+
+
+def _months_after(year: int, months: int) -> date:
+    """Last day of the month this many months after the end of the year, or the next working day."""
+    over, month = divmod(months - 1, 12)
+    end = date(year + 1 + over, month + 1, 1)
+    return next_working_day(end.replace(day=calendar.monthrange(end.year, end.month)[1]))
 
 
 def filing_deadline(year: int) -> dict[str, str] | None:
@@ -487,16 +495,17 @@ def filing_deadline(year: int) -> dict[str, str] | None:
     try:
         parameters = load_parameters(year)
         months = parameters.get("filing.mandatory_months")
+        advised = parameters.get("filing.adviser_months")
         years = parameters.get("filing.voluntary_years")
     except ParameterMissing:
         return None
-    month = int(months.value)  # type: ignore[arg-type]
-    mandatory = date(year + 1, month, calendar.monthrange(year + 1, month)[1])
     voluntary = date(year + int(years.value), 12, 31)  # type: ignore[arg-type]
     return {
-        "mandatory": _next_working_day(mandatory).isoformat(),
+        "mandatory": _months_after(year, int(months.value)).isoformat(),  # type: ignore[arg-type]
         "mandatory_citation": months.citation,
-        "voluntary": _next_working_day(voluntary).isoformat(),
+        "adviser": _months_after(year, int(advised.value)).isoformat(),  # type: ignore[arg-type]
+        "adviser_citation": advised.citation,
+        "voluntary": next_working_day(voluntary).isoformat(),
         "voluntary_citation": years.citation,
     }
 
@@ -510,6 +519,7 @@ def filing_state(year: int, today: date) -> dict[str, Any] | None:
     return {
         "mandatory": deadline["mandatory"],
         "mandatory_over": day > deadline["mandatory"],
+        "adviser": deadline["adviser"],
         "voluntary": deadline["voluntary"],
         "voluntary_over": day > deadline["voluntary"],
         "running": today.year <= year,
@@ -517,15 +527,10 @@ def filing_state(year: int, today: date) -> dict[str, Any] | None:
 
 
 def usual_year(years: Sequence[int], today: date) -> int:
-    """The tax year most people file now: the first one that can still be filed on time, with or without an
-    adviser. Only the voluntary deadline (four years) stays open for the years before it."""
-    for year in years:
-        months = int(load_parameters(year).get("filing.adviser_months").value)  # type: ignore[arg-type]
-        end = date(year + 1 + (months - 1) // 12, (months - 1) % 12 + 1, 1)
-        last = end.replace(day=calendar.monthrange(end.year, end.month)[1])
-        if today <= _next_working_day(last):
-            return year
-    return years[-1]
+    """The tax year most people file now: the one that ended last. Years still running come later, and the
+    years before it only have the deadline with an adviser or the voluntary one left."""
+    over = [year for year in years if year < today.year]
+    return max(over) if over else min(years)
 
 
 def build_overview(engine: Engine, catalogue: Catalogue, statute: Any) -> dict[str, Any]:
@@ -537,7 +542,7 @@ def build_overview(engine: Engine, catalogue: Catalogue, statute: Any) -> dict[s
     settlement: dict[str, str] | None = None
     if taxpayers and balance.status <= Status.PLACEHOLDER:
         steps, settlement = _chain(reader, taxpayers, balance.value.total)
-    reason = engine.value("assessment_reason")
+    obliged = duty(engine)
     deductions = _deductions(reader, taxpayers)
     return {
         "year": engine.assessment.year,
@@ -546,7 +551,8 @@ def build_overview(engine: Engine, catalogue: Catalogue, statute: Any) -> dict[s
         "sections": _sections(reader, taxpayers),
         "deductions": deductions,
         "origins": reader.origins,
-        "filing_kind": reason.value.kind if reason.status <= Status.PLACEHOLDER else None,
+        "filing_kind": {"must": "mandatory", "need_not": "application"}.get(obliged["state"]),
+        "duty": obliged,
         "deadline": filing_deadline(engine.assessment.year),
     }
 
@@ -561,5 +567,6 @@ def empty_overview(year: int) -> dict[str, Any]:
         "deductions": [],
         "origins": {},
         "filing_kind": None,
+        "duty": dict(UNKNOWN),
         "deadline": filing_deadline(year),
     }

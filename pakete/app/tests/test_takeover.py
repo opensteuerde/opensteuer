@@ -370,6 +370,7 @@ def test_the_last_days_to_file_a_year() -> None:
     assert filing_state(2023, date(2026, 12, 22)) == {
         "mandatory": "2024-09-02",
         "mandatory_over": True,
+        "adviser": "2025-06-02",
         "voluntary": "2027-12-31",
         "voluntary_over": False,
         "running": False,

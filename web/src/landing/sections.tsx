@@ -2,11 +2,12 @@
 import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
 import { Brand } from '../components/Brand';
 import { useEdition } from '../edition';
-import { Icon, Picture, Points, Thing, type ThingName } from '../ui';
+import { buttonClass, Icon, Picture, Points, Thing, type ThingName } from '../ui';
 import { Amount, toCents } from './Amount';
 import forgotten from './forgotten.json';
 import { useMotion, useProgress } from './motion';
 import { l } from './texts';
+import { Vault } from './Vault';
 
 const gains = forgotten as Record<string, string>;
 const place = (values: Record<string, number>) => values as CSSProperties;
@@ -47,9 +48,18 @@ export function Register() {
   );
 }
 
-export function OpenSource({ soon }: { soon: boolean }) {
+/** Picture and register tab of each fact. */
+const FACTS: Array<[ThingName, string]> = [
+  ['piggy', 'family'],
+  ['glasses', 'health'],
+  ['scales', 'home'],
+  ['calendar', 'about'],
+];
+
+/** `other` stands in for the fact about the source code while that cannot be seen. */
+export function OpenSource({ other }: { other?: string[] }) {
   const { chain, text, title } = l.open;
-  const facts = l.open.facts.map((fact) => (soon && fact[0] === l.soon.source[0] ? l.soon.source : fact));
+  const facts = l.open.facts.map((fact) => (other && fact[0] === l.soon.source[0] ? other : fact));
   return (
     <section id="offen" className="lp-section lp-open" aria-labelledby="open">
       <div className="lp-wrap">
@@ -85,8 +95,9 @@ export function OpenSource({ soon }: { soon: boolean }) {
           </div>
         </Enter>
         <ul className="lp-facts">
-          {facts.map(([name, about]) => (
-            <li key={name}>
+          {facts.map(([name, about], i) => (
+            <li key={name} data-tab={FACTS[i]?.[1]}>
+              <Thing name={FACTS[i]?.[0] as ThingName} />
               <h3>{name}</h3>
               <p>{about}</p>
             </li>
@@ -147,24 +158,55 @@ const TOPICS: Record<string, [tab: string, picture: string]> = {
   globe: ['abroad', 'abroad'],
 };
 
-export function Coverage() {
+/** The groups of the public site: each tile leads to the page for these people. */
+function Groups({ all }: { all: string }) {
+  const { groups, name } = l.site.groups;
+  return (
+    <ul className="lp-topics">
+      {groups.map(([address, tab, picture, label]) => (
+        <li key={address}>
+          <a href={address} className="card" data-tab={tab}>
+            {label}
+            {picture.startsWith('thing:') ? <Thing name={picture.slice(6) as ThingName} /> : <Picture group={picture} />}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={all} className="card lp-topics-all">
+          {name}
+          <Icon name="next" size={20} />
+        </a>
+      </li>
+    </ul>
+  );
+}
+
+/** The same people without pages of their own: the cards lie on one pile and spread out. */
+function Pile() {
   const ref = useRef<HTMLUListElement>(null);
   useProgress(ref, 'enter', useMotion());
+  return (
+    <ul className="lp-topics lp-topics--pile" ref={ref}>
+      {l.coverage.topics.map(([icon, label], i) => {
+        const [tab, picture] = TOPICS[icon as string] as [string, string];
+        return (
+          <li key={label} className="card" data-tab={tab} style={place({ '--col': i % 4, '--row': Math.floor(i / 4), '--i': i })}>
+            {label}
+            <Picture group={picture} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** `groups` is the address of the page with all groups. */
+export function Coverage({ groups }: { groups?: string }) {
   return (
     <section id="abdeckung" className="lp-section" aria-labelledby="coverage">
       <div className="lp-wrap">
         <h2 id="coverage">{l.coverage.title}</h2>
-        <ul className="lp-topics" ref={ref}>
-          {l.coverage.topics.map(([icon, label], i) => {
-            const [tab, picture] = TOPICS[icon as string] as [string, string];
-            return (
-              <li key={label} className="card" data-tab={tab} style={place({ '--col': i % 4, '--row': Math.floor(i / 4), '--i': i })}>
-                {label}
-                <Picture group={picture} />
-              </li>
-            );
-          })}
-        </ul>
+        {groups ? <Groups all={groups} /> : <Pile />}
         <details className="lp-coverage">
           <summary>
             {l.coverage.details}
@@ -187,26 +229,31 @@ export function Coverage() {
   );
 }
 
-const PAPERS: Array<[ThingName, string]> = [
-  ['certificate', 'family'],
-  ['receipts', 'job'],
-  ['healthcard', 'health'],
-];
-
-export function Data() {
+/** `more` leads to the page about this; without it the details unfold here. */
+export function Data({ more }: { more?: { address: string; name: string } }) {
+  const edition = useEdition();
   return (
     <section className="lp-section lp-data" aria-labelledby="data">
-      <Enter className="lp-wrap lp-split lp-split--even">
-        <div className="lp-split-head">
+      <div className="lp-wrap">
+        <div className="lp-data-head">
           <h2 id="data">{l.data.title}</h2>
           <p>{l.data.text}</p>
+        </div>
+        <Enter className="lp-data-vault">
+          <Vault />
+        </Enter>
+        {more ? (
+          <a href={more.address} className={buttonClass('secondary', 'lp-data-more')}>
+            {more.name}
+          </a>
+        ) : (
           <details className="lp-more">
             <summary>
               {l.data.more}
               <Icon name="chevron" size={20} />
             </summary>
             <dl>
-              {(useEdition() ? l.browser.data : l.data.items).map(([title, text]) => (
+              {(edition ? l.browser.data : l.data.items).map(([title, text]) => (
                 <div key={title}>
                   <dt>{title}</dt>
                   <dd>{text}</dd>
@@ -214,26 +261,60 @@ export function Data() {
               ))}
             </dl>
           </details>
-        </div>
-        <div className="lp-device" aria-hidden="true">
-          {PAPERS.map(([name, tab], i) => (
-            <span key={name} data-tab={tab} style={place({ '--i': i })}>
-              <Thing name={name} />
-            </span>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** With a language model or without: both are complete, only one of them sends something. */
+export function Helpers({ more }: { more: string }) {
+  const { link, title, ways } = l.site.helpers;
+  return (
+    <section className="lp-section lp-helpers" aria-labelledby="helpers">
+      <div className="lp-wrap">
+        <h2 id="helpers">{title}</h2>
+        <ul>
+          {ways.map(([thing, tab, name, text, goes]) => (
+            <li key={name} data-tab={tab}>
+              <Thing name={thing} />
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <p>
+                <strong>{goes}</strong>
+              </p>
+            </li>
           ))}
-          <svg viewBox="0 0 520 330" focusable="false">
-            <path className="lid" d="M84 20h352a18 18 0 0 1 18 18v222H66V38a18 18 0 0 1 18-18z" />
-            <path className="screen" d="M88 42h344v196H88z" />
-            <path className="base" d="M20 260h480l-14 30a18 18 0 0 1-16 10H50a18 18 0 0 1-16-10z" />
-            <path className="notch" d="M214 260h92v8a8 8 0 0 1-8 8h-76a8 8 0 0 1-8-8z" />
-            <g className="lock">
-              <path className="shackle" d="M236 132v-22a24 24 0 0 1 48 0v22" />
-              <rect x="222" y="128" width="76" height="60" rx="10" />
-              <circle cx="260" cy="156" r="8" />
-            </g>
-          </svg>
-        </div>
-      </Enter>
+        </ul>
+        <a href={more} className={buttonClass('secondary')}>
+          {link}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** Some pages of the guide on the public site. */
+export function Guides({ address }: { address: string }) {
+  const { all, items, title } = l.site.guides;
+  return (
+    <section className="lp-section lp-guides" aria-labelledby="guides">
+      <div className="lp-wrap">
+        <h2 id="guides">{title}</h2>
+        <ul>
+          {items.map(([slug, name, tab, label]) => (
+            <li key={slug}>
+              <a href={`${address}${slug}/`} className="st-tile" data-tab={tab}>
+                <Thing name={name} />
+                <span>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={address} className={buttonClass('secondary')}>
+          {all}
+        </a>
+      </div>
     </section>
   );
 }
@@ -256,6 +337,23 @@ export function Install() {
         </ol>
       </div>
     </section>
+  );
+}
+
+/** Questions as rows over the whole width; each opens softly (landing.css). */
+export function Questions({ of }: { of: string[][] }) {
+  return (
+    <div className="lp-faq">
+      {of.map(([question, answer]) => (
+        <details key={question}>
+          <summary>
+            {question}
+            <Icon name="chevron" size={20} />
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 

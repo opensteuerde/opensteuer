@@ -1,7 +1,4 @@
 /* Tax certificates of banks. The card and the dialog come from app.css (.upload, .proposal). */
-.bank > .thing {
-  width: 5rem;
-}
 .bank[data-over] {
   background: var(--accent-soft);
   outline: 2px dashed var(--accent);
@@ -78,22 +75,6 @@
 .bank-choice {
   display: grid;
   gap: 0.625rem;
-}
-.bank-aside summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 2.75rem;
-  color: var(--ink-soft);
-  font-size: var(--text-ui);
-  list-style: none;
-  cursor: pointer;
-}
-.bank-aside summary::-webkit-details-marker {
-  display: none;
-}
-.bank-aside[open] > summary > .ui-icon {
-  rotate: 180deg;
 }
 .bank-aside ul {
   display: grid;

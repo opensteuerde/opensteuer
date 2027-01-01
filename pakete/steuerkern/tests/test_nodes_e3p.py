@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 from builders import build, euro, salaried, value
 from steuerkern.engine import Status
+from steuerkern.form_lines import form_engine
 
 _ABROAD = {
     "src.q.pension_kind": "statutory",
@@ -139,7 +140,63 @@ def test_costs_replace_the_lump_sum_only_if_they_are_higher() -> None:
     assert euro(higher, "pension_income", "a") == Decimal("18017.99")
 
 
+@pytest.mark.parametrize(
+    ("year", "costs", "fees", "income"),
+    [
+        # § 9a Satz 3 (from 2026): 18,120 - 102 - 180; costs of 90 alone stay below the lump sum.
+        (2026, "0", "180", "17838"),
+        (2026, "90", "180", "17838"),
+        (2026, "150", "180", "17790"),
+        # Before, union fees are costs like all others: 18,120 - 180, and 90 stay below 102.
+        (2025, "0", "180", "17940"),
+        (2025, "0", "90", "18018"),
+        (2025, "90", "180", "17850"),
+    ],
+)
+def test_union_fees_of_a_pensioner_and_the_lump_sum(year: int, costs: str, fees: str, income: str) -> None:
+    facts = {**_GERMAN, "src.p.pension_costs": costs, "src.p.pension_union_fees": fees}
+    assert euro(_case(facts, "p", year=year), "pension_income", "a") == Decimal(income)
+
+
+def test_union_fees_leave_the_lump_sum_to_the_maintenance() -> None:
+    # Annuity 44: the lump sum takes 44 there and 58 from the maintenance, the 30 come on top: 44 - 44 - 30.
+    pension = {
+        "src.p.pension_kind": "annuity",
+        "src.p.pension_annual": "200",
+        "src.p.pension_start_age": 60,
+        "src.p.pension_union_fees": "30",
+    }
+    case = _case({**pension, **_maintenance("1000", "0", "0")}, "p", year=2026)
+    assert euro(case, "pension_income", "a") == -30
+    assert euro(case, "recurring_income", "a") == 942
+
+
+def test_union_fees_of_a_payout_reduce_the_age_relief() -> None:
+    # Born 1955: 16 %. 3,000 - 102 - 98 = 2,800, 16 % = 448.
+    facts = {
+        "src.p.pension_kind": "payout",
+        "src.p.pension_payout_full": "3000",
+        "src.p.pension_annual": "3000",
+    }
+    case = _case({**facts, "src.p.pension_union_fees": "98"}, "p", year=2026)
+    assert euro(case, "pension_income", "a") == 2800
+    assert euro(case, "old_age_relief", "a") == 448
+
+
 # -- foreign pensions ----------------------------------------------------------------------------------------
+
+
+def test_union_fees_belong_to_their_own_foreign_pension() -> None:
+    # The lump sum is used at home; the exempt pension loses only its own 50: 7,920 - 50.
+    exempt = _case({**_GERMAN, **_EXEMPT, "src.q.pension_union_fees": "50"}, "p", "q", year=2026)
+    assert euro(exempt, "pension_income", "a") == 18018
+    assert euro(exempt, "exempt_pension_income", "a") == 7870
+    # Credit: 7,920 - 31.02 (its share of the lump sum, see below) - 50.
+    credit = {**_GERMAN, **_ABROAD, "src.q.pension_abroad_method": "credit", "src.q.pension_union_fees": "50"}
+    credit["src.q.pension_abroad_tax_paid"] = "3000"
+    case = _case(credit, "p", "q", year=2026)
+    assert euro(case, "pension_income", "a") == 26040 - 102 - 50
+    assert form_engine(case).value("form_foreign_pension", "q").value.betrag == Decimal("7838.98")
 
 
 def test_exempt_pension_alone_gets_the_whole_lump_sum() -> None:
@@ -267,6 +324,9 @@ def test_pension_fund_with_its_own_relief_and_lump_sum() -> None:
     }
     assert euro(_case(fund, "q"), "pension_income", "a") == Decimal("10338")
     assert euro(_case({**_GERMAN, **fund}, "p", "q"), "pension_income", "a") == Decimal("28356")
+    # § 9a Satz 3, from 2026 (the relief depends on the start, not on the year): 10,338 - 60.
+    fees = {**fund, "src.q.pension_union_fees": "60"}
+    assert euro(_case(fees, "q", year=2026), "pension_income", "a") == Decimal("10278")
     second = {f"src.p.{key.rsplit('.', 1)[1]}": val for key, val in fund.items()}
     assert _refusal(_case({**fund, **second}, "p", "q"), "pension_income") == (
         "pension_fund_with_service_pension"

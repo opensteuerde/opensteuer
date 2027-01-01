@@ -7,7 +7,7 @@ export const p = {
   editNamed: (name: string) => `${name} bearbeiten`,
   close: 'Schließen',
   begin: (year: number) => `${year} beginnen`,
-  earlier: 'Früheres Jahr nachholen',
+  earlier: 'Früher nachholen',
   yearsOf: (name: string) => `Steuerjahre: ${name}`,
   state: {
     start: 'Noch keine Angaben',
@@ -24,8 +24,8 @@ export const p = {
   even: 'nichts zu zahlen',
   due: {
     running: (year: number) => `${year} läuft noch. Abgeben geht ab Januar ${year + 1}.`,
-    open: (mandatory: string, voluntary: string) => `Abgeben bis ${mandatory}. Freiwillig hast du bis ${voluntary} Zeit.`,
-    voluntary: (mandatory: string, voluntary: string) => `Freiwillig bis ${voluntary}. Wer abgeben muss, hatte bis ${mandatory} Zeit.`,
+    open: (mandatory: string, adviser: string, voluntary: string) => `Abgeben bis ${mandatory}, mit Steuerberatung bis ${adviser}. Freiwillig hast du bis ${voluntary} Zeit.`,
+    voluntary: (mandatory: string, adviser: string, voluntary: string) => `Freiwillig bis ${voluntary}. Wer abgeben muss, hatte bis ${mandatory} Zeit, mit Steuerberatung bis ${adviser}.`,
     over: (voluntary: string) => `Freiwillig ging es bis ${voluntary}.`,
   },
   name: 'Vorname',

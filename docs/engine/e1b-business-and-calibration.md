@@ -184,7 +184,7 @@ taxpayer with wages exceed 410 EUR. `side_income` includes other income, not cap
    official examples since E3j.
 3. § 23 Freigrenze is judged before an opening pot is used; whether this is right is unsettled.
 4. Carryback of SO and § 23 losses is not computed (waiver claim).
-5. Filing duty outside § 46 (for example for pure pensioners) is not modelled.
+5. Filing duty outside § 46 (for example for pure pensioners) is the node `filing_duty` since 01.01.2027.
 6. Versorgungsbezuege cannot be separated for § 24a; they are NotSupported as pensions.
 7. Church tax of members of different denominations on the flat tax stays NotSupported.
 8. 2025 values of the new files are `checked: false`.

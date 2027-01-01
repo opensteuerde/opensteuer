@@ -141,7 +141,7 @@ export function TripsStep(props: TripsStepProps) {
           {error}
           <div className="action-row">
             <BackLink to={back} />
-            <Button disabled={busy} onClick={() => void finish({})}>
+            <Button className="primary" disabled={busy} onClick={() => void finish({})}>
               {t.step.skip}
             </Button>
           </div>
@@ -418,29 +418,22 @@ export function TripsStep(props: TripsStepProps) {
           </p>
         ))}
         {asked.length > 0 && (
-          <details className="more" open={driver.some((q) => c.values[q.key] !== undefined && c.values[q.key] !== false) || undefined}>
-            <summary>
-              <span>{t.step.more}</span>
-              <span className="more-names">{driver[0]?.text?.label}</span>
-              <Icon name="chevron" />
-            </summary>
-            <div className="ledger">
-              {asked.map((q) => (
-                <QuestionField
-                  key={q.key}
-                  question={q}
-                  single={false}
-                  value={drafts[q.key]}
-                  error={errors[q.key]}
-                  disabled={busy}
-                  onChange={(value) => {
-                    setDrafts((old) => ({ ...old, [q.key]: value }));
-                    setErrors({});
-                  }}
-                />
-              ))}
-            </div>
-          </details>
+          <div className="ledger">
+            {asked.map((q) => (
+              <QuestionField
+                key={q.key}
+                question={q}
+                single={false}
+                value={drafts[q.key]}
+                error={errors[q.key]}
+                disabled={busy}
+                onChange={(value) => {
+                  setDrafts((old) => ({ ...old, [q.key]: value }));
+                  setErrors({});
+                }}
+              />
+            ))}
+          </div>
         )}
         {trips.length > 0 && (
           <div className="side-actions">

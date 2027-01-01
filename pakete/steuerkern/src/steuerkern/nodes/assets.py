@@ -49,6 +49,18 @@ def money(c: Calc, key: str, default: Euro | None = ZERO) -> Euro:
     return value
 
 
+def costs_and_union_fees(c: Calc, costs_key: str, fees_key: str) -> tuple[Euro, Euro]:
+    """Costs of a pension that compete with its lump sum, and the union fees deducted beside it.
+
+    § 9a Satz 3 EStG (from 2026) puts the union fees beside every lump sum of Satz 1; before, they are costs
+    like all others.
+    """
+    costs, fees = money(c, costs_key), money(c, fees_key)
+    if c.param_number("employment.union_fees_beside_lump_sum") == 1:
+        return costs, fees
+    return costs + fees, ZERO
+
+
 def percent_of(amount: Euro, percent: Decimal | int) -> Euro:
     return fraction_of(amount, percent, 100, ROUNDING)
 

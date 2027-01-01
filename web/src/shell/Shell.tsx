@@ -7,6 +7,8 @@ import { AssistantPanel } from '../assistant/AssistantPanel';
 import { forgetConversation } from '../assistant/conversation';
 import { useCases } from '../dashboard/useCases';
 import { selectedCase } from '../dashboard/model';
+import { INTRO_PATH } from '../intro/seen';
+import { PRIVACY_PATH } from '../privacy/path';
 import { Brand } from '../components/Brand';
 import { Explainer } from '../explain/Explainer';
 import { Mascot } from '../components/Mascot';
@@ -25,6 +27,8 @@ import { useCase, type LoadedCase } from '../useCase';
 import { HelpContext, type About } from './help';
 import { placeOf, Stations, stationsOf } from './Stations';
 
+let lastShown: number | null = null;
+
 export function Shell() {
   const params = useParams();
   const id = params.id === undefined ? null : Number(params.id);
@@ -32,8 +36,8 @@ export function Shell() {
 }
 
 function CaseFrame({ id }: { id: number }) {
-  const { loaded } = useCase(id);
-  return <Frame id={id} loaded={loaded} />;
+  const { loaded, failed } = useCase(id);
+  return <Frame id={id} loaded={loaded} failed={failed} />;
 }
 
 /** `also`: another page that belongs to the same entry. */
@@ -52,6 +56,8 @@ const SETTINGS = ['/assistent', '/aktualisieren', DEVICE_PATH];
 function Pages({ id }: { id: number | null }) {
   const edition = useEdition();
   const settings = SETTINGS.includes(useLocation().pathname);
+  // One entry alone says nothing: the name of the program leads there as well.
+  if (id === null && !settings) return null;
   return (
     <nav aria-label={t.nav.label} className="pages">
       <Item to="/uebersicht" icon="overview" label={t.nav.overview} />
@@ -69,7 +75,8 @@ function Pages({ id }: { id: number | null }) {
   );
 }
 
-function Frame({ id, loaded }: { id: number | null; loaded: LoadedCase | null }) {
+/** `failed`: there is nothing to answer, only a page that says so. */
+function Frame({ id, loaded, failed = false }: { id: number | null; loaded: LoadedCase | null; failed?: boolean }) {
   const { pathname, search } = useLocation();
   const edition = useEdition();
   const menu = useRef<HTMLDialogElement>(null);
@@ -100,10 +107,16 @@ function Frame({ id, loaded }: { id: number | null; loaded: LoadedCase | null })
   const usual = useYears().data?.usual;
   const year = loaded?.case.assessment.year ?? selected?.year ?? usual;
   const current = new URLSearchParams(search).get('s');
-  const answering = id !== null && pathname.endsWith('/los');
-  const crypto = id !== null && pathname.includes('/krypto/');
+  // The pages of a case stay at hand where no case is on screen: those of the only one, or of the one looked at last.
+  if (shownId !== null) lastShown = shownId;
+  const listed = pathname === '/personen' || pathname === '/uebersicht';
+  const pagesOf = shownId ?? (cases.length === 1 ? cases[0]!.id : listed ? null : (cases.find((a) => a.id === lastShown)?.id ?? null));
+  // A return that was sent is closed: its questionnaire is a page like any other.
+  const sent = loaded?.case.assessment.submission;
+  const answering = !failed && id !== null && pathname.endsWith('/los') && !(sent && !sent.reopened);
+  const crypto = !failed && id !== null && pathname.includes('/krypto/');
   // Before the questions there is no place in them yet.
-  const starting = pathname === '/start' || (id !== null && pathname.endsWith('/jahr'));
+  const starting = pathname === '/start' || (!failed && id !== null && pathname.endsWith('/jahr'));
   const progress = answering && loaded ? progressOf(loaded, current) : null;
   const stations = progress && loaded ? stationsOf(loaded, current) : [];
   const place = progress && loaded ? placeOf(loaded, current) : null;
@@ -128,7 +141,7 @@ function Frame({ id, loaded }: { id: number | null; loaded: LoadedCase | null })
               <Icon name="chevron" />
             </button>
           ) : (
-            !starting && !crypto && <Pages id={shownId} />
+            !starting && !crypto && <Pages id={pagesOf} />
           )}
           <div className="topbar-end">
             {answering && loaded && current !== 'summary' && <ResultBar id={id} result={loaded.result} error={loaded.resultError} {...loaded.status} />}
@@ -177,7 +190,9 @@ function Frame({ id, loaded }: { id: number | null; loaded: LoadedCase | null })
         {!answering && !starting && !crypto && (
           <footer className="foot">
             <Link to="/begriffe">{t.nav.terms}</Link>
+            <Link to={INTRO_PATH}>{t.nav.intro}</Link>
             <Link to="/info">{t.nav.info}</Link>
+            <Link to={PRIVACY_PATH}>{t.nav.privacy}</Link>
             <Link to="/ueber">{t.nav.about}</Link>
             <span>{t.nav.note}</span>
           </footer>

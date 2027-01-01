@@ -59,6 +59,7 @@ program, the rules or `uv.lock` change. What the host has to do:
   shades of grey, which takes 12 MB for 12 megapixels, and scaled down to 2,800 pixels. The files are loaded at the first
   photo, after the page has said how large they are. They lie in `reading-<hash>`, which stays the same over new versions
   of the program, and are kept; from then on it works without a network.
+- **The texts of the law** ([e10](e10-law-library.md)) lie there too and are loaded with the first question about them.
 - **Nothing leaves** unless somebody sets up a language model (next section) or a speech service (`docs/app/e5h-voice.md`). The content security policy of the page allows
   connections to its own origin only, also for the workers. The code sends no answers, amounts or files even there: it only
   loads files of the build.
@@ -127,11 +128,23 @@ gateway that keeps the keys and counts the use is not part of this repository. T
               "speech": {"path": "/ki/speech", "operator": "Fish Audio"}}}
 ```
 
-Either may be missing. Without the entry nothing changes anywhere.
+Either may be missing. Without the entry nothing changes anywhere. `"format": "anthropic"` in `model` says that the gateway
+speaks the Messages API of Anthropic instead of the format of OpenAI.
+
+On a page that is open to everybody the entry stands behind the login, and the open file only says where:
+
+```json
+{"members": "/ki/host.json", "signIn": "/oauth2/start"}
+```
+
+`members` answers 401 to everybody who is not signed in. They see nothing but a button to sign in on the page for the device. A
+device on which somebody was signed in once renews the login by itself, once per tab. The service worker never answers for
+`/oauth2/`, `/ki/`, `/passkey` and `/host.json`.
 
 | Part | What the gateway answers |
 |---|---|
 | Model, format of OpenAI | `GET <path>/v1/models` (the first one is used), `POST <path>/v1/chat/completions` with streaming and tools |
+| Model, format of Anthropic | `GET <path>/v1/models`, `POST <path>/v1/messages` with streaming and tools |
 | Speech, paths of Fish Audio | `GET <path>/apikey/self`, `POST <path>/v1/asr`, `POST <path>/v1/tts` |
 | Refusals | 401 not logged in any more, 402 the credit of the host is used up, 429 daily limit of this person, anything else counts as unavailable |
 

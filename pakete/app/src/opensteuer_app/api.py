@@ -43,7 +43,9 @@ from opensteuer_app import (
     earned,
     explanations,
     filing,
+    filing_years,
     laundry,
+    library,
     service,
     takeover,
     trip_api,
@@ -607,7 +609,7 @@ def _create_api(
         except service.Problem:
             return {
                 "year": row.year,
-                "available": load_forms(row.year) is not None,
+                "available": (register := load_forms(row.year)) is not None and register.complete,
                 "forms": [],
                 "sources": [],
             }
@@ -708,6 +710,17 @@ def _create_api(
             "deadlines": {str(year): filing_state(year, today) for year in years},
         }
 
+    @app.get("/earlier-years")
+    def earlier(assessment: int | None = None, session: Session = Db) -> dict[str, Any]:
+        """The years that have ended and until when each can still be filed; with a case, what its people have
+        started or already filed."""
+        years, today = available_years(), date.today()
+        if assessment is None:
+            return filing_years.earlier_years(years, today)
+        return filing_years.years_of_people(
+            session, service.get_assessment(session, assessment), years, today
+        )
+
     app.include_router(
         assistant.create_router(factory, _statute_citation, settings_file(database_url), marks)
     )
@@ -715,6 +728,7 @@ def _create_api(
     app.include_router(disclaimer.create_router(database_url))
     app.include_router(commute.create_router())
     app.include_router(laundry.create_router())
+    app.include_router(library.create_router())
     app.include_router(updates.create_router(store, get_session))
     app.include_router(documents.create_router())
     app.include_router(calendar_import.create_router())

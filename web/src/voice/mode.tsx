@@ -4,6 +4,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { fetchStatus } from '../assistant/api';
+import { Mascot } from '../components/Mascot';
 import type { Term } from '../explain/api';
 import { useExplanations } from '../explain/api';
 import type { Question } from '../types';
@@ -151,6 +152,9 @@ function withoutNames(voice: Voice, names: string[]): Voice['speaker'] {
   };
 }
 
+const { example } = v.setup;
+
+/** What it is like comes before who gets what. */
 function SetupDialog({ onReady, onClose, onRevoked }: { onReady: () => void; onClose: () => void; onRevoked: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -158,7 +162,33 @@ function SetupDialog({ onReady, onClose, onRevoked }: { onReady: () => void; onC
   }, []);
   return (
     <dialog ref={dialog} className="voice-choose" aria-labelledby="voice-choose-title" onClose={onClose}>
-      <h2 id="voice-choose-title">{v.setup.title}</h2>
+      <header className="voice-choose-head">
+        <div>
+          <h2 id="voice-choose-title">{v.setup.title}</h2>
+          <p>{v.setup.intro}</p>
+        </div>
+        <button type="button" className="voice-choose-close" aria-label={v.setup.close} onClick={onClose}>
+          <Icon name="close" size={20} />
+        </button>
+        <div className="voice-example" role="img" aria-label={example.label}>
+          <span className="voice-example-ask">
+            <Mascot size={24} />
+            {example.question}
+          </span>
+          <span className="voice-example-say">
+            <span className="voice-example-wave">
+              {[0, 1, 2, 3, 4].map((n) => (
+                <i key={n} />
+              ))}
+            </span>
+            {example.answer}
+          </span>
+          <span className="voice-example-value">
+            <Icon name="check" size={20} />
+            {example.value}
+          </span>
+        </div>
+      </header>
       <ModelOffer onLeave={onClose} />
       <Setup onReady={onReady} onCancel={onClose} onRevoked={onRevoked} />
     </dialog>

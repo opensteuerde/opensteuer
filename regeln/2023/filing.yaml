@@ -44,3 +44,17 @@ parameters:
     source: "https://www.gesetze-im-internet.de/aoeg_1977/art_97__1.html"
     checked: true
     note: "The four days apply to notices posted after 31.12.2024. For older notices the app computes no deadline. Read 22.12.2026."
+  assessment_start_delay_years:
+    value: "3"
+    unit: years
+    citation: "§ 170 Abs. 2 Satz 1 Nr. 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__170.html"
+    checked: true
+    note: "Whoever has to file: the period of four years (§ 169 Abs. 2 Satz 1 Nr. 2 AO) starts with the end of the year the return is filed in, at the latest three years after the tax year. A return that was not filed can be assessed until the end of the seventh year. Read 01.01.2027."
+  late_fee_month_minimum:
+    value: "25"
+    unit: EUR
+    citation: "§ 152 Abs. 5 Satz 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__152.html"
+    checked: true
+    note: "Minimum for each month begun of a late return that had to be filed. Whether there is a charge at all: § 152 Abs. 1 to 3 AO; it is not automatic if the tax does not exceed what was withheld (Abs. 3 Nr. 3). Read 01.01.2027."

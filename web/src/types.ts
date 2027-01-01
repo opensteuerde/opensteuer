@@ -13,6 +13,8 @@ export interface Deadline {
   /** For everybody who has to file, without an adviser. */
   mandatory: string;
   mandatory_over: boolean;
+  /** For everybody who has to file, with an adviser. */
+  adviser: string;
   /** For everybody who files because it pays off. */
   voluntary: string;
   voluntary_over: boolean;
@@ -47,10 +49,18 @@ export interface Interview {
   from_year?: number;
   /** Lines of the official forms the user has entered, with the value at that time. */
   form_done?: Record<string, string>;
+  /** Answers that were read from a wage tax certificate, with the value read: once changed, it is the person's own. */
+  read?: Record<string, string>;
+  /** Values confirmed before filing, by the key of the answer. They count as long as the value is the same. */
+  checked?: Record<string, string>;
+  /** The look at the values was left out on purpose; it is offered again, but no longer stands in the way. */
+  check_skipped?: boolean;
   /** What was chosen on the picture walls, by screen and person or employer. The amounts are facts of the case. */
   picks?: Record<string, Record<string, PickEntry>>;
   /** Saving tips put away, `<id>@<person or "hh">`. */
   advice_hidden?: string[];
+  /** What the person said about earlier years: whether the return of a year was filed already. */
+  filed_years?: Record<string, boolean>;
   /** Whether there is an account at Mein ELSTER; asked once, only for the hints about it. */
   elster_account?: boolean;
 }
@@ -77,6 +87,18 @@ export interface LaundryAnswers {
 }
 
 /** One entry of the list of saving tips (docs/app/e5a-saving-tips.md). */
+/** A condition on the answers about any person, employer or child of the case, or about the household. */
+export type Check = Condition & { of: 'taxpayer' | 'source' | 'child' | 'household' };
+
+/** Why a tip probably concerns somebody. `{answer}` in the text is the value of the first condition. */
+export interface AdviceReason {
+  id: string;
+  with: string[];
+  without: string[];
+  when: Check[];
+  text: string;
+}
+
 export interface Advice {
   id: string;
   /** Still possible in this return, or something for the time after it. */
@@ -89,7 +111,10 @@ export interface Advice {
   question: string | null;
   with: string[];
   without: string[];
-  when: (Condition & { of: 'taxpayer' | 'source' | 'child' })[];
+  when: Check[];
+  /** What the amount depends on; null if the kernel cannot know it. */
+  effect: 'work' | 'income' | 'own_share' | 'tax' | null;
+  reasons: AdviceReason[];
   citation: string;
   source: string;
   title: string;
@@ -112,6 +137,38 @@ export interface WorkCosts {
   saves?: string;
 }
 
+/** How far costs are from the amount from which on they count. */
+export interface Threshold {
+  gap: string;
+  actual: string;
+  lump_sum: string;
+}
+
+/** A year that has ended and until when it can still be filed; the days come from the rules of the year. */
+export interface EarlierYear {
+  year: number;
+  /** Last day without a duty to file. */
+  voluntary: string;
+  voluntary_over: boolean;
+  days_left: number;
+  /** Last day on time for whoever has to file, and until when a late return still counts. */
+  mandatory: string;
+  mandatory_over: boolean;
+  mandatory_last: string;
+  /** Least late fee for each month begun, if there was a duty. */
+  late_fee_month: string;
+  /** The case of these people for the year, if there is one. */
+  case: number | null;
+  /** What the person said, or true once it was sent from here; null: not asked yet. */
+  filed: boolean | null;
+}
+
+export interface EarlierYears {
+  /** This year and all before it can no longer be filed voluntarily. */
+  closed: number;
+  years: EarlierYear[];
+}
+
 /** What the answers about expenses brought, by area; the parts add up to the total. */
 export interface Earned {
   total: string | null;
@@ -123,6 +180,14 @@ export interface Saving {
   work: Record<string, WorkCosts>;
   /** Joint compared with separate assessment; positive: joint is better, null: cannot be said. */
   couple: { difference: string | null } | null;
+  /** What 100 euro less income bring. */
+  rate: string | null;
+  /** Costs of illness and the like, and the part people bear themselves; null without such costs. */
+  burden: { costs: string; share: string; gap: string; saves?: string } | null;
+  /** Interest taxed like wages (§ 32d Abs. 6 EStG): whether it is asked for and what that brings. */
+  capital: { claimed: boolean; saves: string } | null;
+  /** Donations and the like, as long as they are below the amount everybody gets. */
+  special: Threshold | null;
 }
 
 /** One line of an official form. Without a value, `problem` says why. */
@@ -150,7 +215,7 @@ export interface OfficialForm {
 
 export interface OfficialFormsView {
   year: number;
-  /** False as long as the official forms of the year are not published. */
+  /** False until all official forms of the year are published; `forms` then has those that are. */
   available: boolean;
   forms: OfficialForm[];
   sources: { title: string; url: string; read: string }[];

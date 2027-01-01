@@ -19,6 +19,7 @@ from steuerkern.nodes import (  # noqa: F401
     energy,
     extraordinary,
     family,
+    filing_duty,
     flat_expenses,
     foreign,
     foreign_pensions,

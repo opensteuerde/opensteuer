@@ -5,9 +5,9 @@ parameters:
     value: "30826"
     unit: EUR
     citation: "§ 10 Abs. 3 Satz 1 EStG"
-    source: "https://www.gesetze-im-internet.de/estg/__10.html"
-    checked: false
-    note: "Derived: 124,800 (BBG miners' pension insurance 2026, read in § 4 Abs. 1 Nr. 2 SVBezGrV 2026) x 24.7 % (contribution rate of the miners' pension insurance, NOT read: § 158 SGB VI only sets the mechanism and the rate comes from a separate announcement) = 30,825.60, rounded up to full euro (§ 10 Abs. 3 Satz 1: 'aufgerundet auf einen vollen Betrag in Euro', read) = 30,826. Doubled for spouses assessed jointly (Satz 2). 100 % deductible from 2023. Set to true once the 24.7 % rate or the BMF-published figure is read."
+    source: "https://www.gesetze-im-internet.de/rvbeitrsbek_2026/BJNR1230A0025.html"
+    checked: true
+    note: "Derived: 124,800 (BBG miners' pension insurance 2026, § 4 Abs. 1 Nr. 2 SVBezGrV 2026) x 24.7 % (contribution rate of the miners' pension insurance for 2026, announcement of 24.11.2025, BGBl. 2025 I Nr. 291, read 01.01.2027) = 30,825.60, rounded up to full euro (§ 10 Abs. 3 Satz 1) = 30,826. Doubled for spouses assessed jointly (Satz 2). 100 % deductible from 2023."
   miners_pension_assessment_ceiling:
     value: "124800"
     unit: EUR

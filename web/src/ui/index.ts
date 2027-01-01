@@ -7,6 +7,7 @@ import './ui.css';
 export { Button, buttonClass, type ButtonVariant } from './Button';
 export { ChoiceGroup, Mark, type Choice } from './ChoiceGroup';
 export { Field, TextInput } from './Field';
+export { Fold } from './Fold';
 export { trackInputModality } from './focus';
 export { Icon, TopicIcon, type IconName } from './Icon';
 export { Money } from './Money';

@@ -245,6 +245,11 @@ def main() -> None:
                 work.joinpath("in", name),
             )
         unpack(own_wheels(work.joinpath("own")), work.joinpath("in", "site"))
+        # Loaded with the first question about the law, and with a name that stays when only the program
+        # changes.
+        law = Path("opensteuer_app", "law", "library.json.gz")
+        work.joinpath("in", "law", law.parent).mkdir(parents=True)
+        shutil.move(work.joinpath("in", "site", law), work.joinpath("in", "law", law))
         start = "opensteuer_start.py"
         shutil.copyfile(BROWSER.joinpath(start), work.joinpath("in", "site", start))
         with zipfile.ZipFile(core.joinpath("python_stdlib.zip")) as archive:
@@ -264,6 +269,7 @@ def main() -> None:
         reader = python.with_name("reading")
         reader.mkdir()
         read_unpacked = reading(reader, work.joinpath("in", "pictures"))
+        pack(work.joinpath("in", "law"), reader.joinpath("law.zip"))
         for name in ("documents", "pdf"):
             pack(work.joinpath("in", name), python.joinpath(f"{name}.zip"))
         for name in ("pyodide.mjs", "pyodide.asm.mjs"):

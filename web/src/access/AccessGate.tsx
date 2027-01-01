@@ -77,13 +77,9 @@ function Form({ setup }: { setup: boolean }) {
           {setup ? a.setup : a.login}
         </Button>
         {!setup && (
-          <details className="door-forgotten">
-            <summary>
-              {a.forgotten}
-              <Icon name="chevron" />
-            </summary>
-            <p>{a.forgottenText}</p>
-          </details>
+          <p className="door-forgotten">
+            <strong>{a.forgotten}</strong> {a.forgottenText}
+          </p>
         )}
       </form>
     </main>

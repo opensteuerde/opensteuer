@@ -21,10 +21,12 @@
   margin: -0.75rem 0;
   padding: 0.75rem 0;
 }
-.ex-word:hover,
-.ex-open:hover {
-  color: var(--ink);
-  text-decoration: underline solid currentcolor 1.5px;
+@media (hover: hover) {
+  .ex-word:hover,
+  .ex-open:hover {
+    color: var(--ink);
+    text-decoration: underline solid currentcolor 1.5px;
+  }
 }
 
 /* ---- One entry ---- */
@@ -424,10 +426,12 @@
   color: var(--ink-soft);
   font-size: var(--text-ui);
 }
-.gl-row:hover,
-.gl-picture:hover {
-  background: var(--ground-strong);
-  text-decoration: none;
+@media (hover: hover) {
+  .gl-row:hover,
+  .gl-picture:hover {
+    background: var(--ground-strong);
+    text-decoration: none;
+  }
 }
 :is(.gl-row, .gl-picture)[aria-current] {
   background: var(--ink);

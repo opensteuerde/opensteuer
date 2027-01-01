@@ -6,8 +6,10 @@
   border-color: transparent;
   border-radius: var(--radius-panel);
 }
-.trips-way > .ui-choice:hover:not(:disabled) {
-  border-color: var(--on-marker);
+@media (hover: hover) {
+  .trips-way > .ui-choice:hover:not(:disabled) {
+    border-color: var(--on-marker);
+  }
 }
 .trips-way .ui-choice-label {
   font-size: var(--text-title);
@@ -45,8 +47,10 @@
   text-align: left;
   cursor: pointer;
 }
-.trips-open:hover {
-  background: var(--surface);
+@media (hover: hover) {
+  .trips-open:hover {
+    background: var(--surface);
+  }
 }
 .trips-when {
   color: var(--ink-soft);

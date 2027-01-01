@@ -3,21 +3,28 @@ import { expect, type Page } from '@playwright/test';
 export const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const primary = (page: Page) => page.locator('form .actions button[type="submit"]');
 
-/** Asked once per device, before the first page with own data. */
-export const confirm = (page: Page) => page.getByRole('button', { name: 'Verstanden, weiter' }).click();
+/** Asked once per device, before the first page with own data; on a page of its own origin the introduction comes before it. */
+export async function confirm(page: Page) {
+  const skip = page.getByRole('button', { name: 'Überspringen' });
+  const agree = page.getByRole('button', { name: 'Verstanden, weiter' });
+  await skip.or(agree).first().waitFor();
+  if (await skip.isVisible()) await skip.click();
+  await agree.click();
+}
 
 /** An employee with one employer, typed in like a person would. */
 export async function createCase(page: Page) {
   await confirm(page);
-  await expect(heading(page)).toContainText('Deine Steuer');
-  await page.getByRole('button', { name: '2025', exact: true }).click();
+  await expect(heading(page)).toContainText('Für welches Jahr?');
+  await page.getByRole('button', { name: /^2025/ }).click();
   await page.getByRole('button', { name: /^Ich allein/ }).click();
   await page.getByLabel('Wie heißt du?', { exact: true }).fill('Mara');
   await primary(page).click();
   await page.getByLabel('Wann bist du geboren?', { exact: true }).fill('15.03.1990');
   await primary(page).click();
-  await page.getByRole('button', { name: '0', exact: true }).click();
+  await page.getByRole('button', { name: /^0/ }).click();
   await page.getByRole('group', { name: 'Bist du evangelisch oder katholisch gemeldet?' }).getByRole('button', { name: 'Nein' }).click();
+  await page.getByRole('button', { name: 'Weiß ich nicht' }).click();
   await primary(page).click();
   await expect(heading(page)).toContainText('Was war 2025 bei dir los?');
   await page.getByRole('button', { name: /^Angestellt/ }).click();

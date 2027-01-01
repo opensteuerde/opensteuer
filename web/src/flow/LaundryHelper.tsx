@@ -5,7 +5,7 @@ import { api } from '../api';
 import { formatMoney, formatMoneyPlain } from '../money';
 import { t } from '../texts';
 import type { LaundryAnswers, PickEntry } from '../types';
-import { ChoiceGroup, Field, TextInput, type Choice } from '../ui';
+import { ChoiceGroup, Field, Fold, TextInput, type Choice } from '../ui';
 
 const text = t.laundry;
 
@@ -54,8 +54,7 @@ export function LaundryHelper({ year, household, entry, missing, disabled, onCha
       {ask('loads', text.loadsOptions)}
       {ask('fill', text.fillOptions)}
       {ready && (
-        <details className="laundry-more">
-          <summary>{text.more(answers)}</summary>
+        <Fold inside className="laundry-more" label={text.detail} hint={text.more(answers)}>
           {ask('wash', text.washOptions)}
           {ask('dryer', text.dryerOptions)}
           {ask('ironing', text.yesNo)}
@@ -63,7 +62,7 @@ export function LaundryHelper({ year, household, entry, missing, disabled, onCha
           <Field htmlFor={`${id}-weeks`} label={text.weeks} hint={text.weeksHint}>
             <TextInput id={`${id}-weeks`} className="ui-input--number" inputMode="numeric" autoComplete="off" value={answers.weeks} onChange={(e) => setAnswers({ ...answers, weeks: e.target.value })} />
           </Field>
-        </details>
+        </Fold>
       )}
       {missing && !ready && (
         <p role="alert" className="ui-field-error">

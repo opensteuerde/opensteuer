@@ -1,5 +1,6 @@
 /** The product in small: tick a tile and the refund moves. Every balance comes from the engine (see test_overview.py). */
 import { useEffect, useRef, useState } from 'react';
+import { Mascot } from '../components/Mascot';
 import { ChoiceGroup, Thing } from '../ui';
 import { Amount, toCents } from './Amount';
 import demo from './demo.json';
@@ -30,19 +31,30 @@ export function Demo() {
   };
   return (
     <section className="lp-demo" aria-labelledby="demo">
-      <h2 id="demo" className="sr-only">
-        {l.demo.title}
-      </h2>
-      <ChoiceGroup<string>
-        variant="tiles"
-        label={l.demo.title}
-        options={topics.map((topic) => {
-          const text = l.demo.topics[topic] as NonNullable<(typeof l.demo.topics)[string]>;
-          return { value: topic, label: text.label, hint: text.hint, icon: <span className="lp-tab" data-tab={text.tab}><Thing name={text.thing} /></span> };
-        })}
-        selected={chosen}
-        onToggle={toggle}
-      />
+      <div className="lp-app">
+        <div className="lp-app-head" data-tab="about">
+          <p aria-hidden="true">
+            {l.demo.area}
+            <Mascot size={28} />
+          </p>
+          <div className="lp-app-steps" aria-hidden="true">
+            {topics.map((topic, i) => (
+              <i key={topic} data-on={i < chosen.length || undefined} />
+            ))}
+          </div>
+          <h2 id="demo">{l.demo.title}</h2>
+        </div>
+        <ChoiceGroup<string>
+          variant="tiles"
+          label={l.demo.title}
+          options={topics.map((topic) => {
+            const text = l.demo.topics[topic] as NonNullable<(typeof l.demo.topics)[string]>;
+            return { value: topic, label: text.label, hint: text.hint, icon: <span className="lp-tab" data-tab={text.tab}><Thing name={text.thing} /></span> };
+          })}
+          selected={chosen}
+          onToggle={toggle}
+        />
+      </div>
       <div className="sheet" role="status">
         <p className="lp-demo-label">{l.demo.result}</p>
         <p className="lp-demo-amount">

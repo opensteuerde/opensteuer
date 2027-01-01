@@ -12,6 +12,8 @@ export interface Pick {
   hint?: string;
   /** Last part of the question its amount belongs to. */
   to?: string;
+  /** The question for it in years that do not ask `to` yet. */
+  before?: string;
   /** How people usually pay it. */
   per?: 'month' | 'year';
   /** A yes or no question that is answered by choosing the picture. */
@@ -57,7 +59,7 @@ export const WALLS: Record<string, Wall> = {
   work_costs: {
     picks: [
       { id: 'union', thing: 'megaphone', label: 'Gewerk­schaft', hint: 'Zum Beispiel ver.di oder IG Metall', to: 'union_fees', per: 'month' },
-      { id: 'association', thing: 'certificate', label: 'Berufs­verband', hint: 'Verband oder Kammer', to: 'union_fees', per: 'year' },
+      { id: 'association', thing: 'certificate', label: 'Berufs­verband', hint: 'Verband oder Kammer', to: 'association_fees', before: 'union_fees', per: 'year' },
       { id: 'clothes', thing: 'vest', label: 'Arbeits­kleidung', hint: 'Uniform, Kittel, Sicherheitsschuhe', to: 'other_work_expenses', per: 'year' },
       { id: 'laundry', thing: 'washer', label: 'Arbeits­kleidung waschen', hint: 'Zählt auch zu Hause', to: 'other_work_expenses', per: 'year', tool: 'laundry' },
       { id: 'devices', thing: 'laptop', label: 'Geräte und Möbel', hint: 'Laptop, Schreibtisch, Werkzeug', opens: 'equipment' },
@@ -129,7 +131,8 @@ const questionOf = (questions: Question[], suffix: string | undefined) => (suffi
 /** The parts of a wall this case can use: a question that does not exist in the year takes its picture with it. */
 export function wallOf(screen: string, questions: Question[], lists: { screen: string }[]): Pick[] {
   const has = (suffix: string) => questionOf(questions, suffix) !== undefined;
-  return (WALLS[screen]?.picks ?? []).filter((p) => p.no !== undefined || (p.to ? has(p.to) : p.yes ? has(p.yes) : p.opens ? lists.some((l) => l.screen === p.opens) : (p.fields ?? []).some(has)));
+  const picks = (WALLS[screen]?.picks ?? []).map((p) => (p.to && p.before && !has(p.to) ? { ...p, to: p.before } : p));
+  return picks.filter((p) => p.no !== undefined || (p.to ? has(p.to) : p.yes ? has(p.yes) : p.opens ? lists.some((l) => l.screen === p.opens) : (p.fields ?? []).some(has)));
 }
 
 /** Last parts of the questions the wall asks in its own way. */

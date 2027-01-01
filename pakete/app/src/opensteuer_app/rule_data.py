@@ -31,9 +31,9 @@ __all__ = [
 
 # Raised with every change of the code that needs other rule or catalogue files than before, or the other way
 # round. A package counts only for a program of the same level.
-LEVEL = 2
+LEVEL = 3
 # Date of the rule and catalogue files in this source tree; packages with a later one are newer.
-BUNDLED_VERSION = "2026.12.23"
+BUNDLED_VERSION = "2027.01.01"
 
 
 @dataclass(frozen=True, slots=True)

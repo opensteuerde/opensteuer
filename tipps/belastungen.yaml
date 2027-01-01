@@ -171,35 +171,32 @@ tipps:
     status: ungeprueft
 
   - id: ab-fahrten-zum-arzt
-    titel: "Fahrten zum Arzt, zur Therapie und ins Krankenhaus: 0,30 € je km"
+    titel: "Fahrten zum Arzt, zur Therapie und ins Krankenhaus"
     bereich: belastungen
     vordruck: [AgB]
     zielgruppe: [alle]
     laientext: >
-      Für Fahrten zum Arzt, zur Reha oder ins Krankenhaus kannst du 0,30 € je gefahrenen Kilometer ansetzen (mit dem eigenen Auto), oder die Fahrkarten, wenn du Bus und Bahn nutzt.
+      Fahrten zum Arzt, zur Therapie oder ins Krankenhaus zählen zu den Krankheitskosten. Mit dem eigenen Auto zählt so viel, wie Bus und Bahn gekostet hätten.
     wann: >
       Krankheitsbedingte Fahrten, auch für Besuche bei einem stationär behandelten Kind oder Partner (Eigene Fahrten zum Krankenhaus bei Besuchen sind nur eingeschränkt anerkannt). Bei Behinderung: Pauschale statt Einzelnachweis (ab-fahrtkostenpauschale-behinderung).
     wirkung: >
-      0,30 € je gefahrenen Kilometer (Hin- und Rückfahrt zählen), mit Taxi die tatsächlichen Kosten. Teil der Krankheitskosten.
-    werte:
-      - {jahr: 2025, name: km_satz_pkw, wert: "0.30", einheit: EUR/km}
-      - {jahr: 2026, name: km_satz_pkw, wert: "0.30", einheit: EUR/km}
+      Grundsätzlich nur die Kosten von Bus und Bahn, auch bei Fahrten mit dem eigenen Auto. Höhere Autokosten zählen nur, wenn es keine zumutbare Verbindung gab (H 33.1 bis 33.4 EStH). Teil der Krankheitskosten.
     belege: ["Fahrtenaufstellung (Datum, Ziel, km)", "Terminbescheinigungen, Kontoauszüge"]
     erkennung:
       daten: ["frage:arztfahrten", "kontor:fahrtenbuch"]
-      skizze: "arztfahrten_km * 0.30 > 0"
+      skizze: "arztfahrten > 0"
     fallen:
-      - "Hin- und Rückfahrt zählen (nicht nur die einfache Strecke wie bei der Entfernungspauschale)."
+      - "Hin- und Rückfahrt zählen."
       - "Wer die Behinderten-Fahrtpauschale ansetzt, kann nicht zusätzlich einzelne behinderungsbedingte Fahrten abrechnen."
-      - "Unklar: Genaue Anerkennung von Besuchsfahrten im Krankenhaus nicht geprüft."
+      - "Besuchsfahrten zählen nur, wenn der Besuch der Heilung dient; dafür braucht es eine Bescheinigung des Krankenhausarztes (§ 64 Abs. 1 Nr. 3 EStDV)."
     rechtsgrundlage: "§ 33 EStG; H 33.1-33.4 EStH (Fahrtkosten)"
     quellen:
-      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
-      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, H 33.1 bis 33.4 „Fahrtkosten, allgemein“", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: mittel
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-kur-und-rehabilitation
     titel: "Kur und Reha: Amtsärztliches Gutachten vor Antritt"
@@ -225,11 +222,12 @@ tipps:
       - "Kosten von der Krankenkasse oder Rentenversicherung abziehen."
     rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 2 EStDV"
     quellen:
-      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 64 EStDV", url: "https://www.gesetze-im-internet.de/estdv_1955/__64.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, R 33.4 EStR", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-medikamente-und-verordnung
     titel: "Medikamente und Heilmittel: Rezept bewahren"
@@ -297,7 +295,7 @@ tipps:
     laientext: >
       Kosten für Kinderwunschbehandlung (IVF, ICSI, Insemination) kannst du als Krankheitskosten angeben, soweit die Kasse nichts zahlt.
     wann: >
-      Behandlung nach den Richtlinien der Ärzte (Richtlinien zur künstlichen Befruchtung), bei Verheirateten mit Samen des Partners; Eigenanteil nach Kassenzuschuss.
+      Behandlung nach den Richtlinien der ärztlichen Berufsordnungen; Eigenanteil nach Kassenzuschuss.
     wirkung: >
       Eigenanteil zählt zu den Krankheitskosten; bei hohen Kosten oft über der Schwelle.
     werte:
@@ -308,15 +306,16 @@ tipps:
       daten: ["frage:kinderwunschbehandlung", "kontor:arztrechnungen"]
       skizze: "kinderwunsch_kosten > 0"
     fallen:
-      - "Unklar: Für unverheiratete Paare und Fremdsamen gelten strengere Maßstäbe; Rechtsprechung nicht geprüft."
+      - "Auch unverheiratete Paare und Samenspende sind anerkannt (BFH, H 33.1 bis 33.4 EStH). Nach freiwilliger Sterilisation zählt die Behandlung nicht."
       - "Reisekosten zu Praxen im Ausland: Einzelfall."
     rechtsgrundlage: "§ 33 EStG"
     quellen:
-      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, H 33.1 bis 33.4 „Künstliche Befruchtung wegen Krankheit“", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-erstattungen-und-beitragsrueckerstattung
     titel: "Erstattungen gegenrechnen und Beitragsrückerstattung der Krankenkasse beachten"
@@ -351,29 +350,30 @@ tipps:
     vordruck: [AgB, Haushaltsnahe]
     zielgruppe: [alle]
     laientext: >
-      Baust du wegen Krankheit oder Behinderung dein Bad um, installierst einen Treppenlift oder eine Rampe, kannst du die Kosten als außergewöhnliche Belastung angeben. Lass dir vorher ein ärztliches Gutachten ausstellen.
+      Baust du wegen Krankheit oder Behinderung dein Bad um, installierst einen Treppenlift oder eine Rampe, kannst du die Kosten als außergewöhnliche Belastung angeben. Heb den Bescheid der Pflegekasse oder ein Gutachten auf.
     wann: >
-      Umbau, der medizinisch zwingend ist (Gutachten vor Beginn); Kosten abzüglich Erstattungen der Pflegekasse (Wohnumfeldverbesserung bis 4.180 € je Maßnahme).
+      Umbau wegen Krankheit, Behinderung oder Pflegebedürftigkeit; Kosten abzüglich Erstattungen der Pflegekasse (Wohnumfeldverbesserung).
     wirkung: >
       Eigenanteil zählt zu den Krankheitskosten (ab-krankheitskosten-absetzen). Alternativ Handwerkerleistung nach § 35a (20 % der Arbeitskosten), je nach Ersparnis günstiger.
     werte:
       - {jahr: 2025, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
       - {jahr: 2026, name: abzug, wert: "Kosten minus zumutbare Belastung", einheit: Formel}
-    belege: ["Amtsärztliches Gutachten/MDK-Gutachten vor Beginn", "Rechnungen", "Bescheid der Pflegekasse"]
+    belege: ["Bescheid der Pflege- oder Krankenkasse, des Sozialamts oder Gutachten des Medizinischen Dienstes", "Rechnungen", "Bescheid der Pflegekasse"]
     erkennung:
       daten: ["frage:barrierefreier_umbau", "kontor:rechnungen_handwerker"]
       skizze: "krankheitsbedingter_umbau_kosten > 0"
     fallen:
-      - "Gutachten vor Beginn ist Pflicht."
-      - "Unklar: Zuschuss der Pflegekasse (4.180 € je Maßnahme) nicht gegen Gesetz geprüft."
+      - "Als Nachweis genügt eine der Unterlagen aus R 33.4 Abs. 5 EStR; ein Gutachten vor Beginn verlangt sie nicht."
+      - "Zuschüsse der Pflegekasse abziehen."
       - "Entweder § 33 oder § 35a für dieselben Kosten (hh-kein-doppelabzug-agb-und-35a)."
-    rechtsgrundlage: "§ 33 EStG; § 64 Abs. 1 Nr. 2 EStDV; § 35a Abs. 3 EStG"
+    rechtsgrundlage: "§ 33 EStG; R 33.4 Abs. 5 EStR; § 35a Abs. 3 EStG"
     quellen:
-      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, R 33.4 Abs. 5 EStR", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-behinderten-pauschbetrag
     titel: "Behinderten-Pauschbetrag ab Grad der Behinderung 20 beantragen"
@@ -559,7 +559,7 @@ tipps:
     wann: >
       Heim- oder Pflegekosten, die nicht von Pflegekasse und Sozialamt gedeckt sind; Unterbringung wegen Krankheit/Pflegebedürftigkeit; bei Eltern mit Unterhaltspflicht des Kindes: das Kind kann die Aufwendungen angeben.
     wirkung: >
-      Kosten abzüglich Pflegekassenleistungen, abzüglich der Haushaltsersparnis bei Heimunterbringung (Unklar: Höhe der Haushaltsersparnis in der Praxis ca. Grundfreibetrag / 365 je Tag, 2025: 12.096 € / 365 = 33,14 €; hier nicht gegen BMF/BFH geprüft), dann abzüglich zumutbare Belastung. Wirkt oft stärker als der Pflege-Pauschbetrag.
+      Kosten abzüglich Pflegekassenleistungen, abzüglich der Haushaltsersparnis bei Heimunterbringung (Höhe wie der Höchstbetrag des § 33a Abs. 1 EStG, H 33.1 bis 33.4 EStH), dann abzüglich zumutbare Belastung. Wirkt oft stärker als der Pflege-Pauschbetrag.
     werte:
       - {jahr: 2025, name: haushaltsersparnis_grundlage, wert: "12096", einheit: EUR/Jahr}
       - {jahr: 2026, name: haushaltsersparnis_grundlage, wert: "12348", einheit: EUR/Jahr}
@@ -570,15 +570,15 @@ tipps:
     fallen:
       - "Kostenanteil für Haushaltsleistungen (siehe hh-heimunterbringung) wird nicht doppelt berücksichtigt; § 35a oder § 33."
       - "Den Pflege-Pauschbetrag erhält nur, wer selbst persönlich pflegt, nicht der Heimbewohner."
-      - "Pflege-Pauschbetrag und Einzelkosten desselben Pflegefalls schließen sich teilweise aus."
+      - "Wer für dieselbe Pflege die Kosten einzeln ansetzt, bekommt dafür keinen Pflege-Pauschbetrag."
     rechtsgrundlage: "§ 33 EStG; § 35a Abs. 5 EStG"
     quellen:
-      - {titel: "Krankheitskosten absetzen", url: "https://finanztip.de/krankheitskosten/", herausgeber: "Finanztip", abgerufen: "2026-12-16"}
-      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, R 33.3 EStR und H 33.1 bis 33.4 „Haushaltsersparnis“", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: mittel
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-unterhalt-beduerftige-angehoerige
     titel: "Unterhalt für bedürftige Angehörige absetzen (§ 33a)"
@@ -776,11 +776,11 @@ tipps:
     vordruck: [AgB]
     zielgruppe: [alle]
     laientext: >
-      Verlierst du durch Brand, Hochwasser, Sturm oder Diebstahl Hausrat und Kleidung, kannst du die Wiederbeschaffungskosten oft absetzen, soweit keine Versicherung zahlt.
+      Verlierst du durch Brand, Hochwasser, Sturm oder ein anderes unabwendbares Ereignis Hausrat und Kleidung, kannst du die Wiederbeschaffungskosten oft absetzen, soweit keine Versicherung zahlt.
     wann: >
       Unvorhersehbares Ereignis, Schaden am existenziell notwendigen Hausrat und Kleidung oder selbstgenutztem Eigenheim; keine zumutbare Versicherungsmöglichkeit oder Versicherung zahlt nicht; Nachweis des Schadens.
     wirkung: >
-      Aufwendungen für die Wiederbeschaffung abzüglich Versicherungsleistung und Spenden, dann abzüglich zumutbare Belastung. Bei Eigenheimen ist der Abzug eingeschränkt, wenn eine Elementarschadenversicherung zumutbar war (Unklar: Rechtsprechung nicht geprüft).
+      Aufwendungen für die Wiederbeschaffung abzüglich Versicherungsleistung und Spenden, dann abzüglich zumutbare Belastung. Kein Abzug, wenn eine allgemein zugängliche und übliche Versicherung fehlte (BFH vom 06.05.1994, H 33.1 bis 33.4 EStH).
     werte:
       - {jahr: 2025, name: abzug, wert: "Kosten minus Erstattung minus zumutbare Belastung", einheit: Formel}
       - {jahr: 2026, name: abzug, wert: "Kosten minus Erstattung minus zumutbare Belastung", einheit: Formel}
@@ -790,14 +790,15 @@ tipps:
       skizze: "schadensfall and wiederbeschaffung_kosten > erstattung"
     fallen:
       - "Hausrat nur in angemessenem Umfang; Luxusgüter nicht."
-      - "Unklar: Versicherungsobliegenheit bei Gebäudeschäden (Elementarschadenversicherung)."
+      - "Auto und Garage zählen nicht zum notwendigen Besitz (R 33.2 EStR)."
     rechtsgrundlage: "§ 33 EStG"
     quellen:
-      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2026-12-16"}
+      - {titel: "§ 33 EStG", url: "https://www.gesetze-im-internet.de/estg/__33.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+      - {titel: "EStH 2025, R 33.2 EStR und H 33.1 bis 33.4 „Vermögensebene“, „Versicherung“", url: "https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-33/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
     gueltig_ab: 1990
     gueltig_bis: null
     prioritaet: niedrig
-    status: ungeprueft
+    status: gegen_gesetz_geprueft
 
   - id: ab-nachweise-vor-beginn
     titel: "Nachweise richtig und rechtzeitig beschaffen (Attest, Verordnung, Gutachten)"

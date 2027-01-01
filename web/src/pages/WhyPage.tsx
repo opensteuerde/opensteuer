@@ -1,9 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ApiError, api } from '../api';
 import { useExplain } from '../explain/context';
 import { termOfNode } from '../explain/match';
 import { ExplainButton, Terms } from '../explain/Terms';
+import { Failed } from '../components/Failed';
+import { PageWaiting } from '../components/PageWaiting';
 import { Refusals } from '../components/Refusals';
 import { formValue } from '../form';
 import { useAssessment, useCatalogue, useFacts } from '../hooks';
@@ -13,11 +16,14 @@ import { labelOf, questionLink, questionOfKey } from '../questions';
 import { useHelpAbout } from '../shell/help';
 import { t } from '../texts';
 import type { DerivationStep, Entity } from '../types';
-import { Icon, Status } from '../ui';
-import { caseOf } from '../useCase';
+import { Fold, Icon, Status } from '../ui';
+import { caseOf, isMissing } from '../useCase';
 import { findStep, MAIN, trailTo, valueText, whyLink } from '../why';
 
 const usable = (step: DerivationStep | undefined): boolean => step !== undefined && (step.status === 'complete' || step.status === 'placeholder');
+
+/** Of a long way only the end is shown; the rest opens with a tap. */
+const TRAIL_END = 2;
 
 /** Steps that add nothing to this case: they stay reachable, but folded away. */
 const isNothing = (step: DerivationStep) => step.value === false || (typeof step.value === 'string' && /^-?\d+\.\d{2}$/.test(step.value) && signOf(step.value) === 0);
@@ -33,13 +39,15 @@ export function WhyPage() {
   const facts = useFacts(id);
   const balance = useQuery({ queryKey: ['why', id, 'balance', null, MAIN], queryFn: () => api.derivation(id, 'balance', null), retry: false });
   const derivation = useQuery({ queryKey: ['why', id, node, entity, context], queryFn: () => api.derivation(id, node, entity, context), retry: false });
+  const [whole, setWhole] = useState(false);
   useHelpAbout({ node });
   const term = termOfNode(useExplain().terms, node);
   if (derivation.isError) {
     const unknown = derivation.error instanceof ApiError && derivation.error.status === 404;
-    return <p className={unknown ? 'page muted' : 'page ui-field-error'}>{unknown ? t.why.notFound : t.loadFailed}</p>;
+    return unknown && !isMissing(assessment.error) ? <p className="page muted">{t.why.notFound}</p> : <Failed missing={isMissing(assessment.error)} />;
   }
-  if (!derivation.data || !assessment.data || !catalogue.data || !facts.data) return <p className="page muted">{t.loading}</p>;
+  if (assessment.isError || catalogue.isError || facts.isError) return <Failed missing={isMissing(assessment.error)} />;
+  if (!derivation.data || !assessment.data || !catalogue.data || !facts.data) return <PageWaiting />;
 
   const entities = assessment.data.entities;
   const joint = assessment.data.filing === 'joint';
@@ -70,6 +78,7 @@ export function WhyPage() {
   const isBalance = node === 'balance' && usable(step) && typeof headline === 'string' && signOf(headline) !== 0;
   const shownTitle = isBalance ? (signOf(headline) < 0 ? t.result.refund : t.result.payment) : title(step);
   const trail = trailTo(balance.data?.steps ?? [], node, entity, context);
+  const folded = !whole && trail.length > TRAIL_END + 1;
 
   const inputRow = ({ input, source }: (typeof inputs)[number]) => (
     <li key={`${input.node}/${input.entity}/${input.context}`}>
@@ -88,7 +97,14 @@ export function WhyPage() {
           <li>
             <Link to={`/fall/${id}/los?s=summary`}>{t.why.back}</Link>
           </li>
-          {trail.map((s) => (
+          {folded && (
+            <li>
+              <button type="button" className="trail-more" aria-label={t.why.trailMore} onClick={() => setWhole(true)}>
+                …
+              </button>
+            </li>
+          )}
+          {(folded ? trail.slice(-TRAIL_END) : trail).map((s) => (
             <li key={`${s.node}/${s.entity}/${s.context}`}>
               <Link to={whyLink(id, s.node, s.entity, s.context)}>{title(s)}</Link>
             </li>
@@ -152,10 +168,9 @@ export function WhyPage() {
               <h2 id="why-inputs">{t.why.inputs}</h2>
               {counting.length > 0 && <ul className="chain">{counting.map(inputRow)}</ul>}
               {nothing.length > 0 && (
-                <details className="more">
-                  <summary>{t.why.nothing(nothing.length)}</summary>
+                <Fold label={t.why.nothing(nothing.length)}>
                   <ul className="chain">{nothing.map(inputRow)}</ul>
-                </details>
+                </Fold>
               )}
             </section>
           )}
@@ -191,8 +206,7 @@ export function WhyPage() {
                 })}
               </ul>
               {unanswered.length > 0 && (
-                <details className="more">
-                  <summary>{t.why.unanswered(unanswered.length)}</summary>
+                <Fold label={t.why.unanswered(unanswered.length)}>
                   <ul className="chain">
                     {unanswered.map((fact) => {
                       const q = askedAbout(fact.key);
@@ -210,7 +224,7 @@ export function WhyPage() {
                       );
                     })}
                   </ul>
-                </details>
+                </Fold>
               )}
             </section>
           )}

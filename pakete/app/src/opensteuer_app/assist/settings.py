@@ -23,6 +23,7 @@ from opensteuer_app.assist import device, included
 from opensteuer_app.assist.network import Steps
 from opensteuer_app.assist.providers import (
     PRESETS,
+    AnthropicMessages,
     ChatCompletions,
     ConfigError,
     Provider,
@@ -129,7 +130,7 @@ def _included() -> Provider:
     service = included.current().model
     if service is None:
         raise ConfigError("not_included")
-    wire = ChatCompletions("max_tokens")
+    wire = AnthropicMessages() if service.messages_api else ChatCompletions("max_tokens")
     return Provider(
         included.NAME, wire, service.base, service.operator, service.name, daily_limit=INCLUDED_PER_DAY
     )

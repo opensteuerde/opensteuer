@@ -7,6 +7,7 @@ import { handOver, isBackup } from '../browser/handover';
 import { download } from '../components/SaveFile';
 import { DEVICE_PATH, useEdition } from '../edition';
 import { t } from '../texts';
+import type { Assessment } from '../types';
 import { Button, buttonClass, Icon, type ButtonVariant } from '../ui';
 import { caseLink } from './links';
 import { d } from './texts';
@@ -21,7 +22,8 @@ function importError(error: unknown): string {
   return t.exchange.failed;
 }
 
-export function ImportCase({ variant = 'quiet' }: { variant?: ButtonVariant }) {
+/** `leadTo`: where to go on with the loaded case, by default its overview. */
+export function ImportCase({ variant = 'quiet', leadTo = (a) => caseLink(a.id) }: { variant?: ButtonVariant; leadTo?: (loaded: Assessment) => string }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const edition = useEdition();
@@ -44,7 +46,7 @@ export function ImportCase({ variant = 'quiet' }: { variant?: ButtonVariant }) {
       }
       const imported = await api.importCase(text, t.exchange.defaultHousehold);
       await client.invalidateQueries({ queryKey: ['cases'] });
-      navigate(caseLink(imported.id));
+      navigate(leadTo(imported));
     } catch (e) {
       setError(importError(e));
     }

@@ -1,6 +1,8 @@
 // Crypto in four steps: files, what they leave open, the result, and when the rest becomes tax-free. The server
 // holds the state; the address only says which step is on screen.
 
+import { Waiting } from '../flow/Waiting';
+import { Failed } from '../components/Failed';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
@@ -35,10 +37,10 @@ export function CryptoPage() {
   const params = useParams();
   const id = Number(params.id);
   const person = params.person ?? '';
-  const { loaded, failed } = useCase(id);
+  const { loaded, failed, missing } = useCase(id);
   const crypto = useCrypto(id, person);
-  if (failed || crypto.isError) return <p className="page ui-field-error">{t.loadFailed}</p>;
-  if (!loaded || !crypto.data) return <p className="page muted">{t.loading}</p>;
+  if (failed || crypto.isError) return <Failed missing={missing} />;
+  if (!loaded || !crypto.data) return <Waiting />;
   return <Steps id={id} person={person} loaded={loaded} view={crypto.data} />;
 }
 

@@ -22,16 +22,14 @@ const receiver = (status: Status) => (status.provider === 'compatible' || status
 const included = {
   title: 'In der Beta dabei',
   free: 'Du brauchst keinen Schlüssel.',
-  goes: {
-    model: (name: string) => `Deine Fragen an Batzi gehen an die KI von ${name}.`,
-    speech: (name: string) => `Was du sagst und was Batzi vorliest, geht an ${name}.`,
-  },
+  /** After the name of the receiver. */
+  goes: { model: 'beantwortet deine Fragen.', speech: 'hört dir zu und liest vor.' },
   more: {
-    model: () => 'Deine Angaben sieht sie nur, wenn du unten den Haken setzt.',
-    speech: (name: string) => `Auch Werte, die Batzi vorliest, aber keine Namen und Adressen. ${name} sagt nicht, wie lange es das aufbewahrt.`,
+    model: 'Bekommt, was du Batzi schreibst oder fragst.',
+    speech: 'Bekommt deine Stimme und die Texte, auch Werte. Namen und Adressen nicht. Wie lange es das aufbewahrt, sagt es nicht.',
   },
-  seesCase: 'Batzi darf auch meine Angaben sehen.',
-  seesCaseMore: (name: string) => `Dann erklärt er dein Ergebnis. Auch das geht an ${name}, ohne Namen und Adressen.`,
+  seesCase: 'Batzi darf auch meine Angaben sehen',
+  seesCaseMore: (name: string) => `Dann erklärt er dein Ergebnis. Sie gehen an ${name}, ohne Namen und Adressen.`,
   agree: 'Einverstanden',
   begin: 'Einverstanden, loslegen',
   only: { model: 'Nur Schreiben', speech: 'Nur die Stimme' },

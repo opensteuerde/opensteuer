@@ -33,7 +33,7 @@ it('shows line, Kennzahl and value, names the forms and copies the text for the 
   const row = screen.getByText('Bruttoarbeitslohn').closest('li') as HTMLElement;
   expect(row).toHaveTextContent('Zeile 5 · Kz 110');
   expect(row).toHaveTextContent('48.250 €');
-  expect(row).toHaveTextContent('Hat das Finanzamt meist schon, nur vergleichen');
+  expect(row).toHaveTextContent('Nur vergleichen');
   await user.click(within(row).getByRole('button', { name: /kopieren/ }));
   expect(await navigator.clipboard.readText()).toBe('48250');
   expect(screen.getByText(/schickt nichts ans Finanzamt/)).toBeInTheDocument();
@@ -82,6 +82,20 @@ it('says what is missing instead of a value and offers nothing to copy', async (
   expect(screen.getAllByRole('button', { name: /eingetragen$/ })).toHaveLength(1);
 });
 
+it('shows the lines of the published forms and the other answers without numbers', async () => {
+  const server = serve([line({ id: 'cash:a:29:100::0', line: '29', kz: '100', label: 'Waren und Material' })]);
+  server.forms = { ...server.forms!, available: false, forms: [{ ...server.forms!.forms[0]!, name: 'Anlage EÜR' }] };
+  const bonus = question('tp.{taxpayer}.bonus', 'work');
+  server.catalogue = { ...catalogue, questions: [{ ...bonus, text: { ...bonus.text!, form: 'Anlage N, Bonus' } }] };
+  server.facts = { 'tp.p1.bonus': '100.00' };
+  renderApp('/fall/1/formular');
+  expect(await screen.findByText('Für 2026 gibt es amtlich erst einen Teil der Formulare. Nur bei denen stehen hier Zeilennummern.')).toBeInTheDocument();
+  expect(screen.getByText('Zeile 29 · Kz 100')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Anlage N' })).toBeInTheDocument();
+  // The list of all forms to fill in comes with the last form.
+  expect(screen.queryByRole('navigation', { name: 'Diese brauchst du' })).toBeNull();
+});
+
 it('groups the answers without numbers for a year whose forms are not published', async () => {
   const server = newServer();
   const bonus = question('tp.{taxpayer}.bonus', 'work');
@@ -92,4 +106,16 @@ it('groups the answers without numbers for a year whose forms are not published'
   expect(await screen.findByText('Die amtlichen Formulare für 2026 gibt es noch nicht, deshalb stehen hier keine Zeilennummern.')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Anlage N' })).toBeInTheDocument();
   expect(screen.queryByText(/^Zeile/)).toBeNull();
+});
+
+it('calls only the line copied last copied', async () => {
+  const user = userEvent.setup();
+  serve([line({}), line({ id: 'n:p1:6', line: '6', kz: '140', label: 'Lohnsteuer', value: '1,20 €', copy: '1,20' })]);
+  renderApp('/fall/1/formular');
+  const [first, second] = (await screen.findAllByRole('button', { name: /kopieren/ })) as [HTMLElement, HTMLElement];
+  await user.click(first);
+  await waitFor(() => expect(first).toHaveTextContent('Kopiert'));
+  await user.click(second);
+  await waitFor(() => expect(second).toHaveTextContent('Kopiert'));
+  expect(first).not.toHaveTextContent('Kopiert');
 });

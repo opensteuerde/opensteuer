@@ -4,7 +4,7 @@ import { useId, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useCountUp } from '../../components/useCountUp';
 import { absMoney, signOf, toCents } from '../../money';
-import { Icon } from '../../ui';
+import { Fold, Icon } from '../../ui';
 import { Accept } from './Accept';
 import { b, balanceText, balanceWord, euros } from './texts';
 import type { BreakdownBlock, CompareBlock, Day, DeadlineBlock, ResultBlock } from './types';
@@ -71,13 +71,9 @@ export function Result({ block, caseId, onLeave }: { block: ResultBlock; caseId:
 /** What stands behind a figure, folded away. */
 function More({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="block-more">
-      <summary>
-        {label}
-        <Icon name="chevron" />
-      </summary>
-      <div>{children}</div>
-    </details>
+    <Fold inside className="block-more" label={label}>
+      {children}
+    </Fold>
   );
 }
 

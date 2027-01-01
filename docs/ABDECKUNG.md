@@ -53,7 +53,7 @@ hier nicht Teil der Matrix.
 
 | Block | Zeilen | Status | Hinweis |
 |---|---|---|---|
-| Antragsarten: ESt-Erklärung, Veranlagungsantrag | 1 | n/a | Die Engine unterscheidet Pflicht- und Antragsveranlagung (`assessment_reason`, § 46 Abs. 2 Nr. 1–4). Nr. 6 und 7 (Wiederheirat, EU-Ehegatte) stehen in `docs/engine/e1a-employees.md` als NotSupported, im Code gibt es dafür aber keine Prüfung (siehe 7.1). |
+| Antragsarten: ESt-Erklärung, Veranlagungsantrag | 1 | n/a | Die Engine unterscheidet Pflicht- und Antragsveranlagung (`assessment_reason`, § 46 Abs. 2 Nr. 1–4). Ob jemand abgeben muss, sagt `filing_duty` (§ 56 EStDV). |
 | Festsetzung Arbeitnehmer-Sparzulage | 1, 34 | vollständig | E3j: `employee_savings_bonus` (20 % / 9 %, Einkommensgrenze); eigener Wert, nicht im Saldo. Mehrere Verträge gleicher Art: NotSupported. |
 | Erklärung zur Festsetzung der Kirchensteuer auf Kapitalerträge | 2 | fehlt | Keine Abfrage zum Sperrvermerk. Die Kirchensteuer auf Kapitalerträge selbst wird gerechnet (nur Abzug und Anrechnung). |
 | Erklärung zur Feststellung des verbleibenden Verlustvortrags | 1 | nur Kern | `loss_carryforward_closing`, `donation_carryforward_closing` und die Töpfe der anderen Verluste; die App fragt Vorträge nicht ab (Eingang über `PUT /carryforwards`). |
@@ -95,7 +95,7 @@ Zeilenbereiche aus der Anleitung zur Anlage N („Zeile 4 bis 17“ und folgende
 | Häusliches Arbeitszimmer | 57 | vollständig | `home_office_room_expenses` (E3b-1): nur in Monaten, in denen es der Mittelpunkt ist; das Größere aus tatsächlichen Kosten und 105 € je Monat; Tagespauschale in diesen Monaten ausgeschlossen. |
 | Tagespauschale Homeoffice | 58–59 | vollständig | `home_office_allowance`, 6 € je Tag, höchstens 210 Tage (1.260 €). |
 | Fortbildungskosten | 60 | vollständig | `training_expenses` (E3b-1): Kosten minus steuerfreie Erstattungen. Erstausbildung/Erststudium: Startprüfung `vocational_training`. |
-| Weitere Werbungskosten (Gewerkschaft, Bewerbung, Kontoführung, Telefon …) | 61–64 | vollständig | `union_fees` (2026 zusätzlich zum Pauschbetrag, § 9a Satz 3), `minor_work_expenses` (Bewerbung, Kontopauschale 16 €, Telefon/Internet 20 %, höchstens 20 €/Monat; Pauschalen Verwaltungspraxis, Parameter ungeprüft). `other_work_expenses` bleibt als Sammelposten. |
+| Weitere Werbungskosten (Gewerkschaft, Bewerbung, Kontoführung, Telefon …) | 61–64 | vollständig | `union_fees` (2026 zusätzlich zum Pauschbetrag, § 9a Satz 3; Berufsverbände und Kammern dann in `association_fees` unter dem Pauschbetrag), `minor_work_expenses` (Bewerbung, Kontopauschale 16 €, Telefon/Internet 20 %, höchstens 20 €/Monat; Pauschalen Verwaltungspraxis). `other_work_expenses` bleibt als Sammelposten. |
 | Reisekosten Auswärtstätigkeit (Fahrt, Übernachtung, Verpflegungspauschalen) | 65–77 | teilweise | `business_travel_expenses` (E3b-1): Inland, eigenes Auto 0,30 €/km, 14/28 € mit Kürzung 20 %/40 %, Übernachtung, Erstattungen. Ausland mit Länderpauschalen: E3h. Dreimonatsfrist überschritten und Fahrten mit anderen Fahrzeugen als dem eigenen Auto: NotSupported oder als tatsächliche Kosten. E3o: Pauschale für Berufskraftfahrer 9 € je Tag (Z. 70). E4c: Reiseziel aus der Liste der BMF-Schreiben, fehlendes Land zählt wie Luxemburg. |
 | Werbungskosten in Sonderfällen | 78–83 | teilweise | E3o: Werbungskosten zu Versorgungsbezügen (Z. 78). Übrige Sonderfälle fehlen. |
 | Arbeitnehmer-Pauschbetrag (1.230 €) | – | vollständig | `work_expenses` setzt das Größere von Ist-Kosten und Pauschbetrag an. |
@@ -131,7 +131,7 @@ Zeilenbereiche aus der Anleitung zur Anlage N („Zeile 4 bis 17“ und folgende
 | Leibrenten aus privaten Rentenversicherungen (Ertragsanteil) | 13–18 | vollständig | `pension_kind = annuity`, Ertragsanteil nach Alter bei Rentenbeginn. |
 | Zeitrenten | 15, 21 | teilweise | Abgekürzte Leibrenten (§ 55 Abs. 2 EStDV): `pension_kind = temporary`. Reine Zeitrenten ohne Lebensabhängigkeit (Zinsanteil nach § 20 Abs. 1 Nr. 7) sind nicht modelliert. |
 | Leibrenten aus sonstigen Verpflichtungsgründen | 19–24 | vollständig | Gleiche Behandlung wie `annuity` (Ertragsanteil nach dem Alter der maßgebenden Person), siehe E3d. |
-| Werbungskosten bei Renten | 25–26 | vollständig | E3p: `pension_expenses`, tatsächliche Kosten (`pension_costs` je Rente) oder einmal 102 € je Person für alle Einnahmen nach § 22 Nr. 1, 1a und 5. |
+| Werbungskosten bei Renten | 25–26 | vollständig | E3p: `pension_expenses`, tatsächliche Kosten (`pension_costs` je Rente) oder einmal 102 € je Person für alle Einnahmen nach § 22 Nr. 1, 1a und 5. Ab 2026 zählen Gewerkschaftsbeiträge daneben (`pension_union_fees`, bei Pensionen `service_pension_union_fees`, § 9a Satz 3). |
 | Steuerstundungsmodelle, Ansässigkeit Belgien | 27–29 | fehlt | |
 | Leistungen aus Altersvorsorgeverträgen (Riester) und betrieblicher Altersversorgung (Anlage R-AV/bAV) | 4–33 | teilweise | E3d: `pension_kind = payout`, je Leistungsmitteilung (§ 22 Nr. 5 Satz 7) Zeilen `pension_payout_full`, `_life_annuity`, `_difference`. Kapitalauszahlung/schädliche Verwendung/Wohnförderkonto (§ 34, § 92a): Startprüfung `retirement_payout_special`. E3p: Nr. 2 (Pensionsfonds, `payout_fund`) und Nr. 4 (`payout_share`) der Leistungsmitteilung, Kosten. |
 | Ausländische Renten (R-AUS) | 4–37 | teilweise | E3p: alle Rentenarten nach deutschen Regeln, Fremdwährung, Abkommen nach Angabe der Person (nur Deutschland, Progressionsvorbehalt, Anrechnung). Unklares Abkommen, Einmalzahlungen und Nachzahlungen: NotSupported. |
@@ -313,7 +313,7 @@ Zeilenbereiche aus der Anleitung zur Anlage N („Zeile 4 bis 17“ und folgende
 | Verlustabzug (Rücktrag, Vortrag, Mindestbesteuerung) | vollständig | `losses.py`; Zuordnung bei teilweise abziehbaren Vorträgen beider Ehegatten: NotSupported. |
 | Witwensplitting, Gnadensplitting (§ 32a Abs. 6) | vollständig | E3c, siehe 2 und `docs/engine/e3c-family.md`. |
 | Steuerabzugsbeträge, Vorauszahlungen | vollständig | `withheld_income_tax` (Lohn- und Kapitalertragsteuer), `prepaid_income_tax`, `prepaid_solidarity`, `prepaid_church_tax` (Vorauszahlungen, § 36 Abs. 2 Nr. 1 EStG). Bei Einzelveranlagung zählt der eingegebene Anteil. |
-| Pflichtveranlagung (§ 46 Abs. 2 Nr. 1–4) | vollständig | `assessment_reason`; Nr. 5–8 fehlen (siehe 7.1). |
+| Pflicht zur Abgabe (§ 25 Abs. 3 EStG, § 56 EStDV, § 46 Abs. 2 Nr. 1–7) | teilweise | `filing_duty`, `assessment_reason`; nicht gefragt: Nr. 4a Buchst. d, Nr. 5 mit § 39c Abs. 3 (`docs/app/e5d-filing.md`). |
 
 ## 6. Änderungen 2025 und 2026
 
@@ -325,8 +325,8 @@ Belegt (Haufe-Übersicht und Anleitung):
 - Neu in der Anleitung 2025 („Neu!“): Mobilitätsprämie (Antrag Z. 3 des Hauptvordrucks, Anlage Mobilitätsprämie),
   Pflichtveranlagung bei Lohnsteuerklasse mit Großbuchstaben S bei früheren Dienstverhältnissen, Antrag für
   Auslandswohnsitz mit familienbezogenen Vergünstigungen, Anlage Zinsschranke und Photovoltaik-Steuerfreiheit.
-- EÜR 2026 liegt bei der BMF bereits vor (Datei `2026-09-01-anlage-EUER-2026`). Die Hauptvordrucke 2026 waren
-  am 17.12.2026 nicht abrufbar.
+- EÜR 2026 mit AVEÜR und SZ ist veröffentlicht (BMF 01.09.2026) und im Register. Die übrigen Vordrucke 2026 waren
+  am 01.01.2027 nicht abrufbar.
 
 Aus dem Code belegt: 2026 Entfernungspauschale 0,38 € ab Kilometer 1 (Steueränderungsgesetz 2025, BGBl. 2025 I Nr.
 363), Kinderfreibetrag 3.414 €, Kindergeld 259 €.
@@ -354,8 +354,8 @@ doppelte Haushaltsführung, Sparzulage. Wer eine dieser Angaben hat, bekommt ein
 
 ### 7.3 Steuerliche Werte 2025
 
-Alle Einträge in `regeln/2025/` sind an der Quelle geprüft bis auf vierzehn: `church_tax_rates` und acht Landesregeln
-`rules_*`, `move_abroad_rule` und `move_abroad_months` in `church-tax.yaml`, `employment.account_fee_flat` (16 € Kontoführung), der Basiszins des Vorjahres
+Alle Einträge in `regeln/2025/` sind an der Quelle geprüft bis auf dreizehn: `church_tax_rates` und acht Landesregeln
+`rules_*`, `move_abroad_rule` und `move_abroad_months` in `church-tax.yaml`, der Basiszins des Vorjahres
 (`capital.advance_lump_sum_base_rate_previous_year`) und `provisions.health_sick_pay_reduction_rounding`. Maßgeblich ist
 das Feld `checked` in den Dateien; Gründe stehen in `regeln/QUELLE.md`, Abschnitt „Unchecked parameters“.
 
@@ -367,7 +367,7 @@ das Feld `checked` in den Dateien; Gründe stehen in `regeln/QUELLE.md`, Abschni
 | 2023 | 23 Dateien (alle Themen) | Rechenbereit und in der App wählbar (E3i-2), Vordruckzeilen 2023 im Register. Geprüfte Werte in der Fassung für 2023 gelesen, rückwirkende Änderungen des Wachstumschancengesetzes eingeschlossen; ungeprüft und abgelehnt wie 2024. Die Energiepreispauschale für Rentner wird gefragt, wenn sie erst 2023 kam. |
 | 2024 | 23 Dateien (alle Themen) | Rechenbereit und in der App wählbar (E3i-2, `docs/engine/e3i-years.md`), Vordruckzeilen 2024 im Register. Geprüfte Werte in der Fassung für 2024 gelesen; ungeprüft sind 13 Einträge der Kirchensteuer, `foreign.states_with_rent_credited` und `provisions.health_sick_pay_reduction_rounding`. Abgelehnt: konfessionsverschiedene Paare in Ländern ohne gelesenen Beschluss für 2024. |
 | 2025 | 23 Dateien (alle Themen) | Rechenbereit und in der App wählbar (E3i), Prüfstand in 7.3. Knoten verzweigen nicht nach Jahr; Formunterschiede stehen in den Regeln (z. B. Pendlerstaffel). |
-| 2026 | 23 Dateien | Geprüft gegen den Gesetzestext (Stand 16.12.2026). |
+| 2026 | 25 Dateien | Geprüft gegen den Gesetzestext (Stand 01.01.2027, mit dem Jahressteuergesetz 2026). |
 
 Für mehrere Jahre fehlt außerdem:
 
@@ -376,10 +376,10 @@ Für mehrere Jahre fehlt außerdem:
 - **Jahresabhängige Knotenlogik** (Verweis auf `docs/engine/e1b-business-and-calibration.md`, 2025-Staffel) ist
   nur durch Tabellen in den Regeln gelöst; neue Formänderungen (z. B. Wegfall der Staffel) brauchen einen
   Mechanismus für Formwechsel zwischen Jahren.
-- **Formularfeldregister** (E2c): da für 2023 bis 2025, für 2026 gibt es die Vordrucke noch nicht.
+- **Formularfeldregister** (E2c): da für 2023 bis 2025, für 2026 erst die Anlage EÜR mit AVEÜR und SZ. Die übrigen Vordrucke fehlen noch.
 - **Fest eingebaute Annahmen 2026** in den Texten der App (z. B. „Hattest du 2026 Einnahmen…“) müssen
   jahresabhängig werden.
-- Eine Antragsveranlagung 2025 ist laut Anleitung bis 31.12.2029 möglich; 2024 bis 31.12.2028, 2023 bis 31.12.2027. Das ist die Begründung für E3i, nicht für 2021 an einer eigenen Quelle geprüft.
+- Eine Antragsveranlagung 2025 ist laut Anleitung bis 31.12.2029 möglich; 2024 bis 02.01.2029 (31.12.2028 ist ein Sonntag), 2023 bis 31.12.2027. Das ist die Begründung für E3i, nicht für 2021 an einer eigenen Quelle geprüft.
 
 ## 9. Lücken nach Häufigkeit und Aufwand
 
@@ -458,7 +458,7 @@ Amtliche Quellen (gelesen):
   <https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2025>
 - BMF-Schreiben vom 29.08.2025, Anlage EÜR 2025 (GZ IV C 6 - S 2142/00023/010/001):
   <https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-08-29-anlage-EUER-2025.pdf?__blob=publicationFile&v=3>
-- Anlage EÜR 2026 (nur Verweis, nicht gelesen):
+- Anlage EÜR 2026 (gelesen am 01.01.2027):
   <https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-09-01-anlage-EUER-2026.pdf?__blob=publicationFile&v=4>
 - EZVA 2025 (nur Fundstelle, nicht gelesen):
   <https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Altersvorsorge/2025-10-17-vordruck-ezva.pdf?__blob=publicationFile&v=2>

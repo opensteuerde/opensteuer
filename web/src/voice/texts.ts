@@ -106,7 +106,10 @@ export const v = {
   rare: (names: string) => `Selteneres kannst du tippen: ${names}`,
   setup: {
     title: 'Sprechen statt tippen',
-    intro: 'Batzi stellt dir die Fragen und hört auf deine Antwort. Wir speichern keine Aufnahme.',
+    intro: 'Batzi fragt, du antwortest. Wir speichern keine Aufnahme.',
+    /** A short exchange that shows how it goes; read out as one picture. */
+    example: { question: 'Wie weit ist es zur Arbeit?', answer: 'So zwanzig Kilometer.', value: '20 km', label: 'Beispiel: Batzi fragt nach dem Arbeitsweg, du sagst zwanzig Kilometer, eingetragen wird 20 km.' },
+    close: 'Schließen',
     loading: 'Einen Moment',
     roles: { listen: 'Wer hört dir zu?', speak: 'Wer liest dir vor?' },
     voices: 'Wie soll Batzi klingen?',

@@ -492,6 +492,9 @@ def test_union_fees_sum() -> None:
         (2025, {"training_costs": "2000", "union_fees": "100"}, "2100"),
         (2026, {"union_fees": "100"}, "1330"),  # only union fees: lump sum plus fees
         (2025, {"union_fees": "100"}, "1230"),
+        # A professional association or chamber is no union: it stays under the lump sum (§ 9a Satz 3).
+        (2026, {"association_fees": "300", "union_fees": "100"}, "1330"),
+        (2026, {"association_fees": "300", "training_costs": "1000", "union_fees": "100"}, "1400"),
         (2026, {"training_costs": "1000", "other_work_expenses": "300"}, "1300"),  # free sum still adds
     ],
 )

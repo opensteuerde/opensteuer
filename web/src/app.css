@@ -22,8 +22,10 @@
     color: var(--accent);
     text-underline-offset: 0.2em;
   }
-  a:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -62,6 +64,79 @@
   }
   .sheet--result .ui-money {
     color: inherit;
+  }
+  /* To pay, or nothing either way: quiet paper, only the amount is marked. */
+  .sheet--calm {
+    --on-deep: var(--ink);
+    --on-deep-soft: var(--ink-soft);
+    background: var(--page);
+  }
+  /* The first time a refund is there: the highlighter goes over the black sheet while the amount counts up. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet--reveal {
+      background: linear-gradient(var(--marker), var(--marker)) no-repeat left / 100% 100% var(--deep);
+      animation: sheet-pull 1100ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+      & > * {
+        animation: sheet-ink 1100ms linear backwards;
+      }
+      & .ui-money--figure {
+        display: inline-block;
+        transform-origin: left bottom;
+        animation: sheet-there 420ms 1380ms cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+      & .finish {
+        animation: sheet-after 360ms 1300ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      }
+    }
+  }
+  .finish {
+    display: grid;
+    justify-items: start;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
+    & > p {
+      max-width: 30rem;
+      color: var(--on-deep-soft);
+      font-size: var(--text-ui);
+      text-wrap: pretty;
+    }
+    & > .ui-button {
+      min-width: min(100%, 15rem);
+    }
+  }
+  /* The main action on a sheet stands out from it. */
+  .on-sheet.on-sheet {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    background: var(--on-deep);
+    color: var(--on-marker);
+    font-size: var(--text-body);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .on-sheet.on-sheet:hover {
+      background: var(--marker);
+      color: var(--on-marker);
+    }
+  }
+  .sheet--result .on-sheet.on-sheet {
+    background: var(--on-marker);
+    color: var(--marker);
+  }
+  @media (hover: hover) {
+    .sheet--result .on-sheet.on-sheet:hover {
+      background: var(--on-marker);
+      color: var(--on-tab);
+    }
+  }
+  .sheet--calm .on-sheet.on-sheet {
+    background: var(--ink);
+    color: var(--page);
+  }
+  @media (hover: hover) {
+    .sheet--calm .on-sheet.on-sheet:hover {
+      background: var(--accent-hover);
+    }
   }
   .marked,
   .sheet:not(.sheet--result) .ui-money--figure {
@@ -106,11 +181,17 @@
     min-height: 100dvh;
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 2.75rem;
     color: var(--ink);
     text-decoration: none;
   }
-  .brand:hover {
-    text-decoration: none;
+  @media (hover: hover) {
+    .brand:hover {
+      text-decoration: none;
+    }
   }
   .brand-name {
     font-size: 1.25rem;
@@ -168,9 +249,11 @@
     font-weight: 600;
     text-decoration: none;
   }
-  .nav-item:hover {
-    color: var(--ink);
-    text-decoration: none;
+  @media (hover: hover) {
+    .nav-item:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
   }
   .nav-item.active {
     color: var(--ink);
@@ -199,8 +282,10 @@
     padding-inline: 0.625rem;
     color: var(--ink);
   }
-  .ask:hover:not(:disabled) {
-    background: var(--ground-strong);
+  @media (hover: hover) {
+    .ask:hover:not(:disabled) {
+      background: var(--ground-strong);
+    }
   }
   /* An upright tablet has no room for this word next to the pages. */
   @media (max-width: 899px) {
@@ -217,7 +302,7 @@
       display: none;
     }
     .shell--focus .topbar:not(:has(.where)) .brand {
-      display: block;
+      display: inline-flex;
     }
   }
   @media (min-width: 768px) {
@@ -228,6 +313,10 @@
     }
     .topbar-end {
       grid-column: 3;
+    }
+    .shell--focus .topbar {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 1.25rem;
     }
     .pages {
       position: static;
@@ -240,7 +329,7 @@
       flex: none;
       flex-direction: row;
       gap: 0.5rem;
-      min-height: 2.5rem;
+      min-height: 2.75rem;
       max-width: none;
       padding: 0 1.125rem;
       border-radius: 99rem;
@@ -275,8 +364,10 @@
     text-align: left;
     cursor: pointer;
   }
-  .where:hover {
-    background: var(--ground-strong);
+  @media (hover: hover) {
+    .where:hover {
+      background: var(--ground-strong);
+    }
   }
   .progress {
     position: absolute;
@@ -327,6 +418,12 @@
       flex: 1 1 auto;
       min-width: 0;
     }
+    /* As high for a finger as the other buttons, without looking it. */
+    & .station::after {
+      content: '';
+      position: absolute;
+      inset: -0.375rem 0 -0.5rem;
+    }
     & li:has(> .station--current) {
       flex-grow: 8;
     }
@@ -358,10 +455,12 @@
     gap: 0.25rem;
     white-space: nowrap;
   }
-  .station:hover .station-name {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    .station:hover .station-name {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
   .station--current .station-name {
     color: var(--ink);
@@ -442,10 +541,12 @@
     gap: 0.75rem;
     font-weight: 600;
   }
-  .section:hover,
-  .substep:hover {
-    background: var(--surface);
-    text-decoration: none;
+  @media (hover: hover) {
+    .section:hover,
+    .substep:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
   }
   .section-mark {
     display: grid;
@@ -468,7 +569,6 @@
     margin: 0 0 0.5rem 2.25rem;
   }
   .substep {
-    min-height: 2.5rem;
     color: var(--ink-soft);
   }
   .substep[aria-current] {
@@ -489,7 +589,7 @@
   .flow--summary {
     max-width: 48rem;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .flow {
       padding: 3.5rem 2rem 0;
     }
@@ -509,6 +609,18 @@
     flex-direction: column;
     gap: 1.5rem;
     min-width: 0;
+  }
+  /* With room below a short question the button stays near it, always at the same height, instead of at the end of the screen. */
+  @media (min-width: 640px) {
+    .shell--focus .flow > .step {
+      flex: 0 1 auto;
+      min-height: min(100dvh - 9.5rem, 46rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    .shell--focus .flow > .step {
+      min-height: min(100dvh - 11.5rem, 34rem);
+    }
   }
   .question {
     font-size: var(--text-question);
@@ -552,12 +664,15 @@
     & .brand,
     & .where,
     & .ask,
+    & .topbar .icon-button,
     & .result--compact {
       color: var(--on-tab);
     }
-    & :is(.where, .ask):hover {
-      background: var(--tab-deep);
-      color: var(--on-tab);
+    @media (hover: hover) {
+      & :is(.where, .ask):hover {
+        background: var(--tab-deep);
+        color: var(--on-tab);
+      }
     }
     & .topbar .batzi-head {
       fill: var(--on-tab);
@@ -593,7 +708,7 @@
   }
   /* A phone needs the room for the answers: the picture stands beside the button that listens, on later steps the button is a
      round one beside the question. */
-  @media (max-width: 767px) {
+  @media (max-width: 639px) {
     .shell--focus[data-tab] .step-head {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -640,28 +755,51 @@
         margin-top: 0.5rem;
         margin-bottom: -1.25rem;
         & > svg {
-          width: 58%;
+          /* Beside the button, never below it. */
+          width: min(58%, 100vw - 13rem);
           margin-left: auto;
         }
-      }
-    }
-    @media (max-width: 359px) {
-      .shell--focus[data-tab] .step-head--opening:has(> .voice-start) > .picture > svg {
-        width: 44%;
       }
     }
     .flow--start .step-head:not(.step-head--opening) > .step-intro {
       display: none;
     }
   }
-  @media (min-width: 768px) {
+  /* An upright tablet: the words on the left, the picture beside them on the lower edge, on every step. */
+  @media (min-width: 640px) {
     .shell--focus[data-tab] .step-head {
       margin-top: -3.5rem;
-      padding-block: 2rem 2.5rem;
+      padding-block: 1.75rem 2rem;
     }
-    .shell--focus[data-tab] .step-head--opening > .picture {
-      height: 13rem;
-      margin-bottom: -2.5rem;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .shell--focus[data-tab] .step-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      column-gap: 2rem;
+      min-height: 11rem;
+      & > * {
+        grid-column: 1;
+      }
+      & > .question {
+        align-self: end;
+      }
+      & > .voice-start {
+        align-self: start;
+      }
+      & > .picture,
+      &.step-head--opening > .picture {
+        display: block;
+        grid-area: 1 / 2 / span 4;
+        align-self: end;
+        width: clamp(12rem, 30vw, 18rem);
+        height: clamp(8rem, 20vw, 12rem);
+        margin: 0 0 -2rem;
+      }
+      & > .picture--thing {
+        margin-bottom: -1rem;
+      }
     }
   }
   @media (min-width: 1024px) {
@@ -673,12 +811,14 @@
         gap: 0;
         background: linear-gradient(to right, var(--tab) var(--side), var(--ground) var(--side));
       }
-      & :is(.where, .ask, .result--compact) {
+      & :is(.where, .ask, .topbar .icon-button, .result--compact) {
         color: var(--ink);
       }
-      & :is(.where, .ask):hover {
-        background: var(--ground-strong);
-        color: var(--ink);
+      @media (hover: hover) {
+        & :is(.where, .ask):hover {
+          background: var(--ground-strong);
+          color: var(--ink);
+        }
       }
       & .topbar .batzi-head {
         fill: var(--tab-ink);
@@ -814,9 +954,13 @@
   .pick:active:not(:disabled) .thing svg {
     scale: 0.94;
   }
-  .pick:hover:not(:disabled),
   .pick[aria-pressed='true'] {
     border-color: var(--ink);
+  }
+  @media (hover: hover) {
+    .pick:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
   }
   .pick[aria-pressed='true']:not(.pick--no) {
     background: var(--marker);
@@ -919,16 +1063,9 @@
     padding-inline: 0.625rem;
   }
   .laundry,
-  .laundry-more[open] {
+  .laundry-more > .fold-body {
     display: grid;
     gap: 1rem;
-  }
-  .laundry-more > summary {
-    width: fit-content;
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
   }
   .laundry-sum:not(:empty) {
     width: fit-content;
@@ -975,6 +1112,10 @@
     align-items: center;
     column-gap: 1.5rem;
     row-gap: 0.125rem;
+  }
+  /* Two short answers need little room, the words before them a lot. */
+  .row .ui-field:has(> .ui-choices--segments) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .row .ui-field > * {
     grid-column: 2;
@@ -1065,6 +1206,7 @@
     align-items: center;
     & > * {
       grid-column: 1 / -1;
+      justify-self: stretch;
     }
     & > .ui-field-hint {
       grid-area: 1 / 1;
@@ -1073,7 +1215,7 @@
       grid-area: 1 / 2;
     }
   }
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .where > span:first-child {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1089,14 +1231,23 @@
     gap: 0.5rem;
     min-width: 0;
   }
-  .row--codes .ui-field {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .row.row--codes:not(.row--large, .row--single) .ui-field {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+    & > * {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: stretch;
+    }
   }
   .row--codes .ui-choices--segments {
     flex-wrap: nowrap;
-    gap: 0.25rem;
+    justify-content: flex-start;
+    gap: 0.375rem;
   }
-  .row--codes .ui-choice {
+  .row--codes .ui-choices--segments > .ui-choice {
+    flex: 1 1 0;
+    max-width: 5rem;
     padding-inline: 0.5rem;
   }
 
@@ -1127,14 +1278,12 @@
       color: var(--good);
     }
     & > .answered-label {
-      flex: 1;
-      min-width: 0;
+      flex: 1 0 min-content;
       color: var(--ink-soft);
     }
     & > .answered-change {
       font-size: var(--text-meta);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+      font-weight: 600;
     }
   }
   /* A long question and its answer stand below each other instead of squeezing into narrow columns. */
@@ -1376,7 +1525,7 @@
   }
   /* An offer, not a question: outlined like a button, so that it does not read as one more heading. */
   .helper-toggle {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding-inline: 1rem;
     border: 1px solid var(--line-button);
     border-radius: 99rem;
@@ -1434,14 +1583,26 @@
     max-width: none;
   }
   /* Up to seven numbers stay on one line. */
+  .helper-body .ui-field:has(> .ui-choices--list),
   .helper-body .ui-field:has(> .ui-choices--segments) {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+    & > * {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: stretch;
+    }
+    & > .ui-choices {
+      justify-content: flex-start;
+    }
   }
   .helper-body .ui-choices--segments {
     flex-wrap: nowrap;
     gap: 0.375rem;
   }
   .helper-body .ui-choices--segments > .ui-choice {
+    flex: 1 1 0;
+    max-width: 8rem;
     padding-inline: 0.25rem;
   }
   @media (max-width: 599px) {
@@ -1472,10 +1633,15 @@
       inset: -0.625rem;
     }
   }
-  .help-toggle:hover,
   .help-toggle[aria-expanded='true'] {
     background: var(--marker);
     color: var(--on-marker);
+  }
+  @media (hover: hover) {
+    .help-toggle:hover {
+      background: var(--marker);
+      color: var(--on-marker);
+    }
   }
   .help {
     display: grid;
@@ -1485,42 +1651,6 @@
     border-radius: var(--radius-control);
     background: var(--surface);
     font-size: var(--text-ui);
-  }
-  .more > summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.125rem 1rem;
-    min-height: var(--control-height);
-    padding: 0.75rem 1.25rem;
-    border: 1px solid var(--line-control);
-    border-radius: var(--radius-panel);
-    font-size: var(--text-ui);
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-  .more > summary::-webkit-details-marker {
-    display: none;
-  }
-  .more > summary:hover {
-    background: var(--page);
-  }
-  .more > summary > .ui-icon,
-  .more > summary > svg {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .more[open] > summary > svg {
-    rotate: 180deg;
-  }
-  .more-names {
-    color: var(--ink-soft);
-    font-size: var(--text-meta);
-    font-weight: 400;
-  }
-  .more[open] > summary {
-    margin-bottom: 0.75rem;
   }
   .item-list,
   .side-actions,
@@ -1536,8 +1666,10 @@
     padding-inline: 0.75rem;
     color: var(--accent);
   }
-  .side-actions .ui-button--quiet:hover {
-    background: var(--ground-strong);
+  @media (hover: hover) {
+    .side-actions .ui-button--quiet:hover {
+      background: var(--ground-strong);
+    }
   }
   .side-actions:empty {
     display: none;
@@ -1565,23 +1697,6 @@
   .tip > div {
     padding-top: 0.25rem;
   }
-  .tip summary {
-    width: fit-content;
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-    font-size: var(--text-meta);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-    list-style: none;
-  }
-  .tip summary::-webkit-details-marker {
-    display: none;
-  }
-  .tip details p {
-    color: var(--ink-soft);
-    font-size: var(--text-meta);
-  }
 
   /* ---- Wage tax certificate: upload and what was read ---- */
   .upload {
@@ -1593,6 +1708,12 @@
   }
   .upload > svg {
     color: var(--accent);
+  }
+  .upload > .thing {
+    width: 5rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-control);
+    background: var(--tab-soft, var(--surface-strong));
   }
   .upload h2 {
     font-size: var(--text-body);
@@ -1641,6 +1762,10 @@
     .upload .upload-note,
     .upload .ui-field-error {
       grid-column: 1 / -1;
+    }
+    .upload > .upload-button {
+      grid-column: 1 / -1;
+      margin-block: 0.5rem;
     }
   }
   .proposal {
@@ -1744,47 +1869,6 @@
     color: var(--ink-soft);
     font-size: var(--text-meta);
   }
-  .calendar details > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-height: var(--control-height);
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-  }
-  .calendar details > summary::-webkit-details-marker {
-    display: none;
-  }
-  .calendar details[open] > summary > .ui-icon {
-    rotate: 180deg;
-  }
-  .calendar-exports > details,
-  .calendar-months > details {
-    border-bottom: 1px solid var(--line);
-  }
-  .calendar-exports > details > p,
-  .calendar-months > details > p,
-  .calendar-months > details > .calendar-rows {
-    padding-bottom: 1rem;
-  }
-  .calendar .calendar-months > details > summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 0.75rem;
-    padding: 0.625rem 0;
-  }
-  .calendar-months > details > summary > span {
-    grid-row: 2;
-    color: var(--ink-soft);
-    font-size: var(--text-meta);
-    font-weight: 400;
-  }
-  .calendar-months > details > summary > .ui-icon {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
   .calendar-rows {
     display: grid;
     gap: 0.75rem;
@@ -1812,10 +1896,6 @@
   }
   .calendar-row > div:first-child > .calendar-missing {
     color: var(--missing);
-  }
-  .calendar-row > details {
-    grid-column: 1 / -1;
-    font-size: var(--text-meta);
   }
   .calendar-item {
     display: grid;
@@ -1866,8 +1946,10 @@
   .start-question .ui-choices--segments > .ui-choice {
     min-width: 4.5rem;
   }
-  .start-question .ui-choice:hover {
-    border-color: var(--on-marker);
+  @media (hover: hover) {
+    .start-question .ui-choice:hover {
+      border-color: var(--on-marker);
+    }
   }
   .start-people {
     padding: 0.5rem 1.25rem;
@@ -1900,8 +1982,10 @@
     min-height: 3.25rem;
     color: var(--ink);
   }
-  .action-row > .ui-button--quiet:hover {
-    background: var(--ground-strong);
+  @media (hover: hover) {
+    .action-row > .ui-button--quiet:hover {
+      background: var(--ground-strong);
+    }
   }
   .action-row > .back + .ui-button {
     margin-left: auto;
@@ -1909,7 +1993,7 @@
   .action-row > .back + .ui-button + .primary {
     margin-left: 0;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .actions {
       padding-block: 1.25rem 2rem;
     }
@@ -1922,7 +2006,7 @@
     background: var(--page);
     box-shadow: var(--shadow-float);
   }
-  @media (max-width: 767px) {
+  @media (max-width: 639px) {
     .action-row > .primary {
       flex: 1 1 auto;
       min-width: 0;
@@ -1961,7 +2045,15 @@
     font-size: var(--text-title);
   }
   .result--large .result-why {
-    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, currentcolor 12%, transparent);
+    font-weight: 600;
+    text-decoration: none;
   }
   .result-amount {
     font-weight: 700;
@@ -2055,10 +2147,6 @@
   .statement-lines > * + * {
     border-top: 1px solid var(--line);
   }
-  .statement-parts > ul {
-    padding: 0 2rem 0.875rem 0;
-    font-size: var(--text-ui);
-  }
   .statement-parts li {
     display: flex;
     justify-content: space-between;
@@ -2069,8 +2157,16 @@
   .statement-parts a {
     color: inherit;
   }
-  .statement-parts[open] > summary > .ui-icon {
-    rotate: 180deg;
+
+  .chain + .fold {
+    margin-top: 0.625rem;
+  }
+  .statement-parts > .fold-body {
+    padding-right: 2.125rem;
+  }
+  :is(.form-sources, .sv-sources) li {
+    padding-block: 0.375rem;
+    overflow-wrap: anywhere;
   }
 
   .open-list,
@@ -2100,9 +2196,17 @@
     padding: 0.875rem 1rem;
     font-weight: 600;
   }
-  .open-list a:hover,
-  .chain a:hover {
-    background: var(--surface);
+  @media (hover: hover) {
+    .open-list a:hover,
+    .chain a:hover {
+      background: var(--surface);
+    }
+  }
+  .open-who {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    font-weight: 400;
   }
   .open-list a > span:nth-last-child(2),
   .chain a > span:first-child,
@@ -2276,8 +2380,10 @@
       color: var(--ink);
       text-decoration: none;
     }
-    .form-index a:hover {
-      text-decoration: underline;
+    @media (hover: hover) {
+      .form-index a:hover {
+        text-decoration: underline;
+      }
     }
   }
 
@@ -2303,8 +2409,10 @@
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .form-needed a:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .form-needed a:hover {
+      text-decoration: underline;
+    }
   }
   .form-annexes section {
     scroll-margin-top: 6rem;
@@ -2356,17 +2464,6 @@
     background: var(--marker);
     color: var(--on-marker);
   }
-  .form-sources {
-    font-size: var(--text-meta);
-    color: var(--ink-soft);
-  }
-  .form-sources summary {
-    cursor: pointer;
-  }
-  .form-sources li {
-    margin-top: 0.375rem;
-    overflow-wrap: anywhere;
-  }
   .form-failed {
     position: sticky;
     bottom: 1rem;
@@ -2412,8 +2509,85 @@
     margin-right: 0.5rem;
     color: var(--ink-soft);
   }
+  .trail a,
+  .trail-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .trail-more {
+    min-width: 2.75rem;
+    justify-content: center;
+    margin-inline: -0.5rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .why {
     max-width: 64rem;
+  }
+  /* What adds nothing is a quiet line below the list, no box of its own. */
+  .why .more > summary {
+    display: inline-flex;
+    gap: 0.375rem;
+    padding: 0.25rem 1.25rem;
+    border: 0;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  @media (hover: hover) {
+    .why .more > summary:hover {
+      background: none;
+      color: var(--ink);
+    }
+  }
+  .why .more[open] > summary {
+    margin-bottom: 0.25rem;
+  }
+
+  /* When the data is not there: what happened, and the ways on. */
+  .failed {
+    justify-items: start;
+    gap: 0.75rem;
+    max-width: 44rem;
+    padding-top: clamp(2rem, 12vh, 7rem);
+    & > .thing {
+      width: 9rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-panel);
+      background: var(--ground-strong);
+    }
+    & > h1 {
+      margin-top: 0.75rem;
+    }
+    & > p {
+      color: var(--ink-soft);
+    }
+  }
+  .failed-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .page-waiting {
+    & > i,
+    & > b {
+      display: block;
+      border-radius: var(--radius-panel);
+      background: var(--ground-strong);
+      animation: waiting 1.4s ease-in-out infinite alternate;
+    }
+    & > i {
+      width: min(100%, 20rem);
+      height: 2.5rem;
+      border-radius: var(--radius-control);
+    }
+    & > b {
+      height: 12rem;
+    }
   }
   .why-columns {
     display: grid;
@@ -2466,19 +2640,24 @@
   .refusals li {
     display: grid;
     justify-items: start;
-    gap: 0.25rem;
+    gap: 0.5rem;
     max-width: 40rem;
   }
   .refusals li + li {
     margin-top: 1.25rem;
-    padding-top: 1.25rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--line);
   }
   .refusal-title {
-    font-size: var(--text-body);
+    margin-top: 0.25rem;
+    font-size: var(--text-title);
     font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
   .refusal-about {
+    margin-top: -0.375rem;
     color: var(--ink-soft);
     font-size: var(--text-meta);
   }
@@ -2486,7 +2665,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    margin-top: 0.25rem;
+    margin-top: 0.375rem;
     padding: 0 1.125rem;
     border: 1px solid var(--line-button);
     border-radius: 99rem;
@@ -2494,16 +2673,22 @@
     color: var(--accent);
     font-weight: 600;
   }
-  .law > div {
-    padding: 0.625rem 0;
+  .law > div + div {
     border-top: 1px solid var(--line-button);
+  }
+  .law > div:first-child {
+    padding-top: 0;
+  }
+  .law > div:not(:first-child) {
+    padding-top: 0.625rem;
+  }
+  .law > div {
+    padding-bottom: 0.625rem;
     font-size: var(--text-ui);
   }
   .law dt {
     font-size: var(--text-meta);
     color: var(--ink-soft);
-  }
-  .law dd {
   }
   @media (min-width: 1024px) {
     .why-columns:has(> .why-side) {
@@ -2539,6 +2724,32 @@
 }
 .flow[data-way='back'] {
   --from: -1.75rem;
+}
+@keyframes sheet-pull {
+  from {
+    background-size: 0 100%;
+  }
+}
+/* White on the black sheet until the marker has passed the words at the left. */
+@keyframes sheet-ink {
+  0%,
+  24% {
+    filter: invert(1);
+  }
+  34% {
+    filter: none;
+  }
+}
+@keyframes sheet-there {
+  40% {
+    transform: scale(1.06);
+  }
+}
+@keyframes sheet-after {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
 }
 @keyframes step-in {
   from {
@@ -2639,7 +2850,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow--waiting :is(i, b) {
+  .flow--waiting :is(i, b),
+  .page-waiting > :is(i, b) {
     animation: none;
   }
   .shell--focus[data-tab] {

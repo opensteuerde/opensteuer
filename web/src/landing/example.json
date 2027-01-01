@@ -463,7 +463,7 @@
           "value": "30826",
           "unit": "EUR",
           "citation": "§ 10 Abs. 3 Satz 1 EStG",
-          "source": "https://www.gesetze-im-internet.de/estg/__10.html"
+          "source": "https://www.gesetze-im-internet.de/rvbeitrsbek_2026/BJNR1230A0025.html"
         }
       ]
     },
@@ -809,9 +809,17 @@
     }
   },
   "filing_kind": "application",
+  "duty": {
+    "state": "need_not",
+    "reasons": [],
+    "missing": [],
+    "doubt": null
+  },
   "deadline": {
     "mandatory": "2027-08-02",
     "mandatory_citation": "§ 149 Abs. 2 Satz 1 AO",
+    "adviser": "2028-02-29",
+    "adviser_citation": "§ 149 Abs. 3 AO",
     "voluntary": "2030-12-31",
     "voluntary_citation": "§ 169 Abs. 2 Satz 1 Nr. 2, § 170 Abs. 1 AO"
   }

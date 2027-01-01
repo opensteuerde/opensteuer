@@ -4,18 +4,21 @@ import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api';
+import { Balance } from '../charts/Balance';
 import { ResultBar } from '../components/ResultBar';
 import { formatMoney, signOf } from '../money';
 import { t } from '../texts';
 import type { LoadedCase } from '../useCase';
-import { Icon } from '../ui';
+import { Fold, Icon } from '../ui';
 import { MAIN, whyLink } from '../why';
-import { statementOf, type StatementLine } from './statement';
+import { statementOf, type LineId, type StatementLine } from './statement';
 
 interface Props {
   id: number;
   loaded: LoadedCase;
   reveal?: boolean;
+  /** Nothing is missing: what to do with the result. It stands on the same sheet. */
+  onward?: ReactNode;
   /** Between the amount and the way to it. */
   children?: ReactNode;
 }
@@ -42,11 +45,7 @@ function Line({ id, line }: { id: number; line: StatementLine }) {
     );
   }
   return (
-    <details className="statement-parts">
-      <summary className={`statement-line statement-line--${line.id}`}>
-        {row}
-        <Icon name="chevron" />
-      </summary>
+    <Fold inside className={`statement-parts statement-line--${line.id}`} label={t.statement.lines[line.id]} value={`${minus ? '− ' : ''}${formatMoney(amount)}`}>
       <ul>
         {line.parts.map((part) => (
           <li key={`${part.node}/${part.entity}`}>
@@ -55,21 +54,27 @@ function Line({ id, line }: { id: number; line: StatementLine }) {
           </li>
         ))}
       </ul>
-    </details>
+    </Fold>
   );
 }
 
-export function Statement({ id, loaded, reveal, children }: Props) {
+export function Statement({ id, loaded, reveal, onward, children }: Props) {
   const { result, resultError, status, case: c } = loaded;
   const derivation = useQuery({ queryKey: ['why', id, 'balance', null, MAIN], queryFn: () => api.derivation(id, 'balance', null), retry: false });
   const shows = result && !resultError && result.status !== 'incomplete' && result.status !== 'unsupported' && !status.certificateMissing && status.refusals.length === 0;
   if (!shows) return null;
   const lines = statementOf(derivation.data?.steps, c.assessment.entities, result.balance?.total ?? null);
+  const total = result.balance?.total ?? null;
+  const amountOf = (line: LineId) => lines.find((l) => l.id === line)?.amount;
+  const [tax, paid] = [amountOf('tax'), amountOf('paid')];
+  const tone = !onward || total === null ? '' : signOf(total) < 0 ? ' sheet--result' : ' sheet--calm';
   return (
     <section className="statement" aria-label={t.statement.title}>
-      <div className="sheet">
+      <div className={`sheet${tone}${reveal ? ' sheet--reveal' : ''}`}>
         <ResultBar id={id} result={result} error={resultError} {...status} size="large" reveal={reveal} />
+        {onward}
       </div>
+      {onward && tax && paid && <Balance tax={tax} paid={paid} reveal={reveal} />}
       {children}
       {derivation.data && (
         <div className="card statement-lines">

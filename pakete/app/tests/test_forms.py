@@ -51,8 +51,7 @@ def facts(values: dict[str, Any]) -> tuple[Fact, ...]:
 def test_the_register_covers_every_question_of_the_year(year: int) -> None:
     loaded = load_forms(year)
     assert loaded is not None
-    assert loaded.checked
-    assert load_forms(2026) is None
+    assert loaded.checked and loaded.complete
 
 
 @pytest.mark.parametrize("year", YEARS)
@@ -401,6 +400,44 @@ def test_self_employed_with_cash_accounting() -> None:
     assert not any(form["id"].startswith("withdrawals") for form in result["forms"])
 
 
+def test_the_lines_of_the_cash_accounting_2026() -> None:
+    # Form of 2026 (BMF 01.09.2026): new line 27 for farms, goods in line 29, later lines one further down.
+    bought = {f"src.own.eur_asset_{n}_year": "2026" for n in (1, 2)}
+    result = evaluate(with_facts(FREELANCER, bought, year=2026))
+    assert result["available"] is False  # the other forms of 2026 are not published
+    assert [form["name"] for form in result["forms"]] == ["Anlage EÜR", "Anlage AVEÜR"]
+    assert lines(result, "cash:own") == {
+        ("8", "103"): "3",
+        ("9", "104"): "1",
+        ("15", "112"): "60000,00",
+        ("17", "140"): "11400,00",
+        ("23", "159"): "71400,00",
+        ("29", "100"): "5000,00",
+        ("34", "130"): "1500,00",
+        ("37", "132"): "500,00",
+        ("44", "280"): "360,00",
+        ("45", "221"): "200,00",
+        ("58", "185"): "1380,00",
+        ("59", "186"): "8000,00",
+        ("63", "164"): "60,00",
+        ("63", "174"): "40,00",
+        ("64", "165"): "60,00",
+        ("64", "175"): "140,00",
+        ("65", "171"): "70,00",
+        ("67", "163"): "600,00",
+        ("71", "146"): "120,00",
+        ("72", "147"): "600,00",
+        ("76", "199"): "18510,00",
+        ("98", "219"): "52890,00",
+    }
+    assert lines(result, "assets:own") == {
+        ("55", "420"): "1500,00",
+        ("57", "422"): "1500,00",
+        ("59", "424"): "1500,00",
+        ("63", "490"): "1500,00",
+    }
+
+
 # -- further rules -------------------------------------------------------------------------------------------
 
 
@@ -628,8 +665,15 @@ def test_endpoint(client: TestClient) -> None:
     assert [row["copy"] for row in result["forms"][0]["lines"]] == ["12.04.1985"]
 
 
-def test_a_year_without_forms_says_so(client: TestClient) -> None:
+def test_a_year_without_all_its_forms_says_so(client: TestClient) -> None:
+    register = load_forms(2026)
+    assert register is not None and not register.complete
+    assert [form.name for form in register.forms] == ["Anlage EÜR", "Anlage AVEÜR", "Anlage SZ"]
     assessment = new_assessment(client, year=2026)
+    empty = client.get(f"/assessments/{assessment}/forms").json()
+    assert (empty["available"], empty["forms"]) == (False, [])
+    client.post(f"/assessments/{assessment}/entities", json={"id": "p1", "kind": "taxpayer", "label": "Alex"})
+    put_all(client, assessment, {"tp.p1.birth_date": "1985-04-12"})
     assert client.get(f"/assessments/{assessment}/forms").json()["available"] is False
 
 

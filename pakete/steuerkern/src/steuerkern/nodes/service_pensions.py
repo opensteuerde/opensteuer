@@ -7,6 +7,7 @@ source (all optional, 0 without Versorgungsbezuege):
   src.<id>.service_pension_base        Bemessungsgrundlage: 12 x first full month plus special payments
   src.<id>.service_pension_gap_months  full calendar months of the year without payment (each reduces by 1/12)
   src.<id>.service_pension_costs       work expenses for these benefits, instead of the lump sum of 102 EUR
+  src.<id>.service_pension_union_fees  union fees, from 2026 beside the lump sum (§ 9a Satz 3)
 One-off payments, only read if src.<id>.service_pension_one_off is true (docs/engine/e3o-employment.md):
   src.<id>.service_pension_special     death grant, lump sum or arrears (certificate Nr. 32, part of Nr. 8)
   src.<id>.service_pension_multi_year  benefits for several years (Nr. 9, not in Nr. 8; since 2025 in Nr. 3)
@@ -33,7 +34,7 @@ from steuerkern.nodes._common import (
     whole_number,
 )
 from steuerkern.nodes._wage_certificate import gross_wage
-from steuerkern.nodes.assets import money
+from steuerkern.nodes.assets import costs_and_union_fees, money
 
 _FIRST_ROW = 2005  # "bis 2005" is one row of the table
 _LAST_ROW = 2058  # the last row is 0; all later starts use it
@@ -177,22 +178,31 @@ def service_pension_relief(c: Calc) -> Euro:
     return min(whole, c.get("service_pension_gross"))
 
 
-def _costs(c: Calc) -> tuple[Euro, Euro]:
-    """Work expenses for the benefits: (for benefits for several years, for all others)."""
-    several_years = other = ZERO
+def _costs(c: Calc) -> tuple[Euro, Euro, Euro]:
+    """Work expenses for the benefits: (for benefits for several years, for all others, union fees beside the
+    lump sum)."""
+    several_years = other = unions = ZERO
     for benefit in _benefits(c):
-        other = other + money(c, f"src.{benefit.sid}.service_pension_costs")
+        own, fees = costs_and_union_fees(
+            c, f"src.{benefit.sid}.service_pension_costs", f"src.{benefit.sid}.service_pension_union_fees"
+        )
+        other, unions = other + own, unions + fees
         if benefit.several_years > ZERO:
             several_years = several_years + money(c, f"src.{benefit.sid}.service_pension_multi_year_costs")
-    return several_years, other
+    return several_years, other, unions
 
 
-@node("service_pension_expenses", entity="taxpayer", citation="§ 9 Abs. 1, § 9a Satz 1 Nr. 1 Buchst. b EStG")
+@node(
+    "service_pension_expenses",
+    entity="taxpayer",
+    citation="§ 9 Abs. 1, § 9a Satz 1 Nr. 1 Buchst. b, Satz 3 EStG",
+)
 def service_pension_expenses(c: Calc) -> Euro:
     """Work expenses for the Versorgungsbezuege or, if higher, the lump sum of 102 EUR, which is never more
-    than what is left after the relief (§ 9a Satz 2)."""
+    than what is left after the relief (§ 9a Satz 2). From 2026 union fees come on top (Satz 3)."""
     left = c.get("service_pension_gross") - c.get("service_pension_relief")
-    return max(total(_costs(c)), min(left, c.param_amount("pensions.service_pension_lump_sum")))
+    several_years, other, unions = _costs(c)
+    return max(several_years + other, min(left, c.param_amount("pensions.service_pension_lump_sum"))) + unions
 
 
 @node("service_pension_income", entity="taxpayer", citation="§ 19 Abs. 2, § 9a Satz 1 Nr. 1 Buchst. b EStG")
@@ -220,9 +230,9 @@ def service_pension_extraordinary(c: Calc) -> Euro:
     )
     if gross == ZERO:
         return ZERO
-    several_years, other = _costs(c)
+    several_years, other, unions = _costs(c)
     expenses = c.get("service_pension_expenses")
-    direct = several_years if several_years + other == expenses else ZERO
+    direct = several_years if several_years + other + unions == expenses else ZERO
     ordinary = c.get("service_pension_gross") - gross
     shared = c.get("service_pension_relief") + expenses - direct
     return max(ZERO, gross - direct - max(ZERO, shared - ordinary))

@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { absMoney, formatMoney, signOf } from '../money';
 import type { OfficialForm } from '../types';
-import { buttonClass, Icon, Thing, type ThingName } from '../ui';
+import { buttonClass, Fold, Icon, Thing, type ThingName } from '../ui';
 import { titleOf } from '../forms/OfficialForms';
 import { SaveFile } from '../components/SaveFile';
 import { pdfPath } from './api';
@@ -23,8 +23,22 @@ export function outcome(balance: string): string {
 /** Keeps the section sign on the line of its number. */
 export const law = (citation: string) => citation.replaceAll('§ ', '§\u00a0').replaceAll('Abs. ', 'Abs.\u00a0');
 
-/** One screen: what to do, one thing at a time. The heading takes the focus when the screen changes. */
-export function Screen({ title, count, thing, children }: { title: string; count?: string; thing?: ThingName; children: ReactNode }) {
+interface ScreenProps {
+  title: string;
+  /** Where one is: "Schritt 2 von 4". */
+  count?: string;
+  /** How far one is, as a line on the tab. */
+  progress?: { at: number; of: number };
+  /** One line under the title. */
+  lead?: ReactNode;
+  thing?: ThingName;
+  /** Stands on the tab beside the content on a wide screen; not shown on a narrow one. */
+  aside?: ReactNode;
+  children: ReactNode;
+}
+
+/** One screen: the tab says where one is, the paper beside it what to do. The heading takes the focus when the screen changes. */
+export function Screen({ title, count, progress, lead, thing, aside, children }: ScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -32,16 +46,25 @@ export function Screen({ title, count, thing, children }: { title: string; count
   }, [title]);
   return (
     <div className="page filing" data-tab="about">
-      <header className="filing-head">
-        <div>
-          {count && <p className="meta">{count}</p>}
+      <header className="filing-tab">
+        <div className="filing-head">
+          {count && <p className="filing-count">{count}</p>}
           <h1 className="question" tabIndex={-1} ref={heading}>
             {title}
           </h1>
+          {lead && <p>{lead}</p>}
+          {progress && (
+            <div className="filing-progress" aria-hidden="true">
+              {Array.from({ length: progress.of }, (_, i) => (
+                <span key={i} data-done={i < progress.at || undefined} />
+              ))}
+            </div>
+          )}
         </div>
+        {aside && <div className="filing-aside">{aside}</div>}
         {thing && <Thing name={thing} />}
       </header>
-      {children}
+      <div className="filing-body">{children}</div>
     </div>
   );
 }
@@ -101,10 +124,9 @@ export function KeepReady({ items }: { items: FilingDocument[] }) {
   const kept = items.filter((item) => item.action === 'keep');
   if (kept.length === 0) return null;
   return (
-    <details className="filing-more">
-      <summary>{f.send.keep}</summary>
+    <Fold label={f.send.keep}>
       <Documents text={f.send.keepText} items={kept} />
-    </details>
+    </Fold>
   );
 }
 

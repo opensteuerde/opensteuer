@@ -53,13 +53,13 @@ text read (single commuting rate of 0.38 EUR from the first km).
 | `reductions.yaml` | § 35a household reductions, § 34g party donations |
 | `loss.yaml` | § 10d: carryback cap, carry-forward threshold and 70 % share (all `checked: true`) |
 | `church-tax.yaml` | Church tax rates by state |
+| `guide.yaml` | Limits that only the public site names: simple proof for donations (§ 50 para. 4 EStDV), hours, months and weeks for meals on business trips (§ 9 para. 4a EStG), charge for a late return (§ 152 AO). The engine does not use them (all `checked: true`) |
 
 Keys with `checked: false`:
 
 | Key | Why |
 |---|---|
 | `church_tax_rates` (all states) | No state church tax law or church resolution read; rates 8 % (BW, BY) and 9 % (others) come from an EKD overview excerpt and secondary calculator sites. Kappung values unverified and not stored. |
-| `pension_contributions_max` | 124,800 x 24.7 %, rounded up = 30,826; the 24.7 % miners' pension rate was not read in an official source (only secondary sites confirm 30,826). |
 
 Notes on `checked: true` values that are derived, not literally stated in the law:
 
@@ -168,9 +168,10 @@ Still `checked: false`:
 | `church-tax.move_abroad_rule` | 2025, 2026 | Official text read for NW, BB and SN only; BE, BW, MV, NI, RP, SL (cut off) and ST only in reprints. |
 | `church-tax.move_abroad_months` | 2025, 2026 | Official text read for BB only; BE (version of 31.12.2018) and ST in reprints. |
 | `capital.advance_lump_sum_base_rate_previous_year` (2.29) | 2025 | The BMF letter of 05.01.2024 (BStBl I 2024 S. 154) is no longer online; the letter of 10.01.2025 refers to it without the rate. |
-| `employment.account_fee_flat` (16) | 2025, 2026 | The Lohnsteuer-Handbuch allows account fees but names no amount. |
 | `provisions.health_sick_pay_reduction_rounding` | 2025, 2026 | Practice of the tax offices, no text to read. |
-| `provisions.pension_contributions_max` | 2026 | The 24.7 percent rate of the miners' pension insurance was not read in an official source. |
+
+Checked on 01.01.2027: `provisions.pension_contributions_max` 2026 (the 24.7 percent stand in the announcement BGBl. 2025 I
+Nr. 291) and `employment.account_fee_flat` 2025 and 2026 (official ELSTER guides of both years, Anlage N).
 
 `foreign.swiss_border_withholding_max`, `border_days_away_max` and `states_with_rent_credited` stay `checked: false`: the
 treaties were read in a reprint (NWB), not in an official publication.
@@ -227,3 +228,18 @@ Abs. 36 Satz 3 EStG).
 `<jahr>/documents.yaml` hat ein eigenes Schema und wird nur von der App gelesen. Regeln, die auf den amtlichen Anleitungen
 beruhen, sind nur für 2025 `checked: true`; die Anleitungen für 2023 und 2024 sind nicht gelesen. Die Fristen in
 `<jahr>/filing.yaml` (Bekanntgabe, Einspruch) hängen am Datum des Bescheids, nicht am Steuerjahr.
+
+## Review of 2026 at the turn of the year (01.01.2027)
+
+The amounts, rates and limits of `regeln/2026/` that stand in the EStG, the SolzG and the social security announcements were
+compared with the official text again, the country groups with the BMF letter of 23.11.2026. No number was wrong. Not read
+again: travel allowances abroad, agriculture, laundry, treaties and the church resolutions. What came into force in the second half of 2026 and concerns 2026:
+
+- Jahressteuergesetz 2026 (BGBl. 2026 I Nr. 408, 21.12.2026). § 32 Abs. 6 Satz 4 and § 33a Abs. 2 Satz 2: a child in
+  the EU or the EEA gets the full amounts in all open cases. The engine did that before because of ECJ C-328/20.
+  § 23 Abs. 1 Satz 1 Nr. 1 Satz 4: no tax on the sale of the own home as part of a divorce; the hint says so, the
+  person enters no gain. § 7g: permanent establishments in the EU or the EEA count as well.
+- Altersvorsorgereformgesetz (BGBl. 2026 I Nr. 156): §§ 10a and 84 to 86 change for 2027 only. The statute page shows the
+  wording of 2027, the values of 2026 in `retirement-savings.yaml` were read before that.
+- § 35c, interest (§ 238 AO), § 3b, § 6f: changed by the Jahressteuergesetz for later years only.
+- Einkommensteuerreformgesetz 2027: only a bill on this day. The tariff of 2026 stays in force until it is passed.

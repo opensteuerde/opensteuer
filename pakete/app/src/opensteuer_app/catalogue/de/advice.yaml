@@ -287,3 +287,126 @@ rental_sale:
 electric_car:
   title: "Elektroauto für die Firma"
   text: "Kaufst du es bis Ende 2027, kann im ersten Jahr ein großer Teil vom Preis zählen."
+multi_year_wage:
+  title: "Lohn für mehrere Jahre auf einmal"
+  text: "Für eine Nachzahlung oder Prämie für mehr als zwölf Monate kann ein günstigerer Steuersatz gelten."
+  depends: "hängt von Lohn und Nachzahlung ab"
+home_office_room:
+  title: "Eigenes Arbeitszimmer"
+  text: "Ist das Zimmer der Mittelpunkt deiner Arbeit, können die vollen Kosten zählen. Ohne Belege gibt es {param:employment.home_office_room_lump_sum} im Jahr."
+accident:
+  title: "Unfall auf dem Arbeitsweg"
+  text: "Hast du die Reparatur selbst bezahlt, kann sie zusätzlich zum Arbeitsweg zählen. Private Umwege sind ausgenommen."
+tax_software:
+  title: "Steuerprogramm oder Lohnsteuerhilfe"
+  text: "Die Hälfte vom Preis kann zu deinen Kosten für die Arbeit zählen."
+truck_nights:
+  title: "Nächte in der Fahrerkabine"
+  text: "Schläfst du beruflich im Lkw, zählen {param:employment.driver_night_lump_sum} je Tag, ganz ohne Belege."
+mobility_premium:
+  title: "Weiter Weg, wenig Einkommen"
+  text: "Zahlst du keine Steuer, kann es für weite Arbeitswege Geld vom Staat geben. Du sagst nur Ja, den Rest rechnet das Finanzamt."
+  depends: "hängt von deinem Einkommen ab"
+child_over_25:
+  title: "Kind mit Behinderung ab 25"
+  text: "Kann dein Kind deshalb nicht für sich selbst sorgen, kann es weiter bei dir zählen. Die Behinderung muss vor dem 25. Geburtstag begonnen haben."
+  depends: "hängt von deinem Einkommen ab"
+widowed:
+  title: "Dein Ehepartner ist gestorben"
+  text: "Im Jahr danach kann für dich noch der günstigere Tarif für Paare gelten."
+  depends: "hängt von deinem Einkommen ab"
+private_move:
+  title: "Umzugsfirma"
+  text: "{param:reductions.household_reduction_rate} der Arbeitskosten gehen direkt von deiner Steuer ab, auch bei einem privaten Umzug. Es zählt nur, was du überwiesen hast."
+pets:
+  title: "Betreuung für dein Haustier"
+  text: "Kam jemand zum Füttern oder Gassigehen, gehen {param:reductions.household_reduction_rate} der Kosten direkt von deiner Steuer ab. Die Tierpension zählt nicht."
+monument:
+  title: "Du wohnst in einem Baudenkmal"
+  text: "Die Kosten der Sanierung können über zehn Jahre verteilt zählen. Dafür brauchst du eine Bescheinigung der Behörde."
+  depends: "hängt von den Kosten ab"
+doctor_trips:
+  title: "Fahrten zu Arzt und Therapie"
+  text: "Fahrkarten zählen zu den Krankheitskosten. Mit dem Auto zählt meist nur, was Bus und Bahn gekostet hätten."
+fertility:
+  title: "Behandlung bei Kinderwunsch"
+  text: "Was die Krankenkasse nicht übernimmt, kann zu den Krankheitskosten zählen. Das gilt auch für unverheiratete Paare."
+nursing:
+  title: "Kosten für Pflege"
+  text: "Zahlst du selbst für Pflegeheim oder Pflegedienst, kann dein Anteil zählen. Im Heim wird etwas für gesparte Haushaltskosten abgezogen."
+barrier_free:
+  title: "Treppenlift, Rampe oder Bad"
+  text: "Ein Umbau wegen einer Behinderung kann zählen. Zuschüsse der Pflegekasse werden abgezogen."
+disaster:
+  title: "Schaden durch Hochwasser oder Brand"
+  text: "Was du für Möbel und Kleidung selbst zahlen musstest, kann zählen. Eine übliche Versicherung wird dabei vorausgesetzt."
+memberships:
+  title: "Mitgliedsbeiträge"
+  text: "Beiträge an Vereine für Umwelt, Tiere oder Soziales zählen wie Spenden. Sportvereine und Musikvereine gehören nicht dazu."
+professional_pension:
+  title: "Beiträge zum Versorgungswerk"
+  text: "Bist du zum Beispiel in der Ärzte- oder Anwaltsversorgung, zählen deine Beiträge wie Beiträge zur Rente."
+sale_losses:
+  title: "Mit Verlust verkauft"
+  text: "Ein Verlust kann Gewinne aus anderen privaten Verkäufen senken. Mit Lohn lässt er sich nicht verrechnen."
+  depends: "hilft nur gegen Gewinne aus Verkäufen"
+rental_costs:
+  title: "Laufende Kosten deiner Mietwohnung"
+  text: "Grundsteuer, Versicherung, Hausgeld und Fahrten zur Wohnung können zählen."
+rental_special:
+  title: "Neu gebaute Mietwohnung"
+  text: "Für neue Wohnungen kann in den ersten vier Jahren ein zusätzlicher Teil vom Preis zählen. Es gelten Grenzen für die Baukosten."
+  depends: "hängt von Baukosten und Antrag ab"
+business_flat:
+  title: "Feste Beträge statt Belege"
+  text: "Für Tagesmütter, Journalisten und einige Nebenberufe gibt es feste Beträge. Sie zählen anstelle der echten Kosten."
+  depends: "hängt von Beruf und Einnahmen ab"
+inheritance:
+  title: "Erbschaftsteuer gezahlt"
+  text: "Versteuerst du Einnahmen aus dem Erbe noch einmal, kann die Steuer darauf sinken. Das gilt im Jahr des Erbes und vier Jahre danach."
+  depends: "hängt von der Erbschaftsteuer ab"
+tax_class_factor:
+  title: "Steuerklasse 4 mit Faktor"
+  text: "Damit zahlt jeder von euch im Monat etwa so viel Steuer, wie am Ende anfällt. Hohe Nachzahlungen werden seltener."
+marriage:
+  title: "Heiraten noch in diesem Jahr"
+  text: "Eine Hochzeit bis 31. Dezember zählt fürs ganze Jahr. Verdient ihr unterschiedlich viel, kann das viel ausmachen."
+separation:
+  title: "Im Jahr einer Trennung"
+  text: "Habt ihr im Jahr der Trennung noch zusammengelebt, könnt ihr die Erklärung noch einmal gemeinsam machen."
+holiday_allowance:
+  title: "Urlaubsgeld mit wenig Abzug"
+  text: "Dein Arbeitgeber kann dir zum Urlaub einen Zuschuss geben, für den du selbst keine Steuer zahlst. Frag danach."
+second_training:
+  title: "Zweite Ausbildung oder Master"
+  text: "Nach einem ersten Abschluss zählen die Kosten voll, auch in späteren Jahren. Dafür gibst du jedes Jahr eine Erklärung ab."
+cure:
+  title: "Vor einer Kur oder Psychotherapie"
+  text: "Hol dir vor dem Beginn ein Gutachten vom Amtsarzt oder eine Bescheinigung vom Medizinischen Dienst. Später geht das nicht mehr."
+sale_limit:
+  title: "Gewinne aus Verkäufen verteilen"
+  text: "Bleibt der Gewinn im Jahr unter {param:other-income.private_sales_limit}, ist er steuerfrei. Darüber zählt der ganze Gewinn."
+prepaid_insurance:
+  title: "Krankenversicherung im Voraus zahlen"
+  text: "Privat Versicherte können Beiträge für bis zu {param:provisions.prepayment_limit_factor} Jahre vorab zahlen. In den Jahren danach bleibt dann Platz für andere Versicherungen."
+early_pension:
+  title: "Früher in Rente ohne Abschlag"
+  text: "Mit Sonderzahlungen an die Rentenkasse lassen sich Abschläge ausgleichen. Die Zahlungen zählen wie Beiträge zur Rente."
+building_bonus:
+  title: "Prämie fürs Bausparen"
+  text: "Mit kleinem oder mittlerem Einkommen gibt der Staat zu deinem Bausparvertrag Geld dazu. Den Antrag stellst du bei der Bausparkasse."
+riester_deadline:
+  title: "Riester-Zulage rechtzeitig beantragen"
+  text: "Für den Antrag hast du zwei Jahre nach dem Beitragsjahr Zeit. Ein Dauerantrag beim Anbieter erledigt das für alle Jahre."
+rental_empty:
+  title: "Wenn die Wohnung leer steht"
+  text: "Deine Kosten zählen weiter, solange du ernsthaft Mieter suchst. Heb Anzeigen und Nachrichten auf."
+rental_short_life:
+  title: "Älteres Haus vermieten"
+  text: "Hält ein Gebäude kürzer als üblich, kann jedes Jahr ein größerer Teil vom Kaufpreis zählen. Das brauchst du als Gutachten."
+machines:
+  title: "Maschinen und Geräte für die Firma"
+  text: "Für Käufe ab Juli 2025 kann in den ersten Jahren ein größerer Teil vom Preis zählen."
+small_business_extra:
+  title: "Extra-Abzug für kleine Firmen"
+  text: "Bei neuen Geräten und Fahrzeugen kann in den ersten fünf Jahren zusätzlich ein Teil vom Preis zählen."

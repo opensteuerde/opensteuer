@@ -152,21 +152,6 @@
 .device-done .ui-icon {
   color: var(--good);
 }
-.device details summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.device details summary::-webkit-details-marker {
-  display: none;
-}
-.device details[open] summary .ui-icon {
-  transform: rotate(180deg);
-}
 .device dl {
   display: grid;
   gap: 1rem;

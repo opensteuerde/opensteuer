@@ -1,7 +1,7 @@
 # E5a: Saving tips
 
 `/fall/:id/sparen` shows what could still lower the taxes of a return and what helps next year. The flow leads
-there once before the result; the overview shows the first three.
+there once before the result; the overview shows one suggestion.
 
 ## The list
 
@@ -33,6 +33,56 @@ gets in the way of the probe, there is no number. Without a complete result ther
 
 Joint and separate assessment are compared by computing each person alone. Answers that belong to both and
 cannot be split without asking (for example prepayments) give no number but a sentence that says so.
+
+The same answer carries what the suggestions need: `rate` (what 100 euro less income bring), `burden` (costs of
+§ 33 EStG, the part people bear themselves, the gap), `special` (donations and the like below the lump sum of
+§ 10c EStG), and `capital` (what asking for the comparison of § 32d Abs. 6 EStG brings).
+
+## Suggestions
+
+`web/src/suggest/` decides which tip is likely and says why. Everything can be put away for good; the keys go to
+`interview.advice_hidden` as well.
+
+- **A reason from an answer.** `catalogue/suggestions.yaml` and `de/suggestions.yaml`: the tip has to fit first,
+  the first reason that holds is shown before its text ("Du hast an 60 Tagen zu Hause gearbeitet."). A tip with a
+  reason goes up, unless it brings nothing.
+- **A reason from a calculation** (`why` in `rules.ts`): bundling costs of illness, an allowance on the payslip,
+  the withholding of the bank compared with the own rate.
+- **A limit almost reached** (`near`): at least half of the way to the lump sum of § 9a EStG or to the share of
+  § 33 Abs. 3 EStG, and more costs would bring something. It says what is missing, rounded up, and where receipts
+  can be found. Smallest gap first.
+- **The cheaper tax on interest** (`capital@hh`): one tap sets the claim `capital_tariff_check`.
+
+Shown: on the page with the tips all of them, on the overview one (`best`), beside a step of the questions one
+(`atStep`: a tile not chosen yet or a question still open, with a reason from answers given before; at the
+questions about illness and work the limit). A suggestion never says that something applies, only what was
+answered and what to look at, and the lists of ideas say that only costs paid in the year and not refunded count.
+
+Trips to doctors: H 33.1 bis 33.4 EStH „Fahrtkosten, allgemein“ allow the cost of public transport. The car counts
+with more only if there was no reasonable connection, so no amount per kilometre is named.
+
+## Nobody has to file because of a calculation
+
+After the last question `DutyNote` says beside a payment whether the return has to be filed (`duty`, see `e5d-filing.md`):
+no, yes with the sections, or that the answers do not tell. On the overview the card with the result says it, once.
+
+## Earlier years
+
+`GET /earlier-years[?assessment=]` (`filing_years.py`) takes the days from `regeln/<year>/filing.yaml`: four years
+without a duty (§ 169 Abs. 2 Nr. 2 AO with § 46 Abs. 2 Nr. 8 EStG), up to three more with one (§ 170 Abs. 2 Nr. 1
+AO), the least late fee per month (§ 152 Abs. 5 AO). What a person says about a year stays in
+`interview.filed_years`. `EarlierYears` shows the years still open. An amount is only named for the year that was
+calculated, never for another one.
+
+## What is left out on purpose
+
+- Old cases that end by themselves: § 10e, § 7k EStG, Eigenheimzulage.
+- Amounts nobody can know from the answers: § 34 Abs. 3, § 35a for shares of an owners' association without the
+  statement, § 7g Abs. 1 as a plan for later years.
+- Advice that needs a person with a licence: changing the legal form, moving assets within the family, electing
+  the matrimonial property regime.
+- Flat amounts of regional tax offices without a federal source (account fees, cleaning of work clothes).
+- The lump sum for pensioners (102 euro): costs above it are rare, the tip stays without a limit.
 
 ## After a tip
 

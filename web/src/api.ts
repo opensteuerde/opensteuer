@@ -1,5 +1,5 @@
 import { request } from './transport';
-import type { Advice, Assessment, CalendarFound, Carryforward, Catalogue, Changes, DaysProposal, DaysWorked, Derivation, Distance, Earned, FactView, Filing, Household, Interview, OfficialFormsView, OtherYear, Result, Saving, WageCertificate, Years } from './types';
+import type { Advice, Assessment, CalendarFound, Carryforward, Catalogue, Changes, DaysProposal, DaysWorked, Derivation, Distance, EarlierYears, Earned, FactView, Filing, Household, Interview, OfficialFormsView, OtherYear, Result, Saving, WageCertificate, Years } from './types';
 
 export class ApiError extends Error {
   constructor(
@@ -58,9 +58,12 @@ export const api = {
   assessment: (id: number) => call<Assessment>(`/assessments/${id}`),
   result: (id: number) => call<Result>(`/assessments/${id}/result`),
   forms: (id: number) => call<OfficialFormsView>(`/assessments/${id}/forms`),
+  /** Years that have ended and until when each can be filed; with a case, what its people have started or filed. */
+  earlierYears: (id?: number) => call<EarlierYears>(`/earlier-years${id === undefined ? '' : `?assessment=${id}`}`),
   advice: (year: number) => call<Advice[]>(`/advice/${year}`),
   /** What the tips are worth, computed with changed answers; nothing is stored. */
   earned: (id: number) => call<Earned>(`/assessments/${id}/earned`),
+  claim: (id: number, kind: string, on: boolean) => call<void>(`/assessments/${id}/claims/${kind}`, on ? send('PUT', {}) : send('DELETE')),
   saving: (id: number, advice: { id: string; owner: string }[]) => call<Saving>(`/assessments/${id}/saving`, send('POST', { advice })),
   /** Only the state of the pages, no answer: the result stays as it is. */
   saveInterview: (id: number, interview: Interview) => call<Assessment>(`/assessments/${id}`, send('PATCH', { interview })),

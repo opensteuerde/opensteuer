@@ -1,4 +1,5 @@
 // "Begriffe": every explanation in one place. Wide screens show list and entry side by side, a phone one of both.
+import { PageWaiting } from '../components/PageWaiting';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useWide } from '../dashboard/useWide';
@@ -40,7 +41,7 @@ export function GlossaryPage() {
   // A word inside an entry leads to the next one, so the way back is the browser's.
   const context = useMemo(() => ({ terms, open: (id: string) => void setParams({ wort: id }) }), [terms, setParams]);
   if (isError) return <p className="page ui-field-error">{e.failed}</p>;
-  if (!data) return <p className="page muted">{e.loading}</p>;
+  if (!data) return <PageWaiting />;
 
   const pictures = PICTURES.map((id) => terms.find((term) => term.id === id)).filter((term): term is Term => term !== undefined);
   const searching = input.trim() !== '';

@@ -10,6 +10,7 @@ from typing import Any
 
 from conftest import new_assessment, put_all
 from fastapi.testclient import TestClient
+from steuerkern.parameters import load_parameters
 
 EXAMPLE = Path(__file__).parents[3] / "web" / "src" / "landing" / "example.json"
 
@@ -213,6 +214,8 @@ def test_landing_example_is_what_the_engine_computes(client: TestClient) -> None
 
 
 DEMO = EXAMPLE.with_name("demo.json")
+DEMO_YEAR = 2026
+DEMO_WAGE_TAX = "7210"
 # What a visitor can tick on the landing page, with the answers behind each tile.
 DEMO_TOPICS: dict[str, dict[str, object]] = {
     "commute": {
@@ -224,6 +227,16 @@ DEMO_TOPICS: dict[str, dict[str, object]] = {
     "craftsmen": {"hh.craftsmen_labour": "1180"},
     "donations": {"hh.donations": "250"},
 }
+DEMO_FIGURES = {
+    "gross": "src.s1.gross_wage",
+    "wage_tax": "src.s1.wage_tax",
+    "pension": "src.s1.pension_employee",
+    "health": "src.s1.health_employee",
+    "km": "src.s1.commuting_km",
+    "training": "src.s1.training_costs",
+    "craftsmen": "hh.craftsmen_labour",
+    "donations": "hh.donations",
+}
 
 
 def test_landing_demo_is_what_the_engine_computes(client: TestClient) -> None:
@@ -231,8 +244,12 @@ def test_landing_demo_is_what_the_engine_computes(client: TestClient) -> None:
     extras = {key for topic in DEMO_TOPICS.values() for key in topic}
     base = {key: value for key, value in FACTS.items() if key not in extras}
     # The wage tax fits the wages exactly, so without any tile nothing comes back.
-    base |= {"src.s1.wage_tax": "7321", "src.s1.solidarity_withheld": "0", "src.s1.employer_subsidy": False}
-    assessment = new_assessment(client, year=2025)
+    base |= {
+        "src.s1.wage_tax": DEMO_WAGE_TAX,
+        "src.s1.solidarity_withheld": "0",
+        "src.s1.employer_subsidy": False,
+    }
+    assessment = new_assessment(client, year=DEMO_YEAR)
     for body in (
         {"kind": "taxpayer", "id": "a", "label": "Anna"},
         {"kind": "source", "id": "s1", "taxpayer_id": "a", "source_kind": "employment"},
@@ -256,7 +273,15 @@ def test_landing_demo_is_what_the_engine_computes(client: TestClient) -> None:
     assert balances["0000"] == "0.00"
     # 20 percent of 1,180 EUR of labour are a reduction of the tax itself (§ 35a para. 3 EStG).
     assert balances["0010"] == "-236.00"
-    assert json.loads(DEMO.read_text(encoding="utf-8")) == {"topics": list(DEMO_TOPICS), "balances": balances}
+    rate = load_parameters(DEMO_YEAR).get("reductions.household_reduction_rate").value
+    answers = base | {key: value for topic in DEMO_TOPICS.values() for key, value in topic.items()}
+    assert json.loads(DEMO.read_text(encoding="utf-8")) == {
+        "year": DEMO_YEAR,
+        # The texts of the page take every amount from here (web/src/landing/texts.ts).
+        "figures": {name: str(answers[key]) for name, key in DEMO_FIGURES.items()} | {"rate": str(rate)},
+        "topics": list(DEMO_TOPICS),
+        "balances": balances,
+    }
 
 
 def test_prepayments_count_as_paid(client: TestClient) -> None:
@@ -284,9 +309,13 @@ FORGOTTEN_TOPICS: dict[str, dict[str, object]] = {
 def test_landing_forgotten_items_are_what_the_engine_computes(client: TestClient) -> None:
     """What each further answer brings the example employee, one after the other."""
     facts = {key: value for key, value in FACTS.items() if key not in {"hh.donations", "hh.craftsmen_labour"}}
-    facts |= {"src.s1.wage_tax": "7321", "src.s1.solidarity_withheld": "0", "src.s1.employer_subsidy": False}
+    facts |= {
+        "src.s1.wage_tax": DEMO_WAGE_TAX,
+        "src.s1.solidarity_withheld": "0",
+        "src.s1.employer_subsidy": False,
+    }
     facts |= DEMO_TOPICS["commute"] | {"src.s1.commuting_days": "160", "src.s1.home_office_days": "0"}
-    assessment = new_assessment(client, year=2025)
+    assessment = new_assessment(client, year=DEMO_YEAR)
     for body in (
         {"kind": "taxpayer", "id": "a", "label": "Anna"},
         {"kind": "source", "id": "s1", "taxpayer_id": "a", "source_kind": "employment"},

@@ -1,0 +1,155 @@
+# What the law library is made of (docs/app/e10-law-library.md). Only official works (§ 5 UrhG).
+# `years`: the tax years the edition is made for, by its own preface. Later lines win for the same section and year.
+
+first_year: 2023
+
+# Guidelines and notes on these sections of the EStG are for businesses with a balance sheet, farms and companies, and are
+# left out. The sections themselves are in the library.
+without_guidance: ["4a", "4b", "4c", "4d", "4e", "4f", "4g", "4h", "4i", "4j", "5", "5a", "5b", "6a", "6b", "6c", "6d", "13", "13a", "14",
+                   "14a", "15a", "15b", "16", "34a", "34b", "43b", "44a", "44b", "45a", "45e", "49", "50", "50a", "50c", "50d", "50g", "50i"]
+
+handbooks:
+  - name: EStH
+    base: https://esth.bundesfinanzministerium.de/
+    path: esth
+    years: [2023, 2024, 2025]
+    law: EStG
+    guideline: EStR
+    hint: EStH
+    sections: all
+  # For the year whose income tax handbook is not out yet the handbook for wage tax has the whole EStG.
+  - name: LStH
+    base: https://lsth.bundesfinanzministerium.de/
+    path: lsth
+    years: [2026]
+    law: EStG
+    guideline: LStR
+    hint: LStH
+    sections: all
+  - name: LStH
+    base: https://lsth.bundesfinanzministerium.de/
+    path: lsth
+    years: [2023, 2024, 2025]
+    law: EStG
+    guideline: LStR
+    hint: LStH
+    # The law itself comes from the income tax handbook; here only the guidelines on wages.
+    only_guidance: true
+    sections: ["3", "3b", "8", "9", "9a", "19", "19a", "35a", "37b", "38b", "39a", "39b", "40", "40a", "40b", "41c", "42b", "42d", "42e", "46"]
+  - name: AO-Handbuch
+    base: https://ao.bundesfinanzministerium.de/
+    path: ao
+    years: [2023, 2024, 2025, 2026]
+    law: AO
+    guideline: AEAO
+    hint: AEAO
+    sections: ["3", "8", "9", "19", "30", "37", "38", "42", "44", "45", "47", "80", "87a", "90", "93", "93a", "93c", "97", "108", "109", "110",
+               "118", "119", "121", "122", "122a", "124", "126", "127", "129", "130", "131", "139a", "139b", "147", "147a", "149", "150",
+               "151", "152", "153", "155", "157", "162", "163", "164", "165", "168", "169", "170", "171", "172", "173", "173a", "174",
+               "175", "175b", "176", "177", "179", "180", "218", "220", "222", "224", "226", "227", "228", "229", "231", "233", "233a",
+               "234", "235", "237", "238", "239", "240", "251", "254", "258", "347", "350", "354", "355", "356", "357", "358", "359",
+               "361", "362", "363", "364", "364a", "364b", "365", "366", "367", "370", "371", "378"]
+
+  - name: USt-Handbuch
+    base: https://usth.bundesfinanzministerium.de/
+    path: usth
+    # The edition of 2025 is not published yet (the server answers 401, read on 01.01.2027).
+    years: [2023, 2024]
+    law: UStG
+    guideline: UStAE
+    hint: UStH
+    only_law: true
+    sections: ["2", "14", "18", "19"]
+
+# The text in force on the day it was read, from the Federal Office of Justice.
+statutes:
+  base: https://www.gesetze-im-internet.de/
+  # Last tax year the text in force counts for.
+  year: 2026
+  laws:
+    - {path: estg, law: EStG}
+    - {path: estdv_1955, law: EStDV}
+    - path: ao_1977
+      law: AO
+      sections: of the handbook
+    - {path: solzg_1995, law: SolzG}
+    - {path: bkgg_1996, law: BKGG, sections: ["1", "2", "5", "6", "6a", "20"]}
+    - {path: lstdv, law: LStDV}
+    - {path: brkg_2005, law: BRKG, sections: ["4", "5", "6", "7"]}
+    - {path: ustg_1980, law: UStG, sections: ["2", "14", "18", "19"]}
+    - {path: vermbg_2, law: 5. VermBG}
+    - {path: wopg, law: WoPG}
+    - {path: svev, law: SvEV}
+
+# Letters of the Federal Ministry of Finance and short laws in the appendices of the handbooks. The number of an appendix
+# changes from year to year, so the heading is looked for. An edition without the heading has no such text.
+appendices:
+  - book: EStH
+    years: [2023, 2024, 2025]
+    letters:
+      computer: "Nutzungsdauer von Computerhardware"
+      vorsorge: "Einkommensteuerrechtliche Behandlung von Vorsorgeaufwendungen"
+      unterhalt-ausland: "Aufwendungen für den Unterhalt von Personen im Ausland"
+      unterhalt: "Allgemeine Hinweise zur Berücksichtigung von Unterhaltsaufwendungen"
+      laendergruppen: "Ländergruppeneinteilung"
+      krypto: "Kryptowerte|virtuellen Währungen"
+      bewirtung: "Bewirtung von Personen aus geschäftlichem Anlass"
+      abgeltungsteuer: "Einzelfragen zur Abgeltungsteuer"
+      kinderbetreuung: "Kinderbetreuungskosten"
+      kinderfreibetraege: "Übertragung der Freibeträge für Kinder"
+      private-veraeusserung: "Private Veräußerungsgeschäfte"
+      schulgeld: "Schulgeld"
+      steuerbefreiungen: "^Anhang 27a Steuerbefreiungen"
+      haushaltsnah: "Aufwendungen für haushaltsnahe Beschäftigungsverhältnisse"
+      energetisch: "Einzelfragen zu § 35c|energetischer Maßnahmen an zu eigenen Wohnzwecken"
+      erhaltungsaufwand: "Abgrenzung von (Erhaltungsaufwendungen, )?Anschaffungskosten"
+      spendenverzicht: "Spenden durch den Verzicht"
+      zumutbar: "zumutbare Belastung"
+  - book: LStH
+    years: [2023, 2024, 2025, 2026]
+    letters:
+      entfernungspauschale: "Entfernungspauschalen"
+      arbeitszimmer: "betrieblichen und beruflichen Betätigung in der häuslichen Wohnung"
+      reisekosten: "Steuerliche Behandlung der Reisekosten von Arbeitnehmern"
+      auslandspauschalen: "Reisekosten und Reisekostenvergütungen bei betrieblich und beruflich veranlasste"
+      umzug: "Umzugskosten nach R 9.9"
+      dienstrad: "Überlassung von .*Fahrrädern"
+      dienstwagen: "Überlassung eines betrieblichen Kraftfahrzeugs an Arbeitnehmer"
+      alleinerziehend: "Entlastungsbetrag für Alleinerziehende"
+      abfindung: "Entlassungsentschädigungen"
+      ehrenamt: "Ehrenamtliche Tätigkeit"
+      betriebsveranstaltung: "Betriebsveranstaltungen"
+      berufsausbildung: "Berufsausbildungskosten"
+      gemischt: "Gemischte Aufwendungen"
+      altersbezuege: "Einkommensteuerrechtliche Behandlung von Vorsorgeaufwendungen"
+    laws:
+      SolzG: "Solidaritätszuschlaggesetz 1995"
+      LStDV: "Lohnsteuer-Durchführungsverordnung"
+      SvEV: "Sozialversicherungsentgeltverordnung"
+      5. VermBG: "Fünftes Gesetz zur Förderung der Vermögensbildung"
+      WoPG: "Wohnungsbau-Prämiengesetz \\("
+
+# Headnotes of the Federal Fiscal Court. Its page asks for a minute between two requests. Only the headnotes are kept.
+decisions:
+  base: https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/
+  pause_seconds: 60
+  files:
+    - {id: STRE202310057, number: IX R 3/22}
+    - {id: STRE202310138, number: VI R 24/20}
+    - {id: STRE202520079, number: VI R 3/23}
+    - {id: STRE201710072, number: VI R 75/14}
+    - {id: STRE201710188, number: VI R 9/16}
+    - {id: STRE201910132, number: VI R 27/17}
+    - {id: STRE202110136, number: IX R 27/19}
+    - {id: STRE202110106, number: X R 33/19}
+    - {id: STRE202520004, number: VI R 1/23}
+    - {id: STRE202610178, number: VIII R 15/24}
+    - {id: STRE202010251, number: VI R 4/18}
+    - {id: STRE201510282, number: VI R 13/15}
+    - {id: STRE202010262, number: VI R 3/18}
+    - {id: STRE202310088, number: VI R 39/19}
+    - {id: STRE202310094, number: VI R 7/21}
+    - {id: STRE202310136, number: III R 9/22}
+    - {id: STRE202410172, number: III R 1/22}
+    - {id: STRE201610007, number: VI R 18/14}
+    - {id: STRE202520207, number: VI R 12/23}

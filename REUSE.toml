@@ -29,6 +29,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2025 Contributors (https://github.com/kt-npm-modules/income-tax/graphs/contributors)"
 SPDX-License-Identifier = "MIT"
 
+# Amtliche Texte, gemeinfrei nach § 5 UrhG (siehe THIRD_PARTY.md); Auswahl und Index sind freigestellt.
+[[annotations]]
+path = "pakete/app/src/opensteuer_app/law/library.json.gz"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 QAD Soft"
+SPDX-License-Identifier = "CC0-1.0"
+
 # Schibsted Grotesk für das PDF (siehe THIRD_PARTY.md).
 [[annotations]]
 path = "pakete/app/src/opensteuer_app/filing_guide/*.ttf"

@@ -11,6 +11,8 @@ import { setSaving } from '../components/SaveFile';
 import { EditionContext, type Edition } from '../edition';
 import { setTransport } from '../transport';
 import { feelTaps } from '../haptics';
+import { IntroGate } from '../intro/IntroGate';
+import { queryDefaults } from '../queries';
 import { trackInputModality } from '../ui';
 import '../app.css';
 import { BootGate } from './BootGate';
@@ -51,7 +53,7 @@ async function main() {
   await startDevice();
   // Answers come from this device: being offline is no reason to wait.
   const always = { networkMode: 'always' } as const;
-  const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, ...always }, mutations: always } });
+  const client = new QueryClient({ defaultOptions: { queries: { ...queryDefaults, ...always }, mutations: always } });
   createRoot(document.getElementById('root') as HTMLElement).render(
     <StrictMode>
       <Crash>
@@ -59,9 +61,11 @@ async function main() {
           <BrowserRouter basename={import.meta.env.BASE_URL}>
             <EditionContext value={edition}>
               <BootGate>
-                <DisclaimerGate>
-                  <App />
-                </DisclaimerGate>
+                <IntroGate>
+                  <DisclaimerGate>
+                    <App />
+                  </DisclaimerGate>
+                </IntroGate>
               </BootGate>
             </EditionContext>
           </BrowserRouter>

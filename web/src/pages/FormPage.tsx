@@ -1,3 +1,4 @@
+import { PageWaiting } from '../components/PageWaiting';
 import { Disclaimer } from '../disclaimer/Disclaimer';
 import { Link, useParams } from 'react-router';
 import { ExportButton } from '../components/ExportButton';
@@ -16,7 +17,9 @@ export function FormPage() {
   const facts = useFacts(id);
   const forms = useForms(id);
   if (forms.isError) return <p className="page" role="alert">{t.form.failed}</p>;
-  if (!assessment.data || !catalogue.data || !facts.data || !forms.data) return <p className="page muted">{t.loading}</p>;
+  if (!assessment.data || !catalogue.data || !facts.data || !forms.data) return <PageWaiting />;
+  // Until all forms of a year are there, the published ones stand first and the other answers below them.
+  const published = forms.data.available ? [] : forms.data.forms;
   return (
     <div className="page form-page">
       <header className="page-head">
@@ -24,7 +27,7 @@ export function FormPage() {
           <h1 className="question">{t.form.title}</h1>
           <p>{forms.data.available ? t.form.introLines(assessment.data.year) : t.form.intro}</p>
           <p>{t.form.notSent}</p>
-          {!forms.data.available && <p className="meta">{t.form.noForms(assessment.data.year)}</p>}
+          {!forms.data.available && <p className="meta">{published.length > 0 ? t.form.someForms(assessment.data.year) : t.form.noForms(assessment.data.year)}</p>}
         </div>
         <div className="form-page-actions">
           {forms.data.available && (
@@ -39,7 +42,10 @@ export function FormPage() {
       {forms.data.available ? (
         <OfficialForms assessment={assessment.data} data={forms.data} />
       ) : (
-        <AnswersByAnnex assessment={assessment.data} catalogue={catalogue.data} facts={facts.data} />
+        <>
+          {published.length > 0 && <OfficialForms assessment={assessment.data} data={forms.data} />}
+          <AnswersByAnnex assessment={assessment.data} catalogue={catalogue.data} facts={facts.data} published={published.map((form) => form.name)} />
+        </>
       )}
     </div>
   );

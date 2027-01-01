@@ -575,22 +575,12 @@ tipps:
   - Verluste verfallen nicht
   rechtsgrundlage: § 9 Abs. 6, § 10d, § 12 Nr. 5 EStG
   quellen:
-  - titel: § 9 EStG
-    url: https://www.gesetze-im-internet.de/estg/__9.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: § 10d EStG
-    url: https://www.gesetze-im-internet.de/estg/__10d.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
-  - titel: § 12 EStG
-    url: https://www.gesetze-im-internet.de/estg/__12.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 9 EStG", url: "https://www.gesetze-im-internet.de/estg/__9.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+    - {titel: "§ 10d EStG", url: "https://www.gesetze-im-internet.de/estg/__10d.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2015
   gueltig_bis: null
   prioritaet: hoch
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: wk-dienstreise-verpflegung
   titel: Verpflegungsmehraufwand bei Dienstreisen und Auswärtstätigkeit
   bereich: werbungskosten
@@ -1210,17 +1200,14 @@ tipps:
   fallen:
   - Nicht mehr als Sonderausgaben absetzbar
   - Aufteilung nötig
-  - 'Unklar: Aufteilungsschlüssel ist Einzelfall (Finanzamt akzeptiert 50 bis 100 %)'
-  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; § 12 Nr. 5 EStG (Rechtslage seit 2006)
+  - Bei Steuersoftware und Lohnsteuerhilfeverein zählen ohne Nachweis 50 %, bis 100 € folgt das Finanzamt der eigenen Zuordnung (BMF, Rn. 8)
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; BMF-Schreiben vom 21.12.2007, Rn. 8
   quellen:
-  - titel: § 9 EStG
-    url: https://www.gesetze-im-internet.de/estg/__9.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "BMF-Schreiben vom 21.12.2007, Zuordnung der Steuerberatungskosten, Rn. 8", url: "https://esth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-16/XIII/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
   gueltig_ab: 2006
   gueltig_bis: null
   prioritaet: niedrig
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: wk-unfallkosten-arbeitsweg
   titel: Unfallkosten auf dem Arbeitsweg zusätzlich zur Pauschale
   bereich: werbungskosten
@@ -1242,16 +1229,14 @@ tipps:
   fallen:
   - Erstattungen der Versicherung abziehen
   - Nur bei beruflich veranlasster Fahrt, kein Umweg aus privaten Gründen
-  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; BFH-Rechtsprechung (z. B. VI R 29/13)
+  rechtsgrundlage: § 9 Abs. 1 Satz 1 EStG; H 9.10 LStH „Unfallschäden“
   quellen:
-  - titel: § 9 EStG
-    url: https://www.gesetze-im-internet.de/estg/__9.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 9 EStG", url: "https://www.gesetze-im-internet.de/estg/__9.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+    - {titel: "LStH 2026, H 9.10 „Unfallschäden“", url: "https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/inhalt.html", herausgeber: "Bundesministerium der Finanzen", abgerufen: "2027-01-01"}
   gueltig_ab: 2004
   gueltig_bis: null
   prioritaet: niedrig
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: wk-jobticket-wechselwirkung
   titel: 'Jobticket vom Arbeitgeber: Wechselwirkung mit der Pendlerpauschale'
   bereich: werbungskosten
@@ -1459,3 +1444,23 @@ tipps:
   gueltig_bis: null
   prioritaet: niedrig
   status: ungeprueft
+- id: wk-mobilitaetspraemie
+  titel: "Weiter Arbeitsweg, wenig Einkommen: Mobilitätsprämie"
+  bereich: werbungskosten
+  vordruck: ["Hauptvordruck", "N"]
+  zielgruppe: ["arbeitnehmer", "studierende"]
+  laientext: "Hast du einen weiten Arbeitsweg und zahlst wegen eines kleinen Einkommens keine Steuer, kann es eine Prämie geben."
+  wann: "Arbeitsweg ab dem 21. Entfernungskilometer; zu versteuerndes Einkommen unter dem Grundfreibetrag; bei Arbeitnehmern Werbungskosten über dem Arbeitnehmer-Pauschbetrag."
+  wirkung: "14 % der Bemessungsgrundlage nach § 101 EStG, ausgezahlt vom Finanzamt."
+  belege: ["Angaben zum Arbeitsweg"]
+  erkennung:
+    daten: ["frage:arbeitsweg"]
+    skizze: "entfernung_km > 20 and zve < grundfreibetrag"
+  fallen: ["Antrag nötig (§ 104 EStG)", "Die Prämie wird nur für Kilometer ab dem 21. gerechnet"]
+  rechtsgrundlage: "§§ 101, 105 EStG"
+  quellen:
+  - {titel: "§ 101 EStG", url: "https://www.gesetze-im-internet.de/estg/__101.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  gueltig_ab: 2021
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft

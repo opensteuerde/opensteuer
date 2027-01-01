@@ -150,32 +150,9 @@
     font-size: var(--text-meta);
     color: var(--ink-soft);
   }
-  .block-more summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 2.75rem;
-    margin-block: -0.625rem;
-    font-size: var(--text-meta);
-    color: var(--ink-soft);
-    cursor: pointer;
-    list-style: none;
-  }
-  .block-more summary::-webkit-details-marker {
-    display: none;
-  }
-  .block-more summary .ui-icon {
-    transition: transform var(--speed);
-  }
-  .block-more[open] summary .ui-icon {
-    transform: rotate(180deg);
-  }
-  .block-more > div {
+  .block-more > .fold-body {
     display: grid;
     gap: 0.5rem;
-    padding-top: 0.75rem;
-    font-size: var(--text-meta);
-    line-height: 1.5;
   }
   .block-actions {
     display: flex;

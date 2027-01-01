@@ -3,7 +3,7 @@ import { api } from '../api';
 import { useEdition, type DeviceCalendars } from '../edition';
 import { t } from '../texts';
 import type { CalendarFound } from '../types';
-import { Button, buttonClass, ChoiceGroup, Field, Icon } from '../ui';
+import { Button, buttonClass, ChoiceGroup, Field, Fold } from '../ui';
 
 const text = t.calendar;
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -131,13 +131,9 @@ export function CalendarFile({ year, states, state, asksState, home, work, note,
       <div className="calendar-exports">
         <h3>{text.exportTitle}</h3>
         {text.exports.map((way) => (
-          <details key={way.name}>
-            <summary>
-              {way.name}
-              <Icon name="chevron" />
-            </summary>
+          <Fold inside key={way.name} label={way.name}>
             <p>{way.text}</p>
-          </details>
+          </Fold>
         ))}
         <p className="calendar-note">{text.exportHint}</p>
       </div>

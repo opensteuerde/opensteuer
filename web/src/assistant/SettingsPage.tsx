@@ -1,10 +1,12 @@
 // Who helps Batzi: one decision per screen, first the provider, then its key or address, then the model.
 
+import { PageWaiting } from '../components/PageWaiting';
+import { Failed } from '../components/Failed';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useId, useState, type FormEvent } from 'react';
 import { useEdition } from '../edition';
 import { t } from '../texts';
-import { Button, ChoiceGroup, Field, Icon, Points, Status as State, TextInput } from '../ui';
+import { Button, ChoiceGroup, Field, Fold, Icon, Points, Status as State, TextInput } from '../ui';
 import { Setup as VoiceSetup } from '../voice/Setup';
 import { v } from '../voice/texts';
 import { agreeTo, AssistantError, check, choose, detect, fetchModels, fetchStatus, type Draft, type Model, type ProviderName, type Status } from './api';
@@ -23,8 +25,8 @@ export function SettingsPage() {
   /** Who listens is only looked up when somebody wants to know. */
   const [speech, setSpeech] = useState(false);
   const keep = (next: Status) => client.setQueryData(['assistant'], next);
-  if (status.isError) return <p className="page ui-field-error">{t.loadFailed}</p>;
-  if (!status.data) return <p className="page muted">{t.loading}</p>;
+  if (status.isError) return <Failed />;
+  if (!status.data) return <PageWaiting />;
   const now = status.data;
   const toProviders = () => setScreen({ at: 'provider' });
   const voice = now.editable && screen.at === 'overview' && (
@@ -95,7 +97,7 @@ function ChooseProvider({ status, onChosen, onStatus }: { status: Status; onChos
   /** What the host includes is on top with its yes; once it is on, one of the list. */
   const offered = status.included != null && !(status.provider === 'included' && status.configured);
   const options = [
-    ...(status.included && !offered ? [{ value: 'included' as ProviderName, label: s.provider('included'), hint: texts.included.goes.model(status.included.operator) }] : []),
+    ...(status.included && !offered ? [{ value: 'included' as ProviderName, label: s.provider('included'), hint: `${status.included.operator} ${texts.included.goes.model}` }] : []),
     ...(device?.available ? [s.device] : []),
     ...s.options,
   ];
@@ -235,15 +237,11 @@ function Local({ onBack, onFound }: { onBack: () => void; onFound: (url: string,
       <Title>{s.localTitle}</Title>
       <p>{s.localIntro}</p>
       {edition && <p className="muted">{s.inBrowser.permission}</p>}
-      <details className="setup-more">
-        <summary>
-          {s.localOther}
-          <Icon name="chevron" />
-        </summary>
+      <Fold inside className="setup-more" label={s.localOther}>
         <Field htmlFor={id} label={s.urlLabel} hint={s.localOtherHint}>
           <TextInput id={id} type="url" autoComplete="off" value={url} onChange={(e) => setUrl(e.target.value)} />
         </Field>
-      </details>
+      </Fold>
       {silent && edition.localHelp}
       {missing && !silent && (
         <div className="setup-help" role="alert">

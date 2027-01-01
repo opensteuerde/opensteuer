@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Mascot } from '../components/Mascot';
-import { buttonClass, Icon } from '../ui';
+import { buttonClass, Fold, Icon } from '../ui';
 import type { Passage, Proposal, Source } from './api';
 import { Accept } from './blocks/Accept';
 import { Blocks } from './blocks/Blocks';
@@ -54,13 +54,9 @@ export function Answer({ item, caseId, busy, onLeave, onAsk }: Props) {
           <div className="assistant-more">
             <p className="meta">{texts.more}</p>
             {others.map((passage) => (
-              <details key={`${passage.kind}:${passage.id}`}>
-                <summary>
-                  {passage.title}
-                  <Icon name="chevron" />
-                </summary>
+              <Fold key={`${passage.kind}:${passage.id}`} label={passage.title}>
                 <PassageText passage={passage} caseId={caseId} onLeave={onLeave} titled={false} />
-              </details>
+              </Fold>
             ))}
           </div>
         )}

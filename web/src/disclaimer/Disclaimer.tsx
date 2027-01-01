@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { call, send } from '../api';
 import { Brand } from '../components/Brand';
+import { INTRO_PATH } from '../intro/seen';
+import { PRIVACY_PATH } from '../privacy/path';
 import { Button, Points, Thing, type IconName } from '../ui';
 import '../access/access.css';
 import './disclaimer.css';
@@ -26,7 +28,7 @@ export function Disclaimer({ className = '' }: { className?: string }) {
 }
 
 /** Pages that anybody may read before the first start. */
-const OPEN = ['/', '/info'];
+const OPEN = ['/', '/info', INTRO_PATH, PRIVACY_PATH];
 
 /** Asks once per installation, before the first page with own data. */
 export function DisclaimerGate({ children }: { children: ReactNode }) {

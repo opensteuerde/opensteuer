@@ -7,7 +7,7 @@ from steuerkern.nodes._common import ZERO
 
 PROFIT_KINDS = ("business", "self_employed", "agriculture")
 # Assessment cases of § 46 Abs. 2 Nr. 2 to 7 EStG; Nr. 8 is the application, Nr. 1 does not lift the duty.
-_LIFTING_NUMBERS = frozenset({"2", "3", "3a", "4", "5", "6", "7"})
+_LIFTING_NUMBERS = frozenset({"2", "3", "3a", "4", "4a", "5", "5a", "6", "7"})
 
 
 @node("electronic_filing", citation="§ 25 Abs. 4 EStG, § 60 Abs. 4 EStDV, § 13a Abs. 3 Satz 4 EStG")

@@ -415,6 +415,19 @@ def test_costs_of_service_pensions_replace_the_lump_sum() -> None:
     assert euro(case, "service_pension_extraordinary", "a") == 5500
 
 
+def test_union_fees_beside_the_lump_sum_of_service_pensions() -> None:
+    # § 9a Satz 3 from 2026: 30,000 - 1,560 - 102 - 200; in 2025 they only replace the lump sum (200 > 102).
+    case = _pension("30000", **ARREARS, union_fees="200")
+    assert euro(case, "service_pension_income", "a") == 28138
+    assert euro(case, "service_pension_extraordinary", "a") == 6000
+    # With own costs of the arrears (500) the union fees are covered by the pension of the year.
+    both = _pension("30000", **ARREARS, union_fees="200", multi_year_costs="500")
+    assert euro(both, "service_pension_income", "a") == 27740
+    assert euro(both, "service_pension_extraordinary", "a") == 5500
+    earlier = {"gross": "24000", "start_year": 2020, "base": "24000", "union_fees": "200"}
+    assert euro(_pension("24000", 2025, **earlier), "service_pension_income", "a") == 22240
+
+
 @pytest.mark.parametrize(
     "facts",
     [

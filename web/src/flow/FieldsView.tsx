@@ -11,7 +11,7 @@ import { monthOf, valueOf } from '../car/days';
 import { carMonths, carSays } from '../car/rules';
 import { ct } from '../car/texts';
 import { CryptoEntry } from '../crypto/CryptoEntry';
-import { Button, Field, Icon, TextInput, TOPIC_THINGS } from '../ui';
+import { Button, Field, Fold, Icon, TextInput, TOPIC_THINGS } from '../ui';
 import { useDistanceOffered, useStore } from '../hooks';
 import { need } from '../conditions';
 import { AnsweredLine } from './AnsweredLine';
@@ -380,7 +380,9 @@ function Questions({ case: c, step, id, back, demanded, linked, onActive, onDone
     const done = found.unread.length === 0 && found.unseen.length === 0 && step.questions.every((q) => !isRequired(q, values) || values[q.key] !== undefined);
     const source = step.newSource && name ? sourceChanges(c, step.newSource, name) : {};
     const printed = { ...(found.employer_address && { [step.unit]: found.employer_address }), ...(found.employee_address && { [employee]: found.employee_address }) };
-    if (!(await send(together(source, { facts, addresses: printed }, done ? { interview: withSeen(c.assessment.interview, step.id) } : {})))) return false;
+    const printedValues = Object.fromEntries(Object.entries(facts).filter((fact): fact is [string, string] => typeof fact[1] === 'string'));
+    const known = { ...c.assessment.interview, read: { ...c.assessment.interview.read, ...printedValues } };
+    if (!(await send(together(source, { facts, addresses: printed }, { interview: done ? withSeen(known, step.id) : known })))) return false;
     if (done) {
       onDone(step.id.replace('cert_a', 'cert_b'));
     } else {
@@ -842,15 +844,14 @@ function Questions({ case: c, step, id, back, demanded, linked, onActive, onDone
         </div>
       ))}
       {!tapping && closing && more.length > 0 && (
-        <details className="more" open={more.some((q) => c.values[q.key] !== undefined) || undefined}>
-          <summary>
-            <span>{t.step.more}</span>
-            {/* Named here, so that nobody has to open it to find out. */}
-            <span className="more-names">{more.map((q) => q.text?.label ?? q.key).join(' · ')}</span>
-            <Icon name="chevron" />
-          </summary>
+        <Fold
+          className="more"
+          open={more.some((q) => c.values[q.key] !== undefined) || undefined}
+          label={t.step.more}
+          hint={more.map((q) => q.text?.label ?? q.key).join(', ')}
+        >
           <div className="ledger">{more.map(field)}</div>
-        </details>
+        </Fold>
       )}
       {toTrips && (
         <div className="side-actions">
@@ -933,12 +934,12 @@ function Questions({ case: c, step, id, back, demanded, linked, onActive, onDone
             </Button>
           ) : (
             tapThrough && (
-              <Button disabled={busy} onClick={() => void advance('later')}>
+              <Button className="primary" disabled={busy} onClick={() => void advance('later')}>
                 {t.step.skip}
               </Button>
             )
           )}
-          {!tapThrough && !(current && isTapped(current) && !skipping && (isBlank(drafts[current.key]) || tapped === current.key)) && <SubmitButton busy={busy} quiet={skipping}>{current ? (skipping ? t.step.skip : t.step.next) : tapping && Object.keys(picked).length > 0 ? t.step.next : emptyNow ? t.step.skip : ahead.kind === 'summary' ? t.step.toResult : t.step.next}</SubmitButton>}
+          {!tapThrough && !(current && isTapped(current) && !skipping && (isBlank(drafts[current.key]) || tapped === current.key)) && <SubmitButton busy={busy} quiet={skipping || (!current && emptyNow && !(tapping && Object.keys(picked).length > 0))}>{current ? (skipping ? t.step.skip : t.step.next) : tapping && Object.keys(picked).length > 0 ? t.step.next : emptyNow ? t.step.skip : ahead.kind === 'summary' ? t.step.toResult : t.step.next}</SubmitButton>}
         </div>
       </ActionBar>
     </form>

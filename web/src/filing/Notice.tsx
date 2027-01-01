@@ -150,7 +150,7 @@ export function Compare({ id, sent, notice, assessment }: { id: number; sent: Su
   const nameOf = (entity: string | null) => (assessment.filing === 'joint' && assessment.entities.find((e) => e.id === entity)?.label) || null;
   const { deadline } = notice;
   return (
-    <Screen title={different === 0 ? f.compare.same : f.compare.differs(different)}>
+    <Screen title={different === 0 ? f.compare.same : f.compare.differs(different)} thing={different === 0 ? 'stamp' : 'scales'}>
       <ul className="card filing-compare">
         {/* What it comes to stands first. */}
         {[...notice.rows].sort((a, b) => Number(b.figure === 'balance') - Number(a.figure === 'balance')).map((row) => (
@@ -181,10 +181,7 @@ export function Compare({ id, sent, notice, assessment }: { id: number; sent: Su
             <p>
               <strong>{f.compare.until(formatDate(deadline.objection))}</strong> {f.compare.how}
             </p>
-            <details className="filing-more">
-              <summary>{f.compare.whyDate}</summary>
-              <p>{f.compare.untilNote(formatDate(deadline.announced), law(`${deadline.announced_citation}; ${deadline.objection_citation}`))}</p>
-            </details>
+            <p className="muted">{f.compare.untilNote(formatDate(deadline.announced), law(`${deadline.announced_citation}; ${deadline.objection_citation}`))}</p>
           </>
         ) : (
           <p>

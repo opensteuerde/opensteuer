@@ -77,7 +77,7 @@ test('landing page: a tile works by keyboard and the page leads to the first que
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mach deine Steuererklärung kostenlos selbst');
   await tabTo(page, page.getByRole('button', { name: /^Spenden/ }));
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toContainText('545,00 €');
+  await expect(page.getByRole('status')).toContainText('642,00 €');
   await expectAccessible(page);
   await expectNoSidewaysScroll(page);
   await page.getByRole('link', { name: 'Jetzt starten' }).first().click();

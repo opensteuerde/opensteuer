@@ -18,8 +18,8 @@ function byAnnex(groups: FormGroup[]): { annex: string; rows: (FormRow & { line:
   return [...annexes].map(([annex, rows]) => ({ annex, rows })).sort((a, b) => Number(b.annex === MAIN_FORM) - Number(a.annex === MAIN_FORM));
 }
 
-/** The answers under the annex named in the catalogue, for a year without official forms. */
-export function AnswersByAnnex({ assessment, catalogue, facts }: { assessment: Assessment; catalogue: Catalogue; facts: FactView[] }) {
+/** The answers under the annex named in the catalogue, for a year without official forms. `published` have their lines already. */
+export function AnswersByAnnex({ assessment, catalogue, facts, published }: { assessment: Assessment; catalogue: Catalogue; facts: FactView[]; published: string[] }) {
   const entities = assessment.entities;
   const rows: FormRow[] = [];
   for (const fact of facts) {
@@ -31,10 +31,10 @@ export function AnswersByAnnex({ assessment, catalogue, facts }: { assessment: A
     const { shown, copy } = formValue(question, stored.value);
     rows.push({ key: fact.key, label: question.text?.question ?? fact.key, value: shown, copy, question });
   }
-  const annexes = byAnnex(groupRows(rows));
+  const annexes = byAnnex(groupRows(rows)).filter(({ annex }) => !published.includes(annex));
   return (
     <>
-      {annexes.length === 0 && <p>{t.form.empty}</p>}
+      {annexes.length === 0 && published.length === 0 && <p>{t.form.empty}</p>}
       <div className="form-columns">
         {annexes.length > 1 && (
           <nav className="form-index" aria-label={t.form.index}>

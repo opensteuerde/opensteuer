@@ -40,6 +40,12 @@ Small pictures of the same family (`web/src/ui/Thing.tsx`, 160 x 120) stand on e
 (`e5a-picture-walls.md`): one thing each, on the soft tone of the tab, recognisable at 60 px, again exactly one yellow
 idea. A new topic needs its picture (`topicThings.ts`, checked by a test). What was chosen turns yellow as a whole.
 
+## Icons
+
+Own set (`web/src/ui/icons.ts`, shown at `/icons.html` under `pnpm dev`): a grid of 20, one line with round ends, and one
+solid part in each picture, the same idea as the yellow part of the large ones. Thicker at 16 than at 22 px, so they
+carry the weight of the words beside them. A new icon is looked at in 16 and 20 px next to the others.
+
 ## Batzi
 
 The face of the help, not of the product: a small mark at the tip and at "Frag Batzi". He blinks and glances.
@@ -50,7 +56,7 @@ The face of the help, not of the product: a small mark at the tip and at "Frag B
    engine and checked by a test (`web/src/landing/demo.json`). Then the three steps play while scrolling
    (`Story.tsx`), open source with one amount from the bill over the open rule to the tax, what many forget (amounts in
    `forgotten.json`, checked by a test), who it is for, data, questions. Motion follows the scroll position and always
-   explains something; with reduced motion or without a script everything stands in its final state. No invented reviews, user counts or refund promises, no claim to submit to ELSTER.
+   explains something; where the data lies has a switch that pulls the plug (`Vault.tsx`); with reduced motion or without a script everything stands in its final state. No invented reviews, user counts or refund promises, no claim to submit to ELSTER.
 2. Dashboard `/uebersicht`: the result, or what is missing and the way there; topics with their tab, state and amount; the largest
    deductions. The whole calculation is folded away. The years of the case change in the head.
    People `/personen`: one block per person or couple on open ground, name in the margin, years as lines of one sheet. The
@@ -66,3 +72,26 @@ The face of the help, not of the product: a small mark at the tip and at "Frag B
 
 360, 768, 1280 and 1920 px, light and dark, axe clean, keyboard only, reduced motion. Texts: short, factual, du-form,
 no exclamation marks, no filler headline.
+
+## Folded
+
+`ui/Fold.tsx` is the only way to fold something, and only for long lists: a full row with a clear label, a line that says
+what is in it, and the own chevron that turns. `inside` makes it a row of the card around it. A short explanation stands on
+the page in one line instead. Text that works as a button looks like one (`ui-button--link` is a small tinted button);
+underlined words are links within a sentence.
+
+## Introduction
+
+`/einfuehrung` (web/src/intro) comes once per device before the first question, before the disclaimer, and only without a
+case: `IntroGate`. Whether it was seen is `opensteuer.intro` in the store of the browser, so nothing about it is sent. Five
+screens in a row that snaps, each in the colour of a register tab; arrow keys, buttons, dots and a swipe do the same.
+The parts of a drawing come in when their screen is in front. The footer leads back to it. The figures about refunds come
+from the Statistisches Bundesamt and name their year; whoever changes them reads the page named in `intro/texts.ts`.
+
+## First questions
+
+`pages/Start.tsx` and web/src/start: one question per screen, the question on the colour, the answer on paper. Every answer
+appears at once on the index card (`start/Card.tsx`), which only repeats what was said. Taking over another year comes before
+the years as soon as there is somebody to take over from; without a case a saved file can be opened there. The question
+about earlier years takes its years and dates from `useEarlierYears` and is stored in `interview.filed_years`; left open,
+nothing is stored. No number of minutes is promised, the count of questions is real.

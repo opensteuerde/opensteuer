@@ -51,21 +51,16 @@ export function Setup(props: Props) {
   if (!ways.data) return <p className="voice-choose-body muted">{s.loading}</p>;
   const onStored = () => client.invalidateQueries({ queryKey: ['voice'] });
   if (mayInclude(ways.data.status) && !other) {
-    const { onReady, onCancel } = props;
+    const { onReady } = props;
     return (
       <div className="voice-choose-form">
         <div className="voice-choose-body">
-          <p className="muted">{s.intro}</p>
+          {!onReady && <p className="muted">{s.intro}</p>}
           <IncludedOffer first="speech" begins={onReady !== undefined} onDone={onReady ?? (() => void onStored())} />
           <div className="voice-included-other">
-            <Button variant="link" onClick={() => setOther(true)}>
+            <Button variant="quiet" onClick={() => setOther(true)}>
               {s.other}
             </Button>
-            {onCancel && (
-              <Button variant="quiet" onClick={onCancel}>
-                {s.cancel}
-              </Button>
-            )}
           </div>
         </div>
       </div>
@@ -183,7 +178,7 @@ function Form({ ways, opened, onReady, onCancel, onRevoked, onStored }: Props & 
   return (
     <form className="voice-choose-form" onSubmit={submit} noValidate>
       <div className="voice-choose-body">
-        <p className="muted">{s.intro}</p>
+        {!onReady && <p className="muted">{s.intro}</p>}
         {isGone(ways) && <p role="status">{s.gone}</p>}
         {!open && (
           <p>

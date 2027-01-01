@@ -223,9 +223,9 @@ parameters:
     value: "16"
     unit: EUR
     citation: "Administrative practice of the tax offices (account fees), basis § 9 Abs. 1 Satz 1 EStG"
-    source: "https://www.gesetze-im-internet.de/estg/__9.html"
-    checked: false
-    note: "Administrative practice, not statute: 16 EUR per year are accepted without proof for account fees of a salary account. Not retrieved from a primary administrative source, so unchecked."
+    source: "https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_est_ufa_10_2025"
+    checked: true
+    note: "Administrative practice, not statute. Read 01.01.2027 in the official ELSTER guide for 2025, Anlage N, account fees: the tax office accepts 16 EUR a year without proof."
   mobility_premium_first_km:
     value: "21"
     unit: count

@@ -442,7 +442,8 @@ def double_household_expenses(c: Calc) -> Euro:
 
 @node("union_fees", entity="taxpayer", citation="§ 9 Abs. 1 Satz 3 Nr. 3, § 9a Satz 3 EStG")
 def union_fees(c: Calc) -> Euro:
-    """Contributions to unions and professional associations (§ 9 Abs. 1 Satz 3 Nr. 3)."""
+    """Contributions to unions (§ 9 Abs. 1 Satz 3 Nr. 3). Until 2025 professional associations are in the same
+    fact; from 2026 they have their own, `association_fees`, as only unions count beside the lump sum."""
     result = ZERO
     for sid in _sources(c):
         result = result + c.amount(f"src.{sid}.union_fees", ZERO)
@@ -451,16 +452,18 @@ def union_fees(c: Calc) -> Euro:
 
 @node("minor_work_expenses", entity="taxpayer", citation="§ 9 Abs. 1 Satz 1 EStG")
 def minor_work_expenses(c: Calc) -> Euro:
-    """Application costs, account fee flat and work phone and internet.
+    """Application costs, fees of professional associations, account fee flat and work phone and internet.
 
-    Application costs are taken as given. The account fee flat (16 EUR once per taxpayer) and the phone and
-    internet flat (20 percent of the monthly costs, at most 20 EUR per month) are administrative practice,
-    not statute; the parameters are marked unchecked.
+    Application costs are taken as given. Associations and chambers that are no union (§ 9 Abs. 1 Satz 3
+    Nr. 3) stay under the lump sum: § 9a Satz 3 names unions only. The account fee flat (16 EUR once per
+    taxpayer) and the phone and internet flat (20 percent of the monthly costs, at most 20 EUR per month) are
+    administrative practice, not statute.
     """
     result = ZERO
     account_fee = False
     for sid in _sources(c):
         result = result + c.amount(f"src.{sid}.application_costs", ZERO)
+        result = result + c.amount(f"src.{sid}.association_fees", ZERO)
         account_fee = account_fee or c.flag(f"src.{sid}.account_fee_flat", False)
         monthly = c.amount(f"src.{sid}.work_phone_monthly_costs", ZERO)
         if monthly > ZERO:

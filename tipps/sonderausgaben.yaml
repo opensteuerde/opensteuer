@@ -207,14 +207,11 @@ tipps:
   - Für Sportvereine gibt es kein Abzug als Spende, aber Übungsleiter-Regeln
   rechtsgrundlage: § 10b Abs. 1 Satz 8 EStG
   quellen:
-  - titel: § 10b EStG
-    url: https://www.gesetze-im-internet.de/estg/__10b.html
-    herausgeber: Gesetze im Internet (BMJ)
-    abgerufen: '2026-12-16'
+    - {titel: "§ 10b EStG", url: "https://www.gesetze-im-internet.de/estg/__10b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
   gueltig_ab: 2004
   gueltig_bis: null
   prioritaet: mittel
-  status: ungeprueft
+  status: gegen_gesetz_geprueft
 - id: sa-parteispenden
   titel: 'Spenden an Parteien: 50 % direkt von der Steuer'
   bereich: sonderausgaben
@@ -713,3 +710,44 @@ tipps:
   gueltig_bis: null
   prioritaet: niedrig
   status: ungeprueft
+- id: sa-baudenkmal-eigennutzung
+  titel: "Selbst bewohntes Baudenkmal: Kosten über zehn Jahre"
+  bereich: sonderausgaben
+  vordruck: ["Hauptvordruck"]
+  zielgruppe: ["alle"]
+  laientext: "Wohnst du in deinem eigenen Baudenkmal, können die Kosten der Sanierung über zehn Jahre verteilt zählen."
+  wann: "Eigenes Gebäude, selbst bewohnt, Denkmal oder Sanierungsgebiet, Bescheinigung der Behörde."
+  wirkung: "Im Jahr des Abschlusses und in den neun folgenden Jahren jeweils bis zu 9 % der Aufwendungen wie Sonderausgaben."
+  belege: ["Bescheinigung der Denkmalbehörde oder Gemeinde", "Rechnungen"]
+  erkennung:
+    daten: ["frage:denkmal"]
+    skizze: "baudenkmal and selbst_bewohnt"
+  fallen: ["Nur bei einem Gebäude je Person, bei Ehepaaren bei zwei", "Die Arbeiten müssen mit der Denkmalbehörde abgestimmt sein (§ 7i Abs. 1 Satz 6 EStG)"]
+  rechtsgrundlage: "§ 10f EStG"
+  quellen:
+  - {titel: "§ 10f EStG", url: "https://www.gesetze-im-internet.de/estg/__10f.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  - {titel: "§ 7i EStG", url: "https://www.gesetze-im-internet.de/estg/__7i.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  gueltig_ab: 1996
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft
+- id: sa-erbschaftsteuer-ermaessigung
+  titel: "Erbschaftsteuer gezahlt: Ermäßigung bei der Einkommensteuer"
+  bereich: sonderausgaben
+  vordruck: ["Hauptvordruck"]
+  zielgruppe: ["alle"]
+  laientext: "Hast du Erbschaftsteuer gezahlt und versteuerst jetzt Einkünfte aus dem Erbe noch einmal, kann die Steuer darauf sinken."
+  wann: "Einkünfte, die im selben Jahr oder in den vier Jahren davor als Erwerb von Todes wegen der Erbschaftsteuer unterlagen."
+  wirkung: "Die auf diese Einkünfte entfallende Einkommensteuer sinkt um den Prozentsatz des § 35b Satz 2 EStG."
+  belege: ["Erbschaftsteuerbescheid"]
+  erkennung:
+    daten: ["frage:erbschaftsteuer"]
+    skizze: "erbschaftsteuer_letzte_fuenf_jahre > 0"
+  fallen: ["Antrag nötig", "Eine Schenkung zu Lebzeiten zählt nicht"]
+  rechtsgrundlage: "§ 35b EStG"
+  quellen:
+  - {titel: "§ 35b EStG", url: "https://www.gesetze-im-internet.de/estg/__35b.html", herausgeber: "Bundesministerium der Justiz (gesetze-im-internet.de)", abgerufen: "2027-01-01"}
+  gueltig_ab: 2009
+  gueltig_bis: null
+  prioritaet: niedrig
+  status: gegen_gesetz_geprueft

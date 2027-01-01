@@ -1,6 +1,7 @@
 // The whole year on one page: every tile of every area, the common ones first. It replaces the page of each area, so
 // that after it only the questions are left that belong to what was chosen (docs/app/e8-rewards.md).
 
+import { Failed } from '../components/Failed';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ActionBar, SubmitButton } from '../flow/ActionBar';
@@ -15,7 +16,7 @@ import { labelOf } from '../questions';
 import { droppedTopics, groupChanges, together } from '../save';
 import { t } from '../texts';
 import type { Changes, Topic } from '../types';
-import { Button, buttonClass, ChoiceGroup, GROUP_THINGS, Icon, Thing, TOPIC_THINGS } from '../ui';
+import { Button, buttonClass, ChoiceGroup, Fold, GROUP_THINGS, Thing, TOPIC_THINGS } from '../ui';
 import { useCase, type LoadedCase } from '../useCase';
 import type { Ask } from '../voice/Stage';
 import { Stage } from '../voice/Stage';
@@ -38,8 +39,8 @@ const isGroup = (step: { kind: string }): step is GroupStep => step.kind === 'gr
 
 export function YearPage() {
   const id = Number(useParams().id);
-  const { loaded, failed } = useCase(id);
-  if (failed) return <p className="page ui-field-error">{t.loadFailed}</p>;
+  const { loaded, failed, missing } = useCase(id);
+  if (failed) return <Failed missing={missing} />;
   if (!loaded) return <Waiting />;
   const { assessment } = loaded.case;
   // A return that was sent, or one without people, has nothing to choose here.
@@ -192,17 +193,15 @@ function Year({ id, loaded }: { id: number; loaded: LoadedCase }) {
                   if (rest.length === 0) return null;
                   const count = rest.filter((topic) => chosen[step.id]?.includes(topic.id)).length;
                   return (
-                    <details key={step.id} className="card" data-tab={step.group}>
-                      <summary>
-                        <Thing name={GROUP_THINGS[step.group] ?? 'receipts'} />
-                        <span>
-                          <strong>{t.groupNames[step.group]}</strong>
-                          <span>{count > 0 ? y.chosen(count) : rest.map((topic) => topic.label).join(', ')}</span>
-                        </span>
-                        <Icon name="chevron" size={20} />
-                      </summary>
+                    <Fold
+                      key={step.id}
+                      data-tab={step.group}
+                      picture={<Thing name={GROUP_THINGS[step.group] ?? 'receipts'} />}
+                      label={t.groupNames[step.group]}
+                      hint={count > 0 ? y.chosen(count) : rest.map((topic) => topic.label).join(', ')}
+                    >
                       <Tiles label={t.groupNames[step.group] as string} tiles={rest.map((topic) => ({ step, topic }))} chosen={chosen} onToggle={toggle} />
-                    </details>
+                    </Fold>
                   );
                 })}
               </div>

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { mockApi, newServer, renderApp, type Server } from '../test-utils';
 import type { OfficialForm } from '../types';
+import { f } from './texts';
 import type { Filing, Submission } from './types';
 
 const form = (id: string, name: string): OfficialForm => ({
@@ -21,7 +22,7 @@ function serve(filing: Partial<Filing> = {}): Server {
   server.assessment.entities = [{ id: 'p1', kind: 'taxpayer', label: 'Mara', taxpayer_id: null, source_kind: null }];
   server.forms = { year: 2025, available: true, forms: [form('est1a:', 'Hauptvordruck'), form('employment:p1', 'Anlage N'), form('cash:s1', 'Anlage EÜR')], sources: [] };
   server.filing = {
-    year: 2025, balance: '-850.00', forms_available: true, open_lines: 0, paper_forms: 'https://www.formulare-bfinv.de/x', must_online: false, filing_kind: 'mandatory',
+    year: 2025, balance: '-850.00', forms_available: true, open_lines: 0, paper_forms: 'https://www.formulare-bfinv.de/x', must_online: false, duty: { state: 'must', reasons: ['§ 56 Satz 1 Nr. 2 Buchst. a EStDV'], missing: [], doubt: null },
     deadline: { mandatory: '2026-07-31', mandatory_citation: '§ 149 AO', voluntary: '2029-12-31', voluntary_citation: '§ 169 AO' },
     documents: [{ id: 'proof', action: 'send', label: 'Nachweis der Behinderung', when: 'Nur beim ersten Mal.', citation: '§ 65 Abs. 3 EStDV', source: 'https://www.gesetze-im-internet.de/' }],
     submission: null, ...filing,
@@ -41,7 +42,7 @@ it('offers both ways and names the result and the deadline', async () => {
   renderApp('/fall/1/abgeben');
   expect(await screen.findByRole('heading', { name: 'Wie willst du abgeben?' })).toBeInTheDocument();
   expect(screen.getByText('850,00 €')).toBeInTheDocument();
-  expect(screen.getByText('Abgabe bis 31.07.2026')).toBeInTheDocument();
+  expect(screen.getByText('Die Frist war am 31.07.2026. Gib so bald wie möglich ab.')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Online mit Mein ELSTER/ })).toHaveAttribute('href', '/fall/1/abgeben?schritt=konto');
   expect(screen.getByRole('link', { name: /Auf Papier/ })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Alle Werte als PDF/ })).toHaveAttribute('href', '/api/assessments/1/filing.pdf?route=paper');
@@ -62,7 +63,7 @@ it('does not start before there is a result or the forms of the year', async () 
   unmount();
   serve({ forms_available: false, year: 2026 });
   renderApp('/fall/1/abgeben');
-  expect(await screen.findByRole('heading', { name: 'Für 2026 ist es noch zu früh' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Die Zeilen für 2026 fehlen noch' })).toBeInTheDocument();
 });
 
 it('explains how to get an account and remembers the answer', async () => {
@@ -94,8 +95,9 @@ it('goes through the forms one by one, starting where something is open', async 
   expect(screen.getByText(/Formular 2 von 3/)).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: /eingetragen$/ }));
   // Ticking the last line does not turn the page by itself.
-  expect(screen.getByText('1 von 1 eingetragen')).toBeInTheDocument();
-  await user.click(screen.getByRole('link', { name: 'Nächstes Formular' }));
+  expect(screen.getByRole('heading', { name: 'Anlage N' })).toBeInTheDocument();
+  expect(screen.getAllByText('1 von 1 eingetragen').length).toBeGreaterThan(0);
+  await user.click(screen.getByRole('link', { name: 'Weiter: Anlage EÜR' }));
   expect(await screen.findByRole('heading', { name: 'Anlage EÜR' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Alles eingetragen' })).toBeInTheDocument();
 });
@@ -169,4 +171,25 @@ it('asks before answers of a sent return change', async () => {
   expect(await screen.findByRole('heading', { name: 'Schon abgegeben' })).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Trotzdem ändern' }));
   await waitFor(() => expect(server.calls.some((c) => c.method === 'POST' && c.path === '/assessments/1/submission/reopen')).toBe(true));
+});
+
+it('says that it is voluntary only when the server says so', async () => {
+  serve({ duty: { state: 'need_not', reasons: [], missing: [], doubt: null } });
+  renderApp('/fall/1/abgeben');
+  expect(await screen.findByText('Du gibst freiwillig ab. Zeit hast du bis 31.12.2029.')).toBeInTheDocument();
+  expect(screen.queryByText(/31\.07\.2026/)).not.toBeInTheDocument();
+});
+
+it('names the day of those who have to file and the doubt when it cannot tell', async () => {
+  serve({ duty: { state: 'unknown', reasons: [], missing: [], doubt: 'no_wage_tax' } });
+  renderApp('/fall/1/abgeben');
+  expect(await screen.findByText('Wer abgeben muss, hatte bis 31.07.2026 Zeit.')).toBeInTheDocument();
+  expect(screen.getByText(/Von deinem Lohn ging keine Lohnsteuer ab/)).toBeInTheDocument();
+  expect(screen.queryByText(/freiwillig/)).not.toBeInTheDocument();
+});
+
+it('has words for every section the core can name', () => {
+  const numbers = ['1', '2', '3', '3a', '4', '4a', '5', '5a', '6', '7'].map((number) => `§ 46 Abs. 2 Nr. ${number} EStG`);
+  const others = ['§ 32d Abs. 3 EStG', '§ 56 Satz 1 Nr. 1 Buchst. a EStDV', '§ 56 Satz 1 Nr. 2 Buchst. a EStDV', '§ 56 Satz 2 EStDV'];
+  expect(Object.keys(f.duty.reasons).sort()).toEqual([...numbers, ...others].sort());
 });

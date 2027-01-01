@@ -124,10 +124,11 @@ test('a new case from the first question to export and re-import, with axe on ev
   await page.goto('/start');
   // The year most people file now is chosen already; the walk names its year, so that it stays the same later.
   const { usual } = (await (await request.get('/api/catalogue')).json()) as { usual: number };
-  await question(page, `Deine Steuer ${usual}`);
-  await page.getByRole('button', { name: '2025', exact: true }).click();
-  await question(page, 'Deine Steuer 2025');
+  await question(page, 'Für welches Jahr?');
+  await expect(page.getByRole('button', { name: new RegExp(`^${usual}`) })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /^2025/ }).click();
   // One question after the other: the next one appears with the answer to the one before.
+  await question(page, 'Für wen ist die Steuererklärung?');
   await expect(page.getByLabel('Wie heißt du?', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: /^Ich allein/ }).click();
   // A click leaves no ring behind.
@@ -136,8 +137,9 @@ test('a new case from the first question to export and re-import, with axe on ev
   await primary(page).click();
   await page.getByLabel('Wann bist du geboren?', { exact: true }).fill('15.03.1990');
   await primary(page).click();
-  await page.getByRole('button', { name: '0', exact: true }).click();
+  await page.getByRole('button', { name: /^0/ }).click();
   await page.getByRole('group', { name: 'Bist du evangelisch oder katholisch gemeldet?' }).getByRole('button', { name: 'Nein' }).click();
+  await page.getByRole('button', { name: 'Weiß ich nicht' }).click();
   await expect(page.getByRole('button', { name: 'Anfangen' })).toBeFocused();
   // Keyboard navigation shows one; the button is the last thing on the page, so backwards.
   await page.keyboard.press('Shift+Tab');
@@ -165,11 +167,11 @@ test('a new case from the first question to export and re-import, with axe on ev
   await expect(page.getByLabel('Name des Arbeitgebers', { exact: true })).toBeFocused();
   await page.getByLabel('Name des Arbeitgebers', { exact: true }).fill('Muster GmbH');
   await page.getByRole('button', { name: '1 (Klasse 1)', exact: true }).click();
-  // Beside the calculation the row of classes leaves its label readable.
+  // The label stands above the row of classes, which has the whole width.
   await page.setViewportSize({ width: 768, height: 1024 });
   const label = await page.locator('.row--codes .ui-field-head').boundingBox();
   const classes = await page.locator('.row--codes .ui-choices').boundingBox();
-  expect((label?.x ?? 0) + (await page.locator('.row--codes .ui-field-head').evaluate((e) => e.scrollWidth))).toBeLessThanOrEqual(classes?.x ?? 0);
+  expect((label?.y ?? 0) + (label?.height ?? 0)).toBeLessThanOrEqual(classes?.y ?? 0);
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [label, value] of UPPER) await page.getByLabel(label, { exact: true }).fill(value);
   await primary(page).click();
@@ -395,7 +397,7 @@ async function walk(page: Page, answers: Answers): Promise<{ id: number; steps: 
 }
 
 const person = (first: string, birth: string, filing: RegExp, children: string, year = 2026, partner?: string) => async (page: Page) => {
-  await page.getByRole('button', { name: String(year), exact: true }).click();
+  await page.getByRole('button', { name: new RegExp(`^${year}`) }).click();
   await page.getByRole('button', { name: filing }).click();
   await page.getByLabel('Wie heißt du?', { exact: true }).fill(first);
   await primary(page).click();
@@ -405,8 +407,9 @@ const person = (first: string, birth: string, filing: RegExp, children: string, 
   }
   await page.getByLabel('Wann bist du geboren?', { exact: true }).fill(birth);
   await primary(page).click();
-  await page.getByRole('button', { name: children, exact: true }).click();
+  await page.getByRole('button', { name: new RegExp(`^${children} `) }).click();
   await page.getByRole('group', { name: 'Bist du evangelisch oder katholisch gemeldet?' }).getByRole('button', { name: 'Nein' }).click();
+  await page.getByRole('button', { name: 'Weiß ich nicht' }).click();
 };
 
 const CERTIFICATE = {

@@ -80,4 +80,3 @@ Modelled as part of an employment source (wage tax certificate line 3). Nodes: `
 - EZVA, members of parliament (§ 22 Nr. 4, asked and refused), pensions starting before 1955. Foreign pensions, costs
   and the opening clause: `docs/engine/e3p-pensions-other.md`.
 - The age limit 63/60 for Versorgungsbezüge is left to the user.
-- Riester with the 2026 parameter `provisions.pension_contributions_max` (`checked: false`, pre-existing).

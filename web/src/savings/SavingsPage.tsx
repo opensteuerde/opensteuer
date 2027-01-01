@@ -2,6 +2,8 @@
 // year. Every amount is the difference of two calculations of the kernel; without one the tip says what it
 // depends on.
 
+import { PageWaiting } from '../components/PageWaiting';
+import { Failed } from '../components/Failed';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useAdvice, useInterviewState, useResult, useSaving } from '../hooks';
@@ -9,14 +11,17 @@ import { absMoney, formatMoney, fromCents, signOf, toCents } from '../money';
 import { labelOf } from '../questions';
 import { t } from '../texts';
 import type { Advice, Saving, WorkCosts, Worth } from '../types';
-import { Button, buttonClass } from '../ui';
+import { Button, buttonClass, Fold } from '../ui';
 import { TipPicture } from './Teaser';
 import { useCase, type LoadedCase } from '../useCase';
 import { Hands } from '../voice/Hands';
 import { VoicePage } from '../voice/mode';
 import { phrases } from '../voice/phrases';
 import { stepPath } from '../flow/names';
-import { byWorth, fitting, isHidden, type Fitting } from './advice';
+import { fitting, isHidden, type Fitting } from './advice';
+import { EarlierYears } from '../suggest/EarlierYears';
+import { ranked, why } from '../suggest/rules';
+import { BurdenMeter, CapitalChoice, Ideas, SpecialGap } from '../suggest/Suggestions';
 import { Round, roundLeft, setRound } from './Round';
 import './savings.css';
 import { forgetTaken, take, takenTip, type Taken } from './taken';
@@ -32,10 +37,10 @@ const euro = (amount: string) => formatMoney(amount).replace(',00', '');
 
 export function SavingsPage() {
   const id = Number(useParams().id);
-  const { loaded, failed } = useCase(id);
+  const { loaded, failed, missing } = useCase(id);
   const advice = useAdvice(loaded?.case.assessment.year);
-  if (failed || advice.isError) return <p className="page ui-field-error">{t.loadFailed}</p>;
-  if (!loaded || !advice.data) return <p className="page muted">{t.loading}</p>;
+  if (failed || advice.isError) return <Failed missing={missing} />;
+  if (!loaded || !advice.data) return <PageWaiting />;
   return (
     <VoicePage year={loaded.case.assessment.year} id={id} names={[]} begun>
       <Tips key={id} id={id} loaded={loaded} advice={advice.data} />
@@ -57,9 +62,11 @@ function Tips({ id, loaded, advice }: { id: number; loaded: LoadedCase; advice: 
     if (!seen) update((before) => ({ seen: [...(before.seen ?? []), SAVINGS_SEEN] }));
   }, [seen, update]);
 
-  const now = byWorth(possible.filter((tip) => !isHidden(c, tip)), saving.data ?? null);
-  const hidden = possible.length - now.length;
-  const later = all.filter((tip) => tip.to === null);
+  const now = ranked(c, possible.filter((tip) => !isHidden(c, tip)), saving.data);
+  // The years that can still be filed have their own block.
+  const ahead = all.filter((tip) => tip.to === null && tip.advice.id !== 'earlier_years');
+  const later = ranked(c, ahead.filter((tip) => !isHidden(c, tip)), saving.data);
+  const hidden = possible.length + ahead.length - now.length - later.length;
   const change = useChange(id, ready ? balance : undefined, all);
   const work = Object.entries(saving.data?.work ?? {});
   // Only tips that bring something, or of which nobody can say it, are worth a question of their own.
@@ -134,7 +141,7 @@ function Tips({ id, loaded, advice }: { id: number; loaded: LoadedCase; advice: 
                 <>
                   <Link to={tip.to ?? ''} className="sv-link" onClick={() => balance && take(id, { key: tip.key, title: tip.advice.title, before: balance })}>
                     <TipPicture tip={tip} />
-                    <Words tip={tip} />
+                    <Words tip={tip} reason={why(c, tip, saving.data)} />
                     <WorthOf tip={tip} saving={saving.data} />
                   </Link>
                   <Button variant="quiet" className="sv-away" aria-label={s.notMineFor(tip.advice.title)} onClick={() => putAway(tip)}>
@@ -153,11 +160,14 @@ function Tips({ id, loaded, advice }: { id: number; loaded: LoadedCase; advice: 
             )}
           </section>
         )}
-        {(work.length > 0 || couple) && (
+        {(work.length > 0 || couple || saving.data?.burden || saving.data?.special || saving.data?.capital) && (
           <div className="sv-side">
             {work.map(([person, costs]) => (
-              <WorkMeter key={person} costs={costs} name={work.length > 1 ? labelOf(entities.find((e) => e.id === person)!, entities) : null} />
+              <WorkMeter key={person} costs={costs} name={work.length > 1 ? labelOf(entities.find((e) => e.id === person)!, entities) : null} year={year} />
             ))}
+            {saving.data?.capital && <CapitalChoice id={id} capital={saving.data.capital} />}
+            {saving.data?.burden && <BurdenMeter burden={saving.data.burden} year={year} />}
+            {saving.data?.special && <SpecialGap gap={saving.data.special.gap} />}
             {couple && (
               <section>
                 <h2>{s.couple.title}</h2>
@@ -171,17 +181,22 @@ function Tips({ id, loaded, advice }: { id: number; loaded: LoadedCase; advice: 
             <h2 id="later">{s.later}</h2>
             <List tips={later} shown={LATER_SHOWN}>
               {(tip) => (
-                <div className="sv-link">
-                  <TipPicture tip={tip} />
-                  <Words tip={tip} />
-                </div>
+                <>
+                  <div className="sv-link">
+                    <TipPicture tip={tip} />
+                    <Words tip={tip} reason={why(c, tip, saving.data)} />
+                  </div>
+                  <Button variant="quiet" className="sv-away" aria-label={s.notMineFor(tip.advice.title)} onClick={() => putAway(tip)}>
+                    {s.notMine}
+                  </Button>
+                </>
               )}
             </List>
           </section>
         )}
       </div>
-      <details className="sv-sources">
-        <summary>{s.sources}</summary>
+      <EarlierYears assessment={c.assessment} balance={ready ? balance : undefined} />
+      <Fold className="sv-sources" label={s.sources}>
         <ul>
           {[...new Map([...now, ...later].map((tip) => [tip.advice.id, tip.advice])).values()].map((entry) => (
             <li key={entry.id}>
@@ -192,7 +207,7 @@ function Tips({ id, loaded, advice }: { id: number; loaded: LoadedCase; advice: 
             </li>
           ))}
         </ul>
-      </details>
+      </Fold>
       <Link to={onward} className={buttonClass('primary', 'sv-on')}>
         {ready ? s.toResult : s.goOn}
       </Link>
@@ -225,13 +240,14 @@ function List({ tips, shown, children }: { tips: Fitting[]; shown: number; child
   );
 }
 
-function Words({ tip }: { tip: Fitting }) {
+function Words({ tip, reason }: { tip: Fitting; reason: string | null }) {
   return (
     <span className="sv-words">
       <strong>
         {tip.advice.title}
         {tip.about && `, ${tip.about}`}
       </strong>
+      {reason && <span className="sg-why">{reason}</span>}
       <span>{tip.advice.text}</span>
     </span>
   );
@@ -259,7 +275,7 @@ function worthText({ saves, bound }: Worth): string {
 }
 
 /** How far the work costs are from the amount everybody gets, and what a person gets back of more. */
-function WorkMeter({ costs, name }: { costs: WorkCosts; name: string | null }) {
+function WorkMeter({ costs, name, year }: { costs: WorkCosts; name: string | null; year: number }) {
   const { actual, lump_sum: lump, gap, saves } = costs;
   const over = signOf(gap) === 0;
   const percent = over ? 100 : Number((toCents(actual) * 100n) / toCents(lump));
@@ -274,6 +290,7 @@ function WorkMeter({ costs, name }: { costs: WorkCosts; name: string | null }) {
       </p>
       <p>{over ? s.work.over(euro(lump)) : s.work.gap(euro(lump), euro(gap))}</p>
       {saves && signOf(saves) > 0 && <p>{over ? s.work.rateNow(euro(saves)) : s.work.rate(euro(saves))}</p>}
+      {!over && <Ideas kind="work" year={year} />}
     </section>
   );
 }
