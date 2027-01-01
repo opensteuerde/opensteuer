@@ -9,6 +9,8 @@ export type Operator = {
   url: string;
   /** Whether anybody can use the program already. Until then the site only says that it is coming. */
   launched?: boolean;
+  /** Invited testers sign in at the program and use a language model and a voice through the server of the operator: who gets their questions. */
+  testers?: { model: string; speech: string };
   /** Where the program runs in the browser; required once it is launched. */
   app?: string;
   /** Repository with the source code and the page in the App Store. Without them the site does not mention either. */

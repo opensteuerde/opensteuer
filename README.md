@@ -1,6 +1,8 @@
 # opensteuer
 
-A free program for the German income tax return. It runs on your own computer.
+A free program for the German income tax return. It runs in your browser or on your own computer.
+
+**[Start right away: app.opensteuer.de](https://app.opensteuer.de)**, no account needed. Your entries stay in your browser.
 
 [Deutsch](README.de.md) · [Install](#install) · [What it covers](docs/ABDECKUNG.md) · [Contribute](CONTRIBUTING.md)
 
@@ -33,7 +35,7 @@ opensteuer cannot file the return yet. You do that with your own ELSTER account,
 ### Docker
 
 ```sh
-git clone <address of this repository> opensteuer && cd opensteuer
+git clone https://github.com/opensteuerde/opensteuer opensteuer && cd opensteuer
 docker compose up -d
 ```
 

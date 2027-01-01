@@ -1,6 +1,8 @@
 # opensteuer
 
-Ein kostenloses Programm für die deutsche Steuererklärung. Es läuft auf deinem eigenen Computer.
+Ein kostenloses Programm für die deutsche Steuererklärung. Es läuft in deinem Browser oder auf deinem eigenen Computer.
+
+**[Gleich loslegen: app.opensteuer.de](https://app.opensteuer.de)**, ohne Konto. Deine Angaben bleiben in deinem Browser.
 
 [English](README.md) · [Installieren](#installieren) · [Welche Fälle gehen](docs/ABDECKUNG.md) · [Mitmachen](CONTRIBUTING.md)
 

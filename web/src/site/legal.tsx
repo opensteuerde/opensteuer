@@ -152,7 +152,8 @@ function PrivacyNow() {
         Diese Hinweise gelten für die Website {site}, für das Programm im Browser unter {program} und für die App für iPhone, iPad und Mac. Einfacher erklärt steht das Wichtigste unter <a href={SECURITY}>So schützen wir deine Daten</a>.
       </p>
       <h2>Das Wichtigste</h2>
-      <p>Was du in opensteuer einträgst, bleibt auf deinem Gerät. Wir bekommen es nicht. Es gibt kein Konto, keine Werbung, keine Besucherzählung und keine Fehlerberichte an uns. Cookies setzen wir nicht.</p>
+      <p>Was du in opensteuer einträgst, bleibt auf deinem Gerät. Wir bekommen es nicht. Du brauchst kein Konto, und es gibt keine Werbung, keine Besucherzählung und keine Fehlerberichte an uns.{' '}
+        {operator.testers ? 'Cookies gibt es nur für eingeladene Tester, die sich anmelden.' : 'Cookies setzen wir nicht.'}</p>
       <Controller />
       <h2>Website und Programm im Browser</h2>
       <p>Was hier steht, gilt für den Aufruf der Website und für das Herunterladen des Programms.</p>
@@ -164,6 +165,16 @@ function PrivacyNow() {
       <p>Die eingebaute Hilfe Batzi antwortet ohne Internet. Du kannst ihr ein Sprachmodell oder einen Sprachdienst geben. Dann schickt dein Gerät deine Fragen oder deine Aufnahme direkt an den Anbieter, den du ausgewählt hast.</p>
       <p>Angaben aus deinem Steuerfall gehen erst nach deiner Zustimmung mit. Namen, Adressen und Nummern werden vorher ersetzt. Für Religion, Gesundheit, Gewerkschaft und Parteien fragt das Programm noch einmal extra. Du kannst alles jederzeit wieder ausschalten. Was der Anbieter damit macht, steht in seinen eigenen Hinweisen.</p>
       <p>Benutzt du die Spracherkennung deines Browsers, kann die Aufnahme an dessen Hersteller gehen. Das Programm weist dich vorher darauf hin.</p>
+      {operator.testers && (
+        <>
+          <h2>Eingeladene Tester</h2>
+          <p>Einige Leute testen auf Einladung unsere KI. Nur sie haben ein Konto. Dafür speichern wir Name, E-Mail-Adresse und Anmeldedaten, bis der Test endet oder du uns bittest, das Konto zu löschen. Nach der Anmeldung merkt sich ein Cookie für höchstens zwölf Stunden, dass du angemeldet bist.</p>
+          <p>
+            Deine Fragen gehen über unseren Server weiter an {operator.testers.model}, Aufnahmen und Vorlesetexte an {operator.testers.speech}. Das passiert erst, wenn du zustimmst. Unser Server leitet sie weiter und speichert sie nicht. Er zählt nur, wie viel du am Tag nutzt, und was alle zusammen kosten.
+          </p>
+          <p>Rechtsgrundlage ist deine Einwilligung, auch für die Übermittlung in die USA (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a und Art. 49 Abs. 1 lit. a DSGVO). Dort haben Behörden unter Umständen leichter Zugriff als in der EU. Du kannst die KI jederzeit im Programm ausschalten.</p>
+        </>
+      )}
       <h2>App für iPhone, iPad und Mac</h2>
       <p>In der App liegen deine Angaben in Dateien auf dem Gerät. Sie gehören zur Sicherung deines Geräts, also je nach Einstellung auch zur iCloud-Sicherung von Apple. Wir erhalten nichts davon.</p>
       <p>Auf Kamera, Mikrofon und Kalender greift die App erst zu, wenn du die passende Funktion benutzt und es erlaubst. Texte auf Fotos und gesprochene Sprache erkennt das Gerät selbst. Für ein Sprachmodell eines Anbieters gilt dasselbe wie im Browser.</p>

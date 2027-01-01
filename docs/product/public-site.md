@@ -21,6 +21,7 @@ under somebody else's name; the build stops without it.
 | `name`, `owner`, `street`, `city`, `country`, `email`, `url` | Required |
 | `launched` | `true` opens the site: start buttons, guides and the pages about the program. Without it there is only the start page with "Bald online", imprint and privacy notice |
 | `app` | Where the program runs in the browser. Required with `launched` |
+| `testers` | `{ model, speech }`: who gets the questions of invited testers. Adds their part to the privacy notice |
 | `source`, `store` | Repository and App Store page. Without them the site mentions neither |
 
 Examples: `web/site/operator.example.json` (before the start), `web/site/operator.launched.example.json`.
