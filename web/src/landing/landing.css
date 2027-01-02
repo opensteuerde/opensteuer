@@ -1255,22 +1255,21 @@
   }
 }
 /* A row over the whole width that opens: hairline, large words, an own arrow. The height follows softly where the browser can. */
-:is(.lp-faq, .lp-coverage, .lp-more) {
+:is(.lp-coverage, .lp-more) {
   interpolate-size: allow-keywords;
 }
 .lp-coverage,
 .lp-more {
   margin-top: 2.5rem;
 }
-:is(.lp-faq details, .lp-coverage, .lp-more) {
+:is(.lp-coverage, .lp-more) {
   border-top: 2px solid var(--ink);
 }
-.lp-faq > details:last-child,
 .lp-coverage,
 .lp-more {
   border-bottom: 2px solid var(--ink);
 }
-:is(.lp-faq, .lp-coverage, .lp-more) summary {
+:is(.lp-coverage, .lp-more) summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1284,10 +1283,10 @@
   list-style: none;
   cursor: pointer;
 }
-:is(.lp-faq, .lp-coverage, .lp-more) summary::-webkit-details-marker {
+:is(.lp-coverage, .lp-more) summary::-webkit-details-marker {
   display: none;
 }
-:is(.lp-faq, .lp-coverage, .lp-more) summary > .ui-icon {
+:is(.lp-coverage, .lp-more) summary > .ui-icon {
   flex: none;
   box-sizing: content-box;
   padding: 0.625rem;
@@ -1297,12 +1296,12 @@
     rotate 320ms cubic-bezier(0.3, 1.4, 0.5, 1),
     background-color var(--speed);
 }
-:is(.lp-faq details, .lp-coverage, .lp-more)[open] > summary > .ui-icon {
+:is(.lp-coverage, .lp-more)[open] > summary > .ui-icon {
   rotate: 180deg;
   background: var(--marker);
   color: var(--on-marker);
 }
-:is(.lp-faq details, .lp-coverage, .lp-more)::details-content {
+:is(.lp-coverage, .lp-more)::details-content {
   height: 0;
   overflow: clip;
   opacity: 0;
@@ -1311,13 +1310,13 @@
     opacity 240ms,
     content-visibility 320ms allow-discrete;
 }
-:is(.lp-faq details, .lp-coverage, .lp-more)[open]::details-content {
+:is(.lp-coverage, .lp-more)[open]::details-content {
   height: auto;
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.lp-faq details, .lp-coverage, .lp-more)::details-content,
-  :is(.lp-faq, .lp-coverage, .lp-more) summary > .ui-icon {
+  :is(.lp-coverage, .lp-more)::details-content,
+  :is(.lp-coverage, .lp-more) summary > .ui-icon {
     transition: none;
   }
 }
@@ -1350,14 +1349,70 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.lp-faq {
+/* Questions as people ask them: the face, the question in a bubble of its tab, the answer open on paper. */
+.asked {
   margin-top: 2rem;
+  columns: 24rem 2;
+  column-gap: 1.5rem;
 }
-.lp-faq details > p {
-  max-width: 46rem;
-  padding-bottom: 1.75rem;
+.asked > li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 2rem;
+  break-inside: avoid;
+}
+.asked .person {
+  grid-row: 1 / span 2;
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: clip;
+  border-radius: 50%;
+  background: var(--tab);
+}
+.asked h3 {
+  position: relative;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--tab);
+  color: var(--on-tab);
   font-size: var(--text-title);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.asked h3::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  right: 100%;
+  width: 0.75rem;
+  height: 1.25rem;
+  background: inherit;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.asked p {
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  background: var(--page);
   line-height: 1.5;
+}
+.asked p a {
+  text-decoration: underline;
+}
+@media (max-width: 599px) {
+  .asked > li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    padding-bottom: 1.25rem;
+  }
+  .asked .person {
+    width: 3rem;
+    height: 3rem;
+  }
+  .asked h3::before {
+    top: 1rem;
+  }
 }
 /* The end of the page: the name, as wide as the window. */
 .lp-closing {
@@ -1474,26 +1529,19 @@
   display: flex;
   text-decoration: none;
 }
-.lp-topics a :is(.picture, .thing) {
+.lp-topics a .person {
   transition: transform 320ms cubic-bezier(0.3, 1.7, 0.5, 1);
   transform-origin: bottom;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lp-topics a:hover :is(.picture, .thing) {
+  .lp-topics a:hover .person {
     transform: scale(1.08);
   }
 }
-.lp-topics a .thing {
+/* People stand on the lower edge. */
+.lp-topics a .person {
   align-self: center;
-  aspect-ratio: auto;
-  height: 9rem;
-  padding: 0.5rem 0 1.25rem;
-  background: none;
-}
-.lp-topics a .thing svg {
-  width: auto;
-  height: 100%;
-  margin-inline: auto;
+  width: min(100%, 13rem);
 }
 @media (min-width: 1000px) {
   .lp-topics li:has(> .lp-topics-all) {
@@ -1528,8 +1576,7 @@
   margin: 0 -1.125rem;
 }
 @media (max-width: 599px) {
-  .lp-topics .picture,
-  .lp-topics a .thing {
+  .lp-topics .picture {
     height: 6.5rem;
   }
   .lp-topics .card {

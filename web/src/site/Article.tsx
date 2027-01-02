@@ -1,5 +1,6 @@
 /** One page of the site: the answer first, then example, calculator, sections and sources. */
-import { Icon, Thing } from '../ui';
+import { Asked } from '../landing/Asked';
+import { Icon, Person, Thing, type PersonName } from '../ui';
 import { Calculator } from './Calculator';
 import { rulesIn } from './figures';
 import type { Block, Guide, Page } from './guide-types';
@@ -15,7 +16,8 @@ const id = (title: string) => title.toLowerCase().replace(/[äöüß]/g, (c) => 
 export function Section({ block }: { block: Block }) {
   const name = id(block.title);
   return (
-    <section aria-labelledby={name}>
+    <section aria-labelledby={name} className={block.card && 'st-card'} data-tab={block.card?.[1]}>
+      {block.card && <Thing name={block.card[0]} />}
       <h2 id={name}>
         <Rich>{block.title}</Rich>
       </h2>
@@ -46,15 +48,19 @@ export function Section({ block }: { block: Block }) {
         </ol>
       )}
       {block.table && (
-        <div className="st-table" role="region" aria-labelledby={name} tabIndex={0}>
+        <div className="st-table" role="group" aria-labelledby={name} tabIndex={0}>
           <table>
             <thead>
               <tr>
-                {block.table.head.map((cell) => (
-                  <th key={cell} scope="col">
-                    <Rich>{cell}</Rich>
-                  </th>
-                ))}
+                {block.table.head.map((cell) =>
+                  cell ? (
+                    <th key={cell} scope="col">
+                      <Rich>{cell}</Rich>
+                    </th>
+                  ) : (
+                    <td key="empty" />
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>
@@ -90,21 +96,19 @@ export function Section({ block }: { block: Block }) {
   );
 }
 
-export function Questions({ of }: { of: NonNullable<Page['questions']> }) {
+/** Over the whole width below the text. */
+export function Questions({ of, who }: { of: NonNullable<Page['questions']>; who?: PersonName }) {
   return (
-    <section aria-labelledby="fragen">
+    <section className="lp-wrap st-asked" aria-labelledby="fragen">
       <h2 id="fragen">Häufige Fragen</h2>
-      {of.map(([question, answer]) => (
-        <div key={question} className="st-question">
-          <h3>{question}</h3>
-          <p>
-            <Rich>{answer}</Rich>
-          </p>
-        </div>
-      ))}
+      <Asked questions={of} who={who}>
+        {(answer) => <Rich>{answer}</Rich>}
+      </Asked>
     </section>
   );
 }
+
+const Art = ({ of: { person, thing } }: { of: Pick<Page, 'person' | 'thing'> }) => (person ? <Person name={person} /> : <Thing name={thing} />);
 
 export function Head({ page, path }: { page: Omit<Page, 'path'>; path: Array<[string, string]> }) {
   return (
@@ -113,7 +117,7 @@ export function Head({ page, path }: { page: Omit<Page, 'path'>; path: Array<[st
         <Path of={path} />
         <div className="st-title">
           <h1>{breakable(page.heading)}</h1>
-          <Thing name={page.thing} />
+          <Art of={page} />
         </div>
       </div>
     </div>
@@ -178,7 +182,6 @@ export function GuidePage({ guide }: { guide: Guide }) {
           {guide.blocks.map((block) => (
             <Section key={block.title} block={block} />
           ))}
-          {guide.questions && <Questions of={guide.questions} />}
           <section aria-labelledby="quellen" className="st-sources">
             <h2 id="quellen">Quellen</h2>
             <ul className="st-links">
@@ -197,6 +200,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </section>
         </article>
       </div>
+      {guide.questions && <Questions of={guide.questions} who={guide.person} />}
       <Related slugs={guide.related} />
       <Start title="Und was kommt bei dir heraus?" text="opensteuer fragt dich Schritt für Schritt und rechnet mit. Kostenlos und ohne Konto." />
     </Site>
@@ -206,8 +210,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
 export const Tile = ({ slug }: { slug: string }) => {
   const guide = guideOf(slug);
   return (
-    <a href={guidePath(slug)} className="st-tile" data-tab={guide.tab}>
-      <Thing name={guide.thing} />
+    <a href={guidePath(slug)} className="st-tile" data-tab={guide.tab} data-person={guide.person && ''}>
+      <Art of={guide} />
       <span>{breakable(guide.name)}</span>
     </a>
   );
@@ -237,13 +241,13 @@ export function InfoPage({ page }: { page: Page }) {
           <Rich>{page.answer}</Rich>
         </p>
         {page.path === SECURITY && <Vault />}
-        <article className="st-text">
+        <article className={page.blocks.some((block) => block.card) ? 'st-text st-cards' : 'st-text'}>
           {page.blocks.map((block) => (
             <Section key={block.title} block={block} />
           ))}
-          {page.questions && <Questions of={page.questions} />}
         </article>
       </div>
+      {page.questions && <Questions of={page.questions} />}
       <Start title="Probier es aus" text="Kostenlos und ohne Konto. Du kannst jederzeit aufhören und später weitermachen." />
     </Site>
   );

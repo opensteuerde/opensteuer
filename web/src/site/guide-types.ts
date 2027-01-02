@@ -1,3 +1,4 @@
+import type { PersonName } from '../ui';
 import type { ThingName } from '../ui/Thing';
 import type { CalculatorName } from './calculators';
 
@@ -6,6 +7,8 @@ export type Text = string;
 
 export type Block = {
   title: Text;
+  /** Makes a card of it, with this picture on this tab. */
+  card?: [picture: ThingName, tab: string];
   text?: Text[];
   list?: Text[];
   /** Numbered, each with a short name. */
@@ -20,6 +23,8 @@ export type Page = {
   /** Register tab and picture (docs/app/design.md). */
   tab: string;
   thing: ThingName;
+  /** Somebody from this group instead of the thing. */
+  person?: PersonName;
   /** Name in lists and in the path above the heading. */
   name: string;
   /** Title of the window and of a search result. */

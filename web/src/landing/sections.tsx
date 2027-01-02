@@ -2,7 +2,7 @@
 import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
 import { Brand } from '../components/Brand';
 import { useEdition } from '../edition';
-import { buttonClass, Icon, Picture, Points, Thing, type ThingName } from '../ui';
+import { buttonClass, Icon, Person, Picture, Points, Thing, type ThingName } from '../ui';
 import { Amount, toCents } from './Amount';
 import forgotten from './forgotten.json';
 import { useMotion, useProgress } from './motion';
@@ -167,7 +167,7 @@ function Groups({ all }: { all: string }) {
         <li key={address}>
           <a href={address} className="card" data-tab={tab}>
             {label}
-            {picture.startsWith('thing:') ? <Thing name={picture.slice(6) as ThingName} /> : <Picture group={picture} />}
+            <Person name={picture} />
           </a>
         </li>
       ))}
@@ -337,23 +337,6 @@ export function Install() {
         </ol>
       </div>
     </section>
-  );
-}
-
-/** Questions as rows over the whole width; each opens softly (landing.css). */
-export function Questions({ of }: { of: string[][] }) {
-  return (
-    <div className="lp-faq">
-      {of.map(([question, answer]) => (
-        <details key={question}>
-          <summary>
-            {question}
-            <Icon name="chevron" size={20} />
-          </summary>
-          <p>{answer}</p>
-        </details>
-      ))}
-    </div>
   );
 }
 

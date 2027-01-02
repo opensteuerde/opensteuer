@@ -40,6 +40,14 @@ Small pictures of the same family (`web/src/ui/Thing.tsx`, 160 x 120) stand on e
 (`e5a-picture-walls.md`): one thing each, on the soft tone of the tab, recognisable at 60 px, again exactly one yellow
 idea. A new topic needs its picture (`topicThings.ts`, checked by a test). What was chosen turns yellow as a whole.
 
+### People
+
+On the public site groups of people are shown as people (`web/src/ui/Person.tsx`, 320 x 320): grown-ups from the waist up,
+with the things of their work, flat and in the tones of the tab. They stand on the lower edge of a colour, never in the air.
+Skin and hair come from the tokens and differ from person to person. A new group page needs its person (checked by a test).
+The same faces ask the frequent questions; answers stand open, nothing has to be unfolded. Inside the program it stays with
+things: there the person is the one in front of the screen.
+
 ## Icons
 
 Own set (`web/src/ui/icons.ts`, shown at `/icons.html` under `pnpm dev`): a grid of 20, one line with round ends, and one

@@ -43,9 +43,9 @@ export function Overview() {
           {overview.blocks.map((block) => (
             <Section key={block.title} block={block} />
           ))}
-          <Questions of={overview.questions ?? []} />
         </article>
       </div>
+      <Questions of={overview.questions ?? []} />
       <Start title="Fang einfach an" text="Kostenlos und ohne Konto. Du siehst vor dem Abgeben, was herauskommt." />
     </Site>
   );

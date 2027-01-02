@@ -52,6 +52,17 @@
   --tab-other: #4a5263;
   --on-tab: #ffffff;
 
+  /* The people of the public site (ui/Person.tsx). */
+  --skin-1: #f7cdb0;
+  --skin-2: #e0a478;
+  --skin-3: #b0714a;
+  --skin-4: #7c4a30;
+  --hair-black: #201c1f;
+  --hair-brown: #6a3e26;
+  --hair-blond: #e3b04b;
+  --hair-red: #a8431d;
+  --hair-grey: #c9ccd3;
+
   --radius-control: 10px;
   --radius-panel: 16px;
   --radius-sheet: 28px;

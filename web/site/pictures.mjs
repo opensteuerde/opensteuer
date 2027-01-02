@@ -36,16 +36,18 @@ for (const path of addresses) {
     const head = document.querySelector('.st-head');
     const things = path === '/' ? [...document.querySelectorAll('.lp-demo .lp-tab')] : path === '/ratgeber/' ? [...document.querySelectorAll('.st-shelf .st-tile')].filter((_, i) => [0, 7, 9, 11].includes(i)) : [];
     const brand = document.querySelector('.brand-name').outerHTML;
-    const own = head?.querySelector('.thing')?.outerHTML;
-    const tiles = things.map((tile) => `<i data-tab="${tile.dataset.tab}">${tile.querySelector('.thing').outerHTML}</i>`).join('');
+    const own = head?.querySelector('.thing, .person')?.outerHTML;
+    const tiles = things.map((tile) => `<i data-tab="${tile.dataset.tab}">${tile.querySelector('.thing, .person').outerHTML}</i>`).join('');
     document.body.innerHTML = `<div class="poster" ${head?.dataset.tab ? `data-tab="${head.dataset.tab}"` : ''}><h1>${title}</h1><div class="${own ? 'own' : 'tiles'}">${own ?? tiles}</div><p>${brand}</p></div>`;
     const style = document.createElement('style');
     style.textContent = `
-      .poster { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 50px; align-items: center; width: 1200px; height: 630px; padding: 0 70px 110px; overflow: hidden; background: var(--deep); color: var(--on-deep); }
+      .poster { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 50px; align-items: center; width: 1200px; height: 630px; padding: 0 70px 108px; overflow: hidden; background: var(--deep); color: var(--on-deep); }
       .poster[data-tab] { background: var(--tab); }
       .poster h1 { font-size: ${title.length > 55 ? 62 : 76}px; font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: normal; hyphens: manual; }
       .poster .thing { display: block; background: none; padding: 0; margin: 0; }
       .poster .own svg { width: 430px; height: auto; filter: drop-shadow(12px 12px 0 rgb(0 0 0 / 16%)); }
+      .poster .own:has(.person) { position: absolute; right: 70px; bottom: 80px; }
+      .poster .own .person svg { width: 430px; filter: none; }
       .poster .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .poster .tiles i { display: grid; place-items: center; padding: 22px 14px; border-radius: 22px; background: var(--tab-soft); }
       .poster .tiles svg { width: 160px; height: auto; }

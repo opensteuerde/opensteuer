@@ -1,5 +1,6 @@
 import { formatMoney } from '../money';
 import type { ThingName } from '../ui';
+import type { PersonName } from '../ui/Person';
 import demo from './demo.json';
 import statistics from './statistics.json';
 import worth from './worth.json';
@@ -198,11 +199,11 @@ export const l = {
   faq: {
     title: 'Häufige Fragen',
     items: [
-      ['Ersetzt das eine Steuerberatung?', 'Nein. Das Programm rechnet mit dem, was du einträgst, und kann auch Fehler haben. Was am Ende gilt, steht im Bescheid vom Finanzamt. Bei einem komplizierten Fall hol dir lieber Hilfe.'],
-      ['Schickt opensteuer die Erklärung ans Finanzamt?', 'Nein, das machst du selbst bei Mein ELSTER. Die Werte kannst du Zeile für Zeile kopieren. Die meisten Angestellten dürfen auch auf Papier abgeben.'],
+      ['Ersetzt das eine Steuerberatung?', 'Nein. Es rechnet mit dem, was du einträgst, und kann Fehler haben. Bei einem komplizierten Fall hol dir lieber Hilfe.'],
+      ['Schickt opensteuer die Erklärung ans Finanzamt?', 'Nein, das machst du selbst bei Mein ELSTER. Die Werte kopierst du Zeile für Zeile. Die meisten Angestellten dürfen auch auf Papier abgeben.'],
       ['Kann ich nächstes Jahr weitermachen?', 'Ja. Name, Arbeitsweg und alles andere, was sich nicht ändert, übernimmst du aus dem Vorjahr. Die neuen Steuerregeln lädst du mit „Aktualisieren“ nach.'],
-      ['Was passiert, wenn mein Fall nicht geht?', 'Meistens merkst du das schon beim Antippen am Anfang. Sonst steht es in der Übersicht, mit dem Grund. Mit deinen Angaben kannst du dann zur Steuerberatung oder zum Lohnsteuerhilfeverein gehen.'],
-      ['Warum kann der Bescheid abweichen?', 'Vielleicht hat das Finanzamt etwas nicht anerkannt, oder es kennt Zahlen, die du vergessen hast. Trag den Bescheid ein, dann zeigt dir opensteuer, an welcher Stelle er abweicht.'],
+      ['Was passiert, wenn mein Fall nicht geht?', 'Das merkst du meistens schon am Anfang beim Antippen. Sonst steht es mit dem Grund in der Übersicht.'],
+      ['Warum kann der Bescheid abweichen?', 'Vielleicht hat das Finanzamt etwas nicht anerkannt. Trag den Bescheid ein, dann zeigt dir opensteuer, an welcher Stelle er abweicht.'],
       ['Kann ich den Code ansehen?', 'Ja, opensteuer ist freie Software unter der AGPL. Du darfst den Code lesen, benutzen und verändern.'],
     ],
   },
@@ -217,20 +218,20 @@ export const l = {
     groups: {
       name: 'Alle Themen',
       groups: [
-        ['/steuererklaerung/angestellte/', 'job', 'job', 'Angestellte'],
-        ['/steuererklaerung/pendler/', 'money', 'thing:car', 'Pendler'],
-        ['/steuererklaerung/viel-unterwegs/', 'about', 'thing:truck', 'Viel unterwegs'],
-        ['/steuererklaerung/studium-ausbildung/', 'provision', 'thing:cap', 'Studium und Ausbildung'],
-        ['/steuererklaerung/erster-job/', 'home', 'thing:suit', 'Erster Job'],
-        ['/steuererklaerung/familien/', 'family', 'family', 'Familien und Allein­erziehende'],
-        ['/ratgeber/rente-steuererklaerung/', 'provision', 'provision', 'Rente'],
-        ['/steuererklaerung/nebenjob-selbststaendig/', 'about', 'business', 'Selbst­ständige und Nebenjob'],
-        ['/steuererklaerung/vermieter/', 'home', 'rental', 'Vermietung'],
-        ['/steuererklaerung/krypto-aktien/', 'money', 'capital', 'Krypto und Aktien'],
-        ['/steuererklaerung/pflegekraefte/', 'health', 'thing:washer', 'Pflegekräfte'],
-        ['/steuererklaerung/lehrkraefte/', 'job', 'thing:books', 'Lehrkräfte'],
-        ['/steuererklaerung/elterngeld-kurzarbeit/', 'family', 'thing:stroller', 'Elterngeld und Kurzarbeit'],
-      ] as Array<[address: string, tab: string, picture: string, label: string]>,
+        ['/steuererklaerung/angestellte/', 'job', 'angestellte', 'Angestellte'],
+        ['/steuererklaerung/pflegekraefte/', 'health', 'pflegekraefte', 'Pflegekräfte'],
+        ['/steuererklaerung/viel-unterwegs/', 'about', 'viel-unterwegs', 'Montage und Außendienst'],
+        ['/steuererklaerung/studium-ausbildung/', 'provision', 'studium-ausbildung', 'Studium und Ausbildung'],
+        ['/steuererklaerung/erster-job/', 'home', 'erster-job', 'Erster Job'],
+        ['/steuererklaerung/familien/', 'family', 'familien', 'Familien und Allein­erziehende'],
+        ['/steuererklaerung/pendler/', 'money', 'pendler', 'Pendler'],
+        ['/steuererklaerung/nebenjob-selbststaendig/', 'about', 'nebenjob-selbststaendig', 'Selbst­ständige und Nebenjob'],
+        ['/steuererklaerung/lehrkraefte/', 'job', 'lehrkraefte', 'Lehrkräfte'],
+        ['/steuererklaerung/vermieter/', 'home', 'vermieter', 'Vermietung'],
+        ['/ratgeber/rente-steuererklaerung/', 'provision', 'rente', 'Rente'],
+        ['/steuererklaerung/krypto-aktien/', 'money', 'krypto-aktien', 'Krypto und Aktien'],
+        ['/steuererklaerung/elterngeld-kurzarbeit/', 'family', 'elterngeld-kurzarbeit', 'Elterngeld und Kurzarbeit'],
+      ] as Array<[address: string, tab: string, person: PersonName, label: string]>,
     },
     helpers: {
       title: 'Mit KI oder ganz ohne',

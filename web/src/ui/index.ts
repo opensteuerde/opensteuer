@@ -11,6 +11,7 @@ export { Fold } from './Fold';
 export { trackInputModality } from './focus';
 export { Icon, TopicIcon, type IconName } from './Icon';
 export { Money } from './Money';
+export { Person, isPerson, type PersonName } from './Person';
 export { Picture } from './Picture';
 export { Thing, THING_NAMES, type ThingName } from './Thing';
 export { GROUP_THINGS, TOPIC_THINGS } from './topicThings';

@@ -304,6 +304,7 @@ export const life: Guide[] = [
     slug: 'rente-steuererklaerung',
     tab: 'provision',
     thing: 'armchair',
+    person: 'rente',
     name: 'Steuererklärung in der Rente',
     title: 'Steuererklärung als Rentner: wann du sie abgeben musst',
     description: 'Ab wann du mit Rente eine Steuererklärung brauchst, wie viel davon steuerpflichtig ist und was du absetzen kannst. Mit Beispiel für 2026.',

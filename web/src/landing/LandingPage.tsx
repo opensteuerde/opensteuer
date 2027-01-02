@@ -5,9 +5,10 @@ import { Brand } from '../components/Brand';
 import { useEdition } from '../edition';
 import { t } from '../texts';
 import { buttonClass, trackInputModality } from '../ui';
+import { Asked } from './Asked';
 import { Demo } from './Demo';
 import { useMotion } from './motion';
-import { Closing, Coverage, Data, Forgotten, Guides, Helpers, Install, OpenSource, Questions, Register } from './sections';
+import { Closing, Coverage, Data, Forgotten, Guides, Helpers, Install, OpenSource, Register } from './sections';
 import { Story } from './Story';
 import { l } from './texts';
 import { Distance, Refunds, Years } from './Worth';
@@ -111,7 +112,7 @@ export function LandingPage({ hasCase = false, soon = false, site }: { hasCase?:
         <section id="fragen" className="lp-section" aria-labelledby="faq">
           <div className="lp-wrap">
             <h2 id="faq">{l.faq.title}</h2>
-            <Questions of={questions} />
+            <Asked questions={questions} />
           </div>
         </section>
         <Closing title={soon ? l.soon.closing : l.closing.title}>

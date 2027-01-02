@@ -193,6 +193,7 @@ const help = ({ email, source }: Operator): Page => ({
   path: HELP,
   tab: 'family',
   thing: 'lifebuoy',
+  person: 'hilfe',
   name: 'Hilfe',
   title: 'Hilfe zu opensteuer: Kontakt und häufige Probleme',
   description: 'So erreichst du uns, und das kannst du selbst tun, wenn deine Angaben weg sind, etwas nicht lädt oder ein Betrag nicht stimmt.',
@@ -201,11 +202,13 @@ const help = ({ email, source }: Operator): Page => ({
   blocks: [
     {
       title: 'Was du uns schreiben solltest',
+      card: ['envelope', 'about'],
       list: ['Was du gemacht hast und was dann passiert ist', 'Welches Gerät und welchen Browser du benutzt', 'Ein Bildschirmfoto, auf dem keine echten Namen und Beträge stehen'],
       text: ['Schick uns bitte keine Steuerunterlagen und keine Sicherung. Darin steht alles, was du eingetragen hast.'],
     },
     {
       title: 'Meine Angaben sind weg',
+      card: ['safe', 'home'],
       text: [
         'Schau zuerst, ob du im selben Browser und auf demselben Gerät bist. Auf dem iPhone haben Safari und das Symbol auf dem Startbildschirm getrennte Speicher.',
         'Hast du eine Sicherung, lade sie unter „Deine Daten auf diesem Gerät“. Ohne sie lassen sich gelöschte Angaben nicht zurückholen, weil [wir keine Kopie haben](/sicherheit/).',
@@ -213,18 +216,21 @@ const help = ({ email, source }: Operator): Page => ({
     },
     {
       title: 'Die Seite lädt nicht',
+      card: ['laptop', 'health'],
       text: ['Aktualisiere deinen Browser und lade die Seite neu. Hilft das nicht, versuch einen anderen Browser. Lösch dabei nicht die Browserdaten, sonst sind deine Angaben weg.'],
     },
     {
       title: 'Ein Betrag sieht falsch aus',
+      card: ['glasses', 'money'],
       text: [
         'Tipp auf den Betrag. Dann siehst du, aus welchen Angaben er entstanden ist und welcher Paragraf dahintersteht. Oft ist nur eine Zahl vertippt.',
         'Glaubst du, dass opensteuer falsch rechnet, schreib uns mit erfundenen Zahlen, wie es dazu kommt. Solche Hinweise helfen allen.',
       ],
     },
-    ...when<Block>(source, { title: 'Fehler direkt melden', text: [`Wenn du ein Konto dort hast, kannst du Fehler auch [beim Quellcode](${source}/issues) melden. Was du dort schreibst, kann jeder lesen.`] }),
+    ...when<Block>(source, { title: 'Fehler direkt melden', card: ['megaphone', 'job'], text: [`Wenn du ein Konto dort hast, kannst du Fehler auch [beim Quellcode](${source}/issues) melden. Was du dort schreibst, kann jeder lesen.`] }),
     {
       title: 'Fragen zu deinem Steuerfall',
+      card: ['books', 'provision'],
       text: ['Wie du etwas in deinem Fall versteuern solltest, dürfen wir dir nicht sagen. Dafür gibt es Steuerberatung und Lohnsteuerhilfevereine. Allgemeine Antworten findest du im [Ratgeber](/ratgeber/).'],
     },
   ],
