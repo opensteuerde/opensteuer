@@ -243,6 +243,9 @@ targets:
       - path: build/shots/certificate.pdf
         buildPhase: resources
         optional: true
+      - path: build/shots/beispiel.opensteuer
+        buildPhase: resources
+        optional: true
     dependencies: [target: opensteuer-mac]
     settings:
       base:

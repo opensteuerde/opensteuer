@@ -61,7 +61,7 @@ uv run python store/make_case.py native/build/shots
 uv run python scripts/sample-certificate.py native/build/shots/certificate.pdf
 store/shots.sh iphone UDID        # on a Mac: iPhone 17 Pro Max, language German
 store/shots.sh ipad UDID          # iPad Pro 13
-store/shots.sh mac
+store/shots.sh mac                # the screen of the Mac must be unlocked: the app keeps its files locked with it
 node store/frame.mjs native/build/shots
 uv run python store/check.py native/build/shots/store
 ```
