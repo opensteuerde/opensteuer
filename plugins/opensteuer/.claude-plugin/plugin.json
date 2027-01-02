@@ -1,0 +1,10 @@
+{
+  "name": "opensteuer",
+  "displayName": "opensteuer",
+  "version": "0.1.0",
+  "description": "Fill in a German income tax return together with opensteuer on your own computer. opensteuer calculates, you check and file yourself.",
+  "author": { "name": "opensteuer" },
+  "homepage": "https://app.opensteuer.de",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["tax", "germany", "steuererklaerung", "elster"]
+}

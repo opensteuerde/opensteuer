@@ -43,7 +43,8 @@ loaded once before this was read, and was deleted. The UStG handbook for 2025 is
 - **2023 to 2025:** the income tax handbook of the year. Its preface says that it holds the law for that tax year.
 - **2026:** the wage tax handbook 2026 shows the law at the start of the year, gesetze-im-internet.de at the end. The second
   already contains changes that count only from 2027 on (§ 52 EStG). A sentence that is the same in both is shown. A sentence
-  that differs is replaced by "[…]", and the note says that two official versions differ there.
+  that differs is replaced by "[…]", and the note says that two official versions differ there. Where only the number differs,
+  because the page of the handbook draws "6a." as "1.", the number of gesetze-im-internet.de counts.
 - **A law without a yearly edition** counts for earlier years only if it has not been changed since.
 - **Otherwise** the year has no text. Example: § 19 UStG for 2025.
 
@@ -56,7 +57,7 @@ Left out for size: guidelines and notes on sections for companies, farms and bal
 
 ## Search
 
-The file holds a ready index: 12,845 passages with word stems and parts of compounds. At a question:
+The file holds a ready index: 12,838 passages with word stems and parts of compounds. At a question:
 
 1. A table of everyday words (`law/everyday-words.yaml`) names sections: "Putzfrau" leads to § 35a EStG.
 2. Every word is looked up as a stem, as parts of a compound, and with a similar spelling if it is unknown.

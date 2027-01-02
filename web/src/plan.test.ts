@@ -316,9 +316,12 @@ describe('rare subjects', () => {
     expect(tiles(single(false), 'special', 'hh')).not.toContain('church_change');
     expect(tiles(single(true), 'special', 'hh')).toContain('church_change');
     expect(shown(single(true)).filter((k) => k.includes('church_share'))).toEqual([]);
+    // The form prints the denomination of every member.
+    const denominations = (c: Case) => shown(c).filter((k) => k.includes('church_denomination'));
+    expect([denominations(single(false)), denominations(single(true))]).toEqual([[], ['f:about:p1 tp.p1.church_denomination']]);
     const couple = (other: boolean): Case => ({ ...newCase('joint'), values: { 'tp.p1.church_member': false, 'tp.p2.church_member': other } });
     expect(shown(couple(false)).filter((k) => k.includes('church_share'))).toEqual([]);
-    expect(shown(couple(true)).filter((k) => k.includes('church_share'))).toEqual(['f:church_share:hh tp.p2.church_denomination', 'f:church_share:hh hh.church_fee_special_case']);
+    expect(shown(couple(true)).filter((k) => k.includes('church_share'))).toEqual(['f:church_share:hh hh.church_fee_special_case']);
   });
 
   it('offers the rarer capital income behind one tile and drops it together with it', () => {

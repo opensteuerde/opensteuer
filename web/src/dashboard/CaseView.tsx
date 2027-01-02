@@ -107,7 +107,7 @@ function ResultBand({ assessment, state, open, result, overview }: { assessment:
         {/* Questions of the flow are still open, so the amount may move. */}
         {open > 0 && (
           <p className="db-interim">
-            {t.result.interim}. <Link to={editLink(id)}>{t.result.open(open)}</Link>
+            {t.result.interim}. {t.result.open(open)}.
           </p>
         )}
       </section>

@@ -1,0 +1,24 @@
+opensteuer führt dich durch deine Einkommensteuererklärung. Du tippst an, was in deinem Jahr los war, und beantwortest dazu kurze Fragen. Das Ergebnis siehst du schon beim Ausfüllen.
+
+WAS DU DAMIT MACHST
+• Steuererklärung für die Jahre 2023 bis 2026 ausfüllen, allein oder zu zweit
+• Lohnsteuerbescheinigung ins Fenster ziehen, Beträge prüfen und übernehmen
+• Arbeitsweg, Homeoffice, Dienstreisen, Spenden, Handwerker und vieles mehr eintragen
+• Arbeitstage und Reisen aus deinem Kalender übernehmen, wenn du das willst
+• Nachsehen, was du noch absetzen kannst
+• Jeden Betrag bis zur Regel im Gesetz zurückverfolgen
+
+WIE DU ABGIBST
+opensteuer schickt nichts ans Finanzamt. Die App zeigt dir, welcher Wert in welche Zeile gehört. Du überträgst ihn in Mein ELSTER oder auf die Formulare aus Papier. Alle Werte gibt es auch als PDF zum Ausdrucken.
+
+DEINE ANGABEN
+Deine Angaben liegen auf deinem Gerät. Du brauchst kein Konto und kein Internet. Mit einer Sicherungsdatei nimmst du alles auf ein anderes Gerät mit, auf Wunsch mit Passwort.
+
+BATZI HILFT
+Batzi erklärt Fragen, Beträge und Begriffe. Die eingebaute Hilfe antwortet auf deinem Gerät. Wenn du willst, richtest du ein Sprachmodell ein. Stammt es von einem Anbieter im Internet, fragt die App dich vorher und sagt dir, was sie dorthin schickt.
+
+FREIE SOFTWARE
+Der Quellcode ist offen. Jeder kann nachlesen, wie gerechnet wird.
+
+GUT ZU WISSEN
+opensteuer ist eine Rechenhilfe und ersetzt keine Steuerberatung. Die App kann Fehler enthalten. Prüf die Werte, bevor du abgibst. opensteuer gehört nicht zur Finanzverwaltung. Nicht jeder Fall wird unterstützt. Fehlt etwas, sagt die App es dir und rechnet nicht einfach weiter.

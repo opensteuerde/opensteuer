@@ -13,7 +13,7 @@ import { Brand } from '../components/Brand';
 import { Explainer } from '../explain/Explainer';
 import { Mascot } from '../components/Mascot';
 import { ResultBar } from '../components/ResultBar';
-import { DEVICE_PATH, useEdition } from '../edition';
+import { CONNECT_PATH, DEVICE_PATH, useEdition } from '../edition';
 import { stepPath } from '../flow/names';
 import { progressOf } from '../flow/progress';
 import { useYears } from '../hooks';
@@ -51,7 +51,7 @@ function Item({ to, icon, label, also }: { to: string; icon: IconName; label: st
   );
 }
 
-const SETTINGS = ['/assistent', '/aktualisieren', DEVICE_PATH];
+const SETTINGS = ['/assistent', CONNECT_PATH, '/aktualisieren', DEVICE_PATH];
 
 function Pages({ id }: { id: number | null }) {
   const edition = useEdition();
@@ -62,7 +62,7 @@ function Pages({ id }: { id: number | null }) {
     <nav aria-label={t.nav.label} className="pages">
       <Item to="/uebersicht" icon="overview" label={t.nav.overview} />
       {settings && edition && <Item to={DEVICE_PATH} icon="device" label={t.nav.device} />}
-      {settings && <Item to="/assistent" icon="help" label={t.nav.helper} />}
+      {settings && <Item to="/assistent" icon="help" label={t.nav.helper} also={CONNECT_PATH} />}
       {settings && !edition && <Item to="/aktualisieren" icon="refresh" label={t.nav.rules} />}
       {id !== null && !settings && (
         <>

@@ -31,8 +31,10 @@ from opensteuer_app.assist.blocks import (
 )
 from opensteuer_app.assist.case import Case, euro, german_date
 from opensteuer_app.assist.knowledge import Index, Passage, german_number
+from opensteuer_app.assist.law import law_passages
 from opensteuer_app.assist.providers import ToolCall
 from opensteuer_app.assist.settings import Access
+from opensteuer_app.assist.topics import passages_of
 from opensteuer_app.assist.try_out import can_try, try_block
 from opensteuer_app.catalogue import Entry
 from opensteuer_app.what_if import what_if
@@ -45,6 +47,12 @@ HIDDEN = (
     "Einige Angaben sind ausgeblendet, weil die Person sie nicht freigegeben hat (Religion, Gesundheit, "
     "Gewerkschaft, Partei). Sag das, wenn es für die Antwort wichtig ist."
 )
+FITS = (
+    "Prüf bei jeder Stelle, ob sie die Frage beantwortet. Passt keine, sag offen, dass du es nicht "
+    "sicher weißt. „[…]“ heißt: Dort fehlt Text, oder der Wortlaut hat sich im Jahr geändert. Sag nicht, "
+    "was da steht."
+)
+NO_LAW = "Im amtlichen Text steht dazu nichts."
 NO_ANSWER = "Dazu gibt es in den Angaben nichts."
 # Text written before a look-up is taken back, so the answer has to be whole after it.
 NOW_ANSWER = (
@@ -77,6 +85,13 @@ _KNOWLEDGE_TOOLS = (
         "Sucht in der eingebauten Hilfe: Fragen, Erklärungen, Formularzeilen, gesetzliche Werte des Jahres "
         "und Tipps. Nutze das vor jeder Aussage zu einer Regel oder einem gesetzlichen Wert.",
         query=_text("Suchwörter auf Deutsch, zum Beispiel: Pendlerpauschale Kilometer"),
+    ),
+    _tool(
+        "search_law",
+        "Sucht im amtlichen Wortlaut: Gesetze, Richtlinien, Schreiben des Ministeriums und Leitsätze. Nutze "
+        "das, wenn die eingebaute Hilfe nicht reicht oder die Person nach dem Gesetz fragt. Treffer können "
+        "am Thema vorbeigehen. Lies mehrere und nimm nur, was die Frage wirklich beantwortet.",
+        query=_text("Die Sache in eigenen Worten, zum Beispiel: Putzfrau im Haushalt"),
     ),
     _tool(
         "open_step",
@@ -213,7 +228,10 @@ class Toolbox:
         open_case: Callable[[], AbstractContextManager[Case]] | None,
         access: Access,
         evidence: Evidence,
+        year: int | None = None,
     ) -> None:
+        # The tax year of the checked answers; without one only the index is searched.
+        self._year = year
         self._index = index
         self._open_case = open_case
         self._access = access
@@ -223,7 +241,7 @@ class Toolbox:
     @property
     def definitions(self) -> list[dict[str, Any]]:
         if self._open_case is None:
-            return [_KNOWLEDGE_TOOLS[0]]
+            return [*_KNOWLEDGE_TOOLS[:2]]
         return [*_KNOWLEDGE_TOOLS, *(_CASE_TOOLS if self._access.case_data else ())]
 
     # -- knowledge -------------------------------------------------------------------------------------
@@ -266,8 +284,15 @@ class Toolbox:
             if not isinstance(arguments, dict) or set(schema["required"]) - set(arguments):
                 raise _Wrong(f"Es fehlt eine Angabe: {', '.join(schema['required'])}")
             if call.name == "search_knowledge":
-                found = self._index.search(str(arguments["query"])[:300], limit=5)
+                query = str(arguments["query"])[:300]
+                found = [
+                    *(passages_of(query, self._year) if self._year else ()),
+                    *self._index.search(query, limit=5),
+                ]
                 return self.cite(found) or "Dazu steht nichts in der eingebauten Hilfe.", None
+            if call.name == "search_law":
+                laws = law_passages(str(arguments["query"])[:300], self._year) if self._year else []
+                return (f"{FITS}\n\n{self.cite(laws)}" if laws else NO_LAW), None
             assert self._open_case is not None
             with self._open_case() as case:
                 text, event = getattr(self, f"_{call.name}")(

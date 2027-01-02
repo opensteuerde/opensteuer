@@ -168,11 +168,11 @@ def _tax(year: int, income: Decimal) -> Decimal:
 )
 def test_a_wrong_placeholder_is_an_error(text: str) -> None:
     with pytest.raises((ValueError, KeyError, ParameterMissing)):
-        explanations._filled(2026, text)
+        explanations.filled(2026, text)
 
 
 def test_sums_and_values_are_written_the_german_way() -> None:
-    filled = explanations._filled(
+    filled = explanations.filled(
         2025,
         "{= 2 * 1500} {param:employment.commuting_allowance_tiers.1|€} "
         "{param:capital.flat_rate} {= 100 / 3|%}",

@@ -21,6 +21,7 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from dataclasses import replace
 from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from typing import Any
@@ -148,6 +149,20 @@ def agreed(old: list[Line], new: list[Line]) -> list[Line]:
     a changed sentence is, no source says in a form a program could read, so it is left out.
     """
     old, new = ([line for line in lines if not dropped(line)] for lines in (old, new))
+
+    # The handbook draws some numbers with its style sheet, and a page without the right class has "1." for
+    # "6a." or "aaa)". Only these are put right: another printed number is a change of the law like any other.
+    labels: dict[tuple[str, ...], set[str]] = defaultdict(set)
+    for line in new:
+        labels[tuple(tokens(line.text))].add(line.label)
+
+    def numbered(line: Line) -> Line:
+        known = labels.get(tuple(tokens(line.text)), set())
+        label = next(iter(known)) if len(known) == 1 else ""
+        drawn = re.fullmatch(r"\d+\.", line.label) and re.fullmatch(r"\d+[a-z]+\.|[a-z]+\)", label)
+        return replace(line, label=label) if drawn else line
+
+    old = [numbered(line) for line in old]
 
     def words(lines: list[Line]) -> Counter[str]:
         return Counter(token for line in lines for token in tokens(str(line)))

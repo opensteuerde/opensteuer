@@ -84,6 +84,10 @@ actor VaultFeature: Feature {
             try vault.write(request.content, key)
         case (.clear, nil):
             try vault.clear()
+            #if os(iOS)
+                // Papers somebody opened belong to what is erased.
+                Copies.ofApp.clear()
+            #endif
         default:
             throw Refusal("invalid")
         }

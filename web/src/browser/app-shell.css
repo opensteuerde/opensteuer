@@ -1,8 +1,9 @@
 /* Only inside the app (native/): room for the clock and the round corners of the screen, and no traces of a web page. */
 html[data-app] {
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
+  /* Measured on the screen, and with larger text a pixel of the page is larger than one there. */
+  --safe-top: calc(env(safe-area-inset-top, 0px) / var(--text-size, 1));
+  --safe-left: calc(env(safe-area-inset-left, 0px) / var(--text-size, 1));
+  --safe-right: calc(env(safe-area-inset-right, 0px) / var(--text-size, 1));
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-padding-top: calc(6rem + var(--safe-top));
@@ -12,7 +13,7 @@ html[data-app] :is(button, label, summary, nav, .topbar, .brand, .ui-button) {
   user-select: none;
   -webkit-touch-callout: none;
 }
-html[data-app] :is(.topbar, .menu, .assistant, .lp-top:first-of-type) {
+html[data-app] :is(.topbar, .menu, .lp-top:first-of-type) {
   padding-top: var(--safe-top);
 }
 html[data-app] .door-side {
@@ -21,9 +22,102 @@ html[data-app] .door-side {
 html[data-app] .boot {
   padding: calc(1.25rem + var(--safe-top)) calc(1.25rem + var(--safe-right)) 1.25rem calc(1.25rem + var(--safe-left));
 }
+/* What lies over the page stays below the clock, too. */
+html[data-app] .assistant-backdrop {
+  padding-top: calc(0.5rem + var(--safe-top));
+}
+html[data-app] .assistant-panel {
+  height: 100%;
+}
+html[data-app] :is(.proposal, .calendar, .voice-choose) {
+  max-height: min(46rem, calc(100dvh - 1rem - 2 * var(--safe-top)));
+}
+html[data-app] .ex-sheet {
+  max-height: calc(100dvh - 1rem - var(--safe-top));
+}
+@media (min-width: 700px) {
+  html[data-app] .assistant-backdrop {
+    padding-inline: calc(0.75rem + var(--safe-left)) calc(0.75rem + var(--safe-right));
+  }
+}
+@media (min-width: 768px) {
+  html[data-app] .ex-sheet {
+    max-height: none;
+    padding-right: var(--safe-right);
+  }
+  html[data-app] .ex-sheet-head {
+    padding-top: calc(0.625rem + var(--safe-top));
+  }
+}
 html[data-app] .topbar {
   box-sizing: content-box;
 }
 html[data-app] .shell {
   padding-inline: var(--safe-left) var(--safe-right);
+}
+html[data-app] .shell a {
+  -webkit-touch-callout: none;
+}
+html[data-app] :is(a, img, svg) {
+  -webkit-user-drag: none;
+}
+/* With very large text the button goes below the name. */
+@media (max-width: 310px) {
+  html[data-app] .db-head > div {
+    flex-basis: 100%;
+  }
+}
+/* A window on a Mac does not bounce as a whole. */
+html[data-app='mac'] {
+  /* The three buttons of the window. */
+  --safe-top: 1.5rem;
+  overscroll-behavior: none;
+}
+html[data-dropping]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 4px solid var(--marker);
+  pointer-events: none;
+}
+/* A file that was opened with the app and has no field on screen yet. */
+.app-waiting {
+  position: fixed;
+  top: calc(4.5rem + var(--safe-top));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  border-radius: var(--radius-panel);
+  background: var(--ink);
+  color: var(--page);
+  translate: -50% 0;
+}
+.app-waiting p {
+  overflow-wrap: anywhere;
+}
+.app-waiting .ui-button {
+  flex: none;
+  color: inherit;
+}
+/* While the app prints (native/App/Shell/Screen.swift). In dark mode the colours change for the paper and back again, and a
+   transition that begins in between never ends. */
+html[data-printing] * {
+  transition: none !important;
+}
+
+@media print {
+  html[data-app] :is(.topbar, .foot, .ask, .app-waiting, .lp-top) {
+    display: none;
+  }
+
+  /* A line or a button does not end on the next sheet. */
+  html[data-app] :is(li, tr, a, button, p) {
+    break-inside: avoid;
+  }
 }

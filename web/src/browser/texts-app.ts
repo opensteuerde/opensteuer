@@ -36,6 +36,11 @@ export function speakForApp(): void {
     unreachable: 'Von dort kommt keine Antwort. Stimmt die Adresse, lässt der Anbieter wohl keine Fragen direkt aus der App zu. Nimm dann einen anderen.',
     browser_refused: 'Dein Konto bei Anthropic lässt keine Fragen aus der App zu. Nimm ein anderes Konto oder einen anderen Anbieter.',
   });
+  // The app neither sells nor sends anybody to buy (App Store Review Guidelines, 3.1.1): where a key is made, and no more.
+  s.setup.help.openai!.steps = ['Melde dich auf der Seite von OpenAI an.', 'Leg einen Schlüssel an und kopiere ihn hierher.'];
+  s.setup.help.anthropic!.steps = ['Melde dich in der Claude Console an.', 'Leg einen Schlüssel an und kopiere ihn hierher.'];
+  s.setup.help.ionos!.steps = ['Melde dich in der IONOS Cloud an.', ...s.setup.help.ionos!.steps.slice(1)];
+  s.setup.errors.no_credit = 'Dein Guthaben beim Anbieter ist leer.';
   Object.assign(l.browser, {
     upload: 'Fotografier deine Lohnsteuerbescheinigung. opensteuer liest die Beträge ab, und du prüfst sie.',
     data: [

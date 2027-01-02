@@ -152,12 +152,15 @@ def case_with_facts(client: TestClient) -> int:
     return assessment
 
 
-HISTORY = [{"role": "user", "content": "Hallo"}, {"role": "assistant", "content": "Das ist dein Bruttolohn."}]
+HISTORY = [
+    {"role": "user", "content": "Und dieses Feld?"},
+    {"role": "assistant", "content": "Das ist dein Bruttolohn."},
+]
 
 
 def marked_history(client: TestClient, provider: FakeProvider, **extra: Any) -> list[dict[str, str]]:
     """HISTORY as the server gave it out."""
-    turn = ask(client, "Hallo", **extra).json()["turn"]
+    turn = ask(client, HISTORY[0]["content"], **extra).json()["turn"]
     provider.requests.clear()
     return [HISTORY[0], {"role": "assistant", "content": turn["content"], "mark": turn["mark"]}]
 
@@ -186,7 +189,7 @@ def test_outgoing_body(client: TestClient, provider: FakeProvider) -> None:
     assert load_catalogue(2026).texts["src.{source}.gross_wage"].help in system["content"]
     assert (sent["body"]["max_tokens"], sent["body"]["stream"]) == (providers.MAX_OUTPUT_TOKENS, True)
     names = [tool["function"]["name"] for tool in sent["body"]["tools"]]
-    assert names == ["search_knowledge", "open_step", "propose_answer"]
+    assert names == ["search_knowledge", "search_law", "open_step", "propose_answer"]
     # Without a yes in the settings nothing of the case leaves.
     raw = json.dumps(sent["body"], ensure_ascii=False)
     for secret in ("Anna", "anna-example", "firma", "51266", "51.266", "6543", "6.543"):

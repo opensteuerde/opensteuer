@@ -1,0 +1,26 @@
+opensteuer helps people in Germany to prepare their income tax return. The app is in German, because the forms and the law are.
+
+NO ACCOUNT, NO SERVER
+There is no login, no account, no purchase and no server of ours. Everything is calculated on the device, and the app works in airplane mode. It does not send a tax return to the authorities. It shows which value belongs in which line, and the person files it on the official site or on paper.
+
+TEST PATH WITH AN INVENTED PERSON (about three minutes)
+1. Tap "Überspringen" (skips a short introduction), then "Verstanden, weiter".
+2. Year "2025", "Ich allein", first name "Mara", date of birth 15.03.1990, children "0", church "Nein", earlier years "Weiß ich nicht", then "Anfangen".
+3. Tap "Angestellt", then "Weiter mit 1 Punkt".
+4. Employer "Muster GmbH", tax class "1", Bruttoarbeitslohn 51266, Lohnsteuer 8013, Solidaritätszuschlag 0, allowance "Nein". Tap "Weiter". Empty amounts on the next pages may stay empty; the app says when it needs one.
+5. The tab "Übersicht" shows the result as soon as enough is known.
+6. "Abgeben" leads to the values line by line and to a PDF.
+Instead of typing in step 4, take a photo of a German wage tax certificate ("Fotografieren") or choose a PDF. The text is recognised on the device and the person confirms every amount.
+A finished case: open the attached file beispiel.opensteuer with the app, or choose it under the gear icon, "Sicherung laden".
+
+WHAT IS NATIVE
+Document camera and text recognition (VisionKit, Vision), calendars (EventKit), speech on the device, the language model of the device (Foundation Models), files protected by the system, share sheet and printing, drag and drop, opening files from other apps, menus and shortcuts on iPad and Mac, actions on the icon, App Shortcuts, haptics.
+
+PERMISSIONS
+All are optional and asked for only after a tap on the feature. Camera: photo of a certificate. Calendar (full access, read only): to count days at work and trips. Microphone and speech recognition: to answer questions aloud, on the device only. Local network: only if somebody sets up a language model on a computer at home.
+
+AI
+The built-in help needs no AI. A person may use the model of the device or enter the key of an AI provider of their own choice. Before the first message goes to a provider, the app names the provider, the server and the model, says what is sent, and waits for the tap on "Verstanden, senden". Answers of the tax return are sent only after a second, separate choice, which can be withdrawn in the settings. We receive none of it. The key unlocks nothing that we sell, and every function for the tax return works without it.
+
+ENCRYPTION
+Only that of the operating system (HTTPS, AES-GCM for a backup with a password).

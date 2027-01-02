@@ -8,7 +8,7 @@ import { formatMoneyPlain, fromCents, signOf, toCents } from '../money';
 import { labelOf } from '../questions';
 import { t } from '../texts';
 import { tt } from '../trips/texts';
-import { Button, buttonClass } from '../ui';
+import { Button, buttonClass, Icon } from '../ui';
 import { useCase } from '../useCase';
 import { useCar, type CarLine } from './api';
 import { daysOf, monthOf } from './days';
@@ -66,6 +66,7 @@ export function PrintPage() {
     <main className="trips-print">
       <div className="trips-print-bar">
         <Link to={`/fall/${id}/los?s=${encodeURIComponent(`f:company_car:${source}`)}`} className={buttonClass('quiet')}>
+          <Icon name="back" />
           {text.back}
         </Link>
         <Button variant="primary" onClick={() => window.print()}>

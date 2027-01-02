@@ -243,3 +243,9 @@ again: travel allowances abroad, agriculture, laundry, treaties and the church r
   wording of 2027, the values of 2026 in `retirement-savings.yaml` were read before that.
 - § 35c, interest (§ 238 AO), § 3b, § 6f: changed by the Jahressteuergesetz for later years only.
 - Einkommensteuerreformgesetz 2027: only a bill on this day. The tariff of 2026 stays in force until it is passed.
+
+## Values the built-in help names (2027-01-01)
+
+`<year>/procedure.yaml` holds values that only the help and the public server name, the engine does not use them: payment, late
+fee and interest (AO), the turnover limits for a small business (§ 19 UStG), furniture of a second household (letter of the
+ministry of 25.11.2020), staff parties and benefits in kind (EStG). All read in the source each one names.

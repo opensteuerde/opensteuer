@@ -36,6 +36,7 @@ from opensteuer_app import (
     calendar_import,
     car_api,
     commute,
+    connect,
     crypto_api,
     crypto_book,
     disclaimer,
@@ -726,6 +727,7 @@ def _create_api(
     )
     app.include_router(explanations.create_router())
     app.include_router(disclaimer.create_router(database_url))
+    app.include_router(connect.create_router(database_url))
     app.include_router(commute.create_router())
     app.include_router(laundry.create_router())
     app.include_router(library.create_router())

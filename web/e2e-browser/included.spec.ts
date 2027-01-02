@@ -106,7 +106,7 @@ test('two taps lead to an answer of the included model, and its refusals are exp
   expect(host.asked).toEqual([]);
   await panel(page).getByRole('button', { name: 'Einverstanden', exact: true }).click();
   await expect(panel(page)).toContainText('Antwortet mit KI von Beispiel');
-  await ask(page, 'Pendlerpauschale');
+  await ask(page, 'Kontoführungsgebühren');
   await expect(panel(page)).toContainText('Das weiß ich aus der Hilfe');
   const [question] = asked('/chat/completions');
   expect(JSON.parse(question!.body)).toMatchObject({ model: 'c1-made-up', stream: true });

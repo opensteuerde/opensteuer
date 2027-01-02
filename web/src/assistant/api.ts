@@ -3,6 +3,8 @@ import { request as toApi } from '../transport';
 import type { Block } from './blocks/types';
 
 export type ProviderName = 'off' | 'device' | 'local' | 'openai' | 'anthropic' | 'ionos' | 'compatible' | 'included';
+/** Another page may lead straight to setting up one of these (`/assistent?mit=`). */
+export const LINKED: readonly ProviderName[] = ['local', 'ionos', 'openai'];
 
 /** The model in effect and what it may see. The key itself never leaves the server. */
 export interface Status {
@@ -29,7 +31,7 @@ export interface Status {
 }
 
 export interface Source {
-  kind: 'question' | 'section' | 'node' | 'form' | 'parameter' | 'refusal' | 'tip' | 'term';
+  kind: 'question' | 'section' | 'node' | 'form' | 'parameter' | 'refusal' | 'tip' | 'term' | 'guide' | 'law';
   id: string;
   title: string;
   citation: string | null;

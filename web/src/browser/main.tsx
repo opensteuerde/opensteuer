@@ -24,10 +24,11 @@ import { dressForApp } from './dress';
 import { isPhone, LocalHelp } from './LocalHelp';
 import { inApp, native } from './native';
 import { registerOffline } from './offline';
+import { takeOrders } from './orders';
 import { PICTURES, scan } from './photos';
 import { PictureStatus } from './PictureStatus';
 import { Reminder } from './Reminder';
-import { saveInApp } from './save-native';
+import { printInApp, saveInApp } from './save-native';
 import { speakForApp } from './texts-app';
 
 const edition: Edition = { device: <DevicePage />, reminder: <Reminder />, localHelp: <LocalHelp />, onPhone: !inApp && isPhone(), app: inApp, photos: inApp ? undefined : { types: [], status: <PictureStatus /> } };
@@ -37,6 +38,7 @@ async function moveIntoApp() {
   speakForApp();
   dressForApp();
   setSaving(saveInApp);
+  printInApp();
   connectDeviceModel((request, signal) => native.call('device-model', request, signal));
   edition.calendars = deviceCalendars;
   const can = await native.available();
@@ -73,6 +75,7 @@ async function main() {
       </Crash>
     </StrictMode>,
   );
+  if (inApp) takeOrders();
 }
 
 void main();

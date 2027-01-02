@@ -25,3 +25,7 @@ native/*.xcodeproj/
 native/Generated/
 native/Page/
 native/build/
+# Which assistant came last, beside a database
+*.connection.json
+# scripts/build-extension.py
+/dist/

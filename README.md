@@ -60,7 +60,7 @@ uv run opensteuer-app serve --web web/dist --database sqlite:///opensteuer.db
 | [iPhone, iPad, Mac](docs/app/e6-native-app.md) | Native app, build it with Xcode |
 
 With Docker or from source, your own AI assistant (Claude, Copilot, Cursor and others) can fill in the return together with
-you: [setup](docs/app/e9-assistants.md).
+you: [setup](docs/ASSISTANTS.md).
 
 ## Your data
 

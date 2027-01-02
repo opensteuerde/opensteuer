@@ -40,3 +40,5 @@ export const EditionContext = createContext<Edition | null>(null);
 export const useEdition = () => useContext(EditionContext);
 
 export const DEVICE_PATH = '/geraet';
+/** Where somebody connects an own AI assistant. */
+export const CONNECT_PATH = '/verbinden';

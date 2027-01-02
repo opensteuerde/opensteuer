@@ -11,10 +11,22 @@ scripts/native-build.sh ios                  # Mac with Xcode and xcodegen
 scripts/native-build.sh test-mac
 scripts/native-build.sh test-ios UDID
 scripts/native-build.sh ui-test UDID PHOTO   # first screen, photo of an invented certificate, result, app ended and reopened
+scripts/native-build.sh system-test UDID     # after that: turning, a small window, shortcuts, print, share, actions on the icon
 ```
 
 `native/project.yml` is the project; the `.xcodeproj`, `Page`, `Generated` and `build` are not checked in. iOS 18 and
-macOS 15 are the oldest systems. Builds are signed "to run locally" only. `scripts/native-icons.py` draws the icons.
+macOS 15 are the oldest systems. Builds are signed "to run locally" only, except for a release. The icon is `AppIcon.icon` for Icon
+Composer, one for all systems; `scripts/native-icons.py` draws the mark on the launch screen.
+
+A release takes team and keys from the environment, nothing of it stands in the repository:
+
+```sh
+TEAM=none scripts/native-build.sh archive ios        # does it build? without a signature
+TEAM=... BUILD_NUMBER=2 ASC_KEY_PATH=... ASC_KEY_ID=... ASC_ISSUER_ID=... scripts/native-build.sh archive ios|mac
+TEAM=... scripts/native-build.sh export ios|mac      # the file for App Store Connect; nothing is uploaded
+```
+
+The version stands in `native/project.yml`. Texts, pictures and answers for the App Store: [`store/`](../../store/README.md).
 
 ## How it works
 
@@ -45,6 +57,23 @@ On the Swift side:
 
 `Bridge.swift` accepts only the main frame of our own page and only messages that look exactly as expected, eight at a time.
 
+## What the system hands to the page
+
+- **Orders.** Menus, shortcuts, actions on the icon, Siri and opened files all end as an `Order` (`Orders.swift`): go to a
+  page, open the help, take a file. The page fetches them one by one over the feature `orders` (`web/src/browser/orders.ts`),
+  so one that comes before the page is ready waits. Addresses of pages stand in `Places.swift`.
+- **Opened files.** The type `de.opensteuer.backup` (`.opensteuer`) belongs to the app, PDFs and photos it only offers to
+  take. A backup asks before it replaces anything. A paper waits until a question that takes one is on screen.
+  `OpenedFile.swift` deletes the copy iOS makes, and only inside the container of the app.
+- **Menus.** `AppMac.swift` and `AppPhone.swift` (the iPad shows them while Cmd is held). Cmd+comma on an iPad belongs to the
+  system, so "Dieses Gerät" is Cmd+3 on both.
+- **Print.** The page has no `window.print` of its own, so it asks the app. The sandbox of the Mac needs
+  `com.apple.security.print` for it. While a page is printed, `data-printing` keeps its colours from changing halfway.
+- **Text size.** On iPhone and iPad the text size of the system becomes a narrower viewport that is shown larger
+  (`dress.ts`), between 90 and 160 percent. On the Mac it is the page zoom, and it is remembered.
+- **Edges.** `--safe-top` and its siblings in `app-shell.css` are the room for the clock, for the buttons of an iPad window and for
+  those of a Mac window. Everything that lies over the page has to respect them.
+
 ## Photos
 
 The document camera (iPhone and iPad), the photo library or a file, also HEIC and scanned PDFs. `TextReader.swift` reads every
@@ -74,19 +103,19 @@ The comparison with tesseract on the server (`check FOLDER --server`) is still o
 
 ## Start
 
-Measured before the faster start of the browser edition (picture of the memory) came in. Release build in the simulator on
-a busy Mac: about 4 seconds from the tap to the first screen after installing, about
-2.5 seconds later on. No real device was measured.
+Release build in the simulator on a busy Mac (load over 100): the first screen with the result stood there between 3.5 and
+4.8 seconds after the tap. No real device was measured.
 
 ## Before a release
 
-- A team and a signature of the owner; the project has none.
+- A team and a signature of the owner; the project has none. `export` has never run, because it needs them.
 - Encryption: `ITSAppUsesNonExemptEncryption` is false, because the only encryption is that of the system (https, and
   AES-GCM with PBKDF2 in the web view for a backup with a password). Whoever adds a library of their own has to look again.
 - `PrivacyInfo.xcprivacy` says that nothing is collected.
 - Compare with real photos of printed, invented certificates, and with the server edition.
 - Talk with Batzi in German on a device ([e5h](e5h-voice.md)); no simulator can recognise speech.
 - Try the document camera and the share sheet on a device; the simulator has no camera.
+- Open a backup from Files and from a mail on a device, and print once.
 
 ## Not there yet
 

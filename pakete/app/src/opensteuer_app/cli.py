@@ -63,7 +63,32 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Also show and accept answers about religion, health, disability, trade union and party",
     )
+    public = commands.add_parser(
+        "mcp-public", help="Tax knowledge for any AI assistant (MCP over HTTP), no cases"
+    )
+    public.add_argument("--host", default="127.0.0.1")
+    public.add_argument("--port", type=int, default=8100)
+    public.add_argument(
+        "--allowed-host", action="append", default=["127.0.0.1", "localhost"], help="Name it is reached under"
+    )
+    public.add_argument(
+        "--allowed-origin", action="append", default=[], help="Page whose scripts may call it (repeatable)"
+    )
+    public.add_argument("--each-per-minute", type=int, default=120, help="Requests of one address")
+    public.add_argument("--all-per-minute", type=int, default=1200, help="Requests of all together")
     args = parser.parse_args(argv)
+    if args.command == "mcp-public":
+        from opensteuer_app import mcp_public
+
+        mcp_public.serve(
+            args.host,
+            args.port,
+            args.allowed_host,
+            args.allowed_origin,
+            each=args.each_per_minute,
+            everybody=args.all_per_minute,
+        )
+        return
     if args.command == "mcp":
         # Only here: neither the browser edition nor the web server needs the package.
         from opensteuer_app import mcp_server

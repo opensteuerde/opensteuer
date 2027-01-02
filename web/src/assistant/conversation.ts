@@ -92,10 +92,29 @@ export const cancelPending = (id: number | null) => {
 export const stopAnswer = (id: number | null) => entryOf(id).stop?.abort();
 
 /** The recipient together with what it may see; anything else is a new reader. */
-const readerOf = (status: Status) => [status.provider, status.host, status.model, status.case_data, status.sensitive].join('|');
+const readerOf = (status: Status) => [status.provider, status.host, status.local, status.model, status.case_data, status.sensitive].join('|');
 
-/** Somebody who set up the model in the app knows where the questions go; one from the operator is named first. */
-const needsNotice = (status: Status) => status.configured && !status.local && status.source === 'environment';
+const AGREED = 'opensteuer.assistant';
+
+/** The receiver the person agreed to in this browser; another one, or one that may see more, is asked about anew. */
+function agreedTo(): string | null {
+  try {
+    return localStorage.getItem(AGREED);
+  } catch {
+    return null;
+  }
+}
+
+function keepAgreed(name: string) {
+  try {
+    localStorage.setItem(AGREED, name);
+  } catch {
+    // Without storage it is asked again after a reload.
+  }
+}
+
+/** Before anything goes to somebody else, the person reads who gets what and agrees once. What the host includes has its own card (Included.tsx). */
+const needsNotice = (status: Status) => status.configured && !status.local && status.provider !== 'included' && agreedTo() !== readerOf(status);
 
 /** Whether the reader may see all the writer of an answer saw. The built-in help sends nothing away. */
 const mayRead = (status: Status, turn: AnswerTurn) =>
@@ -124,6 +143,7 @@ export async function submit(id: number | null, question: Omit<Question, 'histor
 export async function agree(id: number | null) {
   const { pending } = entryOf(id).state;
   if (!pending) return;
+  keepAgreed(readerOf(pending.status));
   change(id, { pending: null, busy: true });
   await send(id, pending.question, pending.status);
 }

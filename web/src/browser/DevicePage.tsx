@@ -9,6 +9,7 @@ import { useCases } from '../dashboard/useCases';
 import { backedUp, eraseDevice, restoreBackup, takeBackup, useDevice } from './client';
 import { takeOver } from './handover';
 import { hostOf, signInFrom, type Host } from './host';
+import { inApp } from './native';
 import { dayOf } from './Reminder';
 import { b } from './texts';
 
@@ -331,6 +332,15 @@ export function DevicePage() {
         </dl>
       </Fold>
       <Erase />
+      {inApp && (
+        <nav className="device-website" aria-label="opensteuer.de">
+          {b.website.map(([name, address]) => (
+            <a key={name} href={address} target="_blank" rel="noreferrer">
+              {name}
+            </a>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

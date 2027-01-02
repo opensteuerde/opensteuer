@@ -115,6 +115,28 @@ describe('blocks to look at', () => {
     expect(calls[0]).toEqual({ path: '/assessments/1/changes', body: { facts: [{ key: 'a', value: '210' }, { key: 'b', value: true }] } });
   });
 
+  it('shows the parts of a question with their sum and the law folded below', () => {
+    const law = { citation: '§ 9 Abs. 1 EStG', url: 'https://www.gesetze-im-internet.de/estg/__9.html', title: 'Werbungskosten', text: 'Der Wortlaut.', note: null };
+    show([
+      {
+        kind: 'topics',
+        topics: [
+          { title: 'Deine Rechnung', text: 'Nur der Hinweg zählt.', rows: [{ label: 'Weg', how: '10 Tage', amount: '60 €' }], total: { label: 'Zusammen', how: '', amount: '60 €' }, steps: null, form: 'Anlage N', law: [law] },
+          { title: 'Danach', text: '', rows: [], total: null, steps: { title: 'So geht es weiter', ordered: true, items: ['Warten'] }, form: null, law: [{ ...law, title: null, text: null }] },
+        ],
+        missing: 'Wie viele Tage?',
+      },
+    ]);
+    expect(screen.getByRole('heading', { name: 'Deine Rechnung' })).toBeVisible();
+    expect(screen.getByText('Zusammen').nextElementSibling).toHaveTextContent('60 €');
+    expect(screen.getByText('Der Wortlaut.')).not.toBeVisible();
+    fireEvent.click(screen.getAllByText(b.topics.law)[0]!);
+    expect(screen.getByText('Der Wortlaut.')).toBeVisible();
+    expect(screen.getAllByText(b.topics.read)[0]).toHaveAttribute('href', law.url);
+    expect(screen.getByRole('heading', { name: 'So geht es weiter' })).toBeVisible();
+    expect(screen.getByText('Wie viele Tage?')).toBeVisible();
+  });
+
   it('ignores a kind it does not know', () => {
     expect(canShow({ kind: 'hologram' } as unknown as Block, 1)).toBe(false);
     expect(canShow(result, null)).toBe(false);

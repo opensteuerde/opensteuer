@@ -1,0 +1,24 @@
+# The public knowledge server (docs/app/e9-assistants.md). A reverse proxy with a certificate belongs in front of it;
+# it hands on the name of the page (Host) and the address of the visitor (X-Forwarded-For).
+services:
+  knowledge:
+    build:
+      context: ../..
+      target: knowledge
+    image: opensteuer-knowledge
+    restart: unless-stopped
+    command: ["--allowed-host", "mcp.example.org"]
+    ports:
+      - "127.0.0.1:8100:8100"
+    environment:
+      # The address of the proxy as the container sees it. Only from there X-Forwarded-For is believed, and without
+      # it all visitors share one limit.
+      FORWARDED_ALLOW_IPS: ${KNOWLEDGE_PROXY:-127.0.0.1}
+      # The token OpenAI gives out when the app is submitted.
+      OPENSTEUER_OPENAI_CHALLENGE: ${OPENSTEUER_OPENAI_CHALLENGE:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m

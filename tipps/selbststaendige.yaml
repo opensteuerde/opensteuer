@@ -858,7 +858,7 @@ tipps:
     - frage:gewinn_prognose
     skizze: prognose.gewinn < vorjahr.gewinn * 0.8
   fallen:
-  - Zu niedrige Vorauszahlung führt zu Nachzahlung und Nachzahlungszinsen (1,8 % p.a. seit 2019)
+  - Zu niedrige Vorauszahlung führt zu Nachzahlung und Nachzahlungszinsen (0,15 % pro Monat, ab 2027 0,3 %)
   - Verweis vf- für Fristen
   rechtsgrundlage: § 37 EStG
   quellen:

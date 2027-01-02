@@ -13,6 +13,8 @@ services:
       - data:/data
     environment:
       OPENSTEUER_RULES_URL: ${OPENSTEUER_RULES_URL:-}
+      # So that the page "Mit deinem KI-Assistenten verbinden" can name the command.
+      OPENSTEUER_CONTAINER: ${COMPOSE_PROJECT_NAME:-opensteuer}-opensteuer-1
     read_only: true
     tmpfs:
       - /tmp

@@ -154,7 +154,8 @@ describe('dashboard states', () => {
     serve([{ result: balanced('-1709.00'), overview: full, answers: { 'tp.p1.bonus': '1' } }]);
     renderApp('/uebersicht');
     expect(await screen.findByText(/Zwischenstand, nicht endgültig/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Noch 1 Schritt offen' })).toHaveAttribute('href', '/fall/1/los');
+    expect(screen.getByText(/Noch 1 Schritt offen/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Weitermachen' })).toHaveAttribute('href', '/fall/1/los');
     expect(screen.queryByRole('link', { name: 'Formular ausfüllen' })).not.toBeInTheDocument();
   });
 

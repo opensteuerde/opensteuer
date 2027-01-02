@@ -23,9 +23,9 @@ export function EarlierYears({ assessment: a, balance }: { assessment: Assessmen
   if (!data) return null;
   const said = a.interview.filed_years ?? {};
   // What was just tapped counts at once, before the server knows it.
-  const years = data.years.filter((y) => y.year !== a.year).map((y) => ({ ...y, filed: said[y.year] ?? y.filed }));
+  const years = data.years.filter((y) => y.year < a.year).map((y) => ({ ...y, filed: said[y.year] ?? y.filed }));
   const open = openYears(years);
-  const done = Object.keys(said).filter((year) => said[year]).map(Number);
+  const done = Object.keys(said).filter((year) => said[year]).map(Number).filter((year) => year < a.year);
   if (open.length === 0 && done.length === 0) return null;
   const say = (year: number, filed: boolean) => {
     update((before) => ({ filed_years: { ...before.filed_years, [year]: filed } }));

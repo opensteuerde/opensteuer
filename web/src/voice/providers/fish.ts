@@ -1,5 +1,6 @@
 // Fish Audio. The program asks it with the key of the person (speech_providers/fish.py).
 
+import { inApp } from '../../browser/native';
 import type { Adapter, Receiver } from '../provider';
 import { serverListener, serverSpeaker, serverState } from '../server';
 
@@ -15,7 +16,8 @@ const VOICES = [
 ];
 
 // Read on 28 December 2026: https://docs.fish.audio/api-reference/errors
-const receiver = (): Receiver => ({ local: false, name: NAME, account: 'https://fish.audio/app/developers/billing/' });
+// The app links to no page that sells something (App Store Review Guidelines, 3.1.1).
+const receiver = (): Receiver => ({ local: false, name: NAME, account: inApp ? undefined : 'https://fish.audio/app/developers/billing/' });
 
 export const fish: Adapter = {
   id: ID,

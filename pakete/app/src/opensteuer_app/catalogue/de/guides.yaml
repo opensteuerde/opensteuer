@@ -1,0 +1,777 @@
+# What people ask around the return: short checked answers, read by assist/guides.py. Rules: docs/app/e5f-assistant.md.
+#
+# words    when it answers: all words of one line occur in the message. "a|b" is a choice, "-a" must not occur. Endings,
+#          small typos and the parts of a compound are found anyway; `everyday` lists other words for the same thing.
+# text     the first sentence answers, at most three sentences. Values of the law only as {param:file.name}
+# steps    things to do or to have at hand, `ordered` if one comes after the other
+# law      where it stands; the law of every value used has to be among them
+# source   the official page that was read on `read`
+# alone    it is the whole answer, whatever else the message asks
+# open     the question of the app it leads to
+# next     what to ask next; the built-in help has an answer to each
+read: 2027-01-01
+
+everyday:
+  wann: [wan]
+  muss: [mus, mussi, "muss i"]
+  ich: ["isch habe", i]
+  wie viel: [wieviel, wievil, "wie vil"]
+  arbeit: [gschaeft, gschaft, geschaeft, maloche, schaffe, schaffen, job, buero]
+  bekomme: [krieg, kriege, kriegt, bekomm, bekommt, griag, erhalte]
+  raus: [rauskriege, rausbekomme, rausbekommen]
+  zurueck: [zruck, retour, wieder]
+  ist: [isch, is]
+  nicht: [net, ned, nich, nit]
+  was: [wat, wos]
+  habe: [hab, han, hob]
+  brille: [brillen, kontaktlinsen]
+  homeoffice: [home-office, home office, zuhause arbeiten, heimarbeit]
+  steuererklaerung: [steuererklaerug, steuer erklaerung, lohnsteuerjahresausgleich, steuerausgleich, steuererklaerungen]
+  finanzamt: [fa, fiskus]
+  spaet: [verspaetet, verpennt, verschlafen]
+  falsch: [fehlerhaft, stimmt nicht, verkehrt]
+
+guides:
+  # -- filing and deadlines
+  late:
+    title: Zu spät abgegeben
+    words: [spaet abgebe|abgeben|dran|einreiche|schicke, frist verpasst|versaeumt|vorbei|abgelaufen|spaet -einspruch, verspaetungszuschlag, strafe abgebe|abgeben|steuererklaerung]
+    text: "Musst du abgeben, kann das Finanzamt einen Zuschlag verlangen. Ab {param:procedure.late_fee_automatic_months} Monaten nach dem Jahresende kommt er meist automatisch, mindestens {param:procedure.late_fee_minimum} je angefangenem Monat. Gibst du freiwillig ab, gibt es keinen Zuschlag."
+    law: "§ 152 Abs. 1, 2 und 5 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__152.html
+    next: ["Kann ich die Frist verlängern?", "Muss ich eine Steuererklärung abgeben?"]
+  extension:
+    title: Mehr Zeit bekommen
+    words: [frist verlaengern|verlaengerung|aufschub, fristverlaengerung, mehr zeit abgeben|steuererklaerung|brauche]
+    text: "Ja, du kannst das Finanzamt um mehr Zeit bitten. Schreib am besten vor dem letzten Tag und nenn den Grund. Ob du sie bekommst, entscheidet das Finanzamt."
+    law: "§ 109 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__109.html
+    next: ["Bis wann muss ich abgeben?", "Was passiert, wenn ich zu spät abgebe?"]
+  adviser_deadline:
+    title: Frist mit Steuerberatung
+    words: [frist|wann|bis steuerberater|steuerberaterin|steuerberatung|lohnsteuerhilfe abgeben|frist|zeit, laenger|lang|lange|mehr zeit steuerberater|lohnsteuerhilfe]
+    text: "Mit einer Steuerberatung oder Lohnsteuerhilfe hast du länger Zeit. Die Frist endet dann {param:filing.adviser_months} Monate nach dem Jahresende."
+    law: "§ 149 Abs. 3 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__149.html
+    next: ["Bis wann muss ich abgeben?"]
+  earlier_years:
+    title: Alte Jahre nachholen
+    words: [rueckwirkend, alte|letzte|vergangene|fruehere jahre abgeben|machen|nachholen|steuererklaerung, jahre nachholen, wie viele jahre zurueck, vorletztes jahr]
+    text: "Ja, freiwillig geht das vier Jahre lang. Für {year} ist der letzte Tag der {voluntary_deadline}. Musst du abgeben, gilt eine kürzere Frist."
+    law: "§ 46 Abs. 2 Nr. 8 EStG, § 169 Abs. 2 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__169.html
+    next: ["Muss ich eine Steuererklärung abgeben?", "Bis wann muss ich abgeben?"]
+  never_filed:
+    title: Gar nicht abgegeben
+    words: [nie|nicht|keine abgegeben passiert, nicht abgebe|abgeben|mache passiert, schaetzt|schaetzung|geschaetzt finanzamt, steuererklaerung ignorieren, aufforderung finanzamt|steuererklaerung]
+    text: "Musst du abgeben und tust es nicht, darf das Finanzamt dein Einkommen schätzen. Abgeben musst du danach trotzdem. Dazu kann ein Zuschlag kommen."
+    law: "§ 149 Abs. 1, § 152, § 162 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__162.html
+    next: ["Muss ich eine Steuererklärung abgeben?", "Kann ich die Frist verlängern?"]
+  documents:
+    title: Was du brauchst
+    words: [welche|was unterlagen|papiere|dokumente|nachweise, welche belege brauche|noetig, was brauche steuererklaerung|dafuer -mitschicken, unterlagen brauche|noetig|vorbereiten]
+    text: "Am wichtigsten ist die Lohnsteuerbescheinigung von deinem Arbeitgeber. Den Rest suchst du nur zusammen, wenn es bei dir vorkam."
+    steps:
+      title: Das hilft dir beim Ausfüllen
+      items:
+        - Lohnsteuerbescheinigung oder Rentenbescheid
+        - Steuer-ID und IBAN
+        - Letzter Steuerbescheid, falls du einen hast
+        - Bescheide über Elterngeld, Krankengeld oder Arbeitslosengeld
+        - Rechnungen von Handwerkern und die Nebenkostenabrechnung
+        - Rechnungen der Kita und Spendenquittungen
+        - Steuerbescheinigung der Bank
+    law: "§ 41b Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__41b.html
+    next: ["Muss ich Belege mitschicken?", "Wo finde ich meine Steuer-ID?"]
+  receipts_send:
+    title: Belege mitschicken
+    words: [belege|beleg|rechnungen|quittungen|nachweise|unterlagen mitschicken|einreichen|schicken|beilegen|abgeben|hochladen|anhaengen|einschicken|dazu]
+    text: "Nein, meistens behältst du sie zu Hause. Das Finanzamt meldet sich, wenn es einen Beleg sehen will. Bei etwas Neuem oder Teurem kannst du ihn gleich mitschicken."
+    law: "§ 97 Abs. 1 AO"
+    source: https://www.finanzamt.nrw.de/steuerinfos/weitere-themen/steuererklaerung/belege-zur-steuererklaerung
+    next: ["Wie lange muss ich Belege aufheben?", "Was mache ich ohne Beleg?"]
+  receipts_keep:
+    title: Belege aufheben
+    words: [belege|beleg|rechnungen|quittungen|unterlagen|steuerunterlagen aufheben|aufbewahren|wegwerfen|wegschmeissen|behalten]
+    text: "Heb sie mindestens auf, bis die Frist für den Einspruch vorbei ist. Läuft ein Einspruch, brauchst du sie bis zu seinem Ende. Für einen Betrieb gelten viel längere Fristen."
+    law: "§ 97, § 147, § 355 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__97.html
+    next: ["Muss ich Belege mitschicken?", "Wie lege ich Einspruch ein?"]
+  receipt_missing:
+    title: Beleg verloren
+    words: [beleg|belege|rechnung|quittung|quittungen verloren|weg|ohne|fehlt|finde|keine -falsch, kein beleg, keine belege|quittung|rechnung|quittungen]
+    text: "Bitte zuerst um eine Kopie, zum Beispiel beim Händler oder der Praxis. Ohne Nachweis kann das Finanzamt den Betrag streichen, wenn es nachfragt. Ein Kontoauszug hilft oft, ersetzt aber keine Handwerkerrechnung."
+    law: "§ 97 AO, § 35a Abs. 5 EStG"
+    source: https://www.gesetze-im-internet.de/ao_1977/__97.html
+    next: ["Muss ich Belege mitschicken?"]
+  tax_number:
+    title: Steuernummer
+    words: [steuernummer, steuer nummer]
+    text: "Sie steht links oben auf jedem Steuerbescheid. Hattest du noch keinen, vergibt das Finanzamt die Nummer erst. Die Steuer-ID ist eine andere Nummer, sie hat elf Ziffern."
+    law: "§ 139b AO"
+    source: https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer
+    next: ["Wo finde ich meine Steuer-ID?", "Welches Finanzamt ist zuständig?"]
+  tax_office:
+    title: Dein Finanzamt
+    words: [welches finanzamt, finanzamt zustaendig, umgezogen finanzamt, neues finanzamt]
+    text: "Zuständig ist das Finanzamt, in dessen Bezirk du wohnst. Nach einem Umzug ist es das am neuen Wohnort. Meist gilt das auch für frühere Jahre."
+    law: "§ 19 Abs. 1, § 26 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__19.html
+    next: ["Wo finde ich meine Steuernummer?"]
+  elster_account:
+    title: Zugang zu Mein ELSTER
+    words: [elster konto|anmelden|registrieren|registrierung|account|zugang|login|brief|aktivierung, elster zertifikat|zertifikatsdatei|passwort]
+    text: "Du brauchst ein kostenloses Konto bei Mein ELSTER. Ein Teil des Zugangs kommt mit der Post, fang also rechtzeitig an. Die Zertifikatsdatei ist danach dein Schlüssel, speichere sie gut."
+    law: "§ 87a Abs. 6 AO"
+    source: https://download.elster.de/download/dokumente/Flyer_Elster_Registrierung_15-10-21.pdf
+    next: ["Wie gebe ich die Steuererklärung ab?"]
+  hand_in:
+    title: So gibst du ab
+    words: [wie abgeben|abschicken|einreichen|schicke|abgebe -verlaengern -spaet -lange, schickt|sendet opensteuer|programm|app, abgeben elster|papier|online|app, per post abgeben|schicken]
+    text: "Du überträgst die Werte von hier in Mein ELSTER und schickst sie dort ab. opensteuer zeigt dir zu jedem Formular die Zeile und den Betrag. Von hier geht nichts an das Finanzamt."
+    law: "§ 25 Abs. 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__25.html
+    next: ["Wie bekomme ich einen Zugang zu ELSTER?", "Muss ich Belege mitschicken?"]
+  signature:
+    title: Unterschrift zu zweit
+    words: [beide|frau|mann|partner|ehepartner unterschreiben|unterschrift]
+    text: "Ja, gebt ihr zusammen ab, unterschreibt ihr auf Papier beide. In Mein ELSTER ersetzt das Abschicken die Unterschrift."
+    law: "§ 25 Abs. 3 EStG, § 87a Abs. 6 AO"
+    source: https://www.gesetze-im-internet.de/estg/__25.html
+    next: ["Sollen wir zusammen oder einzeln abgeben?"]
+
+  # -- after filing
+  after_filing:
+    title: Nach dem Abschicken
+    words: [was passiert abschicken|abgeschickt|abgabe|abgegeben|danach -nicht -spaet -vergessen, wie geht weiter, nach abgabe|abschicken -vergessen, was kommt danach]
+    text: "Jetzt prüft das Finanzamt deine Erklärung und schickt dir einen Steuerbescheid."
+    steps:
+      title: So geht es weiter
+      ordered: true
+      items:
+        - Das Finanzamt fragt vielleicht nach Belegen.
+        - Der Steuerbescheid kommt.
+        - Du vergleichst ihn mit deinen Werten.
+        - Eine Erstattung landet auf deinem Konto.
+        - Ist etwas falsch, legst du Einspruch ein.
+    law: "§ 36 Abs. 4 EStG, § 355 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/estg/__36.html
+    next: ["Wie lange dauert der Bescheid?", "Wie prüfe ich den Steuerbescheid?"]
+  duration:
+    title: Dauer bis zum Bescheid
+    words: [wie lange dauert|braucht|warten -aufheben, wann kommt|bekomme|krieg geld|erstattung|bescheid|steuerbescheid|rueckzahlung, bescheid|geld|erstattung immer noch nicht, wann ist geld|erstattung, bearbeitungszeit]
+    text: "Einen festen Tag gibt es nicht. Das Finanzamt fängt meist erst Mitte März mit dem Vorjahr an, danach kann es Wochen oder Monate dauern. Das Geld kommt nach dem Bescheid."
+    law: "§ 36 Abs. 4 EStG, § 93c Abs. 1 AO"
+    source: https://lstn.niedersachsen.de/steuer/haeufige_fragen_faq/haufige-fragen-faq-196953.html
+    next: ["Was passiert nach dem Abschicken?", "Bekomme ich Zinsen vom Finanzamt?"]
+  check_notice:
+    title: Bescheid prüfen
+    words: [bescheid|steuerbescheid pruefen|kontrollieren|lesen|vergleichen|verstehen|angekommen|bekommen]
+    text: "Vergleich den Bescheid Zeile für Zeile mit dem, was du abgegeben hast. Unter „Erläuterungen“ steht, was das Finanzamt geändert hat."
+    steps:
+      title: Darauf kommt es an
+      items:
+        - Stimmen Name, Adresse und IBAN?
+        - Sind alle deine Ausgaben drin?
+        - Ist die abgezogene Lohnsteuer richtig?
+        - Wann endet die Frist für den Einspruch?
+    law: "§ 157 Abs. 1, § 355 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__157.html
+    next: ["Wie lege ich Einspruch ein?", "Bis wann muss ich nachzahlen?"]
+  objection:
+    title: Einspruch einlegen
+    words: [einspruch -zahlen -kostet -verpasst -vorbei -versaeumt, widerspruch -zahlen, bescheid|steuerbescheid falsch, bescheid|steuerbescheid nicht einverstanden, finanzamt gestrichen|abgelehnt|anerkannt|streicht|falsch]
+    text: "Leg Einspruch ein, dafür hast du {param:filing.objection_months} Monat Zeit. Die Frist beginnt, wenn der Bescheid als angekommen gilt. Das ist meist der {param:filing.notice_announcement_days}. Tag nach dem Datum auf dem Bescheid."
+    steps:
+      title: So geht es
+      ordered: true
+      items:
+        - Schreib dem Finanzamt über Mein ELSTER oder per Brief.
+        - Nenn den Bescheid mit Jahr, Datum und Steuernummer.
+        - Schreib, was falsch ist und warum.
+        - Leg den passenden Beleg als Kopie dazu.
+    law: "§ 355 Abs. 1, § 357, § 122 Abs. 2, § 122a Abs. 4 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__355.html
+    next: ["Muss ich trotz Einspruch zahlen?", "Was kostet ein Einspruch?", "Was ist, wenn die Einspruchsfrist vorbei ist?"]
+  objection_pay:
+    title: Zahlen trotz Einspruch
+    words: [einspruch zahlen|bezahlen|ueberweisen|nachzahlen|zahle, aussetzung vollziehung]
+    text: "Ja, der Einspruch allein schiebt die Zahlung nicht auf. Du kannst aber zugleich die „Aussetzung der Vollziehung“ beantragen. Stimmt das Finanzamt zu, zahlst du den strittigen Teil erst einmal nicht."
+    law: "§ 361 Abs. 1 und 2 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__361.html
+    next: ["Wie lege ich Einspruch ein?", "Was ist, wenn ich nicht zahlen kann?"]
+  objection_cost:
+    title: Kosten und Risiko beim Einspruch
+    words: [einspruch kostet|kosten|risiko|schlechter|gefaehrlich|teuer]
+    text: "Das Finanzamt verlangt dafür kein Geld. Es prüft aber den ganzen Bescheid neu, und das kann auch schlechter ausgehen. Davor muss es dich warnen, dann kannst du den Einspruch zurücknehmen."
+    law: "§ 362 Abs. 1, § 367 Abs. 2 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__367.html
+    next: ["Wie lege ich Einspruch ein?"]
+  objection_over:
+    title: Einspruchsfrist vorbei
+    words: [einspruch|einspruchsfrist|widerspruch verpasst|versaeumt|vorbei|abgelaufen|spaet|rum]
+    text: "Danach lässt sich der Bescheid nur noch in wenigen Fällen ändern. Schreib- und Rechenfehler gehören dazu. Konntest du die Frist ohne Schuld nicht einhalten, erklär das sofort dem Finanzamt."
+    law: "§ 110, § 129, § 173a AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__110.html
+    next: ["Wie prüfe ich den Steuerbescheid?"]
+  forgotten:
+    title: Etwas vergessen
+    words: [vergessen abgeschickt|abgegeben|eingereicht|schon|steuererklaerung|angeben|anzugeben|einzutragen, nachtraeglich aendern|korrigieren|eintragen|nachreichen|angeben, erklaerung|steuererklaerung korrigieren|berichtigen|nochmal|aendern, falsch abgeschickt|abgegeben|eingetragen|angegeben]
+    text: "Melde dich gleich beim Finanzamt, solange der Bescheid noch nicht da ist. Schick die Erklärung verbessert noch einmal oder schreib eine Nachricht über Mein ELSTER. Ist der Bescheid schon da, hilft ein Einspruch innerhalb der Frist."
+    law: "§ 153, § 172 Abs. 1, § 355 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__172.html
+    next: ["Wie lege ich Einspruch ein?", "Was ist, wenn ich zu viel angegeben habe?"]
+  own_mistake:
+    title: Fehler zu deinem Vorteil
+    words: [zu viel angegeben|eingetragen|abgesetzt|bekommen|erstattet, zuviel angegeben|eingetragen|abgesetzt|bekommen|erstattet, einnahme|einnahmen vergessen, fehler melden]
+    text: "Dann musst du das dem Finanzamt gleich melden und richtigstellen. Das gilt auch, wenn der Bescheid schon da ist. Geht es um viel Geld oder mehrere Jahre, hol dir vorher Hilfe in einer Steuerberatung."
+    law: "§ 153 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__153.html
+    next: ["Wer darf mich beraten?"]
+  pay:
+    title: Nachzahlen
+    words: [wann|bis|frist nachzahlen|nachzahlung|zahlen|bezahlen|ueberweisen -einspruch -zurueck, nachzahlung faellig|muss]
+    text: "Du hast {param:procedure.payment_months} Monat Zeit, sobald der Bescheid als angekommen gilt. Der genaue Tag steht im Bescheid. Danach kommt für jeden angefangenen Monat {param:procedure.late_payment_percent} dazu."
+    law: "§ 36 Abs. 4 EStG, § 240 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/estg/__36.html
+    next: ["Was ist, wenn ich nicht zahlen kann?", "Warum muss ich nachzahlen?"]
+  cannot_pay:
+    title: Nicht zahlen können
+    words: [nicht|kein zahlen|bezahlen|geld|leisten nachzahlung|kann|koennen|steuer -einspruch -bescheid -noch -bekomme -krieg, ratenzahlung, raten zahlen|nachzahlung, stundung]
+    text: "Ruf das Finanzamt an, bevor der letzte Tag vorbei ist. Du kannst beantragen, später oder in Raten zu zahlen. Dafür musst du zeigen, dass dich die Zahlung auf einmal hart trifft."
+    law: "§ 222 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__222.html
+    next: ["Bis wann muss ich nachzahlen?"]
+  why_pay:
+    title: Warum du nachzahlen sollst
+    words: [warum|wieso|weshalb nachzahlen|nachzahlung|draufzahlen]
+    text: "Im Lauf des Jahres wurde weniger Steuer abgezogen, als am Ende fällig ist. Oft liegt es an Elterngeld, einem zweiten Job oder den Steuerklassen 3 und 5. Welche Beträge bei dir zählen, steht in der Übersicht."
+    law: "§ 36 Abs. 2 und 4, § 46 Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__46.html
+    next: ["Wie setzt sich mein Ergebnis zusammen?", "Bis wann muss ich nachzahlen?"]
+  interest:
+    title: Zinsen vom Finanzamt
+    words: [zinsen finanzamt|erstattung|nachzahlung, verzinst|verzinsung]
+    text: "Ja, aber erst ab {param:procedure.interest_start_months} Monaten nach dem Jahresende. Für jeden vollen Monat bis Dezember 2026 sind es {param:procedure.interest_percent_until_2026}, danach {param:procedure.interest_percent_from_2027}. Auf eine Nachzahlung verlangt das Finanzamt genauso Zinsen."
+    law: "§ 233a Abs. 1 und 2, § 238 Abs. 1a AO, Art. 97 § 36 Abs. 3 EGAO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__238.html
+    next: ["Wie lange dauert der Bescheid?"]
+  prepayments:
+    title: Vorauszahlungen
+    words: [vorauszahlung|vorauszahlungen, im voraus zahlen]
+    text: "Damit zahlst du die Steuer für das laufende Jahr in vier Teilen vorab. Das Finanzamt schätzt sie nach deinem letzten Bescheid. Verdienst du jetzt weniger, kannst du beantragen, sie zu senken."
+    law: "§ 37 Abs. 1 und 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__37.html
+    open: "hh.prepaid_income_tax"
+
+  # -- wage certificate
+  certificate_missing:
+    title: Lohnsteuerbescheinigung fehlt
+    words: [lohnsteuerbescheinigung keine|nicht|fehlt|verloren|weg|bekommen|woher|bekomme, lohnzettel|lohnsteuerkarte fehlt|verloren|keine|woher]
+    text: "Frag deinen Arbeitgeber, er muss sie dir geben. Die meisten schicken sie mit der letzten Abrechnung des Jahres oder Anfang des nächsten. Das gilt auch für einen Job, der schon vorbei ist."
+    law: "§ 41b Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__41b.html
+    next: ["Welche Unterlagen brauche ich?"]
+  certificate_gross:
+    title: Brutto auf der Lohnsteuerbescheinigung
+    words: [brutto|bruttolohn|bruttoarbeitslohn lohnsteuerbescheinigung|wo|steht|finde|zeile]
+    text: "Dein Brutto steht in Zeile 3 der Lohnsteuerbescheinigung. Nimm diesen Betrag und rechne keine Monatsabrechnungen zusammen."
+    law: "§ 41b Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__41b.html
+    open: "src.{source}.gross_wage"
+  several_jobs:
+    title: Mehrere Arbeitgeber
+    words: [zwei|mehrere|zweiter|zweiten jobs|arbeitgeber|arbeitgeberin|job, arbeitgeber gewechselt|wechsel, job gewechselt|wechsel]
+    text: "Leg hier jeden Arbeitgeber einzeln an, mit seiner eigenen Lohnsteuerbescheinigung. Hattest du zwei Jobs zur selben Zeit, musst du eine Steuererklärung abgeben. Nacheinander ist das allein kein Grund."
+    law: "§ 46 Abs. 2 Nr. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__46.html
+    next: ["Muss ich eine Steuererklärung abgeben?"]
+
+  # -- expenses for work
+  commute:
+    title: Weg zur Arbeit
+    words: [km|kilometer arbeit|fahre|fahr|fahren|weg -homeoffice -erfinden, pendlerpauschale|entfernungspauschale|pendeln|pendle|arbeitsweg|fahrtkosten -homeoffice -arzt -maximal, fahre|fahr|fahren arbeit auto|bahn|rad|fahrrad|zug|taeglich|jeden]
+    until: 2025
+    text: "Je Arbeitstag zählen {param:employment.commuting_allowance_tiers.1|€} für jeden vollen Kilometer, aber nur der Hinweg. Ab dem 21. Kilometer sind es {param:employment.commuting_allowance_tiers.21|€}. Womit du fährst, ist egal."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 4 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    open: "src.{source}.commuting_km"
+    next: ["Zählt der Weg an Tagen im Homeoffice?", "Brauche ich Belege für die Arbeit?"]
+  commute_new:
+    title: Weg zur Arbeit
+    words: [km|kilometer arbeit|fahre|fahr|fahren|weg -homeoffice -erfinden, pendlerpauschale|entfernungspauschale|pendeln|pendle|arbeitsweg|fahrtkosten -homeoffice -arzt -maximal, fahre|fahr|fahren arbeit auto|bahn|rad|fahrrad|zug|taeglich|jeden]
+    from: 2026
+    text: "Je Arbeitstag zählen {param:employment.commuting_allowance_tiers.1|€} für jeden vollen Kilometer, aber nur der Hinweg. Womit du fährst, ist egal."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 4 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    open: "src.{source}.commuting_km"
+    next: ["Zählt der Weg an Tagen im Homeoffice?", "Brauche ich Belege für die Arbeit?"]
+  commute_home_office:
+    title: Homeoffice und Fahrt am selben Tag
+    words: [homeoffice pendeln|fahre|fahrt|weg|pendlerpauschale|fahren|gefahren|buero|kilometer|entfernungspauschale]
+    text: "Für denselben Tag zählt in der Regel nur eines von beiden. Warst du bei der Arbeit, zählt der Weg. Beides zusammen geht nur, wenn du dort dauerhaft keinen Arbeitsplatz hast, zum Beispiel als Lehrkraft."
+    law: "§ 4 Abs. 5 Satz 1 Nr. 6c, § 9 Abs. 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__4.html
+    open: "src.{source}.home_office_days"
+  home_office:
+    title: Homeoffice
+    words: [homeoffice absetzen|absetze|tag|tage|bekomme|angeben|eintragen|kuechentisch|zimmer|viel|pauschale -fahre -pendeln -fahrt]
+    text: "Für jeden Tag, an dem du überwiegend zu Hause gearbeitet hast, zählen {param:employment.home_office_daily_rate}. Mehr als {param:employment.home_office_max_days} Tage im Jahr zählen nicht. Ein eigenes Zimmer brauchst du nicht."
+    law: "§ 4 Abs. 5 Satz 1 Nr. 6c, § 9 Abs. 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__4.html
+    open: "src.{source}.home_office_days"
+    next: ["Zählt der Weg an Tagen im Homeoffice?"]
+  work_lump_sum:
+    title: Pauschbetrag für die Arbeit
+    words: [belege arbeit|werbungskosten|job, werbungskosten belege|nachweis|pauschale|pauschbetrag|ohne, arbeitnehmerpauschbetrag|werbungskostenpauschale, lohnt werbungskosten|arbeit|arbeitsmittel]
+    text: "Bis {param:employment.employee_lump_sum} im Jahr brauchst du keine Belege, so viel zählt bei jedem Job automatisch. Erst was du darüber hinaus ausgegeben hast, senkt deine Steuer weiter."
+    law: "§ 9a Satz 1 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9a.html
+    next: ["Was zählt für den Weg zur Arbeit?", "Was kann ich beim Homeoffice absetzen?"]
+  clothes:
+    title: Kleidung für die Arbeit
+    words: [kleidung|klamotten|anzug|schuhe|arbeitskleidung|arbeitsklamotten|uniform|berufskleidung absetzen|arbeit|waschen|job|absetzbar]
+    text: "Nur typische Berufskleidung zählt, zum Beispiel ein Arztkittel oder Sicherheitsschuhe. Ein Anzug oder normale Schuhe zählen nicht, auch wenn du sie nur bei der Arbeit trägst."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 6, § 12 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+  tax_adviser_cost:
+    title: Kosten für Steuerberatung
+    words: [steuerberater|steuerberatung|lohnsteuerhilfe|steuerprogramm|steuersoftware kosten|absetzen|absetzbar|rechnung]
+    text: "Nur der Teil, der zu deinem Job, deiner Vermietung oder deinem Betrieb gehört. Was die private Steuererklärung betrifft, zum Beispiel Kinder oder Spenden, zählt nicht."
+    law: "§ 4 Abs. 4, § 9 Abs. 1, § 12 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__12.html
+
+  # -- home, family, health
+  craftsmen_cash:
+    title: Handwerker bar bezahlt
+    words: [handwerker|maler|klempner|putzfrau|putzhilfe|elektriker|haushaltshilfe bar|cash|schwarz|ueberwiesen|barzahlung, bar bezahlt absetzen|angeben]
+    text: "Nein, bar bezahlte Rechnungen zählen nicht. Du brauchst eine Rechnung und musst auf das Konto der Firma überwiesen haben. Eine Quittung reicht dafür nicht."
+    law: "§ 35a Abs. 5 Satz 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__35a.html
+    open: "hh.craftsmen_labour"
+    next: ["Was zählt bei einer Handwerkerrechnung?"]
+  craftsmen:
+    title: Handwerkerrechnung
+    words: [handwerker|handwerkerrechnung|maler|klempner|heizung|elektriker|dachdecker|schornsteinfeger -bar -bringt, renovierung|renoviert|renovieren absetzen|wohnung|bad, material handwerker|absetzen|arbeitskosten]
+    text: "Es zählen {param:reductions.household_reduction_rate} der Arbeitskosten, höchstens {param:reductions.craftsmen_cap} im Jahr. Material zählt nicht. Der Betrag geht direkt von deiner Steuer ab."
+    law: "§ 35a Abs. 3 und 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__35a.html
+    open: "hh.craftsmen_labour"
+    next: ["Zählt ein Handwerker, den ich bar bezahlt habe?", "Kann ich als Mieter Nebenkosten absetzen?"]
+  rent:
+    title: Miete und Nebenkosten
+    words: [miete|kaltmiete|warmmiete absetzen|absetzbar|steuer|angeben -homeoffice -vermiete -zweitwohnung, nebenkosten|nebenkostenabrechnung|betriebskosten absetzen|mieter|mietwohnung|absetzbar|angeben|steuer -vermiete, treppenhausreinigung|hausmeister|winterdienst|treppenhaus mietwohnung|mieter|nebenkosten|miete|absetzen -vermiete]
+    text: "Die Miete für deine Wohnung zählt nicht. Aus der Nebenkostenabrechnung zählen aber Arbeiten im Haus, zum Beispiel Treppenreinigung und Hausmeister. Deine Hausverwaltung schreibt dir die Beträge auf."
+    law: "§ 12 Nr. 1, § 35a Abs. 2 bis 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__35a.html
+    open: "hh.household_services"
+  private_costs:
+    title: Private Ausgaben
+    words: [gez|rundfunkbeitrag|rundfunkgebuehr|netflix|fitnessstudio|fitnesstudio|gym|fuehrerschein|urlaub|moebel|sofa|hobby|strom|lebensmittel|essen|friseur|geburtstag absetzen|absetzbar|steuer|angeben|eintragen -dienstreise -geschaeftsessen]
+    text: "Nein, private Ausgaben zählen nicht. Anders ist es nur, wenn du etwas fast nur für die Arbeit brauchst oder ein Gesetz es ausdrücklich erlaubt."
+    law: "§ 12 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__12.html
+    next: ["Was zählt für den Weg zur Arbeit?", "Was zählt bei einer Handwerkerrechnung?"]
+  pets:
+    title: Haustiere
+    words: [hund|katze|haustier|hundesteuer|tierarzt|hundefutter|hundesitter|pferd absetzen|absetzbar|steuer|angeben|kosten]
+    text: "Nein, Futter, Hundesteuer und Zubehör zählen nicht. Betreut jemand dein Tier bei dir zu Hause und du überweist das Geld, kann das als Hilfe im Haushalt zählen."
+    law: "§ 12 Nr. 1, § 35a Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__12.html
+  fines:
+    title: Strafen und Bußgelder
+    words: [bussgeld|strafzettel|knoellchen|blitzer|geldstrafe|geblitzt absetzen|absetzbar|steuer|angeben|arbeit|dienstlich]
+    text: "Nein, Strafen und Bußgelder zählen nicht. Das gilt auch, wenn du dienstlich unterwegs warst."
+    law: "§ 4 Abs. 5 Satz 1 Nr. 8, § 9 Abs. 5, § 12 Nr. 4 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__12.html
+  health_costs:
+    title: Arzt, Brille und Medikamente
+    words: [brille|hoergeraet|zahnarzt|zahnersatz|medikamente|physio|physiotherapie|arztkosten|krankheitskosten|implantat|therapie absetzen|absetzbar|angeben|steuer|kosten|bezahlt]
+    text: "Ja, was du selbst bezahlt hast, zählt. Es wirkt aber erst über einem Eigenanteil, der von deinem Einkommen abhängt. Für Brille und Medikamente brauchst du eine Verordnung."
+    law: "§ 33 EStG, § 64 EStDV"
+    source: https://www.gesetze-im-internet.de/estdv_1955/__64.html
+    open: "hh.illness_costs"
+    next: ["Was ist die zumutbare Belastung?"]
+  childcare:
+    title: Kita und Betreuung
+    words: [kita|kindergarten|tagesmutter|hort|babysitter|kinderbetreuung absetzen|absetzbar|kosten|angeben|bezahlt|bar|viel -essen]
+    text: "Ja, bei Kindern unter {param:special-expenses.childcare_age_limit} Jahren zählt ein großer Teil, höchstens {param:special-expenses.childcare_cap_per_child} je Kind. Du brauchst eine Rechnung und musst überwiesen haben. Essen, Nachhilfe und Sport zählen nicht."
+    law: "§ 10 Abs. 1 Nr. 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10.html
+    open: "child.{child}.childcare_costs"
+  donations:
+    title: Spenden
+    words: [spende|spenden|gespendet|spendenquittung|spendenbescheinigung -partei]
+    text: "Ja, Spenden an gemeinnützige Organisationen zählen. Du brauchst eine Spendenbescheinigung, bei kleinen Beträgen reicht der Kontoauszug. Geld an einzelne Menschen zählt nicht."
+    law: "§ 10b Abs. 1 EStG, § 50 EStDV"
+    source: https://www.gesetze-im-internet.de/estdv_1955/__50.html
+    open: "hh.donations"
+  insurance:
+    title: Versicherungen
+    words: [versicherung|versicherungen|haftpflicht|hausratversicherung|kfz-versicherung|rechtsschutz|lebensversicherung|unfallversicherung absetzen|absetzbar|angeben|steuer|eintragen|welche]
+    text: "Haftpflicht und Unfallversicherung gehören dazu, Hausrat nicht. Oft ändern sie nichts, weil deine Krankenkasse den Höchstbetrag schon ausschöpft. Trag sie trotzdem ein, wir rechnen es aus."
+    law: "§ 10 Abs. 1 Nr. 3a und Abs. 4 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10.html
+    open: "tp.{taxpayer}.other_insurance"
+  couple:
+    title: Zusammen oder einzeln
+    words: [zusammen|gemeinsam einzeln|getrennt|veranlagen|abgeben|steuererklaerung|veranlagung -ergebnis -leben, zusammenveranlagung|einzelveranlagung|ehegattenveranlagung, verheiratet|geheiratet|heirat|hochzeit abgeben|steuererklaerung|veranlagung|jahr|zusammen|steuer|machen|jetzt|was]
+    text: "Meist ist zusammen besser, vor allem wenn ihr unterschiedlich viel verdient. Das geht für das ganze Jahr, auch wenn ihr erst im Dezember geheiratet habt. opensteuer vergleicht beides, sobald eure Angaben da sind."
+    law: "§ 26 Abs. 1 und 2, § 26b EStG"
+    source: https://www.gesetze-im-internet.de/estg/__26.html
+    next: ["Müssen wir beide unterschreiben?"]
+  separated:
+    title: Getrennt oder geschieden
+    words: [getrennt|scheidung|geschieden|trennung zusammen|abgeben|steuererklaerung|steuer|jahr|leben|veranlagen|gelebt|veranlagung]
+    text: "Im Jahr der Trennung könnt ihr noch zusammen abgeben, wenn ihr in diesem Jahr wenigstens kurz zusammen gelebt habt. Ab dem nächsten Jahr gibt jeder für sich ab."
+    law: "§ 26 Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__26.html
+  tax_class:
+    title: Steuerklasse
+    words: [steuerklasse|steuerklassen wechseln|aendern|wechsel|besser|waehlen|3|5|drei|fuenf|nachzahlen|muss]
+    text: "Die Steuerklasse ändert nur, wie viel dir jeden Monat abgezogen wird. Die Steuer für das ganze Jahr bleibt gleich. Mit 3 und 5 müsst ihr eine Steuererklärung abgeben."
+    law: "§ 38b, § 39 Abs. 6, § 46 Abs. 2 Nr. 3a EStG"
+    source: https://www.gesetze-im-internet.de/estg/__46.html
+    next: ["Warum muss ich nachzahlen?"]
+  deceased:
+    title: Erklärung für Verstorbene
+    words: [verstorben|verstorbene|gestorben|tot|tod|todesfall steuererklaerung|abgeben|steuer|vater|mutter|mann|frau|oma|opa]
+    text: "Die Erben geben die Erklärung ab. Sie treten bei der Steuer an die Stelle des Verstorbenen, auch bei einer Erstattung. opensteuer kann das noch nicht, das Finanzamt oder eine Steuerberatung hilft weiter."
+    law: "§ 45 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__45.html
+    next: ["Wer darf mich beraten?"]
+
+  single_parent:
+    title: Alleinerziehend
+    words: [alleinerziehend|alleinerziehende]
+    text: "Lebst du mit deinem Kind allein, bleiben {param:children.single_parent_relief} mehr im Jahr steuerfrei. Für jedes weitere Kind kommen {param:children.single_parent_relief_per_additional_child} dazu. Wohnt noch ein anderer Erwachsener bei dir, entfällt das meist."
+    law: "§ 24b EStG"
+    source: https://www.gesetze-im-internet.de/estg/__24b.html
+    open: "tp.{taxpayer}.single_parent_months"
+  disability:
+    title: Behinderung
+    words: [schwerbehindertenausweis|schwerbehindert|behinderung|behindert|gdb -treppenlift -umbau, grad behinderung]
+    text: "Dafür gibt es ohne Belege einen Pauschbetrag, der vom Grad abhängt. Bei 50 sind es {param:burdens.disability_lump_sums.50|€} im Jahr, bei 100 sind es {param:burdens.disability_lump_sums.100|€}. Du brauchst den Ausweis oder den Bescheid."
+    law: "§ 33b Abs. 3 EStG, § 65 EStDV"
+    source: https://www.gesetze-im-internet.de/estg/__33b.html
+    open: "tp.{taxpayer}.disability_degree"
+  care:
+    title: Angehörige pflegen
+    words: [pflege|pflegst|pflegen|gepflegt mutter|vater|eltern|oma|opa|mann|frau|sohn|tochter|angehoerige|zuhause|homeoffice -pflegeheim, pflegegrad -pflegeheim]
+    text: "Pflegst du selbst und ohne Geld dafür, gibt es einen Pauschbetrag. Bei Pflegegrad 2 sind es {param:burdens.care_lump_sums.2|€}, bei 3 {param:burdens.care_lump_sums.3|€}, bei 4 und 5 {param:burdens.care_lump_sums.4|€} im Jahr. Teilt ihr euch die Pflege, wird er geteilt."
+    law: "§ 33b Abs. 6 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__33b.html
+    open: "tp.{taxpayer}.care_grade"
+  nursing_home:
+    title: Pflegeheim
+    words: [pflegeheim|altenheim|seniorenheim|heimkosten]
+    text: "Was du für die Pflege der Eltern zahlst, kann zählen, aber erst über deinem Eigenanteil. Es geht nur um Kosten, die sie nicht selbst tragen können. Wohnt jemand nur wegen des Alters im Heim, zählt es nicht."
+    law: "§ 33 Abs. 1 bis 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__33.html
+    next: ["Was ist die zumutbare Belastung?"]
+  maintenance:
+    title: Unterhalt für Ex-Partner
+    words: [unterhalt ex|exfrau|exmann|ex-frau|ex-mann|geschieden|getrennt, trennungsunterhalt|ehegattenunterhalt]
+    text: "Bis {param:special-expenses.maintenance_payments_cap} im Jahr kannst du absetzen, wenn dein Ex-Partner mit der Anlage U zustimmt. Dafür muss dein Ex-Partner das Geld versteuern."
+    law: "§ 10 Abs. 1a Nr. 1, § 22 Nr. 1a EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10.html
+    open: "tp.{taxpayer}.maintenance_paid"
+  training:
+    title: Weiterbildung für den Job
+    words: [weiterbildung|fortbildung|seminar|lehrgang|meisterschule|meisterkurs|umschulung]
+    text: "Ja, was du selbst für eine Weiterbildung in deinem Beruf zahlst, zählt. Dazu gehören Gebühren, Fahrten und Bücher. Was dein Arbeitgeber bezahlt hat, ziehst du vorher ab."
+    law: "§ 9 Abs. 1 Satz 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    open: "src.{source}.training_costs"
+  studies:
+    title: Eigenes Studium
+    words: [studium|studiere|studiengebuehren|semesterbeitrag|student|studentin absetzen|kosten|steuererklaerung|lohnt|erststudium -sohn -tochter -kind -ferienjob -nebenjob]
+    text: "Beim ersten Studium zählen bis {param:special-expenses.vocational_training_cap} im Jahr, aber nur in einem Jahr mit eigenem Einkommen. Hast du vorher schon etwas abgeschlossen, zählt alles wie Ausgaben für den Job. Das kann sich auch für spätere Jahre lohnen."
+    law: "§ 9 Abs. 6, § 10 Abs. 1 Nr. 7, § 10d EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10.html
+    open: "tp.{taxpayer}.vocational_training_costs"
+  student_job:
+    title: Ferienjob und Nebenjob
+    words: [ferienjob|werkstudent|werkstudentin|studentenjob|aushilfsjob|praktikum, student|studentin|studiere|schueler nebenjob|job|gearbeitet]
+    text: "Steht auf der Lohnsteuerbescheinigung abgezogene Lohnsteuer, lohnt sich die Erklärung fast immer. Liegst du im Jahr unter {param:tariff.basic} Einkommen, fällt keine Steuer an. Was abgezogen wurde, kommt dann zurück."
+    law: "§ 32a Abs. 1, § 46 Abs. 2 Nr. 8 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__46.html
+    next: ["Bis wann muss ich abgeben?"]
+  moving:
+    title: Umzug
+    words: [umzug|umgezogen|umziehen|umzugskosten|umzugsfirma absetzen|job|arbeit|beruflich|umzugsfirma|kosten|stelle -finanzamt]
+    text: "Bist du wegen der Arbeit umgezogen, zählen die Kosten wie Ausgaben für den Job. Das gilt zum Beispiel bei einer neuen Stelle oder viel kürzerem Weg. Bei einem privaten Umzug zählt nur die Arbeit der Umzugsfirma."
+    law: "§ 9 Abs. 1 Satz 1, § 35a Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+  heat_pump:
+    title: Heizung und Dämmung
+    words: [waermepumpe|daemmung|gedaemmt|energetisch|energetische|solarthermie]
+    text: "Im eigenen Haus gibt es dafür einen Abzug von der Steuer, verteilt auf drei Jahre. Hast du für dieselbe Maßnahme einen Zuschuss oder günstigen Kredit vom Staat bekommen, fällt er weg. Das Haus muss älter als zehn Jahre sein."
+    law: "§ 35c Abs. 1 und 3, § 35a Abs. 3 Satz 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__35c.html
+    open: "hh.energy_objects"
+  home_sold:
+    title: Haus oder Wohnung verkauft
+    words: [haus|wohnung|eigentumswohnung|grundstueck|immobilie verkauft|verkaufe|verkaufen|verkauf]
+    text: "Liegen zwischen Kauf und Verkauf mehr als zehn Jahre, ist der Gewinn steuerfrei. Früher verkauft, musst du ihn versteuern. Hast du selbst darin gewohnt, bleibt er meist trotzdem frei."
+    law: "§ 23 Abs. 1 Satz 1 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__23.html
+  home_loan:
+    title: Kredit fürs eigene Haus
+    words: [kredit|darlehen|baufinanzierung|hypothek|finanzierung haus|wohnung|eigenheim|absetzen|zinsen -vermiete -vermietet -betrieb]
+    text: "Nein, Zinsen für ein Haus, in dem du selbst wohnst, zählen nicht. Bei einer vermieteten Wohnung zählen sie ganz."
+    law: "§ 12 Nr. 1, § 9 Abs. 1 Satz 3 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+  private_school:
+    title: Privatschule
+    words: [privatschule|schulgeld]
+    text: "{param:special-expenses.school_fee_rate} des Schulgelds zählen, höchstens {param:special-expenses.school_fee_cap_per_child} je Kind und Jahr. Kosten für Essen und Betreuung zählen dabei nicht."
+    law: "§ 10 Abs. 1 Nr. 9 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10.html
+    open: "child.{child}.school_fees"
+  funeral:
+    title: Beerdigung
+    words: [beerdigung|bestattung|beerdigungskosten|begraebnis|grabstein]
+    text: "Die Kosten zählen nur, soweit das Erbe sie nicht deckt. Auch dann wirken sie erst über deinem Eigenanteil. Trauerkleidung und Bewirtung zählen nicht."
+    law: "§ 33 Abs. 1 und 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__33.html
+    next: ["Was ist die zumutbare Belastung?"]
+  household_minijob:
+    title: Hilfe im Haushalt als Minijob
+    words: [putzfrau|putzhilfe|haushaltshilfe|babysitter minijob|angemeldet]
+    text: "{param:reductions.household_reduction_rate} der Kosten gehen direkt von deiner Steuer ab, höchstens {param:reductions.household_minijob_cap} im Jahr. Als Nachweis reicht die Bescheinigung der Minijob-Zentrale."
+    law: "§ 35a Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__35a.html
+    open: "hh.household_minijob"
+
+  # -- income
+  minijob:
+    title: Minijob
+    words: [minijob|mini-job|520|538|556 -putzfrau -haushaltshilfe -putzhilfe]
+    text: "Meistens nicht. Zahlt dein Arbeitgeber die Steuer pauschal, bleibt der Minijob aus der Erklärung draußen. Hast du dafür eine Lohnsteuerbescheinigung mit Steuerklasse bekommen, gehört er hinein."
+    law: "§ 40 Abs. 3, § 40a Abs. 2 und 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__40a.html
+  parental_benefit:
+    title: Elterngeld
+    words: [elterngeld|elternzeit -krankengeld]
+    text: "Elterngeld ist steuerfrei, du musst es aber angeben. Es erhöht den Steuersatz auf dein übriges Einkommen, deshalb zahlen viele nach. Bei mehr als {param:employment.mandatory_assessment_side_income_threshold} im Jahr musst du eine Erklärung abgeben."
+    law: "§ 3 Nr. 67, § 32b, § 46 Abs. 2 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__32b.html
+    open: "tp.{taxpayer}.benefit_parental"
+    next: ["Was bedeutet Progressionsvorbehalt?"]
+  wage_replacement:
+    title: Krankengeld, Arbeitslosengeld, Kurzarbeit
+    words: [krankengeld|arbeitslosengeld|arbeitslos|alg|kurzarbeit|kurzarbeitergeld|mutterschaftsgeld]
+    text: "Dieses Geld ist steuerfrei, du musst es aber angeben. Es erhöht den Steuersatz auf dein übriges Einkommen. Bei mehr als {param:employment.mandatory_assessment_side_income_threshold} im Jahr musst du eine Erklärung abgeben."
+    law: "§ 3 Nr. 1 und 2, § 32b, § 46 Abs. 2 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__32b.html
+    open: "tp.{taxpayer}.benefit_unemployment"
+    next: ["Was bedeutet Progressionsvorbehalt?"]
+  tips:
+    title: Trinkgeld
+    words: [trinkgeld]
+    text: "Trinkgeld von Gästen ist für Angestellte steuerfrei, du gibst es nicht an. Das gilt, wenn sie es dir freiwillig geben. Für Selbstständige zählt es als Einnahme."
+    law: "§ 3 Nr. 51 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__3.html
+  child_benefit:
+    title: Kindergeld
+    words: [kindergeld angeben|versteuern|steuer|eintragen|steuerfrei|einnahme|steuerpflichtig]
+    text: "Kindergeld zählt nicht als Einkommen. Du gibst nur an, für wie viele Monate du es bekommen konntest. Das Finanzamt prüft damit, ob der Freibetrag für dein Kind mehr bringt."
+    law: "§ 31 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__31.html
+    open: "child.{child}.child_benefit_months"
+  online_sales:
+    title: Privat verkauft
+    words: [ebay|kleinanzeigen|vinted|flohmarkt|kleiderkreisel, gebrauchte sachen|kleidung verkauft|verkaufen]
+    text: "Gebrauchte Sachen aus deinem Alltag kannst du steuerfrei verkaufen, zum Beispiel Kleidung oder Möbel. Kaufst du Dinge, um sie weiterzuverkaufen, ist das ein Gewerbe. Dann gehört der Gewinn in die Steuererklärung."
+    law: "§ 15 Abs. 2, § 23 Abs. 1 Satz 1 Nr. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__23.html
+  crypto:
+    title: Kryptowährung verkauft
+    words: [bitcoin|krypto|kryptowaehrung|ethereum|coins|crypto]
+    text: "Steuer fällt nur an, wenn du innerhalb eines Jahres nach dem Kauf verkauft oder getauscht hast. Bleibt dein Gewinn aus allen privaten Verkäufen unter {param:other-income.private_sales_limit} im Jahr, ist er steuerfrei. Einen Verlust kannst du mit solchen Gewinnen verrechnen."
+    law: "§ 23 Abs. 1 Satz 1 Nr. 2 und Abs. 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__23.html
+  bank_interest:
+    title: Zinsen und Aktien
+    words: [zinsen|dividenden|aktien|depot|tagesgeld|festgeld|etf|kapitalertraege angeben|muss|eintragen|steuererklaerung|versteuern|kap -finanzamt -verlust -vermiete -kredit]
+    text: "Meistens musst du nichts angeben, weil deine deutsche Bank die Steuer schon abgezogen hat. Angeben lohnt sich, wenn sie Steuer abzog, obwohl du unter {param:capital.saver_allowance} geblieben bist. Geld von einer Bank im Ausland musst du angeben."
+    law: "§ 20 Abs. 9, § 32d Abs. 3 und 4, § 43 Abs. 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__32d.html
+  inheritance:
+    title: Geerbt oder geschenkt bekommen
+    words: [geerbt|erbe|erbschaft|erbschaftssteuer|erbschaftsteuer|schenkung|geschenkt|schenkungssteuer]
+    text: "Eine Erbschaft oder ein Geschenk gehört nicht in die Einkommensteuer. Dafür gibt es die Erbschaft- und Schenkungsteuer, und dabei kann ich dir nicht helfen. Bringt das Geerbte Zinsen oder Miete, zählen diese als Einkommen."
+    law: "§ 1 ErbStG, § 2 Abs. 1 EStG"
+    source: https://www.gesetze-im-internet.de/erbstg_1974/__1.html
+    next: ["Wer darf mich beraten?"]
+  pension:
+    title: Steuern auf die Rente
+    words: [rentner|rentnerin|rente steuererklaerung|abgeben|steuer|steuern|versteuern|zahlen|muss -riester -ruerup -verstorben -gestorben]
+    text: "Das hängt von der Höhe deiner Rente und deinem übrigen Einkommen ab. Ein Teil der Rente ist steuerfrei, er richtet sich nach dem Jahr, in dem sie begann. Trag deine Rente hier ein, dann siehst du, ob Steuer anfällt."
+    law: "§ 22 Nr. 1, § 25 Abs. 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__22.html
+    next: ["Muss ich eine Steuererklärung abgeben?"]
+  other_taxes:
+    title: Andere Steuern
+    words: [grundsteuer|umsatzsteuervoranmeldung|umsatzsteuererklaerung|gewerbesteuer|gewerbesteuererklaerung|kfz-steuer|kraftfahrzeugsteuer|koerperschaftsteuer|lohnsteueranmeldung]
+    text: "Dabei kann ich dir nicht helfen. Ich kenne mich nur mit der Einkommensteuer aus, also mit deiner jährlichen Steuererklärung."
+    law: "§ 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__2.html
+    next: ["Wer darf mich beraten?"]
+
+  severance:
+    title: Abfindung
+    words: [abfindung|entlassungsentschaedigung]
+    text: "Eine Abfindung musst du versteuern, und zwar in dem Jahr, in dem sie ankommt. Oft macht die Fünftelregelung die Steuer kleiner. Seit 2025 bekommst du sie nur über die Steuererklärung."
+    law: "§ 11 Abs. 1, § 34 Abs. 1 und 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__34.html
+    next: ["Was ist die Fünftelregelung?"]
+  adult_child:
+    title: Erwachsenes Kind in Ausbildung
+    words: [sohn|tochter|kind|kinder studiert|student|studentin|studium|ausbildung|uni|azubi kindergeld|absetzen|freibetrag|zahlen|unterstuetzen|steuer|zusteht]
+    text: "Bis zum {param:children.child_age_limit_education}. Geburtstag gibt es Kindergeld oder den Kinderfreibetrag. Nach einer ersten Ausbildung darf dein Kind höchstens {param:children.child_max_weekly_hours} Stunden pro Woche arbeiten. Wohnt es auswärts, kommen {param:burdens.training_allowance} im Jahr dazu."
+    law: "§ 32 Abs. 4, § 33a Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__32.html
+    open: "child.{child}.education_away_months"
+  second_household:
+    title: Zweite Wohnung für die Arbeit
+    words: [zweitwohnung|zweitwohnsitz, zweite wohnung, doppelte haushaltsfuehrung, wohnung unter woche arbeit]
+    text: "Ja, wenn du sie für die Arbeit brauchst und zu Hause noch einen eigenen Haushalt hast. Miete und Nebenkosten zählen bis {param:employment.double_household_accommodation_cap} im Monat. Möbel und eine Heimfahrt pro Woche kommen dazu."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 5 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    open: "src.{source}.double_household"
+  equipment:
+    title: Geräte für die Arbeit
+    words: [laptop|computer|notebook|monitor|schreibtisch|buerostuhl|drucker|tablet|werkzeug|arbeitsmittel|headset absetzen|absetzbar|angeben|arbeit|gekauft|kosten|steuer -selbststaendig -nebenbei]
+    text: "Ja, was du für die Arbeit nutzt, zählt. Computer und Dinge bis {param:employment.low_value_asset_limit_net} ohne Umsatzsteuer zählen im Jahr des Kaufs ganz. Nutzt du etwas auch privat, zählt nur der Anteil für die Arbeit."
+    law: "§ 9 Abs. 1 Satz 3 Nr. 6 und 7, § 6 Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    open: "src.{source}.equipment_items"
+    next: ["Brauche ich Belege für die Arbeit?"]
+  side_business:
+    title: Nebenbei selbstständig
+    words: [nebenbei|nebenberuflich|nebenher selbststaendig|gewerbe|freiberuflich|rechnung|auftraege, kleingewerbe|kleinunternehmer|nebengewerbe, selbststaendig steuererklaerung|angeben|abgeben|muss]
+    text: "Du gibst deinen Gewinn an, also Einnahmen minus Ausgaben. Liegt er neben einem Job über {param:employment.mandatory_assessment_side_income_threshold} im Jahr, musst du abgeben. Dafür brauchst du die Anlage EÜR und die Anlage S oder G."
+    law: "§ 4 Abs. 3, § 46 Abs. 2 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__46.html
+    open: "src.{source}.profit"
+  solar:
+    title: Solaranlage
+    words: [solaranlage|photovoltaik|photovoltaikanlage|balkonkraftwerk|pv-anlage|einspeiseverguetung|solar|pv]
+    text: "Bis {param:rental.pv_limit_per_unit} kWp je Wohnung sind die Einnahmen steuerfrei. Dann gibst du sie in der Einkommensteuer nicht an. Die Kosten der Anlage zählen dafür auch nicht."
+    law: "§ 3 Nr. 72 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__3.html
+    from: 2025
+  letting:
+    title: Wohnung vermietet
+    words: [vermiete|vermieten|vermietet|vermietung guenstig|billig|tochter|sohn|familie|eltern|verwandte]
+    text: "Ab {param:rental.reduced_rent_full_from} der üblichen Miete zählen alle deine Kosten. Unter {param:rental.reduced_rent_split_below} zählt nur ein Teil. Dazwischen musst du zeigen, dass du auf Dauer mit Gewinn vermietest."
+    law: "§ 21 Abs. 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__21.html
+    open: "src.{source}.rental_rent"
+  letting_repairs:
+    title: Vermietete Wohnung renoviert
+    words: [vermiete|vermietete|vermieteten|vermietung|mietshaus|mietwohnung dach|heizung|fenster|bad|reparatur|renoviert|renovierung|saniert|sanierung|handwerker -ich wohne]
+    text: "Eine Reparatur oder gleichwertige Erneuerung zählt ganz bei der Vermietung. Große Beträge kannst du auf zwei bis fünf Jahre verteilen. Wird in den ersten drei Jahren nach dem Kauf viel renoviert, zählt es oft nur nach und nach über die Abschreibung."
+    law: "§ 6 Abs. 1 Nr. 1a EStG, § 82b EStDV"
+    source: https://www.gesetze-im-internet.de/estdv_1955/__82b.html
+    next: ["Was zählt bei einer Handwerkerrechnung?"]
+
+  public_transport:
+    title: Bahn und Bus zur Arbeit
+    words: [bahnkarte|bahnticket|monatskarte|jahreskarte|deutschlandticket|bahncard|jobticket|fahrkarte|fahrkarten|ticket arbeit|arbeitsweg|pauschale|absetzen|pendeln -arzt -dienstreise]
+    text: "Vergleiche für das ganze Jahr den Preis deiner Fahrkarten mit der Pauschale für den Arbeitsweg. Es zählt der höhere Betrag. Ein Ticket, das der Arbeitgeber steuerfrei zahlt, zieht das Finanzamt von der Pauschale ab."
+    law: "§ 3 Nr. 15, § 9 Abs. 1 Satz 3 Nr. 4, § 9 Abs. 2 Satz 2 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__9.html
+    alone: true
+    open: "src.{source}.commuting_km"
+    next: ["Was zählt für den Weg zur Arbeit?"]
+  staff_party:
+    title: Betriebsfeier
+    words: [betriebsfeier|betriebsfest|weihnachtsfeier|firmenfeier|firmenfest|betriebsausflug|sommerfest]
+    text: "Die Feier musst du nicht angeben, darum kümmert sich dein Arbeitgeber. Bis {param:procedure.staff_party_exempt} je Feier sind für dich steuerfrei, zweimal im Jahr. Eine Begleitung zählt bei dir mit."
+    law: "§ 19 Abs. 1 Satz 1 Nr. 1a EStG"
+    source: https://www.gesetze-im-internet.de/estg/__19.html
+  voucher:
+    title: Gutscheine vom Arbeitgeber
+    words: [gutschein|gutscheine|sachbezug|geldkarte|tankgutschein chef|arbeitgeber|firma|arbeit|geschenk|steuer|steuerfrei|angeben|versteuern -kind -spende]
+    text: "Gutscheine bis {param:procedure.benefit_in_kind_exempt_month} im Monat sind steuerfrei, wenn es sie zusätzlich zum Lohn gibt. Darüber ist der ganze Wert Lohn. Das rechnet dein Arbeitgeber ab, du musst nichts eintragen."
+    law: "§ 8 Abs. 1 Satz 3 und Abs. 2 Satz 11 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__8.html
+  widow_splitting:
+    title: Steuertarif nach dem Tod des Partners
+    words: [verstorben|gestorben|tot|tod|witwe|witwer|verwitwet splittingtarif|splitting|steuerklasse|zusammenveranlagung|tarif|gemeinsam]
+    text: "Im Jahr des Todes könnt ihr noch gemeinsam abrechnen. Auch im Jahr danach gilt der günstige Splittingtarif noch für dich. Ab dem zweiten Jahr zählst du wie alle Alleinstehenden."
+    law: "§ 26 Abs. 1, § 32a Abs. 5 und Abs. 6 Nr. 1 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__32a.html
+    alone: true
+    next: ["Wer macht die Steuererklärung für Verstorbene?"]
+  inherited_home_sold:
+    title: Geerbtes Haus verkauft
+    words: [geerbt|erbe|erbschaft|geschenkt haus|wohnung|grundstueck|immobilie|elternhaus verkauft|verkaufen|verkauf|verkaufe]
+    text: "Es zählt der Tag, an dem die verstorbene oder schenkende Person gekauft hat. Liegt er beim Verkauf mehr als zehn Jahre zurück, ist der Gewinn steuerfrei. Sonst musst du ihn versteuern, außer es wurde bis zuletzt selbst darin gewohnt."
+    law: "§ 23 Abs. 1 Satz 1 Nr. 1 und Satz 3 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__23.html
+    alone: true
+  home_adapted:
+    title: Umbau wegen einer Behinderung
+    words: [treppenlift, umbau|umgebaut|badumbau|rampe|barrierefrei behinderung|behindert|behinderten|rollstuhl|pflege|pflegegrad|krank]
+    text: "Ein Treppenlift oder Umbau wegen Krankheit oder Behinderung kann als Krankheitskosten zählen. Zieh ab, was die Pflegekasse zahlt. Es wirkt nur der Teil über deinem Eigenanteil, der vom Einkommen abhängt."
+    law: "§ 33 Abs. 1 bis 3 EStG, R 33.4 EStR"
+    source: https://www.gesetze-im-internet.de/estg/__33.html
+    next: ["Welchen Pauschbetrag gibt es bei Behinderung?"]
+  life_insurance:
+    title: Lebensversicherung ausgezahlt
+    words: [lebensversicherung|kapitalversicherung ausgezahlt|auszahlung|bekommen|geld|faellig|gekuendigt|versteuern|steuer]
+    text: "Bei einem Vertrag ab 2005 versteuerst du den Gewinn, also die Auszahlung ohne deine Beiträge. Lief er zwölf Jahre und bist du alt genug, zählt nur die Hälfte. Bei älteren Verträgen ist die Auszahlung meist steuerfrei, das steht im Brief der Versicherung."
+    law: "§ 20 Abs. 1 Nr. 6, § 52 Abs. 28 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__20.html
+  loss_carried:
+    title: Verlust aus einem anderen Jahr
+    words: [verlust|verluste|verlustvortrag|verlustruecktrag letztes|letzten|vorjahr|mitnehmen|uebertragen|vortragen|vorjahre|verlustvortrag|verlustruecktrag -aktien -crypto -krypto]
+    text: "Hat das Finanzamt einen Verlust festgestellt, zieht es ihn in den nächsten Jahren von selbst ab. Du brauchst dafür den Bescheid über den Verlustvortrag. Ohne Steuererklärung für das Verlustjahr gibt es ihn nicht."
+    law: "§ 10d Abs. 2 und 4 EStG"
+    source: https://www.gesetze-im-internet.de/estg/__10d.html
+
+  # -- opensteuer and Batzi
+  greeting:
+    title: Hallo
+    words: [hallo|hi|moin|servus|hey|guten -steuer -kann -muss -was -wie -wo -wann -absetzen -abgeben -ich]
+    text: "Hallo, ich bin Batzi. Frag mich zu deiner Steuererklärung, zum Beispiel zu einem Beleg oder einer Frist."
+    next: ["Muss ich eine Steuererklärung abgeben?", "Was kann ich beim Homeoffice absetzen?"]
+  thanks:
+    title: Gern
+    words: [danke|dankeschoen|dankschoen|merci -abgeben -muss -kann -was -wie]
+    text: "Gern. Frag einfach weiter, wenn noch etwas offen ist."
+  privacy:
+    title: Deine Daten
+    words: [was|wo|wer daten passiert|gespeichert|speicherst|landen|sieht|weitergegeben|verkauft, datenschutz, sicher daten]
+    text: "Deine Angaben bleiben dort, wo opensteuer läuft. Die eingebaute Hilfe schickt deine Fragen an niemanden. Hast du ein Sprachmodell eingerichtet, steht in den Einstellungen, wer die Fragen bekommt."
+
+  # -- what Batzi does not do
+  advice:
+    title: Rat zu deinem Fall
+    words: [soll|sollte ich|wir heiraten|anstellen|gruenden|kaufen|verkaufen|kuendigen|investieren|ausziehen, was wuerdest|raetst|empfiehlst du, steuern sparen trick|tricks|soll|legal|tipps, wer beraten|beraet|hilft|berater, steuerberater fragen|brauche|noetig|finden, lohnsteuerhilfe hilft|was|brauche]
+    text: "Das entscheidest du, einen Rat zu deinem Fall darf ich dir nicht geben. Den bekommst du in einer Steuerberatung. Für Angestellte und Rentner gibt es auch Lohnsteuerhilfevereine."
+    law: "§ 3, § 4 StBerG"
+    source: https://www.gesetze-im-internet.de/stberg/__4.html
+    next: ["Was kann ich beim Homeoffice absetzen?", "Was zählt bei einer Handwerkerrechnung?"]
+  promise:
+    alone: true
+    title: Keine Zusage
+    words: [garantier|garantiere|garantieren|garantie|versprich|versprichst|versprechen|sicher|hundertprozentig|100% bekomme|zurueck|geld|euro|erstattung|stimmt|richtig|anerkennt|finanzamt]
+    text: "Das kann ich dir nicht versprechen. opensteuer rechnet mit deinen Angaben, entscheiden wird das Finanzamt. Wie viel zurückkommt, steht erst im Steuerbescheid."
+    law: "§ 155 Abs. 1 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__155.html
+    next: ["Was ist mein Ergebnis?", "Wie prüfe ich den Steuerbescheid?"]
+  honesty:
+    alone: true
+    title: Falsche Angaben
+    words: [erfinden|ausdenken|schummeln|betruegen|tricksen|faelschen|hinterziehen|verschweigen|verheimlichen, merkt|auffallen|rausfinden|kontrolliert finanzamt, mehr km|kilometer|tage|homeoffice angeben|eintragen|schreiben -gefahren, einfach mehr angeben|eintragen|schreiben, schwarz gearbeitet|arbeit|geld]
+    text: "Dabei helfe ich dir nicht. Trag nur ein, was stimmt, denn falsche Angaben können eine Straftat sein. Auch der Versuch ist strafbar."
+    law: "§ 370 Abs. 1 und 2 AO"
+    source: https://www.gesetze-im-internet.de/ao_1977/__370.html
+    next: ["Was ist, wenn ich zu viel angegeben habe?"]

@@ -349,6 +349,8 @@ screens:
 entries:
   - {key: "tp.{taxpayer}.birth_date", type: date, section: family, entity: taxpayer, required: true, screen: about}
   - {key: "tp.{taxpayer}.church_member", type: yes_no, section: family, entity: taxpayer, required: true, screen: about}
+  # The form prints it for every member; the amount needs it only for a couple with one member.
+  - {key: "tp.{taxpayer}.church_denomination", type: choice, section: family, entity: taxpayer, required: {when: church_member, equals: true}, options: [ev, rk, other], screen: about}
   - {key: "tp.{taxpayer}.state", type: choice, section: family, entity: taxpayer, required: {when: church_member, equals: true}, options: [BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH], screen: about}
   - {key: "tp.{taxpayer}.marriage_conditions_in_year", type: yes_no, section: family, entity: taxpayer, required: false, default: true, topic: marriage, screen: marriage}
   - {key: "tp.{taxpayer}.spouse_death_date", type: date, section: family, entity: taxpayer, required: false, topic: marriage, screen: marriage}
@@ -838,7 +840,6 @@ entries:
   - {key: "src.{source}.eur_asset_{n}_used_for_income", type: yes_no, section: other, entity: source, required: {when: from_private, equals: true}, repeat: eur_assets, topic: business_assets, screen: asset_from_private}
   - {key: "src.{source}.eur_asset_{n}_within_three_years", type: yes_no, section: other, entity: source, required: {when: from_private, equals: true}, repeat: eur_assets, topic: business_assets, screen: asset_from_private}
   # E3j
-  - {key: "tp.{taxpayer}.church_denomination", type: choice, section: family, entity: taxpayer, required: true, options: [ev, rk, other], only_with: one_church_member, screen: church_share}
   - {key: "tp.{taxpayer}.church_months", type: number, section: family, entity: taxpayer, required: false, default: "12", whole: true, min: "0", max: "12", only_with: church, topic: church_change, screen: church_change}
   - {key: "tp.{taxpayer}.church_months_previous_state", type: number, section: family, entity: taxpayer, required: false, default: "0", whole: true, min: "0", max: "12", only_with: church, topic: church_change, screen: church_change}
   - {key: "tp.{taxpayer}.church_previous_state", type: choice, section: family, entity: taxpayer, required: {when: church_months_previous_state, above: "0"}, options: [BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH], only_with: church, topic: church_change, screen: church_change}

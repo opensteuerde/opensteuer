@@ -3299,7 +3299,7 @@ questions:
     question: "Zu welcher Kirche gehörst du?"
     hint: "Auf der Lohnsteuerbescheinigung steht „ev“ oder „rk“."
     question_named: "Zu welcher Kirche gehört {name}?"
-    help: "Das Kürzel „ev“ heißt evangelisch, „rk“ heißt römisch-katholisch. Jede Kirche hat eigene Regeln, wenn nur einer von euch dazugehört."
+    help: "Das Kürzel „ev“ heißt evangelisch, „rk“ heißt römisch-katholisch. Das Kürzel kommt auf die erste Seite der Steuererklärung."
     where_to_find: "Lohnsteuerbescheinigung bei „Kirchensteuermerkmale“"
     form: "Mantelbogen, Religionszugehörigkeit"
     options:

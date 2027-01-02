@@ -54,6 +54,12 @@ export const b = {
     incomplete: 'Damit gibt es kein Ergebnis, weil Angaben fehlen.',
     failed: 'Das ließ sich nicht ausrechnen. Versuch es noch einmal.',
   },
+  topics: {
+    missing: 'Das fehlt mir noch',
+    form: 'Eintragen:',
+    law: 'Das steht im Gesetz',
+    read: 'Im Original lesen',
+  },
   questions: {
     title: 'Offene Fragen',
     at: (at: number, of: number) => `${at} von ${of}`,

@@ -32,6 +32,14 @@ final class FirstCaseTests: XCTestCase {
         }
     }
 
+    /// A tile whose name begins with the answer and goes on with a hint.
+    private func answer(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
+        let tile = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: patience), "\(start) is missing", file: file, line: line)
+        reveal(tile)
+        tile.tap()
+    }
+
     private func type(_ text: String, into label: String) {
         let field = app.webViews.textFields[label]
         XCTAssertTrue(field.waitForExistence(timeout: patience), "\(label) is missing")
@@ -51,11 +59,13 @@ final class FirstCaseTests: XCTestCase {
     func testPhotoOfACertificateBecomesAResultThatStays() throws {
         app.launch()
         // It stands there before the web view takes a tap.
-        XCTAssertTrue(app.webViews.buttons["Verstanden, weiter"].wait(for: \.isHittable, toEqual: true, timeout: patience), "the first screen is missing")
+        XCTAssertTrue(app.webViews.buttons["Überspringen"].wait(for: \.isHittable, toEqual: true, timeout: patience), "the introduction is missing")
+        picture("intro")
+        tap("Überspringen")
+        XCTAssertTrue(app.webViews.buttons["Verstanden, weiter"].wait(for: \.isHittable, toEqual: true, timeout: patience), "the page before the start is missing")
         picture("first")
         tap("Verstanden, weiter")
-        tap("Steuererklärung beginnen")
-        tap("2025")
+        answer("2025")
         tap("Ich allein", exact: false)
         type("Mara", into: "Wie heißt du?")
         picture("name")
@@ -65,8 +75,9 @@ final class FirstCaseTests: XCTestCase {
         picture("start")
         tap("Weiter")
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: patience))
-        tap("0")
+        answer("0")
         tap("Nein")
+        tap("Weiß ich nicht")
         tap("Anfangen")
         picture("tiles")
         tap("Angestellt", exact: false)

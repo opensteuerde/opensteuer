@@ -3,6 +3,7 @@ import { Breakdown, Compare, Deadline, Result } from './Figures';
 import { Questions } from './Questions';
 import { Settled } from './Settled';
 import { b } from './texts';
+import { Topics } from './Topics';
 import { TryOut } from './TryOut';
 import type { Block } from './types';
 
@@ -18,6 +19,7 @@ interface Props {
 /** What an answer shows besides its words. Every figure comes from the server. */
 export function Blocks({ blocks, caseId, onLeave, onAsk }: Props) {
   return blocks.map((block) => {
+    if (block.kind === 'topics') return <Topics key={block.kind} block={block} />;
     if (block.kind === 'deadline') return <Deadline key={block.kind} block={block} />;
     if (block.kind === 'followups') {
       return (

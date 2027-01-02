@@ -11,9 +11,51 @@ empty household to the lines for Mein ELSTER. You talk with it, it enters what y
 - Nothing is sent to the tax office. Nothing here deletes a case or changes passwords, keys, tax rules or consents.
 - A return that was marked as sent stays locked.
 
-Services that only connect to servers on the internet cannot use it. An assistant in a browser is one of them.
+Services that only connect to servers on the internet cannot use it, ChatGPT among them. They can use
+[the public server](#the-public-server), which has knowledge only. For people there is a [short guide](../ASSISTANTS.md).
 
-## Setup
+## The page "Mit deinem KI-Assistenten verbinden"
+
+`/verbinden`, reached from the settings of Batzi. Somebody picks the assistant and gets three steps:
+
+| Assistant | Step 1 |
+|---|---|
+| Claude | Downloads `opensteuer.mcpb`, an extension for Claude Desktop that holds the command of this installation |
+| Cursor | A link that opens Cursor with the command |
+| VS Code | A link that does the same |
+| ChatGPT | Says that ChatGPT cannot reach a program at home, and shows the command for Codex, which runs on the computer |
+| Another one | The command to copy |
+
+- One sentence says what the assistant reads and where its maker is.
+- "Lieber privat" beside it is as large: no AI, a model at home, or IONOS in Germany.
+- As soon as an assistant asks for the tools, the page shows "Verbunden mit …". For that the command writes the name of the
+  assistant and the time to `<database>.connection.json`, nothing about the case.
+- `GET /connect` names the command, the links and the last connection, `GET /connect/opensteuer.mcpb` is the extension
+  (`connect.py`). In the container the command needs the name of the container, which `compose.yaml` gives it in
+  `OPENSTEUER_CONTAINER`.
+- Where no assistant can start anything (browser edition, another database than SQLite, a container without that name) the page
+  says so. From another device it sends people to the computer opensteuer runs on.
+
+The extension is a small Node program that starts the command and looks for Docker in its usual places, because a program
+opened from the desktop does not know them. Claude Desktop shows two switches for `--sensitive` and `--read-only`. The file is not
+signed.
+
+## Plugins
+
+`plugins/opensteuer` is one folder for Claude Code and Codex: the command of the Docker install and three German skills
+(filling in the return, going through receipts, reading a return again). Every skill ends with the same rules: the person
+confirms every amount, nothing is filed, no refund is promised. `test_plugin.py` checks that the skills only name tools that
+exist.
+
+```sh
+claude plugin marketplace add /path/to/opensteuer && claude plugin install opensteuer@opensteuer
+codex plugin marketplace add /path/to/opensteuer && codex plugin add opensteuer@opensteuer
+```
+
+`uv run python scripts/build-extension.py` builds `dist/opensteuer.mcpb` for the Docker install with the default name. Official
+checks: `claude plugin validate --strict plugins/opensteuer` and `npx @anthropic-ai/mcpb info dist/opensteuer.mcpb`.
+
+## Setup by hand
 
 The database has to be a full path: the assistant starts the command from a folder of its own.
 
@@ -123,6 +165,39 @@ Values entered this way have the origin `assistant`. The app shows "von deinem K
 Not offered: documents and certificates (the assistant reads them itself and enters the figures), crypto and bank files, the
 sheet for a company car, losses from earlier years, the distance to work (it needs the network), marking a return as sent.
 
+## The public server
+
+`opensteuer-app mcp-public` gives any assistant what opensteuer knows, over HTTP (`/mcp`). It has no database, no login and no
+case. It runs nowhere yet; the texts for the directories are in
+[assistant-directories.md](../product/assistant-directories.md).
+
+| Tool | What it gives |
+|---|---|
+| `search_tax_help` | Short checked texts with paragraph and link |
+| `search_tax_law` | The official wording of the year ([law library](e10-law-library.md)) |
+| `get_tax_values` | Allowances, caps and rates of a year and an area |
+| `find_form_line` | Form and line of the official forms |
+| `get_filing_deadlines` | The last days for a year |
+| `what_opensteuer_covers` | Years, what the program does, what it refuses |
+| `calculate_work_costs` | Way to work and home office from kilometres and days |
+
+- All tools only read. Every answer follows an output schema.
+- The only free text is a topic of at most 80 characters. A topic that looks like an e-mail address, an IBAN, a phone or tax
+  number is refused and not repeated. There is no field for an income or a name.
+- Nothing is stored. There is no access log, and no log line holds an argument. Addresses are kept in memory for a minute for
+  the limit of 120 requests each and 1,200 for all (`--each-per-minute`, `--all-per-minute`).
+- Only the names given with `--allowed-host` are answered, and a page in a browser only if its origin was given with
+  `--allowed-origin`.
+- `GET /health` is for the container. `GET /.well-known/openai-apps-challenge` gives the token in
+  `OPENSTEUER_OPENAI_CHALLENGE`.
+
+```sh
+docker build --target knowledge -t opensteuer-knowledge .
+```
+
+An example for a server is [compose.knowledge.yaml](../examples/compose.knowledge.yaml). A reverse proxy with a certificate
+belongs in front of it. Name its address in `FORWARDED_ALLOW_IPS`, otherwise all visitors share one limit.
+
 ## How it is built
 
 - `mcp_server.py` calls the API of the app in the same process, like the [browser edition](e5e-browser-edition.md) does. Checks,
@@ -135,3 +210,8 @@ sheet for a company car, losses from earlier years, the distance to work (it nee
   wording, what is open or missing, what a tile stores and which tips fit. Whoever changes one side sees it fail.
 - `POST /assessments/{id}/what-if` calculates several scenarios. An error of `POST …/changes` names every wrong key in `fields`.
 - Nothing but the protocol goes to stdout. The log on stderr names no answer.
+- `mcp_public.py` takes nothing from `mcp_server.py` and never opens a database.
+
+Written against these documents, read on 2027-01-01: [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference),
+[marketplaces](https://code.claude.com/docs/en/plugin-marketplaces), [MCPB](https://github.com/modelcontextprotocol/mcpb),
+[Codex plugins](https://developers.openai.com/plugins/build/plugins).

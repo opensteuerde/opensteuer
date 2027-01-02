@@ -45,6 +45,18 @@ export const b = {
     studio: 'Bei LM Studio schaltest du unter „Developer“ in den Einstellungen des Servers „Enable CORS“ ein.',
     safari: 'Mit Safari geht das nicht. Nimm dafür Chrome, Edge oder Firefox.',
   },
+  /** A file that was opened with the app (orders.ts). */
+  waiting: {
+    paper: (name: string) => `${name} ist da. Öffne in deinen Angaben die passende Bescheinigung, dann lesen wir das Blatt.`,
+    other: (name: string) => `${name} ist da. Öffne die Seite, zu der die Datei gehört.`,
+    close: 'Weglegen',
+  },
+  /** Addresses on the website; only in the app, where no footer names them. */
+  website: [
+    ['Hilfe', 'https://opensteuer.de/hilfe/'],
+    ['Datenschutz', 'https://opensteuer.de/datenschutz/'],
+    ['Impressum', 'https://opensteuer.de/impressum/'],
+  ],
   device: {
     title: 'Deine Daten auf diesem Gerät',
     text: 'Sie liegen nur hier im Browser. Geht das Gerät kaputt, sind sie ohne Sicherung weg.',

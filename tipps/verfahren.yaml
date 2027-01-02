@@ -528,26 +528,26 @@ tipps:
   prioritaet: niedrig
   status: ungeprueft
 - id: vf-erstattungszinsen
-  titel: 'Erstattungszinsen: 0,15 % pro Monat, aber erst nach 15 Monaten'
+  titel: 'Erstattungszinsen: 0,3 % pro Monat, aber erst nach 15 Monaten'
   bereich: verfahren
   vordruck:
   - KAP
   zielgruppe:
   - alle
-  laientext: Wenn das Finanzamt dir Steuern spät erstattet, bekommst du Zinsen, 1,8 % im Jahr. Diese Zinsen
-    musst du als Kapitalerträge versteuern. Nachzahlungszinsen sind nicht absetzbar.
+  laientext: Wenn das Finanzamt dir Steuern spät erstattet, bekommst du Zinsen, ab 2027 sind es 0,3 % im Monat.
+    Diese Zinsen musst du als Kapitalerträge versteuern. Nachzahlungszinsen sind nicht absetzbar.
   wann: Erstattung aus Veranlagung, wenn die Steuer erst nach dem Zinslauf festgesetzt wird (ab 1. April
     des zweiten Folgejahres, d. h. 15 Monate nach Ende des Entstehungsjahres).
-  wirkung: Zinssatz 0,15 % pro Monat (1,8 % pro Jahr) für Zinslauf ab 2019. Für VZ 2025 beginnt der Zinslauf
+  wirkung: Zinssatz 0,15 % pro Monat von 2019 bis 2026, 0,3 % pro Monat ab 01.01.2027. Für VZ 2025 beginnt der Zinslauf
     am 01.04.2027, für VZ 2026 am 01.04.2028.
   werte:
   - jahr: 2025
     name: zinssatz_monat
-    wert: '0.15'
+    wert: '0.3'
     einheit: Prozent
   - jahr: 2026
     name: zinssatz_monat
-    wert: '0.15'
+    wert: '0.3'
     einheit: Prozent
   belege:
   - Zinsbescheid des Finanzamts
@@ -582,15 +582,16 @@ tipps:
   - Hauptvordruck
   zielgruppe: *id001
   laientext: Ist absehbar, dass du nachzahlen musst, helfen freiwillige Zahlungen oder angepasste Vorauszahlungen.
-    Die Zinsen laufen bei Nachforderungen erst nach 15 Monaten, kosten aber 1,8 % im Jahr.
+    Die Zinsen laufen bei Nachforderungen erst nach 15 Monaten, kosten aber ab 2027
+    0,3 % im Monat.
   wann: Selbstständige, Rentner und Vermieter mit voraussichtlicher Nachzahlung; Vorauszahlungen zu niedrig
     oder gar nicht festgesetzt.
-  wirkung: Zinsen 0,15 % pro Monat (1,8 %/Jahr) ab dem 16. Monat nach Jahresende. Vorauszahlungsherabsetzung
+  wirkung: Zinsen 0,3 % pro Monat (bis Ende 2026 0,15 %) ab dem 16. Monat nach Jahresende. Vorauszahlungsherabsetzung
     bis 15 Monate nach Jahresende auf Antrag; Mindestbetrag 400 € pro Jahr.
   werte:
   - jahr: 2025
     name: zinssatz_monat
-    wert: '0.15'
+    wert: '0.3'
     einheit: Prozent
   - jahr: 2025
     name: vorauszahlung_mindest

@@ -1,0 +1,8 @@
+{
+  "1-result": { "tab": "marker", "text": "Das Ergebnis siehst du schon beim Ausfüllen" },
+  "2-year": { "tab": "tab-person", "text": "Tipp an, was in deinem Jahr los war" },
+  "3-paper": { "tab": "tab-work", "text": "Bescheinigung fotografieren, Beträge prüfen", "mac": "Bescheinigung hineinziehen, Beträge prüfen" },
+  "4-savings": { "tab": "tab-home", "text": "Sieh nach, was du noch absetzen kannst" },
+  "5-filing": { "tab": "ink", "text": "Abgeben mit Mein\u00a0ELSTER oder auf Papier" },
+  "6-device": { "tab": "page", "text": "Deine Angaben bleiben auf deinem Gerät" }
+}

@@ -1,11 +1,12 @@
 /** Import and export of a case file, styled with the shared buttons. */
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ApiError, api } from '../api';
 import { handOver, isBackup } from '../browser/handover';
 import { download } from '../components/SaveFile';
 import { DEVICE_PATH, useEdition } from '../edition';
+import { feel } from '../haptics';
 import { t } from '../texts';
 import type { Assessment } from '../types';
 import { Button, buttonClass, Icon, type ButtonVariant } from '../ui';
@@ -13,6 +14,7 @@ import { caseLink } from './links';
 import { d } from './texts';
 
 const MAX_FILE_BYTES = 5_000_000;
+const SAVED_MS = 2400;
 
 /** User-facing reason for a failed import; never contains anything from the file. */
 function importError(error: unknown): string {
@@ -69,22 +71,38 @@ export function ImportCase({ variant = 'quiet', leadTo = (a) => caseLink(a.id) }
 
 /** `name` stands in the name of the file; `describedAs` names the button where several of them are listed. */
 export function ExportCase({ id, name = `fall-${id}`, describedAs }: { id: number; name?: string; describedAs?: string }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<'idle' | 'busy' | 'saved' | 'failed'>('idle');
+  // The button says that it worked and then offers the next copy.
+  useEffect(() => {
+    if (state !== 'saved') return;
+    const timer = setTimeout(() => setState('idle'), SAVED_MS);
+    return () => clearTimeout(timer);
+  }, [state]);
   async function save() {
-    setFailed(false);
+    setState('busy');
     try {
-      await download(new Blob([await api.exportText(id)], { type: 'application/json' }), `opensteuer-${name.toLowerCase().replaceAll(/[^\p{L}\d]+/gu, '-')}.json`);
+      const kept = await download(new Blob([await api.exportText(id)], { type: 'application/json' }), `opensteuer-${name.toLowerCase().replaceAll(/[^\p{L}\d]+/gu, '-')}.json`);
+      setState(kept ? 'saved' : 'idle');
+      if (kept) feel('done');
     } catch {
-      setFailed(true);
+      setState('failed');
     }
   }
   return (
     <>
-      <Button variant="quiet" aria-label={describedAs} onClick={() => void save()}>
-        <Icon name="download" />
-        {d.export}
+      <Button variant="quiet" aria-label={describedAs} busy={state === 'busy'} onClick={() => void save()}>
+        <Icon name={state === 'saved' ? 'check' : 'download'} />
+        <span className="db-swap">
+          <span data-off={state === 'saved' || undefined}>{d.export}</span>
+          <span data-off={state !== 'saved' || undefined} aria-hidden="true">
+            {d.exported}
+          </span>
+        </span>
       </Button>
-      {failed && (
+      <span role="status" className="sr-only">
+        {state === 'saved' && d.exported}
+      </span>
+      {state === 'failed' && (
         <p className="db-error" role="alert">
           {d.exportFailed}
         </p>

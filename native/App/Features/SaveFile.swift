@@ -8,6 +8,13 @@ struct SaveFile: Feature {
 
     private struct Header: Decodable {
         let name: String
+        /// The button that was pressed: left, top, width, height in the page.
+        let at: [Double]?
+
+        var button: CGRect? {
+            guard let at, at.count == 4, at.allSatisfy(\.isFinite) else { return nil }
+            return CGRect(x: at[0], y: at[1], width: at[2], height: at[3])
+        }
     }
 
     let screen: Screen
@@ -21,7 +28,7 @@ struct SaveFile: Feature {
         defer { try? FileManager.default.removeItem(at: folder) }
         let file = folder.appending(path: name, directoryHint: .notDirectory)
         try request.content.write(to: file, options: .completeFileProtection)
-        return .one(Data([try await screen.save(file) ? 1 : 0]))
+        return .one(Data([try await screen.save(file, at: request.header.button) ? 1 : 0]))
     }
 
     /// A plain file name with an ending the program really writes; nil for everything else.

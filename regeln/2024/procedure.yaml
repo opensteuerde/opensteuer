@@ -1,0 +1,89 @@
+# Year 2024: what follows after the return is due or the notice has come. Only the assistant names these values, nothing is
+# calculated with them.
+year: 2024
+topic: procedure
+parameters:
+  payment_months:
+    value: "1"
+    unit: months
+    citation: "§ 36 Abs. 4 Satz 1 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__36.html"
+    checked: true
+    note: "What is still to be paid is due one month after the notice was announced. Read 01.01.2027."
+  late_fee_automatic_months:
+    value: "16"
+    unit: months
+    citation: "§ 152 Abs. 2 Nr. 1 AO; Art. 97 § 36 Abs. 3 Nr. 5 EGAO"
+    source: "https://www.gesetze-im-internet.de/aoeg_1977/art_97__36.html"
+    checked: true
+    note: "So many months after the end of the year the late fee is no longer up to the office; not if the office extended the time, if the tax is zero or if enough was paid in advance (§ 152 Abs. 3 AO). Read 01.01.2027."
+  late_fee_minimum:
+    value: "25"
+    unit: EUR
+    citation: "§ 152 Abs. 5 Satz 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__152.html"
+    checked: true
+    note: "Least late fee for each month begun. Read 01.01.2027."
+  late_payment_percent:
+    value: "1"
+    unit: percent
+    citation: "§ 240 Abs. 1 Satz 1 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__240.html"
+    checked: true
+    note: "For each month begun, of the tax not paid in time, rounded down to a multiple of 50 EUR. Read 01.01.2027."
+  interest_start_months:
+    value: "17"
+    unit: months
+    citation: "§ 233a Abs. 2 Satz 1 AO; Art. 97 § 36 Abs. 3 Nr. 7 EGAO"
+    source: "https://www.gesetze-im-internet.de/aoeg_1977/art_97__36.html"
+    checked: true
+    note: "Interest on a refund or a payment starts so many months after the end of the year. Read 01.01.2027."
+  interest_percent_until_2026:
+    value: "0.15"
+    unit: percent
+    citation: "§ 238 Abs. 1a Nr. 2 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__238.html"
+    checked: true
+    note: "For each full month from 01.01.2019 to 31.12.2026. Read 01.01.2027."
+  interest_percent_from_2027:
+    value: "0.3"
+    unit: percent
+    citation: "§ 238 Abs. 1a Nr. 3 AO"
+    source: "https://www.gesetze-im-internet.de/ao_1977/__238.html"
+    checked: true
+    note: "For each full month from 01.01.2027. Read 01.01.2027."
+  vat_small_business_previous_year:
+    value: "22000"
+    unit: EUR
+    citation: "§ 19 Abs. 1 Satz 1 UStG"
+    source: "https://usth.bundesfinanzministerium.de/usth/2024/A-Umsatzsteuergesetz/V-Besteuerung/Paragraf-19/inhalt.html"
+    checked: true
+    note: "No VAT for a small business up to this turnover in the year before. Read 01.01.2027."
+  vat_small_business_current_year:
+    value: "50000"
+    unit: EUR
+    citation: "§ 19 Abs. 1 Satz 1 UStG"
+    source: "https://usth.bundesfinanzministerium.de/usth/2024/A-Umsatzsteuergesetz/V-Besteuerung/Paragraf-19/inhalt.html"
+    checked: true
+    note: "Limit for the expected turnover of the year itself, VAT included. Read 01.01.2027."
+  furnishing_unchecked_amount:
+    value: "5000"
+    unit: EUR
+    citation: "BMF-Schreiben vom 25.11.2020, BStBl I S. 1228, Rz. 108"
+    source: "https://lsth.bundesfinanzministerium.de/lsth/2024/B-Anhaenge/Anhang-25-Druck/III/inhalt.html"
+    checked: true
+    note: "Furniture of a second household up to this price, VAT included and without work equipment, counts as necessary; it is not part of the monthly cap. Read 01.01.2027."
+  staff_party_exempt:
+    value: "110"
+    unit: EUR
+    citation: "§ 19 Abs. 1 Satz 1 Nr. 1a Satz 3 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__19.html"
+    checked: true
+    note: "For each staff party and employee, for up to two a year. Read 01.01.2027; the handbook of the year says the same."
+  benefit_in_kind_exempt_month:
+    value: "50"
+    unit: EUR
+    citation: "§ 8 Abs. 2 Satz 11 EStG"
+    source: "https://www.gesetze-im-internet.de/estg/__8.html"
+    checked: true
+    note: "Vouchers and other benefits in kind in a month; above it all of them count. Read 01.01.2027; the handbook of the year says the same."

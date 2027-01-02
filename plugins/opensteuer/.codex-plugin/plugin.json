@@ -1,0 +1,20 @@
+{
+  "name": "opensteuer",
+  "version": "0.1.0",
+  "description": "Fill in a German income tax return together with opensteuer on your own computer. opensteuer calculates, you check and file yourself.",
+  "author": { "name": "opensteuer" },
+  "homepage": "https://app.opensteuer.de",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["tax", "germany", "steuererklaerung", "elster"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "opensteuer",
+    "shortDescription": "Steuererklärung ausfüllen",
+    "longDescription": "Füllt mit dir zusammen die Steuererklärung in opensteuer aus. opensteuer läuft auf deinem Computer und rechnet. Du prüfst jede Zahl und gibst selbst über Mein ELSTER ab.",
+    "developerName": "opensteuer",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Mach mit mir die Steuererklärung für 2025.", "Geh mit mir meine Belege für die Steuer durch.", "Lies meine Steuererklärung gegen."]
+  }
+}

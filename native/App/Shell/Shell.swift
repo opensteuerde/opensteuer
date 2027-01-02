@@ -6,10 +6,11 @@ import WebKit
 final class Shell: NSObject {
     let webView: WKWebView
     let screen = Screen()
+    let orders = Orders()
     private let bridge: Bridge
 
     init(vault: Vault, page: URL) {
-        var features: [any Feature] = [Available(), VaultFeature(vault), ReadPicture(), SaveFile(screen: screen), OnDeviceModel(), SpeechListen(), SpeechPrepare(), SpeechSpeak(), Calendars()]
+        var features: [any Feature] = [Available(), VaultFeature(vault), ReadPicture(), SaveFile(screen: screen), PrintPage(screen: screen), TakeOrders(orders: orders), OnDeviceModel(), SpeechListen(), SpeechPrepare(), SpeechSpeak(), Calendars()]
         #if os(iOS)
             features.append(ScanPaper(screen: screen))
             features.append(Haptics())
@@ -23,8 +24,9 @@ final class Shell: NSObject {
         #if os(iOS)
             configuration.dataDetectorTypes = []
         #endif
-        webView = WKWebView(frame: .zero, configuration: configuration)
+        webView = PageView(frame: .zero, configuration: configuration)
         super.init()
+        screen.webView = webView
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
@@ -38,12 +40,20 @@ final class Shell: NSObject {
         webView.load(URLRequest(url: PageFiles.start))
     }
 
+    func open(_ files: [URL]) {
+        Task {
+            for file in files {
+                if let order = await OpenedFile.order(file) { orders.give(order) } else { screen.refuse() }
+            }
+        }
+    }
+
     /// Only addresses that a person can visit; anything else a page might name stays where it is.
     static func mayOpenOutside(_ url: URL) -> Bool {
         ["https", "http", "mailto"].contains(url.scheme)
     }
 
-    private func openOutside(_ url: URL?) {
+    func openOutside(_ url: URL?) {
         guard let url, Self.mayOpenOutside(url) else { return }
         #if os(iOS)
             UIApplication.shared.open(url)
@@ -51,6 +61,26 @@ final class Shell: NSObject {
             NSWorkspace.shared.open(url)
         #endif
     }
+}
+
+/// The page without what only a browser has.
+private final class PageView: WKWebView {
+    #if os(macOS)
+        /// What is left of the menu under the second mouse button: words and text fields.
+        private static let browserOnly: Set<String> = [
+            "WKMenuItemIdentifierReload", "WKMenuItemIdentifierGoBack", "WKMenuItemIdentifierGoForward",
+            "WKMenuItemIdentifierOpenLink", "WKMenuItemIdentifierOpenLinkInNewWindow", "WKMenuItemIdentifierDownloadLinkedFile", "WKMenuItemIdentifierCopyLink",
+            "WKMenuItemIdentifierOpenImageInNewWindow", "WKMenuItemIdentifierDownloadImage", "WKMenuItemIdentifierCopyImage",
+            "WKMenuItemIdentifierOpenFrameInNewWindow", "WKMenuItemIdentifierSearchWeb", "WKMenuItemIdentifierShareMenu",
+        ]
+
+        override func willOpenMenu(_ menu: NSMenu, with event: NSEvent) {
+            super.willOpenMenu(menu, with: event)
+            menu.items.removeAll { Self.browserOnly.contains($0.identifier?.rawValue ?? "") }
+            while menu.items.first?.isSeparatorItem == true { menu.removeItem(at: 0) }
+            while let last = menu.items.last, last.isSeparatorItem { menu.removeItem(last) }
+        }
+    #endif
 }
 
 extension Shell: WKNavigationDelegate {

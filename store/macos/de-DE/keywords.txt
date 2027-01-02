@@ -1,0 +1,1 @@
+einkommensteuer,lohnsteuer,finanzamt,homeoffice,pendlerpauschale,werbungskosten,absetzen,spenden

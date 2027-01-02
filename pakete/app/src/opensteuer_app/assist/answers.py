@@ -17,16 +17,24 @@ from opensteuer_app.assist.blocks import (
     with_followups,
 )
 from opensteuer_app.assist.case import Case, euro, german_date
+from opensteuer_app.assist.guides import plain
 from opensteuer_app.assist.knowledge import Passage, words_of
 from opensteuer_app.assist.tools import balance_text, origin_text
+from opensteuer_app.assist.topics import Checked, checked_answer
 from opensteuer_app.assist.try_out import NEEDS, asked_to_try, can_try, named, try_block
 from opensteuer_app.overview import filing_deadline
 
 __all__ = ["Builtin", "builtin_answer"]
 
 NOTHING_FOUND = (
-    "Dazu habe ich in der eingebauten Hilfe nichts gefunden. Formuliere die Frage anders oder öffne die "
-    "Frage, um die es geht."
+    "Das weiß ich nicht sicher, deshalb rate ich nicht. Frag mich kürzer und nach einer Sache, oder öffne "
+    "die Frage in opensteuer, um die es geht."
+)
+# What the built-in help can answer for everybody.
+ASK_INSTEAD = (
+    "Muss ich eine Steuererklärung abgeben?",
+    "Was kann ich beim Homeoffice absetzen?",
+    "Was zählt bei einer Handwerkerrechnung?",
 )
 ONLY_OPEN_QUESTION = (
     "Zu deiner Nachricht habe ich nichts Passendes gefunden. Das steht zur aktuellen Frage in der Hilfe:"
@@ -37,6 +45,7 @@ NOTHING_MISSING = (
 )
 DEPENDS = "Ob du abgeben musst, hängt von deinen Angaben ab. Sind sie da, steht es in der Übersicht."
 NO_PEOPLE = "Fang mit den Angaben zu dir an. Danach sehe ich, was noch fehlt."
+NO_CASE = "Das rechne ich aus, sobald deine Angaben da sind. Leg dafür eine Steuererklärung an."
 NO_RESULT = "Ein Ergebnis gibt es noch nicht, weil Angaben fehlen."
 TRY_IT = "Probier es aus. Gespeichert wird erst, wenn du es übernimmst."
 TRY_NEEDS = "Damit ich das ausrechnen kann, fehlt noch eine Angabe:"
@@ -55,7 +64,11 @@ MAX_LEVERS = 3
 _OPEN = re.compile(
     r"fehlt|noch offen|offene? (?:frage|angabe)|muss ich noch|noch (?:machen|ausfüllen|eintragen|tun)"
 )
-_DEADLINE = re.compile(r"\bfrist|bis wann|wann muss ich .*abgeben|abgabetermin|letzter tag|abgabefrist")
+_DEADLINE = re.compile(
+    r"\bfrist|bis wann|wann muss ich .*abgeben|wann .*abgeben muss|abgabetermin|letzter tag|abgabefrist"
+)
+# Asks for the day itself, whatever else the message is about.
+_LAST_DAY = re.compile(r"bis wann muss|wann muss ich .*(?:steuererklärung|abgeben)|abgabetermin|letzter tag")
 # Deadlines of something else than the return.
 _OTHER_DEADLINE = re.compile(r"einspruch|bescheid|beleg|aufheben|aufbewahr|zahlen|überweisen|nachzahl")
 _MUST = re.compile(r"muss ich .*(?:abgeben|erklärung)|abgabepflicht|pflicht zur abgabe")
@@ -65,6 +78,8 @@ _RESULT = re.compile(
     r"wie ?viel .*(?:zurück|nachzahl)|"
     r"mein(?:e|em)? (?:ergebnis|erstattung)|senkt .*steuer"
 )
+# Somebody with a case means the own amount, and a general answer only helps in part.
+_OWN_RESULT = re.compile(r"nachzahl|erstatt|ergebnis|meine? steuer\b")
 _MADE_OF = re.compile(r"wie (?:kommt|setzt|wird|entsteht)|woraus|zusammen|berechnet|warum")
 # The same about the result as a whole, wherever it is asked.
 _RESULT_MADE_OF = re.compile(
@@ -89,6 +104,10 @@ class Builtin:
     # The sentence that stands above the blocks on the page; the history and the voice get `text`.
     short: str = ""
     blocks: list[Block] = field(default_factory=list)
+    # What to ask next, if the answer has its own idea.
+    next: tuple[str, ...] = ()
+    # Worked out or checked by hand, and not about the amounts of this case: a model could only make it worse.
+    final: bool = False
 
 
 def builtin_answer(
@@ -100,16 +119,22 @@ def builtin_answer(
 ) -> Builtin:
     """`pinned` is what the open screen is about, `found` what the message is about."""
     answer = _answer(case, year, message, pinned, found)
-    answer.blocks = with_followups(case, answer.blocks)
+    answer.blocks = with_followups(case, answer.blocks, answer.next)
     return answer
 
 
 def _answer(
     case: Case | None, year: int, message: str, pinned: list[Passage], found: list[Passage]
 ) -> Builtin:
-    text = message.lower()
+    # As it was typed, and once more with dialect and slips evened out.
+    text = f"{message.lower()}\n{plain(message)}"
     if case is not None and (pattern := asked_to_try(message)) and (tried := _try(case, pattern, message)):
         return tried
+    about_screen = set(words_of(message)) <= _SCREEN_WORDS
+    # "Was wäre bei 10 Tagen mehr?" is about the own result, a general answer would miss it.
+    about_result = case is not None and (asked_to_try(message) is not None or "was wäre" in text)
+    if not (about_screen and pinned) and not about_result and (checked := checked_answer(message, year)):
+        return _checked(case, year, text, checked)
     if case is not None and _OPEN.search(text):
         return _open_questions(case)
     due = _DEADLINE.search(text) and not _OTHER_DEADLINE.search(text)
@@ -117,9 +142,8 @@ def _answer(
         return answer
     if case is not None and _RESULT_MADE_OF.search(text) and "balance" in case.overview["origins"]:
         return _made_of(case, "balance")
-    if case is not None and _RESULT.search(text):
-        return _result(case)
-    about_screen = set(words_of(message)) <= _SCREEN_WORDS
+    if _RESULT.search(text):
+        return _result(case) if case is not None else Builtin(NO_CASE, next=ASK_INSTEAD)
     node = next((p for p in pinned if p.kind == "node"), None)
     if case is not None and node is not None and about_screen and _MADE_OF.search(text):
         origins = case.overview["origins"]
@@ -140,7 +164,25 @@ def _answer(
         return Builtin(passages=found[:MAX_PASSAGES])
     if pinned:
         return Builtin(ONLY_OPEN_QUESTION, pinned[:1])
-    return Builtin(NOTHING_FOUND)
+    return Builtin(NOTHING_FOUND, next=ASK_INSTEAD)
+
+
+def _checked(case: Case | None, year: int, text: str, checked: Checked) -> Builtin:
+    """What was worked out or stands in a guide, with the question of the app it leads to."""
+    keys = [key for pattern in checked.open for key in case.keys_of(pattern)[:1]] if case is not None else []
+    found = Builtin(
+        checked.text,
+        steps=[(key, case.label(key)) for key in keys[:2]] if case is not None else [],
+        short=checked.lead,
+        blocks=[checked.block] if checked.block else [],
+        next=checked.next,
+        final=checked.worked or case is None or not _OWN_RESULT.search(text),
+    )
+    if _LAST_DAY.search(text) and not _OTHER_DEADLINE.search(text) and (deadline := _deadline(case, year)):
+        # "… and until when?" is a question of its own.
+        found.text = f"{found.text}\n\n{deadline.text}"
+        found.blocks += deadline.blocks
+    return found
 
 
 def _place(where: str) -> str:

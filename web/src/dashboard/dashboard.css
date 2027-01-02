@@ -149,6 +149,7 @@ html[data-modality='keyboard'] .db-file:focus-within {
 }
 .db-open {
   display: grid;
+  align-content: start;
   justify-items: start;
   gap: 1.5rem;
 }
@@ -306,6 +307,18 @@ html[data-modality='keyboard'] .db-file:focus-within {
 @media (hover: hover) {
   .db-deductions a:hover {
     text-decoration: underline;
+  }
+}
+/* Two words in one place, so that nothing beside them moves. */
+.db-swap {
+  display: inline-grid;
+  justify-items: start;
+  & > span {
+    grid-area: 1 / 1;
+    transition: opacity var(--speed);
+  }
+  & > [data-off] {
+    opacity: 0;
   }
 }
 .db-file-actions {

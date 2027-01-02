@@ -120,6 +120,10 @@ test('a model with an own key answers from the device, sees the case only after 
   fake.hold = true;
   await page.goto('/uebersicht?fall=1');
   await ask(page, 'Wie viel Bruttolohn hatte ich?');
+  // Nothing goes before somebody has read who gets it.
+  await expect(panel(page)).toContainText('gehen an Eigener Server');
+  expect(fake.asked).toEqual([]);
+  await panel(page).getByRole('button', { name: 'Verstanden, senden' }).click();
   await expect(panel(page)).toContainText('Das steht in der Hilfe');
   await expect(panel(page)).not.toContainText('zurück.');
   await panel(page).getByRole('button', { name: 'Schließen' }).click();
@@ -136,7 +140,7 @@ test('a model with an own key answers from the device, sees the case only after 
   for (const secret of ['Mara', '51.266', 'Muster GmbH']) expect(fake.asked[0]!.body).not.toContain(secret);
 
   // Stopping ends the request to the provider as well; no other answer takes its place.
-  await ask(page, 'Pendlerpauschale');
+  await ask(page, 'Kontoführungsgebühren');
   // The exchange before holds the same words.
   await expect(panel(page).locator('.assistant-exchange')).toHaveCount(2);
   await expect(panel(page).locator('.assistant-exchange').last()).toContainText('Das steht in der Hilfe');
@@ -151,6 +155,9 @@ test('a model with an own key answers from the device, sees the case only after 
   await expect(page.getByRole('group', { name: /^Auch Angaben zu Religion/ })).toBeVisible();
   await page.goto('/uebersicht?fall=1');
   await ask(page, 'Wie viel bekomme ich zurück?');
+  // More goes along now, so the notice comes again.
+  await expect(panel(page)).toContainText('Deine Angaben gehen mit');
+  await panel(page).getByRole('button', { name: 'Verstanden, senden' }).click();
   await expect(panel(page)).toContainText('(Zahl entfernt)');
   expect(fake.asked.at(-1)!.body).toContain('Stand der Steuererklärung');
   expect(fake.asked.at(-1)!.body).not.toContain('Mara');
@@ -162,7 +169,7 @@ test('a model with an own key answers from the device, sees the case only after 
   await expect(panel(page)).not.toContainText('secret detail');
   fake.status = 200;
   await page.context().setOffline(true);
-  await ask(page, 'Handwerker');
+  await ask(page, 'Sonderausgaben-Pauschbetrag');
   await expect(panel(page)).toContainText('Das Sprachmodell war nicht erreichbar.');
   await page.context().setOffline(false);
 

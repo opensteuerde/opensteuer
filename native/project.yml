@@ -11,7 +11,7 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     # Nobody is signed in here: only what a simulator and this Mac need. The owner sets a team for a release.
     CODE_SIGN_STYLE: Manual
@@ -74,6 +74,35 @@ targets:
         NSAppTransportSecurity:
           # A language model on the own computer or at home answers without https.
           NSAllowsLocalNetworking: true
+        # Backups of this app, and papers it can read. PDFs and photos keep the app that usually opens them.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: de.opensteuer.backup
+            UTTypeDescription: Sicherung von opensteuer
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [opensteuer]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Sicherung von opensteuer
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [de.opensteuer.backup]
+          - CFBundleTypeName: Bescheinigung
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf, public.jpeg, public.png, public.heic]
+        # The system hands over a copy, so the original stays as it is.
+        LSSupportsOpeningDocumentsInPlace: false
+        # ShellController.take knows the names.
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: missing
+            UIApplicationShortcutItemTitle: Was fehlt noch?
+            UIApplicationShortcutItemIconSymbolName: checklist
+          - UIApplicationShortcutItemType: help
+            UIApplicationShortcutItemTitle: Frag Batzi
+            UIApplicationShortcutItemIconSymbolName: questionmark.bubble
+          - UIApplicationShortcutItemType: backup
+            UIApplicationShortcutItemTitle: Sicherung speichern
+            UIApplicationShortcutItemIconSymbolName: externaldrive
         # Only on a phone or tablet:
         NSCameraUsageDescription: Mit der Kamera fotografierst du deine Lohnsteuerbescheinigung. Das Bild bleibt auf deinem Gerät und wird danach nicht aufgehoben.
         UILaunchScreen:
@@ -95,8 +124,8 @@ targets:
       base:
         PRODUCT_NAME: opensteuer
         PRODUCT_MODULE_NAME: opensteuer
-        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconMac
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app$(SHOTS)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
     sources:
       - path: Page
@@ -120,12 +149,31 @@ targets:
         NSAppTransportSecurity:
           # A language model on the own computer or at home answers without https.
           NSAllowsLocalNetworking: true
+        # Backups of this app, and papers it can read. PDFs and photos keep the app that usually opens them.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: de.opensteuer.backup
+            UTTypeDescription: Sicherung von opensteuer
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [opensteuer]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Sicherung von opensteuer
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [de.opensteuer.backup]
+          - CFBundleTypeName: Bescheinigung
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf, public.jpeg, public.png, public.heic]
         LSApplicationCategoryType: public.app-category.finance
+        NSHumanReadableCopyright: Freie Software unter der AGPL 3.0
     entitlements:
       path: Generated/opensteuer.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
+        # Without it the print dialog does not even open.
+        com.apple.security.print: true
         # The microphone, for answers said aloud.
         com.apple.security.device.audio-input: true
         # Days at work and trips from the calendars somebody picks.
@@ -171,6 +219,37 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.uitests
 
+  # Pictures for the App Store (store/shots.sh).
+  opensteuer-ios-shots:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Shots
+      - path: build/shots/certificate.pdf
+        buildPhase: resources
+        optional: true
+    dependencies: [target: opensteuer-ios]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.shots
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/opensteuer.app/opensteuer
+
+  opensteuer-mac-shots:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Shots
+      - path: build/shots/certificate.pdf
+        buildPhase: resources
+        optional: true
+    dependencies: [target: opensteuer-mac]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: de.opensteuer.app.shots
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/opensteuer.app/Contents/MacOS/opensteuer
+
   # Reads pictures from the command line with the same code as the app, for the comparison with the server edition.
   read-words:
     type: tool
@@ -184,6 +263,12 @@ schemes:
   opensteuer-ios-uitests:
     build: {targets: {opensteuer-ios: all, opensteuer-ios-uitests: [test]}}
     test: {targets: [opensteuer-ios-uitests]}
+  opensteuer-ios-shots:
+    build: {targets: {opensteuer-ios: all, opensteuer-ios-shots: [test]}}
+    test: {targets: [opensteuer-ios-shots]}
+  opensteuer-mac-shots:
+    build: {targets: {opensteuer-mac: all, opensteuer-mac-shots: [test]}}
+    test: {targets: [opensteuer-mac-shots]}
   opensteuer-mac:
     build: {targets: {opensteuer-mac: all}}
     test: {targets: [opensteuer-mac-tests]}

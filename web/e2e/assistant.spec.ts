@@ -68,13 +68,13 @@ test('the assistant is set up in the app and answers without made-up amounts', a
 
   await page.getByRole('button', { name: 'Frag Batzi' }).click();
   const panel = page.getByRole('dialog', { name: /Batzi/ });
-  await panel.getByLabel('Deine Frage').fill('Pendlerpauschale');
+  await panel.getByLabel('Deine Frage').fill('Kontoführungsgebühren');
   await panel.getByRole('button', { name: 'Fragen' }).click();
   // The first question builds the index, which takes a while on a loaded machine.
   await expect(panel).toContainText('Du bekommst (Zahl entfernt) zurück.', { timeout: 180_000 });
   await expect(panel).not.toContainText('98.765');
   await expect(panel.getByRole('list', { name: 'Quellen' }).getByRole('link')).toHaveCount(1);
-  expect(asked.at(-1)).toContain('Pendlerpauschale');
+  expect(asked.at(-1)).toContain('Kontoführungsgebühren');
   await expectGood(page);
 });
 

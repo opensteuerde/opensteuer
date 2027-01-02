@@ -21,6 +21,19 @@ RUN uv sync --locked --no-dev --all-packages --no-editable \
   # Every rule file is checked once here instead of at each start.
   && cd / && /opt/opensteuer/bin/python -m opensteuer_app.rule_package check-bundled
 
+# Only the knowledge for other assistants, without cases and without a database: docs/app/e9-assistants.md
+#   docker build --target knowledge -t opensteuer-knowledge .
+FROM python:3.13-slim AS knowledge
+RUN useradd --uid 1000 --no-create-home steuer
+COPY --from=program /opt/opensteuer /opt/opensteuer
+COPY LICENSES /opt/licenses
+ENV PATH=/opt/opensteuer/bin:$PATH PYTHONDONTWRITEBYTECODE=1
+USER steuer
+EXPOSE 8100
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s \
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=4)"]
+ENTRYPOINT ["opensteuer-app", "mcp-public", "--host", "0.0.0.0", "--port", "8100"]
+
 FROM python:3.13-slim
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends tesseract-ocr tesseract-ocr-deu \

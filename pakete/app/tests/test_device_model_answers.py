@@ -41,6 +41,8 @@ def graded(
 ) -> Iterator[Callable[[list[dict[str, Any]], Callable[[dict[str, Any], Events], Grade]], dict[str, Grade]]]:
     for name in VARIABLES:
         monkeypatch.delenv(f"OPENSTEUER_ASSISTANT_{name}", raising=False)
+    # The recordings are about what the model writes, so the checked answers do not step in before it.
+    monkeypatch.setattr("opensteuer_app.assist.answers.checked_answer", lambda message, year: None)
     recorded = json.loads(RECORDED.read_text())
     replay = Replay()
     shell, app = Shell(replay), browser.Device(str(tmp_path / "one"))

@@ -232,3 +232,13 @@
     gap: 2rem;
   }
 }
+.device-website {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.device-website a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

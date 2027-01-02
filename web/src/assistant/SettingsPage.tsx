@@ -4,12 +4,14 @@ import { PageWaiting } from '../components/PageWaiting';
 import { Failed } from '../components/Failed';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useId, useState, type FormEvent } from 'react';
-import { useEdition } from '../edition';
+import { Link, useSearchParams } from 'react-router';
+import { c } from '../connect/texts';
+import { CONNECT_PATH, useEdition } from '../edition';
 import { t } from '../texts';
-import { Button, ChoiceGroup, Field, Fold, Icon, Points, Status as State, TextInput } from '../ui';
+import { Button, buttonClass, ChoiceGroup, Field, Fold, Icon, Points, Status as State, TextInput } from '../ui';
 import { Setup as VoiceSetup } from '../voice/Setup';
 import { v } from '../voice/texts';
-import { agreeTo, AssistantError, check, choose, detect, fetchModels, fetchStatus, type Draft, type Model, type ProviderName, type Status } from './api';
+import { agreeTo, AssistantError, check, choose, detect, fetchModels, fetchStatus, LINKED, type Draft, type Model, type ProviderName, type Status } from './api';
 import './assistant.css';
 import { IncludedOffer } from './Included';
 import { Actions, codeOf, Problem, Title } from './setup-parts';
@@ -21,13 +23,19 @@ type Screen = { at: 'overview' } | { at: 'provider' } | { at: 'connect'; provide
 export function SettingsPage() {
   const client = useQueryClient();
   const status = useQuery({ queryKey: ['assistant'], queryFn: fetchStatus, staleTime: 0 });
-  const [screen, setScreen] = useState<Screen>({ at: 'overview' });
+  const edition = useEdition();
+  const [asked] = useSearchParams();
+  const [wanted, setScreen] = useState<Screen>(() => {
+    const provider = asked.get('mit') as ProviderName;
+    return LINKED.includes(provider) ? { at: 'connect', provider } : { at: 'overview' };
+  });
   /** Who listens is only looked up when somebody wants to know. */
   const [speech, setSpeech] = useState(false);
   const keep = (next: Status) => client.setQueryData(['assistant'], next);
   if (status.isError) return <Failed />;
   if (!status.data) return <PageWaiting />;
   const now = status.data;
+  const screen: Screen = now.editable ? wanted : { at: 'overview' };
   const toProviders = () => setScreen({ at: 'provider' });
   const voice = now.editable && screen.at === 'overview' && (
     <section className="setup-card" aria-labelledby="setup-voice">
@@ -77,6 +85,15 @@ export function SettingsPage() {
           <Title>{texts.title}</Title>
           <p>{s.operatorOnly}</p>
         </>
+      )}
+      {screen.at === 'overview' && edition === null && (
+        <section className="setup-card" aria-labelledby="setup-own">
+          <h2 id="setup-own">{c.offer.title}</h2>
+          <p className="muted">{c.offer.text}</p>
+          <Link to={CONNECT_PATH} className={buttonClass('secondary', 'voice-open')}>
+            {c.offer.action}
+          </Link>
+        </section>
       )}
       {voice}
     </div>

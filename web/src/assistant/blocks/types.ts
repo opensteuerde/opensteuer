@@ -80,9 +80,45 @@ export interface FollowupsBlock {
   questions: string[];
 }
 
-export type Block = ResultBlock | BreakdownBlock | CompareBlock | TryBlock | QuestionsBlock | DeadlineBlock | FollowupsBlock;
+/** A line of a sum; `how` says in words where the amount comes from. Amounts are ready to read. */
+export interface SumLine {
+  label: string;
+  how: string;
+  amount: string;
+}
+
+/** A paragraph behind an answer; `text` is missing where the law is not on the device. */
+export interface LawView {
+  citation: string;
+  url: string | null;
+  title: string | null;
+  text: string | null;
+  note: string | null;
+}
+
+export interface Topic {
+  title: string;
+  /** Empty where the sentence above the block says it already. */
+  text: string;
+  rows: SumLine[];
+  total: SumLine | null;
+  steps: { title: string; ordered: boolean; items: string[] } | null;
+  /** The form it goes into. */
+  form: string | null;
+  law: LawView[];
+}
+
+/** The parts of a question, each with its sum and the law. It needs no case. */
+export interface TopicsBlock {
+  kind: 'topics';
+  topics: Topic[];
+  /** What only the person knows. */
+  missing: string | null;
+}
+
+export type Block = ResultBlock | BreakdownBlock | CompareBlock | TryBlock | QuestionsBlock | DeadlineBlock | FollowupsBlock | TopicsBlock;
 
 const WITH_CASE = ['result', 'breakdown', 'compare', 'try', 'questions'];
 
 /** What this page can draw. A newer server may send more kinds; they are left out. */
-export const canShow = (block: Block, caseId: number | null): boolean => (caseId !== null && WITH_CASE.includes(block.kind)) || block.kind === 'deadline' || block.kind === 'followups';
+export const canShow = (block: Block, caseId: number | null): boolean => (caseId !== null && WITH_CASE.includes(block.kind)) || ['deadline', 'followups', 'topics'].includes(block.kind);

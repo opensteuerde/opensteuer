@@ -17,15 +17,29 @@
   display: inline;
 }
 .ex-open {
-  /* Reaches 44 px without moving its neighbours. */
-  margin: -0.75rem 0;
-  padding: 0.75rem 0;
+  position: relative;
+  margin-block: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99rem;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Reaches 44 px without moving its neighbours. */
+.ex-open::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
 }
 @media (hover: hover) {
-  .ex-word:hover,
-  .ex-open:hover {
+  .ex-word:hover {
     color: var(--ink);
     text-decoration: underline solid currentcolor 1.5px;
+  }
+  .ex-open:hover {
+    background: var(--ground-strong);
   }
 }
 
@@ -54,9 +68,8 @@
   font-weight: 700;
 }
 .ex-example {
-  padding: 1rem 1.125rem 1.125rem;
-  border-radius: var(--radius-panel);
-  background: var(--surface);
+  padding-block: 1rem 1.125rem;
+  border-block: 1px solid var(--line);
 }
 .ex-law {
   color: var(--ink-soft);
@@ -460,6 +473,9 @@
 }
 @media (max-width: 1023px) {
   .gl-entry .ex-example {
+    padding: 1rem 1.125rem 1.125rem;
+    border: 0;
+    border-radius: var(--radius-panel);
     background: var(--page);
   }
 }

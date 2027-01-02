@@ -136,7 +136,7 @@ const assistants = ({ source }: Operator): Page => ({
   title: 'Steuererklärung mit Claude, Copilot oder ChatGPT machen',
   description: 'Mit welchen KI-Assistenten opensteuer zusammenarbeitet, wie du sie verbindest und was der Anbieter dann zu sehen bekommt.',
   heading: 'Kannst du opensteuer mit deinem KI-Assistenten benutzen?',
-  answer: 'Ja, mit Claude Desktop, Claude Code, Copilot in VS Code und Cursor, wenn opensteuer auf deinem Computer installiert ist. ChatGPT im Browser kann nicht darauf zugreifen.',
+  answer: 'Ja, mit Claude Desktop, Claude Code, Codex, Cursor und Copilot in VS Code, wenn opensteuer auf deinem Computer installiert ist. ChatGPT im Browser kann nicht darauf zugreifen.',
   blocks: [
     {
       title: 'So arbeiten die beiden zusammen',
@@ -151,7 +151,8 @@ const assistants = ({ source }: Operator): Page => ({
         head: ['Assistent', 'Geht das?'],
         rows: [
           ['Claude Desktop und Claude Code', 'Ja, wenn opensteuer auf demselben Computer installiert ist'],
-          ['Copilot in VS Code, Cursor', 'Ja, genauso'],
+          ['Cursor, Copilot in VS Code', 'Ja, genauso'],
+          ['Codex von OpenAI', 'Ja, genauso. Es läuft auf deinem Computer.'],
           ['ChatGPT im Browser, Claude im Browser', 'Nein. Sie können kein Programm auf deinem Computer starten.'],
           ['opensteuer im Browser', 'Nein. Dafür gibt es dort Batzi, die eingebaute Hilfe.'],
         ],
@@ -161,10 +162,13 @@ const assistants = ({ source }: Operator): Page => ({
       ? [
           {
             title: 'Einrichten',
-            text: [`Installiere zuerst opensteuer mit Docker, wie es unter [Apps und Installation](${APPS}) steht. Dann gibst du deinem Assistenten diesen Befehl. Den Pfad passt du an. Die Einträge für Claude Desktop, Cursor und VS Code stehen beim [Quellcode](${source}).`],
+            text: [`Installiere zuerst opensteuer mit Docker, wie es unter [Apps und Installation](${APPS}) steht. Öffne es dann auf demselben Computer.`],
+            steps: [
+              ['Seite öffnen', 'Klick oben auf das Zahnrad und dann auf „Assistenten verbinden“.'],
+              ['Assistent wählen', 'Für Claude Desktop lädst du eine Datei und öffnest sie. Cursor und VS Code öffnen sich über einen Link. Für Codex und andere kopierst du einen Befehl.'],
+              ['Ausprobieren', 'Die Seite zeigt „Verbunden“, sobald dein Assistent sich gemeldet hat.'],
+            ] as Array<[string, string]>,
             code: [
-              ['Claude Code', 'claude mcp add opensteuer -- docker compose -f /pfad/zu/opensteuer/compose.yaml exec -T opensteuer opensteuer-app mcp'],
-              ['Befehl für andere Assistenten', 'docker compose -f /pfad/zu/opensteuer/compose.yaml exec -T opensteuer opensteuer-app mcp'],
               ['Dann sagst du zum Beispiel', 'Mach mit mir die Steuererklärung für 2025.'],
             ] as Array<[string, string]>,
           },

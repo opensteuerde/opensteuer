@@ -8,6 +8,7 @@ what is hidden from the reader of the case is left out all the same. The page kn
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import date
 from typing import Any, Literal, NotRequired, TypedDict
 
@@ -18,12 +19,15 @@ from steuerkern.parameters import load_parameters
 
 from opensteuer_app.assist.case import Case, euro
 from opensteuer_app.assist.knowledge import german_number
+from opensteuer_app.assist.law import LawView
 from opensteuer_app.overview import filing_deadline
 from opensteuer_app.what_if import changed
 
 __all__ = [
     "MAX_BLOCKS",
     "Block",
+    "TopicView",
+    "TopicsBlock",
     "TryBlock",
     "balance_of",
     "block_event",
@@ -147,8 +151,47 @@ class FollowupsBlock(TypedDict):
     questions: list[str]
 
 
+class Line(TypedDict):
+    label: str
+    # How the amount came about: "12 mal 40 €".
+    how: str
+    amount: str
+
+
+class StepsView(TypedDict):
+    title: str
+    ordered: bool
+    items: list[str]
+
+
+class TopicView(TypedDict):
+    title: str
+    # Empty where the words above the block already say it.
+    text: str
+    rows: list[Line]
+    total: Line | None
+    steps: StepsView | None
+    form: str | None
+    law: list[LawView]
+
+
+class TopicsBlock(TypedDict):
+    """The parts of a question, each with its sum and the law; known without a case."""
+
+    kind: Literal["topics"]
+    topics: list[TopicView]
+    missing: str | None
+
+
 Block = (
-    ResultBlock | BreakdownBlock | CompareBlock | TryBlock | QuestionsBlock | DeadlineBlock | FollowupsBlock
+    ResultBlock
+    | BreakdownBlock
+    | CompareBlock
+    | TryBlock
+    | QuestionsBlock
+    | DeadlineBlock
+    | FollowupsBlock
+    | TopicsBlock
 )
 
 
@@ -363,8 +406,11 @@ def _followups(case: Case | None, last: Block) -> list[str]:
     return [q for q in questions if q != HOME_OFFICE or works][:MAX_FOLLOWUPS]
 
 
-def with_followups(case: Case | None, blocks: list[Block]) -> list[Block]:
-    """The blocks of one answer: at most one per kind, and as the last one what to ask next."""
+def with_followups(case: Case | None, blocks: list[Block], own: Sequence[str] = ()) -> list[Block]:
+    """The blocks of one answer: at most one per kind, and as the last one what to ask next.
+
+    `own`: what the answer itself suggests.
+    """
     kept = list({block["kind"]: block for block in blocks}.values())[: MAX_BLOCKS - 1]
-    questions = _followups(case, kept[-1]) if kept else []
+    questions = list(own) or (_followups(case, kept[-1]) if kept else [])
     return [*kept, {"kind": "followups", "questions": questions}] if questions else kept

@@ -25,8 +25,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import IntegrityError, OperationalError
 from steuerkern.geld import Euro
 
+from opensteuer_app import connect, service
 from opensteuer_app import interview_plan as plan
-from opensteuer_app import service
 from opensteuer_app.advice import load_advice
 from opensteuer_app.api import create_app
 from opensteuer_app.assist.case import Discreet
@@ -1281,11 +1281,27 @@ def _answering(do: Callable[..., Awaitable[Any]]) -> Callable[..., Awaitable[Cal
     return answer
 
 
+def _noticing(database: str) -> Callable[..., Awaitable[Any]]:
+    """Lets the page "Mit deinem KI-Assistenten verbinden" show that it worked (connect.py)."""
+
+    async def notice(ctx: Any, call_next: Callable[..., Awaitable[Any]]) -> Any:
+        if ctx.method == "tools/list":
+            client = ctx.session.client_params
+            connect.remember(database, client.client_info.name if client else "?")
+        return await call_next(ctx)
+
+    return notice
+
+
 def create_server(database: str, *, read_only: bool = False, sensitive: bool = False) -> MCPServer[Any]:
     """`sensitive`: also religion, health, disability, trade union and party."""
     instructions = INSTRUCTIONS + ("" if sensitive else DISCREET) + (READ_ONLY if read_only else "")
     server: MCPServer[Any] = MCPServer(
-        "opensteuer", instructions=instructions, version=version("opensteuer-app"), log_level=None
+        "opensteuer",
+        instructions=instructions,
+        version=version("opensteuer-app"),
+        log_level=None,
+        middleware=[_noticing(database)],
     )
     tools = _Tools(database, sensitive=sensitive)
     for name, title in (_READS if read_only else _READS | _WRITES).items():

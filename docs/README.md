@@ -7,9 +7,11 @@ built; each describes how its part works today, with the open points at the end.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The parts and where to change what |
 | [PRIVACY.md](PRIVACY.md) | What leaves the device |
+| [ASSISTANTS.md](ASSISTANTS.md) | Connecting Claude, Cursor, Codex and others |
 | [ABDECKUNG.md](ABDECKUNG.md) | Which lines of which forms are covered (German) |
 | [adr/](adr/README.md) | Decisions |
 | [product/public-site.md](product/public-site.md) | Website and hosted instance |
+| [product/assistant-directories.md](product/assistant-directories.md) | Texts for the directories of OpenAI and Anthropic |
 | [CLA.md](CLA.md) | Agreement for code contributions (German) |
 
 ## App and user interface

@@ -451,6 +451,20 @@ def _sources(shell: Shell) -> list[str]:
     return sources
 
 
+@pytest.fixture
+def model_first(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Without the checked answers, which would answer these questions before the model is asked."""
+    monkeypatch.setattr("opensteuer_app.assist.answers.checked_answer", lambda message, year: None)
+
+
+def test_a_checked_answer_needs_no_model(app: browser.Device, shell: Shell) -> None:
+    events = question(app, shell, "Was passiert, wenn ich zu spät abgebe?")
+    assert "Zuschlag" in text_of(events)
+    assert events[-1]["origin"] == "catalogue"
+    assert all(sent["task"] == "status" for sent in shell.requests)
+
+
+@pytest.mark.usefixtures("model_first")
 def test_a_proven_answer_names_its_sources(app: browser.Device, shell: Shell, said: Said) -> None:
     answer = "Du bekommst 6 € je Tag, an dem du zu Hause gearbeitet hast, höchstens für 210 Tage im Jahr."
     said.answer = written({"passt": "ja", "quellen": [1], "antwort": answer})
@@ -461,6 +475,7 @@ def test_a_proven_answer_names_its_sources(app: browser.Device, shell: Shell, sa
     assert events[-1]["origin"] == "model"
 
 
+@pytest.mark.usefixtures("model_first")
 def test_an_unproven_answer_gives_way_to_the_help_it_chose(
     app: browser.Device, shell: Shell, said: Said
 ) -> None:
@@ -491,6 +506,7 @@ def test_without_a_whole_answer_the_built_in_help_answers(
     assert [event["type"] for event in events] == ["passages", "done"]
 
 
+@pytest.mark.usefixtures("model_first")
 def test_a_wrong_claim_is_answered_and_a_doubt_only_shows_the_help(
     app: browser.Device, shell: Shell, said: Said
 ) -> None:
@@ -503,6 +519,7 @@ def test_a_wrong_claim_is_answered_and_a_doubt_only_shows_the_help(
     assert events[-1]["origin"] == "catalogue"
 
 
+@pytest.mark.usefixtures("model_first")
 def test_another_subject_is_turned_down(app: browser.Device, shell: Shell, said: Said) -> None:
     said.answer = written({"passt": "andere", "quellen": [], "antwort": "Nimm den kleinen."})
     events = question(app, shell, "Welches Auto soll ich kaufen?")
@@ -527,6 +544,7 @@ def test_the_engine_answers_what_it_knows(app: browser.Device, shell: Shell) -> 
     assert all(sent["task"] == "status" for sent in shell.requests)
 
 
+@pytest.mark.usefixtures("model_first")
 def test_a_question_with_words_of_the_case_is_no_question_about_it(app: browser.Device, shell: Shell) -> None:
     case = invented_case(app, shell)
     for message in ("Wie viel bekomme ich pro Tag im Homeoffice?", "Welche Frist hat ein Einspruch?"):

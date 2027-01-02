@@ -16,6 +16,7 @@ from decimal import Decimal
 from functools import cache
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 from steuerkern.engine import NotSupported, registry
 from steuerkern.parameters import load_parameters
@@ -30,7 +31,7 @@ from opensteuer_app.rule_data import current, per_data_set
 
 __all__ = ["Index", "Passage", "german_number", "index_of", "tips_directory", "words_of"]
 
-Kind = Literal["question", "section", "node", "form", "parameter", "refusal", "tip", "term"]
+Kind = Literal["question", "section", "node", "form", "parameter", "refusal", "tip", "term", "guide", "law"]
 
 CHECKED_TIP = "gegen_gesetz_geprueft"
 WORTH_CHECKING = (
@@ -321,11 +322,17 @@ def _terms(year: int) -> Iterable[Passage]:
         )
 
 
+OFFICIAL_HOSTS = ("bundesfinanzministerium.de", "elster.de", "formulare-bfinv.de")
+
+
 def _form_lines(year: int) -> Iterable[Passage]:
     register = load_forms(year)
     if register is None:
         return
     for form in register.forms:
+        # Some forms were read from a copy on another site; people are only sent to the authority itself.
+        address = register.sources[form.source].url
+        official = address if (urlsplit(address).hostname or "").endswith(OFFICIAL_HOSTS) else None
         for number, line in enumerate(form.lines):
             place = "/".join(line.line) if isinstance(line.line, tuple) else line.line
             where = f"{form.name}, Zeile {place}" if place else f"{form.name}, ohne Zeilennummer"
@@ -335,7 +342,7 @@ def _form_lines(year: int) -> Iterable[Passage]:
                 f"{form.id}:{number}",
                 f"{line.label} ({where})",
                 " ".join(filter(None, parts)),
-                url=register.sources[form.source].url,
+                url=official,
             )
 
 

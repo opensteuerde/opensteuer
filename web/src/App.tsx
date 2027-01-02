@@ -1,8 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { AboutPage } from './about/AboutPage';
 import { SettingsPage } from './assistant/SettingsPage';
+import { ConnectPage } from './connect/ConnectPage';
 import { DashboardPage } from './dashboard/DashboardPage';
-import { DEVICE_PATH, useEdition } from './edition';
+import { CONNECT_PATH, DEVICE_PATH, useEdition } from './edition';
 import { FilingPage } from './filing/FilingPage';
 import { CryptoPage } from './crypto/CryptoPage';
 import { GlossaryPage } from './explain/GlossaryPage';
@@ -40,6 +41,7 @@ export function App() {
           <Route path={PRIVACY_PATH} element={<PrivacyPage />} />
           <Route path="/begriffe" element={<GlossaryPage />} />
           <Route path="/assistent" element={<SettingsPage />} />
+          <Route path={CONNECT_PATH} element={<ConnectPage />} />
           {edition ? <Route path={DEVICE_PATH} element={edition.device} /> : <Route path="/aktualisieren" element={<UpdatesPage />} />}
         </Route>
         <Route path="/fall/:id/reisen/:source" element={<PrintPage />} />

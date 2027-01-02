@@ -1,0 +1,12 @@
+{
+  "name": "opensteuer",
+  "interface": { "displayName": "opensteuer" },
+  "plugins": [
+    {
+      "name": "opensteuer",
+      "source": { "source": "local", "path": "./plugins/opensteuer" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

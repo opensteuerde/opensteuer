@@ -27,7 +27,16 @@ from opensteuer_app import service
 from opensteuer_app.overview import filing_deadline
 from opensteuer_app.rule_data import current, per_data_set
 
-__all__ = ["Term", "create_router", "explanations_of", "raw_terms", "references_of"]
+__all__ = [
+    "Term",
+    "amount_text",
+    "create_router",
+    "explanations_of",
+    "filled",
+    "raw_terms",
+    "references_of",
+    "value_of",
+]
 
 _PLACEHOLDER = re.compile(r"\{(?:param:(?P<value>[^{}|]+)|=(?P<sum>[^{}|]+))(?:\|(?P<unit>[€%]))?\}")
 _REFERENCE = re.compile(r"[a-z][a-z-]*(?:\.[A-Za-z0-9_]+)+")
@@ -139,7 +148,7 @@ def _tariff(year: int, name: str) -> tuple[Decimal, str]:
     }[name]
 
 
-def _value(year: int, reference: str) -> tuple[Any, str]:
+def value_of(year: int, reference: str) -> tuple[Any, str]:
     """A rule value and its unit; a row of a table keeps the unit `table`."""
     file, name, *rows = reference.split(".")
     if file == "tariff":
@@ -156,7 +165,7 @@ def _value(year: int, reference: str) -> tuple[Any, str]:
 
 
 def _number(year: int, reference: str) -> Decimal:
-    value, unit = _value(year, reference)
+    value, unit = value_of(year, reference)
     if isinstance(value, Mapping) and set(value) == {"numerator", "denominator"}:
         return geteilt_durch(Decimal(value["numerator"]), Decimal(value["denominator"]))
     number = Decimal(value)
@@ -195,7 +204,7 @@ def _calculate(year: int, formula: str) -> Decimal:
     return walk(tree.body)
 
 
-def _amount(value: Decimal) -> str:
+def amount_text(value: Decimal) -> str:
     text = f"{value:,.0f}" if value == value.to_integral_value() else f"{value:,.2f}"
     return text.replace(",", " ").replace(".", ",").replace(" ", ".") + "\u00a0€"
 
@@ -204,7 +213,7 @@ def _plain_number(value: Decimal) -> str:
     return f"{value.normalize():f}".replace(".", ",")
 
 
-def _filled(year: int, text: str) -> str:
+def filled(year: int, text: str) -> str:
     def fill(found: re.Match[str]) -> str:
         unit = found["unit"]
         if found["sum"]:
@@ -214,27 +223,27 @@ def _filled(year: int, text: str) -> str:
             if unit == "%":
                 percent = _WHOLE_PERCENT.anwenden(number)
                 return f"{percent}\u00a0%"
-            return _amount(Euro(number).betrag)
-        value, own = _value(year, found["value"])
+            return amount_text(Euro(number).betrag)
+        value, own = value_of(year, found["value"])
         if isinstance(value, Mapping) and set(value) == {"numerator", "denominator"}:
             percent, rest = divmod(100 * int(value["numerator"]), int(value["denominator"]))
             return f"{value['numerator']}/{value['denominator']}" if rest else f"{percent}\u00a0%"
         if not isinstance(value, Decimal) or (own == "table") != (unit is not None):
             raise ValueError(f"A row of a table, and only that, needs its unit: {found[0]}")
         if unit == "€" or own == "EUR":
-            return _amount(value)
+            return amount_text(value)
         return _plain_number(value) + ("\u00a0%" if unit == "%" or own == "percent" else "")
 
-    filled = _PLACEHOLDER.sub(fill, text).replace("{year}", str(year))
-    if "deadline}" in filled:
+    done = _PLACEHOLDER.sub(fill, text).replace("{year}", str(year))
+    if "deadline}" in done:
         days = filing_deadline(year)
         if days is None:
             raise ValueError(f"No deadline for {year}")
         for name, key in (("{deadline}", "mandatory"), ("{voluntary_deadline}", "voluntary")):
-            filled = filled.replace(name, ".".join(reversed(days[key].split("-"))))
-    if "{" in filled or "}" in filled:
-        raise ValueError(f"Unknown placeholder in: {filled}")
-    return filled
+            done = done.replace(name, ".".join(reversed(days[key].split("-"))))
+    if "{" in done or "}" in done:
+        raise ValueError(f"Unknown placeholder in: {done}")
+    return done
 
 
 # -- figures -------------------------------------------------------------------------------------------------
@@ -295,9 +304,9 @@ def explanations_of(year: int) -> dict[str, Any]:
             "plain": raw.plain,
             "also": raw.also,
             "words": list(raw.words if raw.words is not None else (raw.term,)),
-            "what": _filled(year, raw.what),
-            "example": _filled(year, raw.example),
-            "you": _filled(year, raw.you),
+            "what": filled(year, raw.what),
+            "example": filled(year, raw.example),
+            "you": filled(year, raw.you),
             "law": raw.law,
             "nodes": list(raw.nodes),
             "asks": list(raw.asks),

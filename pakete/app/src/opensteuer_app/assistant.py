@@ -31,8 +31,10 @@ from opensteuer_app.assist.amounts import Evidence, Guard
 from opensteuer_app.assist.answers import NOTHING_FOUND, ONLY_OPEN_QUESTION, Builtin, builtin_answer
 from opensteuer_app.assist.blocks import Block, block_event, with_followups
 from opensteuer_app.assist.case import Case, Statute
+from opensteuer_app.assist.guides import surely
 from opensteuer_app.assist.history import MAX_TURN_CHARS, AnswerMarks
 from opensteuer_app.assist.knowledge import Index, Passage, index_of, words_of
+from opensteuer_app.assist.law import law_passages
 from opensteuer_app.assist.network import Call, Steps
 from opensteuer_app.assist.privacy import Mask
 from opensteuer_app.assist.providers import (
@@ -52,6 +54,7 @@ from opensteuer_app.assist.selection import questions_on_screen, sources_for
 from opensteuer_app.assist.settings import Access, Settings, Store, draft_provider
 from opensteuer_app.assist.told import is_telling, understand
 from opensteuer_app.assist.tools import Toolbox, overview_text, proposal_card
+from opensteuer_app.assist.topics import passages_of
 
 __all__ = ["create_router"]
 
@@ -70,12 +73,19 @@ SYSTEM_PROMPT = """Du bist Batzi, der Hilfe-Assistent eines Programms für die d
 Einkommensteuererklärung. Du bist eine KI und kein Mensch vom Fach.
 So antwortest du:
 - In einfacher Sprache und in der du-Form, in höchstens etwa 120 Wörtern. Das Wichtigste zuerst.
-- Reiner Text ohne Markdown und ohne Tabellen.
+- Reiner Text ohne Markdown, Tabellen und Emojis. Fang ohne Floskel an. Frag nur zurück, \
+wenn die Antwort davon abhängt.
 - Nur anhand der Textstellen und Werkzeuge. Decken sie die Frage nicht ab, sag das offen.
 - Nenne hinter einer Aussage die Nummer ihrer Textstelle in eckigen Klammern, zum Beispiel [2].
 - Schreibe Beträge und andere Zahlen genau so ab, wie sie dort stehen. Runde nicht und rechne nicht selbst.
 - Steht bei einer Textstelle „Lohnt sich zu prüfen“ oder „noch nicht am Gesetz geprüft“, sag das dazu und \
 stelle es nicht als Tatsache dar.
+- Heißt eine Textstelle „Geprüfte Antwort“ und trifft sie die Frage, übernimm ihre Aussagen \
+vollständig und ohne eigene Zusätze. Lass keine Bedingung und keine Ausnahme weg.
+- Textstellen können am Thema vorbeigehen. Nimm nur, was die Frage wirklich beantwortet. Passt keine, \
+schreib „Das weiß ich nicht sicher.“ und was die Person angeben oder wo sie fragen kann.
+- „[…]“ in einem amtlichen Text heißt: Dort fehlt etwas oder der Wortlaut hat sich im Jahr geändert. Sag \
+nicht, was dort stehen könnte.
 Grenzen:
 - Erlaubt ist: eine Berechnung erklären, ein Gesetz oder einen amtlichen Text nennen, einen Tipp mit \
 Bedingung und Fundstelle nennen, eine Frage zum Formular beantworten, auf fehlende Angaben hinweisen.
@@ -89,7 +99,7 @@ oder einen Lohnsteuerhilfeverein, sonst nicht.
 du nicht.
 """
 TOOLS_PROMPT = """Werkzeuge:
-- Reichen die Textstellen unten nicht, such mit search_knowledge, bevor du antwortest.
+- Reichen die Textstellen unten nicht, such mit search_knowledge und dann mit search_law, bevor du antwortest.
 - Schreib nichts, bevor du alles nachgesehen hast.
 - Kann die Person etwas nachsehen oder eintragen, zeig ihr mit open_step den Knopf dazu.
 - Zahlen zu Ergebnis, Betrag, Vergleich, Frist und offenen Fragen stehen schon gut lesbar unter deiner \
@@ -225,13 +235,22 @@ def _pinned(body: AssistantIn) -> list[Passage]:
     return [passage for passage in found if passage is not None]
 
 
-def _search(body: AssistantIn) -> list[Passage]:
+def _query(body: AssistantIn) -> str:
     query = body.message
     asked = [turn.content for turn in body.history if turn.role == "user"]
     if asked and 0 < len(words_of(query)) <= 2:
         # "Und bei Kindern?" only makes sense together with the question before.
         query = f"{query} {asked[-1]}"
-    return index_of(body.year).search(query, MAX_PASSAGES)
+    return query
+
+
+def _search(body: AssistantIn) -> list[Passage]:
+    return index_of(body.year).search(_query(body), MAX_PASSAGES)
+
+
+def _surely(body: AssistantIn) -> list[Passage]:
+    """What may be shown as it stands, without a model that reads it first."""
+    return surely(_query(body), _search(body), body.year)
 
 
 def _source(passage: Passage, case: Case | None) -> dict[str, Any]:
@@ -257,7 +276,7 @@ def _builtin_events(
     """The answer without a model; `found` if it is known already."""
     with open_case(_FULL_ACCESS) if open_case is not None else nullcontext() as case:
         if found is None:
-            found = builtin_answer(case, body.year, body.message, _pinned(body), _search(body))
+            found = builtin_answer(case, body.year, body.message, _pinned(body), _surely(body))
         items = [{**_source(p, case), "body": p.body} for p in found.passages]
     if notice:
         yield {"type": "notice", "text": notice}
@@ -302,9 +321,14 @@ def _model_events(
     for message in messages:
         evidence.add(message["content"])
     evidence.add(overview)
-    toolbox = Toolbox(index_of(body.year), case_here, access, evidence)
+    toolbox = Toolbox(index_of(body.year), case_here, access, evidence, body.year)
     pinned = _pinned(body)
-    start = toolbox.cite([*pinned, *(p for p in _search(body) if p not in pinned)][:MAX_PASSAGES])
+    # Worked out or checked by hand: first, so that the model only has to put it into words.
+    checked = passages_of(body.message, body.year)
+    found = [*pinned, *(p for p in _search(body) if p not in pinned)][:MAX_PASSAGES]
+    # A checked answer already names its paragraph.
+    law = [] if checked else law_passages(body.message, body.year)
+    start = toolbox.cite([*checked, *found, *law])
 
     def system(with_tools: bool) -> str:
         parts = [SYSTEM_PROMPT, MASKED_PROMPT if access.masked else "", TOOLS_PROMPT if with_tools else ""]
@@ -398,7 +422,7 @@ def _device_events(body: AssistantIn, open_case: OpenCase | None) -> Steps[Event
     pinned, message = _pinned(body), body.message
     follows = bool(asked) and 0 < len(words_of(message)) <= 2
     with open_case(_FULL_ACCESS) if open_case is not None else nullcontext() as case:
-        builtin = builtin_answer(case, body.year, message, pinned, _search(body))
+        builtin = builtin_answer(case, body.year, message, pinned, _surely(body))
         telling = case is not None and body.question_key is not None and is_telling(message)
         questions = questions_on_screen(case, body.question_key) if telling else []
         query = f"{message} {asked[-1]}" if follows else message
@@ -532,6 +556,11 @@ def create_router(
             # It costs nothing, so there is no limit.
             return on_device(body, open_case, case_id)
         rate_limit.check()
+        with open_case(_FULL_ACCESS) if open_case is not None else nullcontext() as case:
+            known = builtin_answer(case, body.year, body.message, _pinned(body), _surely(body))
+        if known.final:
+            # Measured (docs/app/e5f-assistant.md): in other words a model loses conditions or adds its own.
+            return _builtin_events(body, open_case, found=known)
         if not daily_limit.allow(provider.daily_limit):
             return _builtin_events(body, open_case, MODEL_NOTICES["daily_limit"])
         return with_fallback(body, provider, open_case, case_id)

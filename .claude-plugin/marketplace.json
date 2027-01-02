@@ -1,0 +1,12 @@
+{
+  "name": "opensteuer",
+  "description": "opensteuer for your own AI assistant",
+  "owner": { "name": "opensteuer" },
+  "plugins": [
+    {
+      "name": "opensteuer",
+      "source": "./plugins/opensteuer",
+      "description": "Fill in a German income tax return together with opensteuer on your own computer."
+    }
+  ]
+}

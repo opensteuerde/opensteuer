@@ -1,4 +1,8 @@
-"""Draws the pictures of the native app from the logo (web/public/icon.svg).
+"""Draws the mark of the start screen of the native app from the logo (web/public/icon.svg).
+
+The icon itself is a document of Icon Composer, `native/App/Resources/AppIcon.icon`: one ring on one
+ground, with its own colours for dark and tinted. The system makes every size and look from it, also
+for the Mac.
 
 Run it with `uv run python scripts/native-icons.py`. The results are checked in, because Xcode takes
 pictures and no drawing instructions. Colours: web/src/tokens.css.
@@ -12,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ASSETS = Path(__file__).resolve().parents[1].joinpath("native", "App", "Resources", "Assets.xcassets")
-MARKER, INK, WHITE = "#ffdd2d", "#17181c", "#ffffff"
+MARKER, INK = "#ffdd2d", "#17181c"
 # Drawn larger and made smaller again for smooth edges.
 FINE = 4
 AUTHOR = {"author": "xcode", "version": 1}
@@ -31,7 +35,7 @@ def ring(size: int, ground: str | None, line: str) -> Image.Image:
 
 
 def tile(size: int) -> Image.Image:
-    """An icon for the Mac: a round tile with the margin that all of them have there."""
+    """The icon as a round tile with a margin."""
     unit = 1024 * FINE
     edge, radius = unit * 100 // 1024, unit * 185 // 1024
     mask = Image.new("L", (unit, unit), 0)
@@ -54,37 +58,6 @@ def write(name: str, contents: dict, pictures: dict[str, Image.Image] | None = N
 
 def main() -> None:
     write(".", {})
-    phone = {"idiom": "universal", "platform": "ios", "size": "1024x1024"}
-    looks = [("luminosity", look) for look in ("dark", "tinted")]
-    write(
-        "AppIcon.appiconset",
-        {
-            "images": [
-                {**phone, "filename": "icon.png"},
-                *(
-                    {**phone, "filename": f"{look}.png", "appearances": [{"appearance": kind, "value": look}]}
-                    for kind, look in looks
-                ),
-            ]
-        },
-        {
-            # The App Store takes no icon with transparent parts.
-            "icon.png": ring(1024, MARKER, INK).convert("RGB"),
-            "dark.png": ring(1024, INK, MARKER).convert("RGB"),
-            "tinted.png": ring(1024, "#000000", WHITE).convert("L"),
-        },
-    )
-    sizes = [(points, scale) for points in (16, 32, 128, 256, 512) for scale in (1, 2)]
-    write(
-        "AppIconMac.appiconset",
-        {
-            "images": [
-                {"idiom": "mac", "size": f"{p}x{p}", "scale": f"{s}x", "filename": f"{p * s}.png"}
-                for p, s in sizes
-            ]
-        },
-        {f"{size}.png": tile(size) for size in sorted({p * s for p, s in sizes})},
-    )
     write(
         "LaunchMark.imageset",
         {

@@ -947,12 +947,12 @@ tipps:
     Zinsen, die du auf eine Nachzahlung zahlst, kannst du nicht absetzen.
   wann: Steuerbescheid mit Erstattungs- oder Nachzahlungszinsen nach § 233a AO.
   wirkung: 'Erstattungszinsen sind Kapitalerträge (Sparer-Pauschbetrag anwendbar); Nachzahlungszinsen
-    mindern die Steuer nicht. Zinssatz seit 2019: 1,8 % pro Jahr (0,15 % je Monat), Unklar: Satz für Jahre
-    ab 2019 prüfen.'
+    mindern die Steuer nicht. Zinssatz 0,15 % je Monat von 2019 bis 2026, 0,3 % je Monat ab 01.01.2027
+    (§ 238 Abs. 1a AO).'
   werte:
   - jahr: 2026
     name: zinssatz_233a
-    wert: '1.8'
+    wert: '3.6'
     einheit: Prozent
   belege:
   - Steuerbescheid mit Zinsberechnung

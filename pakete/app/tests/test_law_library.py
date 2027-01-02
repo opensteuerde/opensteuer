@@ -70,6 +70,24 @@ def test_a_sentence_that_changed_during_the_year_is_left_out_and_the_reader_is_t
     assert library.section("EStG", "§ 23 Abs. 1", 2025).note == ""  # type: ignore[union-attr]
 
 
+@pytest.mark.parametrize("year", YEARS)
+@pytest.mark.parametrize(
+    ("citation", "words"),
+    [
+        ("§ 4 Abs. 5 Satz 1 Nr. 3 EStG", "Gästehäuser"),
+        ("§ 4 Abs. 5 Satz 1 Nr. 6b EStG", "häusliches Arbeitszimmer"),
+        ("§ 4 Abs. 5 Satz 1 Nr. 6c EStG", "Tagespauschale"),
+        ("§ 4 Abs. 5 Satz 1 Nr. 8a EStG", "Zinsen auf hinterzogene Steuern"),
+    ],
+)
+def test_a_number_with_a_letter_keeps_its_own_words(citation: str, words: str, year: int) -> None:
+    """One handbook draws "6c." as "3.", and the words then stood under the wrong number."""
+    found = library.cited(citation, year)
+    assert found is not None
+    assert found.citation == citation
+    assert words in found.text
+
+
 def test_a_decision_shows_no_amounts() -> None:
     loaded = library.loaded()
     assert loaded is not None

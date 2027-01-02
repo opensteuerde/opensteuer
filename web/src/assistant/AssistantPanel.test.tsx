@@ -73,6 +73,7 @@ const field = () => screen.getByLabelText(texts.inputLabel);
 
 afterEach(() => {
   forgetConversations();
+  localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -81,6 +82,7 @@ describe('AssistantPanel', () => {
     const state = server({ ...model, source: 'user' });
     const user = await openPanel('src.s1.gross_wage');
     await user.click(screen.getByRole('button', { name: 'Was ist gemeint?' }));
+    await user.click(await screen.findByRole('button', { name: texts.consent }));
     expect(await screen.findByText('<b>Antwort</b>')).toBeInTheDocument();
     expect(await screen.findByText('KI von IONOS')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bruttolohn' })).toHaveAttribute('href', '/fall/1/los?frage=src.s1.gross_wage');
@@ -118,6 +120,7 @@ describe('AssistantPanel', () => {
     });
     const user = await openPanel();
     await user.type(field(), 'Frage{Enter}');
+    await user.click(await screen.findByRole('button', { name: texts.consent }));
     expect(await screen.findByText('Der Anfang')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: texts.stop }));
     expect(await screen.findByText(texts.stopped)).toBeInTheDocument();
@@ -252,12 +255,17 @@ describe('AssistantPanel', () => {
     ['an answer before the consent was withdrawn', { ...chosen, case_data: true }, { case_data: true }, chosen, false],
   ] as [string, Status, Partial<AnswerTurn>, Status, boolean][])('sends %s only to a reader who may see it (%#)', async (_, before, access, after, sent) => {
     const state = server(before);
+    const agreeTo = async (status: Status) => {
+      if (status.configured && !status.local) await user.click(await screen.findByRole('button', { name: texts.consent }));
+    };
     state.events = [{ type: 'text', text: 'Kirchensteuer 654 €' }, { type: 'done', origin: 'catalogue', turn: turn('Kirchensteuer 654 €', access) }];
     const user = await openPanel();
     await user.type(field(), 'Erste Frage{Enter}');
+    await agreeTo(before);
     await screen.findByText('Kirchensteuer 654 €');
     state.status = after;
     await user.type(field(), 'Zweite Frage{Enter}');
+    await agreeTo(after);
     await waitFor(() => expect(state.sent).toHaveLength(2));
     const history = [{ role: 'user', content: 'Erste Frage' }, { role: 'assistant', content: 'Kirchensteuer 654 €', mark: 'abc' }];
     expect(state.sent[1]?.history).toEqual(sent ? history : []);
@@ -270,6 +278,18 @@ describe('AssistantPanel', () => {
     await screen.findByText('<b>Antwort</b>');
     act(() => forgetConversation(1));
     expect(screen.queryByText('<b>Antwort</b>')).toBeNull();
+  });
+
+  it('does not ask again after a reload, and asks about a model set up in the app as well', async () => {
+    const state = server(chosen);
+    const user = await openPanel();
+    await user.type(field(), 'Erste Frage{Enter}');
+    await user.click(await screen.findByRole('button', { name: texts.consent }));
+    await waitFor(() => expect(state.sent).toHaveLength(1));
+    act(() => forgetConversations());
+    await user.type(field(), 'Zweite Frage{Enter}');
+    await waitFor(() => expect(state.sent).toHaveLength(2));
+    expect(screen.queryByRole('button', { name: texts.consent })).toBeNull();
   });
 
   it('sends nothing when the notice is cancelled', async () => {

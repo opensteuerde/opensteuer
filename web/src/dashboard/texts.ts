@@ -64,6 +64,7 @@ export const d = {
   conflictTitle: 'Bitte prüfe deine Angaben',
   conflictText: 'Etwas passt nicht zusammen. Sobald es korrigiert ist, steht hier dein Ergebnis.',
   unsupportedKeep: 'Deine Angaben bleiben gespeichert. Du kannst sie ändern oder als Datei sichern.',
+  exported: 'Gesichert',
   exportFailed: 'Die Datei konnte nicht gesichert werden.',
   loading: 'Übersicht wird geladen',
 };

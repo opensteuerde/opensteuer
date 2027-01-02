@@ -27,6 +27,7 @@ questions, a deadline. Code: `pakete/app/src/opensteuer_app/assist/blocks.py`, `
 | `try` | `try_out` | "Was wäre, wenn …", "Was bringt mir …" |
 | `questions` | `list_open_questions` | "Was fehlt noch?" |
 | `deadline` | `show_deadline` | "Bis wann muss ich abgeben?" |
+| `topics` | none | A question with figures of its own or several subjects: one card each with sum, paragraph and form line |
 | `followups` | none, added by the server | none |
 
 ## Trying a number
