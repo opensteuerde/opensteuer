@@ -71,6 +71,8 @@ test('a contradiction names both answers and leads to the question that solves i
     await expect(panel).toBeVisible();
     await check(page, 'contradiction-step');
     await page.locator('[data-field="tp.a.church_member"]').getByRole('button', { name: 'Ja' }).click();
+    // The yes brings the next question onto the same page.
+    await page.locator('[data-field="tp.a.church_denomination"]').getByRole('button', { name: /^Evangelisch/i }).click();
     await page.getByRole('main').getByRole('button', { name: /^Weiter/ }).click();
     await expect(panel).toBeHidden();
     // The amount withheld now fits, so the engine goes on to what it needs next.

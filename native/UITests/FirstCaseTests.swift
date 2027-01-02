@@ -32,9 +32,9 @@ final class FirstCaseTests: XCTestCase {
         }
     }
 
-    /// A tile whose name begins with the answer and goes on with a hint.
+    /// A tile whose name begins with the answer and goes on with a hint. One that stays pressed is no button to the test.
     private func answer(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
-        let tile = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+        let tile = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: patience), "\(start) is missing", file: file, line: line)
         reveal(tile)
         tile.tap()
