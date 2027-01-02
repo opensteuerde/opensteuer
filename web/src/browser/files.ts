@@ -35,6 +35,8 @@ export const kept = () => keeping;
 
 /** A phone changes its network now and then; a download that breaks off for that begins again by itself. */
 const PAUSES = [500, 2000, 5000];
+/** A connection that is half gone neither delivers nor breaks off. After this long without a byte it counts as broken. */
+const SILENCE_MS = 30_000;
 
 export async function file(name: string, onBytes: OnBytes = () => undefined, bytes = room(name)): Promise<Bytes> {
   for (let again = 0; ; again++) {
@@ -66,12 +68,20 @@ async function attempt(name: string, onBytes: OnBytes, bytes: Bytes): Promise<By
   const known = await store?.match(url);
   const arrived: Bytes[] = [];
   let at = 0;
+  const silent = new AbortController();
+  let silence: ReturnType<typeof setTimeout> | undefined;
+  const listen = () => {
+    clearTimeout(silence);
+    silence = setTimeout(() => silent.abort(), SILENCE_MS);
+  };
   try {
-    const answer = known ?? (await network(url));
+    if (!known) listen();
+    const answer = known ?? (await network(url, { signal: silent.signal }));
     if (!answer.ok || !answer.body) throw new Error(String(answer.status));
     const counted = (answer.body as ReadableStream<Bytes>).pipeThrough(
       new TransformStream<Bytes, Bytes>({
         transform(piece, next) {
+          if (!known) listen();
           if (store && !known) arrived.push(piece);
           onBytes(piece.length, !known && !inApp);
           next.enqueue(piece);
@@ -90,6 +100,8 @@ async function attempt(name: string, onBytes: OnBytes, bytes: Bytes): Promise<By
     // Also when the kept file is damaged: the next try gets a new one.
     await store?.delete(url);
     throw new DownloadFailed(`${kind}: ${String(error)}`);
+  } finally {
+    clearTimeout(silence);
   }
   // Not waited for. Without room for it the program still runs, it only has to be loaded again next time.
   if (!known) keeping = Promise.all([keeping, store?.put(url, new Response(new Blob(arrived))).catch(() => undefined)]);

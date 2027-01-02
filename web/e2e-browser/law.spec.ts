@@ -11,11 +11,12 @@ interface Found {
 const ask = (page: Page, path: string) =>
   page.evaluate(
     (path) =>
-      new Promise<Found>((resolve) => {
+      new Promise<Found>((resolve, reject) => {
         const worker = (window as unknown as { programs: Worker[] }).programs[0]!;
         const id = 1_000_000 + Math.floor(performance.now());
         const began = performance.now();
         worker.addEventListener('message', ({ data }) => {
+          if (data.is === 'dead') reject(new Error(data.detail));
           if (data.is === 'answer' && data.id === id) resolve({ status: data.answer.status, body: JSON.parse(new TextDecoder().decode(data.answer.body)), ms: Math.round(performance.now() - began) });
         });
         worker.postMessage({ id, do: 'request', method: 'GET', path, type: '', body: new Uint8Array() });
