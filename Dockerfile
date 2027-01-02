@@ -1,5 +1,5 @@
 # opensteuer for the own computer or the server at home: docs/app/e5c-home-install.md
-FROM node:24-slim AS web
+FROM node:26-slim AS web
 WORKDIR /src
 RUN npm install --global pnpm@12
 ARG OPENSTEUER_SOURCE_URL
